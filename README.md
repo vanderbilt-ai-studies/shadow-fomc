@@ -4,7 +4,7 @@
 
 A reusable multi-agent simulation of the Federal Reserve's Federal Open Market Committee.
 Each of the 19 participants (12 voting) is an agent built from that person's public record.
-Given only the information available before the blackout period, the committee holds a mock
+Given only the information available before each meeting, the committee holds a mock
 meeting and produces a vote, dissents, a new statement, and a dot plot — with the reasoning
 behind each.
 
@@ -23,9 +23,20 @@ dissents. The output is not a number but the products the real meeting produces:
 statement and a Summary of Economic Projections dot plot. It is meant to be rerun every
 meeting, building a public track record.
 
-The real test is the **December 8–9, 2026 meeting**. I will freeze inputs at the start of the
-blackout (**November 28**) and publish the prediction before the decision is announced on
-December 9. That is a genuinely out-of-sample result nobody can fit after the fact.
+The real test is the **December 8–9, 2026 meeting**. Fed speeches freeze when the blackout
+begins on **November 28**; economic data keeps coming out, so the data freezes the **night of
+December 7**, after the early-December jobs report. I will publish the prediction before the
+decision is announced on December 9 — a genuinely out-of-sample result nobody can fit after
+the fact.
+
+## Why this matters to me
+
+Almost everything in finance moves with Fed policy: deal financing, valuations, and how
+markets price risk. Most people follow the Fed only through market pricing and headlines,
+which tell you what is expected but not how the committee actually reaches a decision. I want
+to understand that process — who pushes which way, why someone dissents, why one word in the
+statement changes. Building a model that has to reason through it, and then getting graded
+live by the real decision, teaches that in a way reading about it can't.
 
 ## The opportunity
 
@@ -33,23 +44,25 @@ Without AI, modeling individual policymakers means hand-reading hundreds of spee
 building a separate judgment for each person. Language models make it possible to give each
 participant an agent that reasons from their own words and positions, and to have those agents
 deliberate. They can also do what this task actually requires — edit last meeting's statement
-sentence by sentence — rather than only predicting a rate.
-
-My contribution is the design of the meeting, the choice of what goes into each agent, and the
-judgment about what counts as a good prediction. *(To add in my own words: my background with
-Fed policy and why this matters to me.)*
+sentence by sentence — rather than only predicting a rate. My contribution is the design of
+the meeting, the choice of what goes into each agent, and the judgment about what counts as a
+good prediction.
 
 ## The approach
 
 - **Agents:** one per participant, each with a profile built from public sources —
   speeches, congressional testimony, press conference remarks, and dissent history from
   federalreserve.gov and the regional bank sites.
-- **Inputs:** the economic data and Fed communication available before each meeting's
-  blackout, saved as a dated snapshot so every run uses only what was knowable at the time.
+- **Inputs, with two cutoffs per meeting:** Fed communication up to the start of that meeting's
+  blackout, and economic data up to the night before the meeting. Each run uses a dated
+  snapshot so it only sees what was knowable at the time. Backtests use the same rule.
 - **Meeting:** structured rounds mirroring the real one, ending in a recorded vote, dissent
   statements, an edited statement (shown as a diff against the previous one), and a dot plot.
-- **Backtest:** run on the 2026 meetings before December using only pre-meeting information,
-  then save results so each future meeting adds to the track record.
+- **Tools:** the agents run through Claude Code on my course Teams seat, so there is no
+  separate API cost; runs are limited by the seat's usage limits. Running automatically through
+  the API, with a spending cap, is a possible later upgrade for rerunning every meeting.
+- **Backtest:** run on the 2026 meetings before December, then save results so each future
+  meeting adds to the track record.
 - **Early demonstration (after the consult):** one full past meeting run end to end, so I can
   see whether the agents differ from each other in sensible ways and whether the statement
   edits look like what the Fed actually does.
@@ -82,24 +95,27 @@ only public sources with links.
 
 ## Questions for the consult
 
-1. **Scale:** is 19 agents realistic for this timeline, or should I start with the 12 voters
-   and add non-voters (who still submit dots) later?
+1. **Scale:** is 19 agents realistic for this timeline and the seat's usage limits, or should I
+   start with the 12 voters and add non-voters (who still submit dots) later?
 2. **Contamination:** how should I handle the model knowing past outcomes? Is the check above
    enough, and how much weight should backtests get versus the live December prediction?
 3. **Success bar:** is beating the copy-last-statement baseline a strong enough measure, and
    how should I score statement wording (sentence-level changes, edit distance, or human judgment)?
-4. **Timing:** with the blackout on November 28 and the project due December 11, what is the
-   right minimum for the frozen December run?
+4. **Timing:** freezing data the night of December 7 leaves about a day and a half to run and
+   publish before the 2 p.m. decision on December 9, and two days after it to compare and write
+   up before the December 11 deadline. Is that the right tradeoff, or should I freeze earlier
+   and keep a later-data rerun as a secondary result?
 
-## Still to fill in
+## Time and timeline
 
-- Weeks and realistic hours per week I can put in
-- Which model/API access I have and any usage budget
-- My own background and motivation (see *The opportunity*)
+About 3.5 weeks after the consult, at roughly *[hours per week — to fill in]*, with less
+over Thanksgiving.
 
-## Plan
-
-**Set up** (now): proposal → board entry → consult. **Build** (after the consult): `SPEC.md`,
-`CLAUDE.md`, bounded issues, one meeting end to end. **Test and improve**: backtests against
-baselines, contamination check, frozen December prediction, and comparison with the actual
-decision on December 9.
+| When | What |
+| --- | --- |
+| After the consult | `SPEC.md`, `CLAUDE.md`, bounded issues; one past meeting end to end |
+| By November 28 | Participant profiles built; Fed communication frozen as the blackout begins |
+| Thanksgiving week (lighter) | Backtests on earlier 2026 meetings; contamination check |
+| Night of December 7 | Economic data frozen (includes early-December jobs report); final run |
+| By December 9, before 2 p.m. | Prediction published and committed |
+| December 9–11 | Compare with the actual decision, statement, and dots; write up and submit |
