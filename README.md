@@ -108,8 +108,7 @@ only public sources with links.
 
 ## Time and timeline
 
-About 3.5 weeks after the consult, at roughly *[hours per week — to fill in]*, with less
-over Thanksgiving.
+About 3.5 weeks after the consult, at roughly 6 hours per week, with less over Thanksgiving.
 
 | When | What |
 | --- | --- |
