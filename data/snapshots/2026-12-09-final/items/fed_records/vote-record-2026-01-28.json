@@ -24,13 +24,15 @@
       "name": "Stephen I. Miran",
       "reason": "preferred to lower the target range for the federal funds rate by 1/4 percentage point at this meeting",
       "preferred_change": -0.25,
-      "direction": "dovish"
+      "type": "rate",
+      "lean": "dovish"
     },
     {
       "name": "Christopher J. Waller",
       "reason": "preferred to lower the target range for the federal funds rate by 1/4 percentage point at this meeting",
       "preferred_change": -0.25,
-      "direction": "dovish"
+      "type": "rate",
+      "lean": "dovish"
     }
   ]
 }

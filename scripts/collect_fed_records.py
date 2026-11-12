@@ -160,6 +160,33 @@ def split_dissent_clauses(text: str) -> List[Tuple[List[str], str]]:
     return clauses
 
 
+def classify_dissent(reason: str, pref: Optional[Fraction], change: Optional[Fraction]) -> Dict[str, str]:
+    """Return {"type": rate|guidance|unclassified, "lean": hawkish|dovish|unclassified} (D16).
+
+    rate: the dissenter wanted a different rate decision; lean follows the sign.
+    guidance: they accepted the rate but objected to the statement's guidance or bias;
+    lean follows whether they objected to (or wanted) easing or tightening language.
+    """
+    r = norm(reason).lower()
+    mentions_rate_action = re.search(r"\b(raise|lower|increase|reduce|cut|no change)\b", r)
+    if pref is not None and change is not None and pref != change:
+        return {"type": "rate", "lean": "hawkish" if pref > change else "dovish"}
+    if (pref is not None and change is not None and pref == change) or (pref is None and not mentions_rate_action):
+        objected = re.search(r"did not support|opposed|objected|disagreed|not to include|without", r)
+        easing = re.search(r"\beas(?:ing|ier)\b|accommodat|dovish", r)
+        tightening = re.search(r"\btighten|\bfirming\b|hawkish|restrictive", r)
+        if re.search(r"remov|drop|eliminat|withdraw", r):
+            lean = "unclassified"  # objecting to removing language flips the lean; leave it to the owner
+        elif easing and not tightening:
+            lean = "hawkish" if objected else "dovish"
+        elif tightening and not easing:
+            lean = "dovish" if objected else "hawkish"
+        else:
+            lean = "unclassified"
+        return {"type": "guidance", "lean": lean}
+    return {"type": "unclassified", "lean": "unclassified"}
+
+
 def preferred_change(pref: str) -> Optional[Fraction]:
     p = norm(pref)
     if re.search(r"no change|maintain", p):
@@ -289,7 +316,7 @@ def table_cells(table: str) -> List[List[str]]:
     return rows
 
 
-def parse_sep(page: str) -> dict:
+def parse_sep(page: str, meeting_date: Optional[str] = None) -> dict:
     tables = [table_cells(t) for t in re.findall(r"<table\b.*?</table>", page, flags=re.S)]
     summary = next((t for t in tables if t and t[0][:2] == ["Variable", "Median1"]), None)
     dots_table = next((t for t in tables if t and t[0] and t[0][0].startswith("Midpoint of target range")), None)
@@ -317,8 +344,19 @@ def parse_sep(page: str) -> dict:
     fed_funds = next((k for k in variables if k.lower().startswith("federal funds rate")), None)
     if fed_funds is None:
         raise CollectError("federal funds rate row not found in SEP summary table")
+    # The page's own sentence about how many participants submitted (used by the verifier as an
+    # independent count), e.g. "Eighteen participants submitted information ...; one of these ...".
+    text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page)))
+    notes = re.findall(r"[A-Z][a-z]+(?:-[a-z]+)? participants submitted information in conjunction with the [^;.]*?, \d{4}, meeting[^.]*\.", text)
+    note = None
+    if meeting_date:
+        d = date.fromisoformat(meeting_date)
+        note = next((n for n in notes if d.strftime("%B") in n and str(d.year) in n), None)
+    elif notes:
+        note = notes[-1]
     return {"horizons": horizons, "variables": variables, "fed_funds_variable": fed_funds,
-            "dots": dots, "participants_per_horizon": totals}
+            "dots": dots, "participants_per_horizon": totals,
+            "participants_note": note}
 
 
 # ---------------------------------------------------------------- calendar
@@ -442,7 +480,7 @@ def collect(name: str, refresh: bool = False, snapshot_dir: Optional[Path] = Non
         sd = sep_dates[-1]
         sep_url = f"{BASE}/monetarypolicy/fomcprojtabl{ymd(sd)}.htm"
         sep_page, sep_retrieved = fetch(sep_url, refresh)
-        sep_info = parse_sep(sep_page)
+        sep_info = parse_sep(sep_page, sd)
         if len(set(sep_info["participants_per_horizon"].values())) != 1:
             notes.append(f"SEP {sd}: dot counts differ across horizons {sep_info['participants_per_horizon']}")
         add(f"sep-{sd}", "sep", f"Summary of Economic Projections, {sd}", sep_url, stamp(sd), sep_retrieved,
@@ -458,11 +496,7 @@ def collect(name: str, refresh: bool = False, snapshot_dir: Optional[Path] = Non
         change = st["target_range"][0] - prev_low if prev_low is not None else None
         dissents = []
         for dz in st["dissents"]:
-            pc = dz["preferred_change"]
-            direction = "unclassified (check)"
-            if pc is not None and change is not None:
-                direction = "hawkish" if pc > change else "dovish" if pc < change else "agreed on rate; other objection (check)"
-            dz["direction"] = direction
+            dz.update(classify_dissent(dz["reason"], dz["preferred_change"], change))
             dissents.append(dz)
         if date.fromisoformat(d) < history_start:
             continue  # fetched only to compute the first change
@@ -549,7 +583,7 @@ def write_spot_checks(name, previous, prev_url, roster, sep_date, pages, history
         lines.append(f"- [ ] SEP ({sep_date}) medians and dot counts match "
                      f"[the projection materials]({BASE}/monetarypolicy/fomcprojtabl{ymd(sep_date)}.htm)")
     for d in dissent_meetings:
-        names = ", ".join(f"{x['name']} ({x['direction']})" for x in pages[d][0]["dissents"])
+        names = ", ".join(f"{x['name']} ({x['type']}, {x['lean']})" for x in pages[d][0]["dissents"])
         lines.append(f"- [ ] Dissents {d}: {names} — [statement]({pages[d][1]})")
     lines += [end, ""]
     SPOT_CHECKS.parent.mkdir(parents=True, exist_ok=True)
@@ -573,7 +607,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     print(f"  Chair: {r['chair']}; alternates: {', '.join(r['alternates']) or 'none listed'}")
     for n in result["notes"]:
         print(f"  NOTE: {n}")
-    return 0
+    import verify_snapshot  # every collector ends by verifying all snapshots (D17)
+    return verify_snapshot.main([])
 
 
 if __name__ == "__main__":

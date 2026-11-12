@@ -30,6 +30,18 @@ section an issue links to; don't load every snapshot or source into context.
 - **Update the README's "Run the next meeting" section** with the exact command for any step
   your issue adds or changes.
 
+## Verification — every collector (SPEC D17)
+
+- **Every collector ends by calling `verify_snapshot.main([])`**, which re-checks all snapshots and
+  rewrites `tests/verification-report.md`. The owner skims that report instead of checking by hand.
+- **A new data source adds its own checks** as `scripts/checks/<source>.py` exposing `CHECKS`
+  (see `checks/fed_records.py`). Each check must re-derive its answer independently — a different
+  source, page section, or extraction method — not re-read the collector's own output.
+- **Check the checks:** for each new check, add a test that breaks a copy of a real snapshot and
+  confirms the check FAILS (see `tests/test_verify.py`).
+- Report what automation can't settle as NEEDS YOU; never guess (e.g. unclear dissent leans).
+- The owner still approves issues, decisions, and freezes.
+
 ## Rules that protect the results
 
 - **Cutoffs are the whole point.** Nothing published after a snapshot's cutoff may enter it
@@ -68,6 +80,7 @@ Python 3.9+ standard library only so far. Run from the repo root.
 | Show every snapshot's cutoffs | `python3 scripts/snapshot.py cutoffs` |
 | Create a snapshot folder | `python3 scripts/snapshot.py init <snapshot>` |
 | Collect Fed records (statement, SEP, votes, roster) | `python3 scripts/collect_fed_records.py <snapshot> [--refresh]` |
+| Verify all snapshots and rewrite the report | `python3 scripts/verify_snapshot.py [<snapshot> ...]` |
 | Check a snapshot against its cutoffs | `python3 scripts/snapshot.py validate <snapshot>` |
 | Freeze (validates first; one time only) | `python3 scripts/snapshot.py freeze <snapshot>` |
 | Verify before a run (hash + validation) | `python3 scripts/snapshot.py verify <snapshot>` |

@@ -148,8 +148,9 @@ command when that issue is done.
 3. **Create the snapshot:** `python3 scripts/snapshot.py init <decision-day>`
 4. **Collect Fed records:** `python3 scripts/collect_fed_records.py <snapshot>` — previous
    statement, implementation note, minutes, latest SEP, 12 months of vote records, and the
-   roster. Read its NOTE lines, then tick the new section in `tests/spot-checks.md`. If the
-   previous meeting's minutes weren't out yet, rerun with `--refresh` after they are.
+   roster. It then runs `scripts/verify_snapshot.py` automatically: skim
+   `tests/verification-report.md` for anything failed or marked NEEDS YOU. If the previous
+   meeting's minutes weren't out yet, rerun with `--refresh` after they are.
 5. **Collect speeches and testimony** after the blackout begins *(added by #3)*.
 6. **Refresh member profiles** for any new voter or any member whose views have shifted; bump
    `profile_version` *(added by #5)*.

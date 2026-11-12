@@ -127,7 +127,7 @@ Files written:
 
 | File | Contents |
 | --- | --- |
-| `prediction.json` | Decision (target range), vote by member, dissents with direction, dots by member and horizon, median dots |
+| `prediction.json` | Decision (target range), vote by member, dissents with **type** (rate/guidance) and **lean** (hawkish/dovish), dots by member and horizon, median dots |
 | `statement.md` | New statement text |
 | `statement.diff` | Diff against the previous statement |
 | `transcript.md` | All rounds, with cited snapshot items |
@@ -150,7 +150,7 @@ Model output varies, so every run is kept, including bad ones.
 | Output | Simulation metric | Baseline |
 | --- | --- | --- |
 | Rate | Correct target range (yes/no) | Market pricing's most likely outcome |
-| Dissents | Which voters dissented, and in which direction (precision and recall) | No dissents; last meeting's dissenters |
+| Dissents | Scored **separately for rate and guidance dissents** (D16): which voters dissented and with which lean (precision and recall for each type) | No dissents; last meeting's dissenters (by type) |
 | Statement | **Primary:** did it change the same sentences the Fed changed (precision and recall over sentences). **Secondary:** word similarity to the actual statement (D3) | Copy the last statement unchanged |
 | Dots | Median error at each horizon | Repeat the last SEP's medians |
 
@@ -179,7 +179,7 @@ Model output varies, so every run is kept, including bad ones.
 | ID | Criterion | How it's tested |
 | --- | --- | --- |
 | AC1 | No snapshot item is dated after its cutoff | Script check on every manifest; **check the check** by adding a deliberately late item and confirming it's rejected |
-| AC2 | Roster, previous statement, and dissent history are correct | My spot-check against federalreserve.gov, recorded in `tests/spot-checks.md` |
+| AC2 | Roster, previous statement, and dissent history are correct | `scripts/verify_snapshot.py` runs after every collector and writes `tests/verification-report.md` (D17); I skim it. Anything automation can't cover stays as a box in `tests/spot-checks.md` |
 | AC3 | Each member's statements cite snapshot items that exist | Script check that every citation resolves to a manifest entry |
 | AC4 | Members differ in sensible ways | One past meeting, same inputs: members with a known hawkish/dovish record lean that way; I judge and record the result |
 | AC5 | One past meeting runs end to end and writes every file in §5 | Run it; check file presence and that `prediction.json` validates against its schema |
@@ -220,4 +220,6 @@ Model output varies, so every run is kept, including bad ones.
 | D13 | A bare date counts as 11:59:59 p.m. ET that day (§4) | 2026-11-12 |
 | D14 | Reusability: meeting as input everywhere, roster per meeting, versioned profiles, README run steps (§3) | 2026-11-12 |
 | D15 | A December rehearsal run on a snapshot frozen as of the rehearsal day, after #2–#4; labeled rehearsal, never a prediction (AC12) | 2026-11-12 |
+| D16 | Every dissent has a **type** — *rate* (wanted a different rate decision) or *guidance* (accepted the rate, objected to the statement's guidance or bias) — and a **lean** (hawkish/dovish). April 2026's Hammack, Kashkari, and Logan are guidance / hawkish. Unclear cases are flagged for me, not guessed. The scorer treats rate and guidance dissents separately (§6) | 2026-11-12 |
+| D17 | Verification is automated: every collector ends by running `scripts/verify_snapshot.py`, which re-derives each fact by an independent route (vote counts vs. dissenters and roster; roster of 12 with a Chair; SEP dot counts vs. the page's stated participant count and recomputed medians vs. Table 1; each statement vs. a second extraction of the Fed's page; cutoffs). My manual job is skimming `tests/verification-report.md`. I still approve issues, decisions, and freezes | 2026-11-12 |
 | Scope | Backtest September and October 2026 first; other meetings are stretch goals (§2) | 2026-11-12 |

@@ -24,13 +24,15 @@
       "name": "Stephen I. Miran",
       "reason": "preferred to lower the target range for the federal funds rate by 1/2 percentage point at this meeting",
       "preferred_change": -0.5,
-      "direction": "dovish"
+      "type": "rate",
+      "lean": "dovish"
     },
     {
       "name": "Jeffrey R. Schmid",
       "reason": "preferred no change to the target range for the federal funds rate at this meeting",
       "preferred_change": 0.0,
-      "direction": "hawkish"
+      "type": "rate",
+      "lean": "hawkish"
     }
   ]
 }
