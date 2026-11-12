@@ -1,9 +1,10 @@
 # Shadow FOMC
 
-*AI 1010 final project proposal · Status: **Set up** (proposal drafted, consult not yet held)*
+*AI 1010 final project · Status: **Set up → Build** (consult held, plan approved)*
 
 A reusable multi-agent simulation of the Federal Reserve's Federal Open Market Committee.
-Each of the 19 participants (12 voting) is an agent built from that person's public record.
+Each participant is an agent built from that person's public record, starting with the 12
+voting members and growing to all 19.
 Given only the information available before each meeting, the committee holds a mock
 meeting and produces a vote, dissents, a new statement, and a dot plot — with the reasoning
 behind each.
@@ -48,24 +49,35 @@ sentence by sentence — rather than only predicting a rate. My contribution is 
 the meeting, the choice of what goes into each agent, and the judgment about what counts as a
 good prediction.
 
-## The approach
+## The approach (approved at the consult)
 
-- **Agents:** one per participant, each with a profile built from public sources —
-  speeches, congressional testimony, press conference remarks, and dissent history from
-  federalreserve.gov and the regional bank sites.
+The simulation is built as a set of Claude skills:
+
+- **Member skills:** one per voting member — **12 to start** — each built from that person's
+  public speeches, congressional testimony, press conference remarks, and dissent history
+  (federalreserve.gov and the regional bank sites). The **7 non-voting participants** are added
+  if time allows.
+- **Meeting runner:** runs the meeting's structure — economy go-round, policy go-round, Chair's
+  proposal, vote, dissents — and collects each member's dots.
+- **Statement writer:** edits the previous statement into a new one, shown as a diff.
+- **Scorer:** compares each prediction with the actual outcome and with the baselines below.
 - **Inputs, with two cutoffs per meeting:** Fed communication up to the start of that meeting's
-  blackout, and economic data up to the night before the meeting. Each run uses a dated
-  snapshot so it only sees what was knowable at the time. Backtests use the same rule.
-- **Meeting:** structured rounds mirroring the real one, ending in a recorded vote, dissent
-  statements, an edited statement (shown as a diff against the previous one), and a dot plot.
+  blackout, and economic data up to the night before the meeting. The AI pulls all inputs with
+  **saved, rerunnable collection scripts**, writing dated snapshots so each run only sees what
+  was knowable at the time. Backtests use the same rule.
+- **Human checks:** I spot-check the high-stakes facts — dissent history, prior statements, and
+  the data releases a meeting turns on — rather than trusting collected inputs blindly.
 - **Tools:** the agents run through Claude Code on my course Teams seat, so there is no
   separate API cost; runs are limited by the seat's usage limits. Running automatically through
   the API, with a spending cap, is a possible later upgrade for rerunning every meeting.
 - **Backtest:** run on the 2026 meetings before December, then save results so each future
   meeting adds to the track record.
-- **Early demonstration (after the consult):** one full past meeting run end to end, so I can
-  see whether the agents differ from each other in sensible ways and whether the statement
-  edits look like what the Fed actually does.
+- **Early demonstration:** one full past meeting run end to end, so I can see whether the
+  members differ from each other in sensible ways and whether the statement edits look like
+  what the Fed actually does.
+- **Final deliverable:** an interactive artifact summarizing the whole project — the simulated
+  meeting, the December prediction against the real outcome, backtest results against the
+  baselines, and limits.
 
 ## The evidence
 
@@ -81,6 +93,10 @@ I'll compare against simple baselines that are hard to beat:
 **Hard cases:** participants whose views recently shifted (their old speeches point the wrong
 way) and newer members with few speeches to learn from.
 
+**Known limit of starting with 12:** the real dot plot has 19 anonymous dots, so a 12-member
+plot is only a partial comparison until the non-voters are added. The scorer will report dots
+with that caveat.
+
 **Biggest risk — the model may already know what happened.** Backtests on past meetings could
 look good because the model remembers the outcome, not because the simulation works. I plan
 to check this by asking the model to recall each meeting's outcome with no inputs, comparing
@@ -93,10 +109,9 @@ These agents simulate real public officials. Every output will be labeled as a s
 agent text will never be presented as something a participant said, and profiles will use
 only public sources with links.
 
-## Questions for the consult
+## Questions from the consult
 
-1. **Scale:** is 19 agents realistic for this timeline and the seat's usage limits, or should I
-   start with the 12 voters and add non-voters (who still submit dots) later?
+1. **Scale — decided:** start with the 12 voting members; add the 7 non-voters if time allows.
 2. **Contamination:** how should I handle the model knowing past outcomes? Is the check above
    enough, and how much weight should backtests get versus the live December prediction?
 3. **Success bar:** is beating the copy-last-statement baseline a strong enough measure, and
@@ -112,9 +127,9 @@ About 3.5 weeks after the consult, at roughly 6 hours per week, with less over T
 
 | When | What |
 | --- | --- |
-| After the consult | `SPEC.md`, `CLAUDE.md`, bounded issues; one past meeting end to end |
-| By November 28 | Participant profiles built; Fed communication frozen as the blackout begins |
-| Thanksgiving week (lighter) | Backtests on earlier 2026 meetings; contamination check |
+| Now | `SPEC.md`, `CLAUDE.md`, bounded issues; collection scripts; one past meeting end to end |
+| By November 28 | 12 member skills built; Fed communication frozen as the blackout begins |
+| Thanksgiving week (lighter) | Backtests on earlier 2026 meetings; contamination check; non-voters if time allows |
 | Night of December 7 | Economic data frozen (includes early-December jobs report); final run |
 | By December 9, before 2 p.m. | Prediction published and committed |
-| December 9–11 | Compare with the actual decision, statement, and dots; write up and submit |
+| December 9–11 | Score against the actual decision, statement, and dots; interactive artifact; submit |
