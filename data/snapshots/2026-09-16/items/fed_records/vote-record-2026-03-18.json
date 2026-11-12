@@ -1,0 +1,31 @@
+{
+  "meeting": "2026-03-18",
+  "target_range": [
+    3.5,
+    3.75
+  ],
+  "change": 0.0,
+  "vote_for": 11,
+  "vote_against": 1,
+  "voting_for": [
+    "Jerome H. Powell",
+    "John C. Williams",
+    "Michael S. Barr",
+    "Michelle W. Bowman",
+    "Lisa D. Cook",
+    "Beth M. Hammack",
+    "Philip N. Jefferson",
+    "Neel Kashkari",
+    "Lorie K. Logan",
+    "Anna Paulson",
+    "Christopher J. Waller"
+  ],
+  "dissents": [
+    {
+      "name": "Stephen I. Miran",
+      "reason": "preferred to lower the target range for the federal funds rate by 1/4 percentage point at this meeting",
+      "preferred_change": -0.25,
+      "direction": "dovish"
+    }
+  ]
+}

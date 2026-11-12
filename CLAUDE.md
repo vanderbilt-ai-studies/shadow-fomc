@@ -67,6 +67,7 @@ Python 3.9+ standard library only so far. Run from the repo root.
 | Register a meeting | `python3 scripts/snapshot.py add-meeting --start YYYY-MM-DD --end YYYY-MM-DD [--sep] [--variant NAME] [--data-cutoff blackout]` |
 | Show every snapshot's cutoffs | `python3 scripts/snapshot.py cutoffs` |
 | Create a snapshot folder | `python3 scripts/snapshot.py init <snapshot>` |
+| Collect Fed records (statement, SEP, votes, roster) | `python3 scripts/collect_fed_records.py <snapshot> [--refresh]` |
 | Check a snapshot against its cutoffs | `python3 scripts/snapshot.py validate <snapshot>` |
 | Freeze (validates first; one time only) | `python3 scripts/snapshot.py freeze <snapshot>` |
 | Verify before a run (hash + validation) | `python3 scripts/snapshot.py verify <snapshot>` |

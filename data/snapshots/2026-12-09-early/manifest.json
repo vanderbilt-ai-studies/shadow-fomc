@@ -10,5 +10,123 @@
     "data": "2026-11-28T00:00:00-05:00",
     "_rule": "exclusive: items must be published strictly before these instants (ET)"
   },
-  "items": []
+  "items": [
+    {
+      "id": "fed:statement-2026-10-28",
+      "type": "statement",
+      "title": "FOMC statement, 2026-10-28",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "published_at": "2026-10-28T14:00:00-04:00",
+      "retrieved_at": "2026-11-12T23:45:17+00:00",
+      "path": "items/fed_records/statement-2026-10-28.md"
+    },
+    {
+      "id": "fed:implementation-note-2026-10-28",
+      "type": "implementation_note",
+      "title": "Implementation note, 2026-10-28",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a1.htm",
+      "published_at": "2026-10-28T14:00:00-04:00",
+      "retrieved_at": "2026-11-12T23:45:19+00:00",
+      "path": "items/fed_records/implementation-note-2026-10-28.md"
+    },
+    {
+      "id": "fed:sep-2026-09-16",
+      "type": "sep",
+      "title": "Summary of Economic Projections, 2026-09-16",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm",
+      "published_at": "2026-09-16T14:00:00-04:00",
+      "retrieved_at": "2026-11-12T23:45:16+00:00",
+      "path": "items/fed_records/sep-2026-09-16.json"
+    },
+    {
+      "id": "fed:vote-record-2025-12-10",
+      "type": "vote_record",
+      "title": "Vote record, 2025-12-10",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a.htm",
+      "published_at": "2025-12-10T14:00:00-05:00",
+      "retrieved_at": "2026-11-12T23:43:13+00:00",
+      "path": "items/fed_records/vote-record-2025-12-10.json"
+    },
+    {
+      "id": "fed:vote-record-2026-01-28",
+      "type": "vote_record",
+      "title": "Vote record, 2026-01-28",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260128a.htm",
+      "published_at": "2026-01-28T14:00:00-05:00",
+      "retrieved_at": "2026-11-12T23:43:12+00:00",
+      "path": "items/fed_records/vote-record-2026-01-28.json"
+    },
+    {
+      "id": "fed:vote-record-2026-03-18",
+      "type": "vote_record",
+      "title": "Vote record, 2026-03-18",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260318a.htm",
+      "published_at": "2026-03-18T14:00:00-04:00",
+      "retrieved_at": "2026-11-12T23:43:11+00:00",
+      "path": "items/fed_records/vote-record-2026-03-18.json"
+    },
+    {
+      "id": "fed:vote-record-2026-04-29",
+      "type": "vote_record",
+      "title": "Vote record, 2026-04-29",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260429a.htm",
+      "published_at": "2026-04-29T14:00:00-04:00",
+      "retrieved_at": "2026-11-12T23:42:58+00:00",
+      "path": "items/fed_records/vote-record-2026-04-29.json"
+    },
+    {
+      "id": "fed:vote-record-2026-06-17",
+      "type": "vote_record",
+      "title": "Vote record, 2026-06-17",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm",
+      "published_at": "2026-06-17T14:00:00-04:00",
+      "retrieved_at": "2026-11-12T23:42:57+00:00",
+      "path": "items/fed_records/vote-record-2026-06-17.json"
+    },
+    {
+      "id": "fed:vote-record-2026-07-29",
+      "type": "vote_record",
+      "title": "Vote record, 2026-07-29",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
+      "published_at": "2026-07-29T14:00:00-04:00",
+      "retrieved_at": "2026-11-12T23:42:56+00:00",
+      "path": "items/fed_records/vote-record-2026-07-29.json"
+    },
+    {
+      "id": "fed:vote-record-2026-09-16",
+      "type": "vote_record",
+      "title": "Vote record, 2026-09-16",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+      "published_at": "2026-09-16T14:00:00-04:00",
+      "retrieved_at": "2026-11-12T23:45:13+00:00",
+      "path": "items/fed_records/vote-record-2026-09-16.json"
+    },
+    {
+      "id": "fed:vote-record-2026-10-28",
+      "type": "vote_record",
+      "title": "Vote record, 2026-10-28",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "published_at": "2026-10-28T14:00:00-04:00",
+      "retrieved_at": "2026-11-12T23:45:17+00:00",
+      "path": "items/fed_records/vote-record-2026-10-28.json"
+    },
+    {
+      "id": "fed:minutes-2026-09-16",
+      "type": "minutes",
+      "title": "FOMC minutes, 2026-09-16 meeting",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260916.htm",
+      "published_at": "2026-10-07T14:00:00-04:00",
+      "retrieved_at": "2026-11-12T23:45:17+00:00",
+      "path": "items/fed_records/minutes-2026-09-16.md"
+    },
+    {
+      "id": "fed:roster",
+      "type": "roster",
+      "title": "Voting roster for the 2026-12-09 meeting",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260916.htm",
+      "published_at": "2026-10-07T14:00:00-04:00",
+      "retrieved_at": "2026-11-12T23:45:17+00:00",
+      "path": "items/fed_records/roster.json"
+    }
+  ]
 }

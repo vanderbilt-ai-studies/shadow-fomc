@@ -1,0 +1,35 @@
+{
+  "meeting": "2026-10-28",
+  "voters": [
+    "Kevin Warsh",
+    "John C. Williams",
+    "Michael S. Barr",
+    "Michelle W. Bowman",
+    "Lisa D. Cook",
+    "Beth M. Hammack",
+    "Philip N. Jefferson",
+    "Neel Kashkari",
+    "Lorie K. Logan",
+    "Anna Paulson",
+    "Jerome H. Powell",
+    "Christopher J. Waller"
+  ],
+  "chair": "Kevin Warsh",
+  "vice_chair": "John C. Williams",
+  "alternates": [
+    "Thomas I. Barkin",
+    "Mary C. Daly",
+    "Austan D. Goolsbee",
+    "Sushmita Shukla",
+    "Cheryl L. Venable"
+  ],
+  "non_voting_presidents": [
+    "Susan M. Collins",
+    "Alberto G. Musalem",
+    "Jeffrey R. Schmid"
+  ],
+  "source": "minutes of the 2026-09-16 meeting",
+  "notes": [
+    "Roster is the previous meeting's voters; check for Board changes or alternates since then."
+  ]
+}

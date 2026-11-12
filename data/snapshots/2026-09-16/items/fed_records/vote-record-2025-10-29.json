@@ -1,0 +1,36 @@
+{
+  "meeting": "2025-10-29",
+  "target_range": [
+    3.75,
+    4.0
+  ],
+  "change": -0.25,
+  "vote_for": 10,
+  "vote_against": 2,
+  "voting_for": [
+    "Jerome H. Powell",
+    "John C. Williams",
+    "Michael S. Barr",
+    "Michelle W. Bowman",
+    "Susan M. Collins",
+    "Lisa D. Cook",
+    "Austan D. Goolsbee",
+    "Philip N. Jefferson",
+    "Alberto G. Musalem",
+    "Christopher J. Waller"
+  ],
+  "dissents": [
+    {
+      "name": "Stephen I. Miran",
+      "reason": "preferred to lower the target range for the federal funds rate by 1/2 percentage point at this meeting",
+      "preferred_change": -0.5,
+      "direction": "dovish"
+    },
+    {
+      "name": "Jeffrey R. Schmid",
+      "reason": "preferred no change to the target range for the federal funds rate at this meeting",
+      "preferred_change": 0.0,
+      "direction": "hawkish"
+    }
+  ]
+}

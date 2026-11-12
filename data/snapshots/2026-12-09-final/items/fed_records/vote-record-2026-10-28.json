@@ -1,0 +1,25 @@
+{
+  "meeting": "2026-10-28",
+  "target_range": [
+    3.75,
+    4.0
+  ],
+  "change": 0.0,
+  "vote_for": 10,
+  "vote_against": 2,
+  "voting_for": null,
+  "dissents": [
+    {
+      "name": "Lisa D. Cook",
+      "reason": "preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting",
+      "preferred_change": 0.25,
+      "direction": "hawkish"
+    },
+    {
+      "name": "Beth M. Hammack",
+      "reason": "preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting",
+      "preferred_change": 0.25,
+      "direction": "hawkish"
+    }
+  ]
+}
