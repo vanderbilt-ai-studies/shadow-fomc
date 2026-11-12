@@ -1,0 +1,187 @@
+# Shadow FOMC — Specification
+
+*Status: **decisions D1–D6 recorded** (§9). Items marked **CHECK** are facts to verify, not
+assumptions to build on.*
+
+## 1. User need
+
+People who follow Fed policy see market pricing for the rate but no reasoned view of who will
+dissent, how the statement will change, or where the dots will land. Shadow FOMC produces that
+view for each meeting, shows its reasoning, and scores itself against what actually happened,
+so the track record is visible.
+
+## 2. Scope
+
+| | In scope | Stretch | Out of scope (for now) |
+| --- | --- | --- | --- |
+| Participants | The 12 voting members at each meeting | The 7 non-voting participants | — |
+| Meetings | **Dec 8–9, 2026** (live: early and final runs); backtests of **September 15–16** and **October 27–28, 2026** | One more 2026 meeting, then the rest | Earlier years |
+| Outputs | Vote, dissents, edited statement, dots, reasoning | Press conference Q&A | Minutes |
+| Running | Claude Code on my course Teams seat, started by me | — | Scheduled API runs (later upgrade, with a spending cap) |
+
+**CHECK** the backtest meeting dates against the Fed's calendar. Only September (and December)
+include a Summary of Economic Projections, so the dots backtest is a single meeting.
+
+## 3. Components
+
+| Component | Form | Does |
+| --- | --- | --- |
+| Collection scripts | `scripts/` | Pull Fed communication, economic data, and prior statements/SEPs into a dated snapshot per meeting |
+| Member skills (×12) | `.claude/skills/member-<name>/` | Speak as one participant in each round, vote, explain any dissent, submit dots |
+| Meeting runner | `.claude/skills/meeting-runner/` | Runs the rounds in order and records everything |
+| Statement writer | `.claude/skills/statement-writer/` | Edits the previous statement to match the meeting's outcome |
+| Scorer | `scripts/` + `.claude/skills/scorer/` | Compares a prediction and the baselines with the actual outcome |
+| Final artifact | Interactive page | Summarizes the project, December prediction vs. outcome, backtests, limits |
+
+## 4. Inputs and cutoffs
+
+Every meeting gets a snapshot in `data/snapshots/<meeting-date>[-<variant>]/` with a
+`manifest.json` listing each item's source URL, publication date/time, and retrieval time.
+
+- **Fed communication cutoff:** the start of that meeting's blackout (midnight ET on the second
+  Saturday before the meeting). Speeches, testimony, interviews, and press conference remarks
+  published after the cutoff are excluded. For December 2026: **November 28**.
+- **Economic data cutoff:** 11:59 p.m. ET on the night before the meeting begins.
+- **December has two snapshots (D6):**
+
+  | Snapshot | Fed communication cutoff | Economic data cutoff |
+  | --- | --- | --- |
+  | `2026-12-09-early` | November 28 | November 28 |
+  | `2026-12-09-final` | November 28 | December 7 (includes the early-December jobs report) |
+
+- **Data as it was known then.** Backtests use economic data **as first released** (vintage
+  data, e.g. ALFRED), not today's revised numbers. **CHECK** that the needed series have
+  vintages available and how to access them.
+- **Previous statement and SEP:** the most recent ones before the meeting.
+- **Roster:** the collection script records which members vote at that meeting from Fed
+  sources. Membership changed during 2026, so the roster is per meeting, not fixed. A vacant
+  seat or an alternate voting is recorded as such. **CHECK** each roster by hand.
+- **Frozen snapshots are immutable.** After freezing, the script writes a hash of the snapshot;
+  a run refuses to start if the hash doesn't match.
+
+### Member skills and evidence (D1)
+
+**Member skills read dated evidence from the snapshot, not from their SKILL.md.** A member
+skill holds how to reason as that person — stance, what they weigh, how they have dissented —
+while dated speeches and quotes come from the snapshot, so a backtest can't see later speeches.
+
+**Known limitation:** the reasoning profiles were written in November 2026, with knowledge of
+how each member's views developed through the fall. For the September and October backtests,
+a profile may carry hindsight even though its evidence is cut off correctly. Results report
+this limitation.
+
+### Market pricing (D2)
+
+Pre-meeting market probabilities for each outcome are **recorded by hand** in
+`data/market-pricing.csv`:
+
+- **Primary source:** Bloomberg WIRP, as of the day before the meeting.
+- **Fallback:** a dated news article citing CME FedWatch probabilities.
+- **Every number records its source** (WIRP or the article's publication, date, and URL) and
+  the date it reflects. A row without a source fails validation.
+- Only the probabilities are stored — no screenshots or exports of Bloomberg screens.
+- The early December run is scored against the same day-before baseline, which saw more data
+  than the run did; results note this.
+
+## 5. Meeting run
+
+Input: one frozen snapshot. Output: `results/<snapshot-name>/run-<n>/`.
+
+1. **Economy go-round** — each member gives their read of the data, citing snapshot items.
+2. **Policy go-round** — each member states a preferred action and why.
+3. **Chair's proposal** — the Chair's member skill proposes a decision and the key statement
+   changes.
+4. **Vote** — each voting member votes yes or no; a no includes the preferred action.
+5. **Dissents** — each dissenter writes a short dissent statement.
+6. **Statement** — the statement writer edits the previous statement.
+7. **Dots** — each member submits a rate for every horizon in the latest SEP (SEP meetings only).
+
+Files written:
+
+| File | Contents |
+| --- | --- |
+| `prediction.json` | Decision (target range), vote by member, dissents with direction, dots by member and horizon, median dots |
+| `statement.md` | New statement text |
+| `statement.diff` | Diff against the previous statement |
+| `transcript.md` | All rounds, with cited snapshot items |
+| `run.json` | Snapshot hash, skill versions (git commit), date/time of the run |
+
+Every output carries the line *"Simulation — not statements by Federal Reserve officials."*
+
+### Repeat runs (D4)
+
+Model output varies, so every run is kept, including bad ones.
+
+| Snapshot | Runs |
+| --- | --- |
+| September, October backtests | 3 each |
+| December (final) | 5 |
+| December (early) | **To confirm** — proposed 5, matching the final run |
+
+## 6. Scoring
+
+| Output | Simulation metric | Baseline |
+| --- | --- | --- |
+| Rate | Correct target range (yes/no) | Market pricing's most likely outcome |
+| Dissents | Which voters dissented, and in which direction (precision and recall) | No dissents; last meeting's dissenters |
+| Statement | **Primary:** did it change the same sentences the Fed changed (precision and recall over sentences). **Secondary:** word similarity to the actual statement (D3) | Copy the last statement unchanged |
+| Dots | Median error at each horizon | Repeat the last SEP's medians |
+
+- **Across repeat runs:** the scorer reports each run and the spread across runs, not only the
+  best one.
+- **12-member dots caveat:** the real plot has 19 anonymous dots. Until non-voters are added,
+  the scorer reports the 12-member median next to the real 19-member median and labels the
+  comparison as partial.
+- **Criteria are frozen before December 9.** The scorer and its metrics are committed before
+  the decision and not changed to fit the result. Any later correction is recorded with the
+  original kept.
+
+### Reporting and memorization (D5)
+
+- **December is the headline result**, reported on its own (early and final runs side by side).
+- **Backtests are supporting evidence**, reported separately and flagged for possible
+  memorization.
+- **Memorization probe:** for each backtest meeting, a fresh session with no inputs is asked to
+  recall the outcome. Probe results are reported beside backtest results.
+- **CHECK** the training cutoff of the model actually used. If it is before September 2026
+  (the model in use reports June 2026), both backtest meetings fall after it, which lowers the
+  memorization risk — but there is then no pre-cutoff meeting in scope to compare against.
+
+## 7. Acceptance criteria and tests
+
+| ID | Criterion | How it's tested |
+| --- | --- | --- |
+| AC1 | No snapshot item is dated after its cutoff | Script check on every manifest; **check the check** by adding a deliberately late item and confirming it's rejected |
+| AC2 | Roster, previous statement, and dissent history are correct | My spot-check against federalreserve.gov, recorded in `tests/spot-checks.md` |
+| AC3 | Each member's statements cite snapshot items that exist | Script check that every citation resolves to a manifest entry |
+| AC4 | Members differ in sensible ways | One past meeting, same inputs: members with a known hawkish/dovish record lean that way; I judge and record the result |
+| AC5 | One past meeting runs end to end and writes every file in §5 | Run it; check file presence and that `prediction.json` validates against its schema |
+| AC6 | The statement is an edit of the previous one, not a rewrite | Diff is produced; unchanged sentences stay word-for-word |
+| AC7 | The scorer is correct | Scoring the actual outcome as a prediction gives a perfect score; scoring the copy-last baseline matches a hand calculation for one meeting |
+| AC8 | Both December runs are published before the decision | Commits pushed to GitHub before 2 p.m. ET on December 9, each from a snapshot whose hash matches its frozen one |
+| AC9 | The final artifact shows the December result, the backtests vs. baselines, and the limits | I review it against this list and have one other person try it |
+| AC10 | Every market-pricing number has a recorded source | Validation script rejects a row with a missing source or date |
+
+## 8. Boundaries
+
+- Public sources only, each linked. No personal information about anyone beyond their public
+  role and public statements.
+- Simulated text is never presented as something a real participant said.
+- Collection scripts read from public sites only; they don't log in, and they respect the
+  sites' rate limits. Any needed API key is mine, kept in an environment variable, never committed.
+- Frozen snapshots and committed December outputs are never edited after the fact.
+- No API automation or spending without a decision recorded here first.
+
+## 9. Decisions
+
+| # | Decision | Recorded |
+| --- | --- | --- |
+| D1 | Member skills hold reasoning; dated evidence comes from the snapshot. Limitation: profiles written with November knowledge (§4) | 2026-11-12 |
+| D2 | Market pricing recorded by hand from Bloomberg WIRP the day before each meeting; fallback dated news articles citing FedWatch; source recorded per number (§4) | 2026-11-12 |
+| D3 | Statement: primary = same sentences changed; secondary = word similarity vs. copy-last baseline (§6) | 2026-11-12 |
+| D4 | 3 runs per backtest meeting, 5 for December (§5) | 2026-11-12 |
+| D5 | December is the headline; backtests reported separately as supporting evidence, flagged for memorization (§6) | 2026-11-12 |
+| D6 | Two December runs: data frozen November 28 (early) and December 7 (final) (§4) | 2026-11-12 |
+| Scope | Backtest September and October 2026 first; other meetings are stretch goals (§2) | 2026-11-12 |
+
+**Still open:** run count for the early December run (§5).

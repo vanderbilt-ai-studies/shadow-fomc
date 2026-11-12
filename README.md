@@ -9,6 +9,9 @@ Given only the information available before each meeting, the committee holds a 
 meeting and produces a vote, dissents, a new statement, and a dot plot — with the reasoning
 behind each.
 
+**Specification:** [SPEC.md](SPEC.md) (draft) — inputs and cutoffs, the meeting run, scoring,
+and acceptance criteria.
+
 ## The ambition
 
 Market pricing tells you what the Fed will probably do to the rate. It doesn't tell you
