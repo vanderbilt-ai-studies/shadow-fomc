@@ -146,7 +146,10 @@ command when that issue is done.
    (add `--variant early --data-cutoff blackout` for an early run).
 2. **Check the cutoffs:** `python3 scripts/snapshot.py cutoffs`
 3. **Create the snapshot:** `python3 scripts/snapshot.py init <decision-day>`
-4. **Collect Fed records** — roster, previous statement, latest SEP, dissents *(added by #2)*.
+4. **Collect Fed records:** `python3 scripts/collect_fed_records.py <snapshot>` — previous
+   statement, implementation note, minutes, latest SEP, 12 months of vote records, and the
+   roster. Read its NOTE lines, then tick the new section in `tests/spot-checks.md`. If the
+   previous meeting's minutes weren't out yet, rerun with `--refresh` after they are.
 5. **Collect speeches and testimony** after the blackout begins *(added by #3)*.
 6. **Refresh member profiles** for any new voter or any member whose views have shifted; bump
    `profile_version` *(added by #5)*.
