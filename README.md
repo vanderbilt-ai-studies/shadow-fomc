@@ -112,27 +112,50 @@ These agents simulate real public officials. Every output will be labeled as a s
 agent text will never be presented as something a participant said, and profiles will use
 only public sources with links.
 
-## Questions from the consult
+## Questions from the consult — now decided
 
-1. **Scale — decided:** start with the 12 voting members; add the 7 non-voters if time allows.
-2. **Contamination:** how should I handle the model knowing past outcomes? Is the check above
-   enough, and how much weight should backtests get versus the live December prediction?
-3. **Success bar:** is beating the copy-last-statement baseline a strong enough measure, and
-   how should I score statement wording (sentence-level changes, edit distance, or human judgment)?
-4. **Timing:** freezing data the night of December 7 leaves about a day and a half to run and
-   publish before the 2 p.m. decision on December 9, and two days after it to compare and write
-   up before the December 11 deadline. Is that the right tradeoff, or should I freeze earlier
-   and keep a later-data rerun as a secondary result?
+All four consult questions are settled and recorded in [SPEC.md §9](SPEC.md#9-decisions):
+start with the 12 voters (D9, D10); December is the headline and backtests are flagged for
+memorization (D5); statement scoring is "same sentences changed" first, word similarity second
+(D3); and December gets an early run (data frozen November 28) and a final run (December 7) (D6).
 
 ## Time and timeline
 
 About 3.5 weeks after the consult, at roughly 6 hours per week, with less over Thanksgiving.
+Work is tracked in [issues #1–#13](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues).
 
 | When | What |
 | --- | --- |
-| Now | `SPEC.md`, `CLAUDE.md`, bounded issues; collection scripts; one past meeting end to end |
-| By November 28 | 12 member skills built; Fed communication frozen as the blackout begins |
-| Thanksgiving week (lighter) | Backtests on earlier 2026 meetings; contamination check; non-voters if time allows |
+| Now | Snapshot format (#1); Fed records, speeches, economic data (#2–#4) |
+| Before Thanksgiving | December rehearsal on a snapshot frozen that day (#13); member skills (#5–#7) |
+| By November 28 | Fed communication frozen as the blackout begins |
+| Thanksgiving week (lighter) | Statement writer, runner, artifact draft (#8–#10); September and October backtests |
+| Early December | Market pricing and scorer (#11, #12); early December run (data frozen November 28) |
 | Night of December 7 | Economic data frozen (includes early-December jobs report); final run |
 | By December 9, before 2 p.m. | Prediction published and committed |
 | December 9–11 | Score against the actual decision, statement, and dots; interactive artifact; submit |
+
+## Run the next meeting
+
+Shadow FOMC is meant to be rerun every meeting. Steps marked *(added by #N)* get their exact
+command when that issue is done.
+
+1. **Register the meeting.** Check the date and whether it has a dot plot (marked * on the
+   [Fed calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm)), then:
+   `python3 scripts/snapshot.py add-meeting --start YYYY-MM-DD --end YYYY-MM-DD [--sep]`
+   (add `--variant early --data-cutoff blackout` for an early run).
+2. **Check the cutoffs:** `python3 scripts/snapshot.py cutoffs`
+3. **Create the snapshot:** `python3 scripts/snapshot.py init <decision-day>`
+4. **Collect Fed records** — roster, previous statement, latest SEP, dissents *(added by #2)*.
+5. **Collect speeches and testimony** after the blackout begins *(added by #3)*.
+6. **Refresh member profiles** for any new voter or any member whose views have shifted; bump
+   `profile_version` *(added by #5)*.
+7. **Collect economic data** on the night before the meeting *(added by #4)*.
+8. **Record market pricing** by hand, with a source for each number *(added by #11)*.
+9. **Validate and freeze:** `python3 scripts/snapshot.py validate <snapshot>`, then
+   `python3 scripts/snapshot.py freeze <snapshot>`.
+10. **Run the meeting** the agreed number of times *(added by #9)*.
+11. **Publish before the decision:** commit and push the run outputs before 2 p.m. ET on
+    decision day.
+12. **After the decision:** record the actual outcome, score it, and update the artifact
+    *(added by #12, #10)*.

@@ -19,6 +19,17 @@ section an issue links to; don't load every snapshot or source into context.
   Never report a check as passing that you didn't run.
 - Commit reviewed work with the issue number (`Refs #N`, or `Closes #N` when all criteria are met).
 
+## Reusability — every issue follows this (SPEC §3, D14)
+
+- **Nothing is tied to one meeting.** Every script and skill takes the snapshot name as input.
+  Meeting dates live only in `data/meetings.json` (added with `snapshot.py add-meeting`); a test
+  fails if a script contains a hardcoded date. Tests may use real meetings as examples.
+- **Look up the roster per meeting** from the snapshot; never hardcode who votes.
+- **Version member profiles:** `profile_version` and `evidence_through` dates in each profile;
+  bump `profile_version` on any change. Runs record the versions they used.
+- **Update the README's "Run the next meeting" section** with the exact command for any step
+  your issue adds or changes.
+
 ## Rules that protect the results
 
 - **Cutoffs are the whole point.** Nothing published after a snapshot's cutoff may enter it
@@ -53,6 +64,7 @@ Python 3.9+ standard library only so far. Run from the repo root.
 | Task | Command |
 | --- | --- |
 | Run all tests | `python3 -m unittest discover -s tests -v` |
+| Register a meeting | `python3 scripts/snapshot.py add-meeting --start YYYY-MM-DD --end YYYY-MM-DD [--sep] [--variant NAME] [--data-cutoff blackout]` |
 | Show every snapshot's cutoffs | `python3 scripts/snapshot.py cutoffs` |
 | Create a snapshot folder | `python3 scripts/snapshot.py init <snapshot>` |
 | Check a snapshot against its cutoffs | `python3 scripts/snapshot.py validate <snapshot>` |

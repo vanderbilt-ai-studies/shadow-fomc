@@ -33,6 +33,22 @@ include a Summary of Economic Projections, so the dots backtest is a single meet
 | Scorer | `scripts/` + `.claude/skills/scorer/` | Compares a prediction and the baselines with the actual outcome |
 | Final artifact | Interactive page | Summarizes the project, December prediction vs. outcome, backtests, limits |
 
+### Reusability (D14)
+
+Shadow FOMC is meant to be rerun every meeting, so **nothing may be tied to the December 2026
+meeting**:
+
+- Every script and skill takes the meeting (snapshot name) as input. Meeting dates live only in
+  `data/meetings.json`, added with `scripts/snapshot.py add-meeting`; scripts contain no
+  hardcoded meeting dates (a test checks this).
+- The roster is looked up per meeting from Fed sources, never a fixed list.
+- **Member reasoning profiles are versioned.** Each profile records `profile_version` (the date
+  it was written or revised) and `evidence_through` (the latest source it draws on). Every run
+  records the profile versions it used in `run.json`. Profiles are refreshed when a member's
+  views shift or a new member joins; earlier versions stay in git history.
+- The steps to run a new meeting are kept current in the README's **Run the next meeting**
+  section; each issue updates the step it adds.
+
 ## 4. Inputs and cutoffs
 
 Every meeting gets a snapshot in `data/snapshots/<meeting-date>[-<variant>]/` with a
@@ -49,6 +65,12 @@ Every meeting gets a snapshot in `data/snapshots/<meeting-date>[-<variant>]/` wi
   | `2026-12-09-early` | November 28 | November 28 |
   | `2026-12-09-final` | November 28 | December 7 (includes the early-December jobs report) |
 
+- **Which cutoff applies (D12):** members' own words — speeches, testimony, interviews, press
+  conference remarks, dissent statements — stop at the Fed-communication cutoff. Official records
+  — statements, implementation notes, SEPs, minutes, vote records, rosters — and economic data
+  follow the data cutoff.
+- **Dates without a time (D13):** a bare date counts as 11:59:59 p.m. ET that day. So a speech
+  dated the Friday before a blackout is included and one dated the blackout Saturday is excluded.
 - **Speeches and testimony (D7):** for each voting member, items from the 6 months before the
   Fed-communication cutoff, capped at the 10 most recent, plus all of that member's dissent
   statements.
@@ -109,7 +131,7 @@ Files written:
 | `statement.md` | New statement text |
 | `statement.diff` | Diff against the previous statement |
 | `transcript.md` | All rounds, with cited snapshot items |
-| `run.json` | Snapshot hash, skill versions (git commit), date/time of the run |
+| `run.json` | Snapshot name and hash, code version (git commit), each member's `profile_version`, date/time of the run, and whether it is a prediction or a rehearsal |
 
 Every output carries the line *"Simulation — not statements by Federal Reserve officials."*
 
@@ -166,6 +188,8 @@ Model output varies, so every run is kept, including bad ones.
 | AC8 | Both December runs are published before the decision | Commits pushed to GitHub before 2 p.m. ET on December 9, each from a snapshot whose hash matches its frozen one |
 | AC9 | The final artifact shows the December result, the backtests vs. baselines, and the limits | I review it against this list and have one other person try it |
 | AC10 | Every market-pricing number has a recorded source | Validation script rejects a row with a missing source or date |
+| AC11 | The pipeline works for a meeting other than the one it was built on (D14) | The October backtest runs with the code and skills built and checked on September, changing only the snapshot name; `run.json` for both shows the same code version (or any change between them is explained) |
+| AC12 | A December rehearsal finds problems before the real runs | A rehearsal snapshot frozen as of the rehearsal day runs through the pipeline; outputs are labeled *rehearsal* and are never scored or reported as a prediction |
 
 ## 8. Boundaries
 
@@ -192,4 +216,8 @@ Model output varies, so every run is kept, including bad ones.
 | D9 | Member skills built in two batches of 5 after the pilot; batch 1 reviewed before batch 2 | 2026-11-12 |
 | D10 | Pilot members: the two 2026 voters who diverged most (by dissents and speeches), proposed by the agent and confirmed by me | 2026-11-12 |
 | D11 | A first draft of the final artifact is built from September results so December results can be added on December 9 | 2026-11-12 |
+| D12 | Members' own words stop at the blackout; official records and economic data follow the data cutoff (§4) | 2026-11-12 |
+| D13 | A bare date counts as 11:59:59 p.m. ET that day (§4) | 2026-11-12 |
+| D14 | Reusability: meeting as input everywhere, roster per meeting, versioned profiles, README run steps (§3) | 2026-11-12 |
+| D15 | A December rehearsal run on a snapshot frozen as of the rehearsal day, after #2–#4; labeled rehearsal, never a prediction (AC12) | 2026-11-12 |
 | Scope | Backtest September and October 2026 first; other meetings are stretch goals (§2) | 2026-11-12 |

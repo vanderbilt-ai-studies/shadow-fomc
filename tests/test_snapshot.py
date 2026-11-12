@@ -58,6 +58,96 @@ class CutoffTests(unittest.TestCase):
             self.assertTrue(8 <= (start - b).days <= 14, (start, b))
 
 
+class DateOnlyBlackoutBoundaryTests(unittest.TestCase):
+    """A speech with a bare date is treated as the end of that day (D13).
+
+    The Friday before each blackout must be INCLUDED; the blackout Saturday EXCLUDED.
+    """
+
+    CASES = [
+        # snapshot, last included date (Friday), first excluded date (Saturday)
+        ("2026-09-16", "2026-09-04", "2026-09-05"),
+        ("2026-10-28", "2026-10-16", "2026-10-17"),
+        ("2026-12-09-early", "2026-11-27", "2026-11-28"),
+        ("2026-12-09-final", "2026-11-27", "2026-11-28"),
+    ]
+
+    def test_friday_included_saturday_excluded(self):
+        for name, friday, saturday in self.CASES:
+            with self.subTest(snapshot=name), tempfile.TemporaryDirectory() as tmp:
+                d = Path(tmp) / name
+                meeting = MEETINGS[name]
+                s.init_snapshot(d, name, meeting)
+                s.add_item(d, meeting, item("fri", "speech", friday), b"included")
+                self.assertEqual(s.validate(d, meeting), [], f"{friday} should be included in {name}")
+                with self.assertRaises(s.SnapshotError, msg=f"{saturday} should be excluded from {name}"):
+                    s.add_item(d, meeting, item("sat", "speech", saturday), b"excluded")
+                # and the validator catches it too if written directly
+                (d / "items" / "sat.txt").write_bytes(b"excluded")
+                m = s.read_manifest(d)
+                m["items"].append(item("sat", "speech", saturday))
+                s.write_manifest(d, m)
+                errors = s.validate(d, meeting)
+                self.assertEqual(len(errors), 1, errors)
+                self.assertIn("'sat'", errors[0])
+
+    def test_cases_match_computed_blackouts(self):
+        for name, friday, saturday in self.CASES:
+            with self.subTest(snapshot=name):
+                b = s.compute_cutoffs(MEETINGS[name]).fed_communication
+                self.assertEqual(b.date().isoformat(), saturday)
+                self.assertEqual(b.weekday(), 5)
+
+
+class ReusabilityTests(unittest.TestCase):
+    """Nothing is tied to December: any meeting can be added by date and gets correct cutoffs."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.meetings_file = Path(self.tmp.name) / "meetings.json"
+        self.meetings_file.write_text(json.dumps({"snapshots": {}}))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_add_hypothetical_future_meeting(self):
+        # A made-up Tuesday-Wednesday meeting; blackout = second Saturday before Tue Jan 26.
+        name = s.add_meeting("2027-01-26", "2027-01-27", sep=False, path=self.meetings_file)
+        self.assertEqual(name, "2027-01-27")
+        meeting = s.load_meetings(self.meetings_file)[name]
+        c = s.compute_cutoffs(meeting)
+        self.assertEqual(c.fed_communication, datetime(2027, 1, 16, tzinfo=ET))
+        self.assertEqual(c.data, datetime(2027, 1, 26, tzinfo=ET))
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / name
+            s.init_snapshot(d, name, meeting)
+            fri, sat = item("fri", "speech", "2027-01-15"), item("sat", "speech", "2027-01-16")
+            fri["retrieved_at"] = sat["retrieved_at"] = "2027-01-25T09:00:00-05:00"
+            s.add_item(d, meeting, fri, b"in")
+            with self.assertRaises(s.SnapshotError):
+                s.add_item(d, meeting, sat, b"out")
+            self.assertEqual(s.validate(d, meeting), [])
+
+    def test_variant_and_duplicate_and_bad_input(self):
+        name = s.add_meeting("2027-03-16", "2027-03-17", sep=True, variant="rehearsal",
+                             data_cutoff="blackout", path=self.meetings_file)
+        self.assertEqual(name, "2027-03-17-rehearsal")
+        with self.assertRaises(s.SnapshotError):
+            s.add_meeting("2027-03-16", "2027-03-17", sep=True, variant="rehearsal", path=self.meetings_file)
+        with self.assertRaises(s.SnapshotError):
+            s.add_meeting("2027-03-16", "2027-03-30", sep=True, path=self.meetings_file)
+        with self.assertRaises(s.SnapshotError):
+            s.add_meeting("2027-03-16", "2027-03-17", sep=True, variant="Bad Name", path=self.meetings_file)
+
+    def test_no_meeting_date_hardcoded_in_scripts(self):
+        """Scripts must take meetings as input; meeting dates live only in data/meetings.json."""
+        scripts = Path(__file__).resolve().parent.parent / "scripts"
+        pattern = __import__("re").compile(r"20\d\d-\d\d-\d\d")
+        for f in scripts.rglob("*.py"):
+            hits = [line for line in f.read_text().splitlines() if pattern.search(line) and "YYYY" not in line]
+            self.assertEqual(hits, [], f"{f.name} contains a hardcoded date")
+
+
 class SnapshotCase(unittest.TestCase):
     name = "2026-12-09-final"
 

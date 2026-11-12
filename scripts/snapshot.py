@@ -6,13 +6,15 @@ Nothing published at or after the cutoff that applies to an item's type may be i
 (SPEC.md section 4). Freezing records a hash; a frozen snapshot must never change.
 
 Usage:
+    python3 scripts/snapshot.py add-meeting --start YYYY-MM-DD --end YYYY-MM-DD [--sep]
+                                [--variant NAME] [--data-cutoff night_before|blackout]
     python3 scripts/snapshot.py cutoffs
     python3 scripts/snapshot.py init <snapshot>
     python3 scripts/snapshot.py validate <snapshot>
     python3 scripts/snapshot.py freeze <snapshot>
     python3 scripts/snapshot.py verify <snapshot>
 
-<snapshot> is a name from data/meetings.json (e.g. 2026-12-09-final) or a path to its folder.
+<snapshot> is a name from data/meetings.json (<decision-day>[-<variant>]) or a path to its folder.
 Exit status is 0 on success and 1 on any validation or verification failure.
 """
 
@@ -105,6 +107,28 @@ def compute_cutoffs(meeting: dict) -> Cutoffs:
 
 def load_meetings(path: Path = MEETINGS_FILE) -> Dict[str, dict]:
     return json.loads(path.read_text())["snapshots"]
+
+
+def add_meeting(start: str, end: str, sep: bool, variant: Optional[str] = None,
+                data_cutoff: str = "night_before", path: Path = MEETINGS_FILE) -> str:
+    """Register a snapshot for any meeting by date. Returns the snapshot name.
+
+    The name is the decision day (meeting_end), plus "-<variant>" when given.
+    """
+    start_d, end_d = date.fromisoformat(start), date.fromisoformat(end)
+    if not 0 <= (end_d - start_d).days <= 2:
+        raise SnapshotError(f"meeting end {end} should be 0-2 days after start {start}")
+    if data_cutoff not in ("night_before", "blackout"):
+        raise SnapshotError(f"unknown data_cutoff rule {data_cutoff!r}")
+    if variant is not None and not re.match(r"^[a-z0-9][a-z0-9-]*$", variant):
+        raise SnapshotError(f"variant must be lowercase letters, digits, and hyphens: {variant!r}")
+    name = end + (f"-{variant}" if variant else "")
+    config = json.loads(path.read_text())
+    if name in config["snapshots"]:
+        raise SnapshotError(f"snapshot {name!r} already exists in {path.name}")
+    config["snapshots"][name] = {"meeting_start": start, "meeting_end": end, "sep": sep, "data_cutoff": data_cutoff}
+    path.write_text(json.dumps(config, indent=2) + "\n")
+    return name
 
 
 # ---------------------------------------------------------------- timestamps
@@ -308,11 +332,24 @@ def fmt(dt: datetime) -> str:
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("command", choices=["cutoffs", "init", "validate", "freeze", "verify"])
+    parser.add_argument("command", choices=["add-meeting", "cutoffs", "init", "validate", "freeze", "verify"])
     parser.add_argument("snapshot", nargs="?")
+    parser.add_argument("--start", help="add-meeting: first day of the meeting (YYYY-MM-DD)")
+    parser.add_argument("--end", help="add-meeting: decision day (YYYY-MM-DD)")
+    parser.add_argument("--sep", action="store_true", help="add-meeting: meeting has a Summary of Economic Projections")
+    parser.add_argument("--variant", help="add-meeting: suffix such as 'early' or 'rehearsal'")
+    parser.add_argument("--data-cutoff", default="night_before", choices=["night_before", "blackout"],
+                        help="add-meeting: when economic data and official records stop")
     args = parser.parse_args(argv)
-    meetings = load_meetings()
     try:
+        if args.command == "add-meeting":
+            if not (args.start and args.end):
+                parser.error("add-meeting needs --start and --end")
+            name = add_meeting(args.start, args.end, args.sep, args.variant, args.data_cutoff)
+            c = compute_cutoffs(load_meetings()[name])
+            print(f"added {name}\n  Fed communication: {fmt(c.fed_communication)}\n  Data:              {fmt(c.data)}")
+            return 0
+        meetings = load_meetings()
         if args.command == "cutoffs":
             for name, meeting in meetings.items():
                 c = compute_cutoffs(meeting)
