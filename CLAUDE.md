@@ -1,0 +1,49 @@
+# Shadow FOMC — guidance for the development agent
+
+A multi-agent simulation of the FOMC built as Claude skills. **[SPEC.md](SPEC.md) is the source
+of truth** for scope, cutoffs, outputs, scoring, and acceptance criteria (AC1–AC10). Read the
+section an issue links to; don't load every snapshot or source into context.
+
+## Work one issue at a time
+
+- Read this file, the issue, and the SPEC sections it cites. Do only the issue's included work.
+- Loop toward the issue's acceptance criteria: implement, run the actual checks, inspect the
+  output, revise, retest.
+- **Stop and report** when the checks pass, when a decision isn't in SPEC.md §9, or when access
+  fails (a site blocks requests, an API needs a key).
+- **Two-attempt limit:** after 2 failed attempts at the same check, stop and report what you
+  tried and what you observed. Don't keep retrying.
+- **Ask before any run that goes through the full committee more than once** (repeat runs,
+  backtest batches, December runs). One full-committee run for an issue's check is fine.
+- Report changed files, the commands you ran, actual results, and anything unresolved.
+  Never report a check as passing that you didn't run.
+- Commit reviewed work with the issue number (`Refs #N`, or `Closes #N` when all criteria are met).
+
+## Rules that protect the results
+
+- **Cutoffs are the whole point.** Nothing published after a snapshot's cutoff may enter it
+  (SPEC §4). Record every item's source URL and publication date/time in the manifest.
+- **Frozen snapshots and committed December outputs are never edited.** If something is wrong,
+  report it; don't fix it in place.
+- **Member skills hold reasoning, not dated evidence.** Quotes and speeches come from the
+  snapshot at run time (D1).
+- **Don't change scoring criteria** to make a result look better. A criteria change needs a
+  recorded decision in SPEC §9 with the old version kept.
+- **Keep every run**, including failed or odd ones. Runs use my seat's usage limits.
+- **Simulation label** on every output: *"Simulation — not statements by Federal Reserve
+  officials."* Never present agent text as a real participant's words.
+- **Public sources only.** No logins, respect rate limits. Any API key stays in an environment
+  variable and is never committed. No Bloomberg screenshots or exports in the repo.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `scripts/` | Collection, validation, freeze, and scoring scripts |
+| `data/snapshots/<meeting>[-<variant>]/` | Dated inputs + `manifest.json` + freeze hash |
+| `data/market-pricing.csv` | Hand-recorded market probabilities, with sources |
+| `.claude/skills/` | Member skills, meeting runner, statement writer, scorer |
+| `results/<snapshot>/run-<n>/` | Run outputs (SPEC §5) |
+| `tests/` | Checks and `spot-checks.md` (my manual verification) |
+
+How to run checks: *to be added here by the first issue that creates them.*

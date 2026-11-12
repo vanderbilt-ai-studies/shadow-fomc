@@ -19,7 +19,7 @@ so the track record is visible.
 | Outputs | Vote, dissents, edited statement, dots, reasoning | Press conference Q&A | Minutes |
 | Running | Claude Code on my course Teams seat, started by me | — | Scheduled API runs (later upgrade, with a spending cap) |
 
-**CHECK** the backtest meeting dates against the Fed's calendar. Only September (and December)
+Meeting dates confirmed against the Fed's calendar on 2026-11-12. Only September (and December)
 include a Summary of Economic Projections, so the dots backtest is a single meeting.
 
 ## 3. Components
@@ -49,6 +49,11 @@ Every meeting gets a snapshot in `data/snapshots/<meeting-date>[-<variant>]/` wi
   | `2026-12-09-early` | November 28 | November 28 |
   | `2026-12-09-final` | November 28 | December 7 (includes the early-December jobs report) |
 
+- **Speeches and testimony (D7):** for each voting member, items from the 6 months before the
+  Fed-communication cutoff, capped at the 10 most recent, plus all of that member's dissent
+  statements.
+- **Economic data series (D8):** unemployment rate, payrolls, CPI and core CPI, PCE and core PCE
+  inflation, real GDP, average hourly earnings, and the 10-year Treasury yield.
 - **Data as it was known then.** Backtests use economic data **as first released** (vintage
   data, e.g. ALFRED), not today's revised numbers. **CHECK** that the needed series have
   vintages available and how to access them.
@@ -116,7 +121,7 @@ Model output varies, so every run is kept, including bad ones.
 | --- | --- |
 | September, October backtests | 3 each |
 | December (final) | 5 |
-| December (early) | **To confirm** — proposed 5, matching the final run |
+| December (early) | 3 |
 
 ## 6. Scoring
 
@@ -179,9 +184,12 @@ Model output varies, so every run is kept, including bad ones.
 | D1 | Member skills hold reasoning; dated evidence comes from the snapshot. Limitation: profiles written with November knowledge (§4) | 2026-11-12 |
 | D2 | Market pricing recorded by hand from Bloomberg WIRP the day before each meeting; fallback dated news articles citing FedWatch; source recorded per number (§4) | 2026-11-12 |
 | D3 | Statement: primary = same sentences changed; secondary = word similarity vs. copy-last baseline (§6) | 2026-11-12 |
-| D4 | 3 runs per backtest meeting, 5 for December (§5) | 2026-11-12 |
+| D4 | 3 runs per backtest meeting; December: 3 early, 5 final (§5) | 2026-11-12 |
 | D5 | December is the headline; backtests reported separately as supporting evidence, flagged for memorization (§6) | 2026-11-12 |
 | D6 | Two December runs: data frozen November 28 (early) and December 7 (final) (§4) | 2026-11-12 |
+| D7 | Speeches: 6 months before each cutoff, 10 most recent per member, plus all dissent statements (§4) | 2026-11-12 |
+| D8 | Economic data series list (§4) | 2026-11-12 |
+| D9 | Member skills built in two batches of 5 after the pilot; batch 1 reviewed before batch 2 | 2026-11-12 |
+| D10 | Pilot members: the two 2026 voters who diverged most (by dissents and speeches), proposed by the agent and confirmed by me | 2026-11-12 |
+| D11 | A first draft of the final artifact is built from September results so December results can be added on December 9 | 2026-11-12 |
 | Scope | Backtest September and October 2026 first; other meetings are stretch goals (§2) | 2026-11-12 |
-
-**Still open:** run count for the early December run (§5).
