@@ -1,0 +1,14 @@
+{
+  "snapshot": "2026-10-28",
+  "meeting": {
+    "meeting_start": "2026-10-27",
+    "meeting_end": "2026-10-28",
+    "sep": false
+  },
+  "cutoffs": {
+    "fed_communication": "2026-10-17T00:00:00-04:00",
+    "data": "2026-10-27T00:00:00-04:00",
+    "_rule": "exclusive: items must be published strictly before these instants (ET)"
+  },
+  "items": []
+}

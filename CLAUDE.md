@@ -46,4 +46,19 @@ section an issue links to; don't load every snapshot or source into context.
 | `results/<snapshot>/run-<n>/` | Run outputs (SPEC §5) |
 | `tests/` | Checks and `spot-checks.md` (my manual verification) |
 
-How to run checks: *to be added here by the first issue that creates them.*
+## Commands
+
+Python 3.9+ standard library only so far. Run from the repo root.
+
+| Task | Command |
+| --- | --- |
+| Run all tests | `python3 -m unittest discover -s tests -v` |
+| Show every snapshot's cutoffs | `python3 scripts/snapshot.py cutoffs` |
+| Create a snapshot folder | `python3 scripts/snapshot.py init <snapshot>` |
+| Check a snapshot against its cutoffs | `python3 scripts/snapshot.py validate <snapshot>` |
+| Freeze (validates first; one time only) | `python3 scripts/snapshot.py freeze <snapshot>` |
+| Verify before a run (hash + validation) | `python3 scripts/snapshot.py verify <snapshot>` |
+
+Snapshot format and item types: [data/snapshots/README.md](data/snapshots/README.md). Collection
+scripts add items with `snapshot.add_item(...)`. **Freezing is my decision** — don't freeze a
+real snapshot unless the issue says to.
