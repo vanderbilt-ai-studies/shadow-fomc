@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .DS_Store
 data/.cache/
+
+# Secrets: the FRED API key lives here, never in git (issue #4)
+.env
+.env.*
