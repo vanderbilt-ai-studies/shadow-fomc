@@ -40,6 +40,8 @@ section an issue links to; don't load every snapshot or source into context.
 - **Check the checks:** for each new check, add a test that breaks a copy of a real snapshot and
   confirms the check FAILS (see `tests/test_verify.py`).
 - Report what automation can't settle as NEEDS YOU; never guess (e.g. unclear dissent leans).
+- Collection decisions (what was kept, excluded, and why) are logged in `data/collection-logs/`;
+  the owner's topic calls live in `data/topic-calls.json` (D20).
 - The owner still approves issues, decisions, and freezes.
 
 ## Rules that protect the results

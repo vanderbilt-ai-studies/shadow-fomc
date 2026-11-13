@@ -4,6 +4,7 @@
 - Date: 2026-05-19
 - Venue: see source
 - Type: speech
+- Topic: economy
 - Source: https://www.philadelphiafed.org/the-economy/monetary-policy/260519-2026-financial-markets-conference
 
 Philadelphia Fed President and CEO Anna Paulson shared her perspective on the economic outlook in a keynote speech at the Federal Reserve Bank of Atlanta’s 2026 Financial Markets Conference in Amelia Island, FL.

@@ -4,6 +4,7 @@
 - Date: 2026-07-31
 - Venue: see source
 - Type: dissent_statement
+- Topic: n/a
 - Source: https://www.clevelandfed.org/collections/speeches/2026/sp-20260731-statement-regarding-july-fomc-meeting-vote
 
 At this week’s meeting of the Federal Open Market Committee (FOMC), I dissented in favor of raising the federal funds rate. Inflation has been too high for too long. In my view, now is the time for the FOMC to act to speed the return of PCE inflation to our 2 percent objective and deliver on our commitment to price stability for the American people. The longer that high inflation persists, the more challenging and costly it can be to bring it back down.

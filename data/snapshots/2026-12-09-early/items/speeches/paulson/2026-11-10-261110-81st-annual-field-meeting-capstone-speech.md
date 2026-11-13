@@ -4,6 +4,7 @@
 - Date: 2026-11-10
 - Venue: see source
 - Type: speech
+- Topic: economy
 - Source: https://www.philadelphiafed.org/the-economy/monetary-policy/261110-81st-annual-field-meeting-capstone-speech
 
 Philadelphia Fed President and CEO Anna Paulson shared her economic outlook at the 81st Annual Field Meeting Capstone.

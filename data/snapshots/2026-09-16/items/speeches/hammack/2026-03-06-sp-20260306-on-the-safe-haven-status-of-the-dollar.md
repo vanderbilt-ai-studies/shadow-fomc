@@ -4,6 +4,7 @@
 - Date: 2026-03-06
 - Venue: see source
 - Type: speech
+- Topic: economy
 - Source: https://www.clevelandfed.org/collections/speeches/2026/sp-20260306-on-the-safe-haven-status-of-the-dollar
 
 Before I begin, let me note that the views I’ll express today are my own and not necessarily those of the Federal Reserve System or my colleagues on the Federal Open Market Committee.

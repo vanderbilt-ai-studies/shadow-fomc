@@ -4,6 +4,7 @@
 - Date: 2026-05-01
 - Venue: see source
 - Type: dissent_statement
+- Topic: n/a
 - Source: https://www.minneapolisfed.org/article/2026/why-i-dissented
 
 I supported the Federal Open Market Committee’s (FOMC) decision to hold the federal funds rate at this week’s meeting,1 but I dissented against the FOMC’s action because I did not think it was appropriate to continue to include the following phrase in the policy statement: “In considering the extent and timing of additional adjustments to the target range for the federal funds rate …”

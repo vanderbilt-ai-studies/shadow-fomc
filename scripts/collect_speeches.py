@@ -209,46 +209,171 @@ ADAPTERS: Dict[str, Callable[[str, dict, bool], List[dict]]] = {
 CONTAINER = {"www.federalreserve.gov": "article"}
 
 
-# ---------------------------------------------------------------- selection
+# ---------------------------------------------------------------- press conferences (D19)
+
+PDF_TOOL_SRC = snap.REPO_ROOT / "scripts" / "tools" / "pdf_text.swift"
+PDF_TOOL_BIN = snap.REPO_ROOT / "data" / ".cache" / "bin" / "pdf_text"
+
+
+def pdf_text(pdf_bytes: bytes) -> str:
+    """Text of a PDF via macOS PDFKit (scripts/tools/pdf_text.swift, compiled once and cached)."""
+    import subprocess
+    import tempfile
+    if not PDF_TOOL_BIN.exists():
+        PDF_TOOL_BIN.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["swiftc", "-O", str(PDF_TOOL_SRC), "-o", str(PDF_TOOL_BIN)], check=True)
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+        f.write(pdf_bytes)
+        f.flush()
+        return subprocess.run([str(PDF_TOOL_BIN), f.name], check=True, capture_output=True, text=True).stdout
+
+
+def fetch_pdf(url: str, refresh: bool) -> tuple:
+    """Fetch a PDF and return (text, retrieved_at), caching the extracted text."""
+    import hashlib
+    import urllib.request
+    key = hashlib.sha256(url.encode()).hexdigest()[:24]
+    txt, meta = fed.CACHE_DIR / f"{key}.txt", fed.CACHE_DIR / f"{key}.json"
+    if txt.exists() and meta.exists() and not refresh:
+        return txt.read_text(), json.loads(meta.read_text())["retrieved_at"]
+    req = urllib.request.Request(url, headers={"User-Agent": fed.USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            data = resp.read()
+    except Exception as e:
+        raise fed.CollectError(f"could not fetch {url}: {e}")
+    retrieved = datetime.now(snap.ET).replace(microsecond=0).isoformat()
+    text = pdf_text(data)
+    fed.CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    txt.write_text(text)
+    meta.write_text(json.dumps({"url": url, "retrieved_at": retrieved}))
+    return text, retrieved
+
+
+def press_conferences(refresh: bool) -> List[dict]:
+    """Every press conference on the Fed calendar: date and transcript URL."""
+    page, _ = fed.fetch(fed.CALENDAR_URL, refresh)
+    days = sorted(set(re.findall(r"/monetarypolicy/fomcpres+conf(\d{8})\.htm", page)))
+    return [{"date": f"{d[:4]}-{d[4:6]}-{d[6:]}",
+             "url": f"{fed.BASE}/mediacenter/files/FOMCpresconf{d}.pdf"} for d in days]
+
+
+def presconf_speaker(text: str) -> Optional[str]:
+    m = re.search(r"Transcript of (?:Chair|Chairman|Chairwoman)\s+([A-Z][A-Za-z'\-]+)", text)
+    return m.group(1) if m else None
+
+
+# ---------------------------------------------------------------- topics (D20)
+
+ECON_TERMS = [r"monetary policy", r"inflation", r"interest rates?", r"federal funds", r"policy rate", r"labor market",
+              r"unemployment", r"employment", r"economic outlook", r"the economy", r"\bGDP\b", r"price stability",
+              r"dual mandate", r"\bFOMC\b", r"tariffs?", r"recession", r"consumer spending", r"wage growth"]
+OTHER_TERMS = [r"supervision", r"supervisory", r"regulation", r"regulatory", r"capital requirements?", r"stress tests?",
+               r"community banks?", r"stablecoins?", r"payments? system", r"fintech", r"artificial intelligence",
+               r"\bAI\b", r"cyber", r"consumer protection", r"financial literacy", r"resolution planning", r"liquidity rules?"]
+
+
+TOPIC_CALLS_FILE = snap.REPO_ROOT / "data" / "topic-calls.json"
+TOPIC_CALLS = json.loads(TOPIC_CALLS_FILE.read_text()).get("items", {}) if TOPIC_CALLS_FILE.exists() else {}
+
+
+def classify_topic(title: str, paragraphs: List[str]) -> dict:
+    """economy | other | unclear, with the term counts behind the call (title terms count 5x)."""
+    body = " ".join(paragraphs)
+
+    def score(terms):
+        return sum(len(re.findall(t, body, re.I)) + 5 * len(re.findall(t, title, re.I)) for t in terms)
+    econ, other = score(ECON_TERMS), score(OTHER_TERMS)
+    share = econ / (econ + other) if econ + other else 0.0
+    if econ >= 8 and share >= 0.6:
+        topic = "economy"
+    elif econ < 3 or share <= 0.3:
+        topic = "other"
+    else:
+        topic = "unclear"
+    return {"topic": topic, "econ_terms": econ, "other_terms": other}
+
+
+# ---------------------------------------------------------------- selection (D7, D18-D20)
 
 def published_date(e: dict) -> date:
     return date.fromisoformat(e["published"][:10])
 
 
-def select(entries: List[dict], cutoff: datetime, meeting_start: date) -> Dict[str, List[dict]]:
-    """Per member: the 10 most recent non-dissent items in the window, plus dissent statements."""
-    window_start = months_before(cutoff.date(), WINDOW_MONTHS)
+def select_member(member: str, candidates: List[dict], cutoff: datetime, meeting_start: date,
+                  fetch_text: Callable[[dict], Optional[dict]]) -> tuple:
+    """Return (kept entries, log entries, window note) for one member.
+
+    Dissent statements from the past 12 months are always kept. Other items: text items
+    (video-only excluded, D18) in the 6-month window, or 12 months if fewer than 4 (D19),
+    ranked economy > unclear > other, then most recent, capped at 10 (D20).
+    """
+    log, kept = [], []
+    six = months_before(cutoff.date(), WINDOW_MONTHS)
+    twelve = months_before(cutoff.date(), 12)
     dissent_start = meeting_start - timedelta(days=DISSENT_HISTORY_DAYS)
-    chosen: Dict[str, List[dict]] = {}
-    for e in sorted(entries, key=lambda e: e["published"], reverse=True):
-        if snap.parse_published(e["published"]) >= cutoff:
-            continue
+
+    def note(e, decision, reason, **extra):
+        log.append({"member": member, "date": e["published"][:10], "title": e["title"], "url": e["url"],
+                    "type": e["kind"], "decision": decision, "reason": reason, **extra})
+
+    pool = sorted((e for e in candidates if snap.parse_published(e["published"]) < cutoff),
+                  key=lambda e: e["published"], reverse=True)
+    eligible = []
+    for e in pool:
         d = published_date(e)
         if e["kind"] == "dissent_statement":
-            if d >= dissent_start:
-                chosen.setdefault(e["member"], []).append(e)
-        elif d >= window_start:
-            chosen.setdefault(e["member"], []).append(e)
-    return chosen
-
-
-def limit_with_pages(candidates: List[dict], fetch_text: Callable[[dict], Optional[dict]]) -> List[dict]:
-    """Keep all dissent statements and the first 10 others whose page loads and names the member."""
-    kept, others = [], 0
-    for e in candidates:
-        if e["kind"] != "dissent_statement" and others >= MAX_PER_MEMBER:
+            if d < dissent_start:
+                continue
+        elif d < twelve:
             continue
         text = fetch_text(e)
-        if text is None:
+        if text is None or "error" in text:
+            note(e, "excluded", text["error"] if text else "page unavailable")
+            continue
+        e["title"] = e["title"] or text["title"] or e["url"]
+        chars = len(" ".join(text["paragraphs"]))
+        floor = 500 if e["kind"] == "dissent_statement" else MIN_TEXT_CHARS
+        if chars < floor:
+            note(e, "excluded", f"video-only or no text ({chars} characters) — D18")
             continue
         e["text"] = text
-        kept.append(e)
-        if e["kind"] != "dissent_statement":
-            others += 1
-    return kept
+        if e["kind"] == "dissent_statement":
+            kept.append(e)
+            note(e, "included", "dissent statement")
+            continue
+        e["topic"] = classify_topic(e["title"] or text["title"], text["paragraphs"])
+        call = TOPIC_CALLS.get(e["url"], {}).get("call")
+        if call in ("economy", "other"):
+            e["topic"] = {**e["topic"], "topic": call, "called_by": "owner"}
+        eligible.append(e)
+
+    in_six = [e for e in eligible if published_date(e) >= six]
+    window = "6 months"
+    if len(in_six) < 4:
+        window = f"12 months (only {len(in_six)} eligible items in 6 months) — D19"
+        pool_items = eligible
+    else:
+        pool_items = in_six
+        for e in eligible:
+            if published_date(e) < six:
+                note(e, "excluded", "outside the 6-month window", **e["topic"])
+    rank = {"economy": 0, "unclear": 1, "other": 2}
+    newest_first = sorted(pool_items, key=lambda e: e["published"], reverse=True)
+    ordered = sorted(newest_first, key=lambda e: rank[e["topic"]["topic"]])  # stable: topic, then newest
+    for i, e in enumerate(ordered):
+        if i < MAX_PER_MEMBER:
+            kept.append(e)
+            note(e, "included", f"rank {i + 1}: topic {e['topic']['topic']}", **e["topic"])
+        else:
+            note(e, "excluded", f"over the cap of {MAX_PER_MEMBER} (topic {e['topic']['topic']}) — D20", **e["topic"])
+    return kept, log, window
 
 
 # ---------------------------------------------------------------- collect
+
+LOG_DIR = snap.REPO_ROOT / "data" / "collection-logs"
+
 
 def collect(name: str, refresh: bool = False) -> dict:
     meetings = snap.load_meetings()
@@ -261,6 +386,7 @@ def collect(name: str, refresh: bool = False) -> dict:
         raise SpeechError("no roster in this snapshot — run collect_fed_records.py first")
     voters = json.loads((d / roster_items[0]["path"]).read_text())["voters"]
     cutoff = snap.compute_cutoffs(meeting).fed_communication
+    meeting_start = date.fromisoformat(meeting["meeting_start"])
     sources = json.loads(SOURCES_FILE.read_text())["presidents"]
 
     entries = board_entries(voters, refresh)
@@ -273,28 +399,50 @@ def collect(name: str, refresh: bool = False) -> dict:
         elif m not in board_members:
             unconfigured.append(m)
 
-    skipped: List[str] = []
-
     def fetch_text(e: dict) -> Optional[dict]:
         try:
             page, retrieved = fed.fetch(e["url"], refresh)
         except fed.CollectError as err:
-            skipped.append(f"{e['member']}: {e['url']} ({err})")
-            return None
+            return {"error": f"fetch failed: {err}"}
         host = re.match(r"https?://([^/]+)", e["url"]).group(1)
         text = extract_text(page, CONTAINER.get(host))
-        body = " ".join(text["paragraphs"])
-        if surname(e["member"]) not in body and surname(e["member"]) not in page:
-            skipped.append(f"{e['member']}: {e['url']} (page doesn't name the member)")
-            return None
+        if surname(e["member"]) not in " ".join(text["paragraphs"]) and surname(e["member"]) not in page:
+            return {"error": "page doesn't name the member"}
         return {**text, "retrieved_at": retrieved}
 
-    selected = select(entries, cutoff, date.fromisoformat(meeting["meeting_start"]))
     removed = remove_own_items(d)
-    summary = {}
+    summary, log, windows = {}, [], {}
     for member in voters:
-        kept = limit_with_pages(selected.get(member, []), fetch_text)
-        summary[member] = kept
+        kept, member_log, window = select_member(
+            member, [e for e in entries if e["member"] == member], cutoff, meeting_start, fetch_text)
+        summary[member], windows[member] = kept, window
+        log += member_log
+
+    # Chair's press conferences in the window (D19), credited to whoever was Chair that day.
+    six = months_before(cutoff.date(), WINDOW_MONTHS)
+    by_surname = {surname(v): v for v in voters}
+    for pc in press_conferences(refresh):
+        when = datetime.combine(date.fromisoformat(pc["date"]), datetime.min.time().replace(hour=14, minute=30),
+                                tzinfo=snap.ET)
+        if not (six <= when.date() and when < cutoff):
+            continue
+        text, retrieved = fetch_pdf(pc["url"], refresh)
+        speaker = presconf_speaker(text)
+        member = by_surname.get(speaker or "")
+        entry_ = entry(member or speaker or "?", f"Press conference transcript, {pc['date']}", pc["url"],
+                       when.isoformat(), "press_conference", "FOMC press conference")
+        if member is None:
+            log.append({"member": speaker, "date": pc["date"], "title": entry_["title"], "url": pc["url"],
+                        "type": "press_conference", "decision": "excluded",
+                        "reason": f"speaker {speaker!r} is not a voter at this meeting"})
+            continue
+        paragraphs = [p.strip() for p in re.split(r"\n\s*\n|\f", text) if p.strip()] or [text]
+        entry_["text"] = {"title": entry_["title"], "paragraphs": paragraphs, "retrieved_at": retrieved}
+        summary[member].append(entry_)
+        log.append({"member": member, "date": pc["date"], "title": entry_["title"], "url": pc["url"],
+                    "type": "press_conference", "decision": "included", "reason": "Chair's press conference — D19"})
+
+    for member, kept in summary.items():
         for e in kept:
             text = e["text"]
             title = e["title"] or text["title"] or e["url"]
@@ -302,19 +450,23 @@ def collect(name: str, refresh: bool = False) -> dict:
             day = e["published"][:10]
             header = "\n".join([f"# {title}", "", f"- Member: {member}", f"- Date: {e['published']}",
                                 f"- Venue: {e['venue'] or 'see source'}", f"- Type: {e['kind']}",
-                                f"- Source: {e['url']}"])
+                                f"- Topic: {e.get('topic', {}).get('topic', 'n/a')}", f"- Source: {e['url']}"])
             body = "\n\n".join([header] + text["paragraphs"]) + "\n"
-            snap.add_item(d, meeting, {
-                "id": f"{PREFIX}{member_slug(member)}:{day}:{slug}", "type": e["kind"], "title": title,
-                "source_url": e["url"], "published_at": e["published"], "retrieved_at": text["retrieved_at"],
-                "path": f"items/speeches/{member_slug(member)}/{day}-{slug}.md", "member": member,
-            }, body.encode())
+            item = {"id": f"{PREFIX}{member_slug(member)}:{day}:{slug}", "type": e["kind"], "title": title,
+                    "source_url": e["url"], "published_at": e["published"], "retrieved_at": text["retrieved_at"],
+                    "path": f"items/speeches/{member_slug(member)}/{day}-{slug}.md", "member": member}
+            if "topic" in e:
+                item["topic"] = e["topic"]["topic"]
+            snap.add_item(d, meeting, item, body.encode())
+
     errors = snap.validate(d, meeting)
     if errors:
         raise SpeechError("snapshot failed validation:\n  " + "\n  ".join(errors))
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    (LOG_DIR / f"{name}-speeches.json").write_text(json.dumps(
+        {"snapshot": name, "cutoff": cutoff.isoformat(), "windows": windows, "log": log}, indent=1) + "\n")
     return {"snapshot": name, "removed": removed, "summary": summary, "unconfigured": unconfigured,
-            "skipped": skipped, "window_start": months_before(cutoff.date(), WINDOW_MONTHS).isoformat(),
-            "cutoff": cutoff.isoformat()}
+            "windows": windows, "log": log, "cutoff": cutoff.isoformat()}
 
 
 def remove_own_items(d: Path) -> int:
@@ -341,14 +493,15 @@ def main(argv: Optional[List[str]] = None) -> int:
     except (SpeechError, fed.CollectError, snap.SnapshotError) as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1
-    print(f"{r['snapshot']}: window {r['window_start']} to before {r['cutoff'][:10]}; replaced {r['removed']} items")
+    print(f"{r['snapshot']}: Fed-communication cutoff {r['cutoff'][:10]}; replaced {r['removed']} items")
     for member, kept in r["summary"].items():
-        n_d = sum(e["kind"] == "dissent_statement" for e in kept)
-        print(f"  {member}: {len(kept) - n_d} items + {n_d} dissent statements")
+        kinds = [e["kind"] for e in kept]
+        n_pc, n_d = kinds.count("press_conference"), kinds.count("dissent_statement")
+        excluded = sum(1 for x in r["log"] if x["member"] == member and x["decision"] == "excluded")
+        print(f"  {member}: {len(kept) - n_pc - n_d} items + {n_d} dissent + {n_pc} press conf; "
+              f"{excluded} excluded; window {r['windows'][member]}")
     for m in r["unconfigured"]:
         print(f"  NOTE: no speech source for {m} — add them to data/member-sources.json")
-    for s in r["skipped"]:
-        print(f"  SKIPPED: {s}")
     import verify_snapshot
     return verify_snapshot.main([])
 

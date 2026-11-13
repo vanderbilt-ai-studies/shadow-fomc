@@ -1,0 +1,125 @@
+{
+ "_note": "Owner's topic calls for speeches the classifier marked unclear (SPEC D20). Set call to \"economy\" or \"other\" and rerun collect_speeches.py; leave blank to keep it flagged.",
+ "items": {
+  "https://www.clevelandfed.org/collections/speeches/2026/sp-20261105-reserve-currencies-and-stablecoins": {
+   "member": "Beth M. Hammack",
+   "date": "2026-11-05",
+   "title": "Reserve Currencies and Stablecoins",
+   "economy_terms": 26,
+   "other_terms": 29,
+   "call": ""
+  },
+  "https://www.federalreserve.gov/newsevents/speech/waller20260508a.htm": {
+   "member": "Christopher J. Waller",
+   "date": "2026-05-08",
+   "title": "Update On Federal Reserve Bank Operations",
+   "economy_terms": 5,
+   "other_terms": 1,
+   "call": ""
+  },
+  "https://www.federalreserve.gov/newsevents/speech/powell20260111a.htm": {
+   "member": "Jerome H. Powell",
+   "date": "2026-01-11",
+   "title": "Statement from Federal Reserve Chair Jerome H. Powell",
+   "economy_terms": 5,
+   "other_terms": 0,
+   "call": ""
+  },
+  "https://www.federalreserve.gov/newsevents/speech/powell20260531a.htm": {
+   "member": "Jerome H. Powell",
+   "date": "2026-05-31",
+   "title": "Acceptance Remarks",
+   "economy_terms": 7,
+   "other_terms": 2,
+   "call": ""
+  },
+  "https://www.federalreserve.gov/newsevents/speech/cook20260326a.htm": {
+   "member": "Lisa D. Cook",
+   "date": "2026-03-26",
+   "title": "Reflections on Financial Stability",
+   "economy_terms": 7,
+   "other_terms": 14,
+   "call": ""
+  },
+  "https://www.federalreserve.gov/newsevents/speech/cook20260508a.htm": {
+   "member": "Lisa D. Cook",
+   "date": "2026-05-08",
+   "title": "Perspectives on Tokenization and Implications for the Financial System",
+   "economy_terms": 3,
+   "other_terms": 3,
+   "call": ""
+  },
+  "https://www.federalreserve.gov/newsevents/speech/cook20260527a.htm": {
+   "member": "Lisa D. Cook",
+   "date": "2026-05-27",
+   "title": "The Opportunities and Risks AI Presents for the Economy and Financial System",
+   "economy_terms": 46,
+   "other_terms": 97,
+   "call": ""
+  },
+  "https://www.federalreserve.gov/newsevents/speech/cook20260624a.htm": {
+   "member": "Lisa D. Cook",
+   "date": "2026-06-24",
+   "title": "Welcome Remarks",
+   "economy_terms": 4,
+   "other_terms": 8,
+   "call": ""
+  },
+  "https://www.federalreserve.gov/newsevents/speech/cook20260928a.htm": {
+   "member": "Lisa D. Cook",
+   "date": "2026-09-28",
+   "title": "An Update on AI and the Economy",
+   "economy_terms": 90,
+   "other_terms": 78,
+   "call": ""
+  },
+  "https://www.dallasfed.org/news/speeches/logan/2026/lkl260402": {
+   "member": "Lorie K. Logan",
+   "date": "2026-04-02",
+   "title": "The banking system and the demand for reserves",
+   "economy_terms": 19,
+   "other_terms": 14,
+   "call": ""
+  },
+  "https://www.dallasfed.org/news/speeches/logan/2026/lkl260510": {
+   "member": "Lorie K. Logan",
+   "date": "2026-05-10",
+   "title": "Look Up: Remarks at Duke University Economics Department Commencement",
+   "economy_terms": 3,
+   "other_terms": 1,
+   "call": ""
+  },
+  "https://www.dallasfed.org/news/speeches/logan/2026/lkl260709": {
+   "member": "Lorie K. Logan",
+   "date": "2026-07-09",
+   "title": "Opening remarks for ‘Market Liquidity and Leverage in a Digital Age’ panel",
+   "economy_terms": 5,
+   "other_terms": 1,
+   "call": ""
+  },
+  "https://www.federalreserve.gov/newsevents/speech/barr20261112a.htm": {
+   "member": "Michael S. Barr",
+   "date": "2026-11-12",
+   "title": "American Inequality and the Future of AI",
+   "economy_terms": 23,
+   "other_terms": 51,
+   "call": ""
+  },
+  "https://www.federalreserve.gov/newsevents/speech/bowman20260331a.htm": {
+   "member": "Michelle W. Bowman",
+   "date": "2026-03-31",
+   "title": "Supporting Small Businesses",
+   "economy_terms": 9,
+   "other_terms": 10,
+   "call": ""
+  },
+  "https://www.federalreserve.gov/newsevents/speech/jefferson20260922a.htm": {
+   "member": "Philip N. Jefferson",
+   "date": "2026-09-22",
+   "title": "Discount Window Modernization and Treasury Market Functioning",
+   "economy_terms": 4,
+   "other_terms": 1,
+   "call": ""
+  }
+ }
+}

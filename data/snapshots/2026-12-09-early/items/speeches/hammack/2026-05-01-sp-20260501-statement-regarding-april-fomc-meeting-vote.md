@@ -4,6 +4,7 @@
 - Date: 2026-05-01
 - Venue: see source
 - Type: dissent_statement
+- Topic: n/a
 - Source: https://www.clevelandfed.org/collections/speeches/2026/sp-20260501-statement-regarding-april-fomc-meeting-vote
 
 Uncertainty around the economic outlook has increased in 2026 and makes the future path for monetary policy more uncertain, as well. At this week’s FOMC meeting, I supported holding the federal funds rate steady. I dissented from the post-meeting statement because I did not believe it was appropriate to include an easing bias around the future path for monetary policy. The current FOMC statement references language around “additional adjustments.” This forward guidance was put into the statement to signal a pause rather than an end to the easing cycle. I see this clear easing bias as no longer appropriate given the outlook.

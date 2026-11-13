@@ -73,7 +73,9 @@ Every meeting gets a snapshot in `data/snapshots/<meeting-date>[-<variant>]/` wi
   dated the Friday before a blackout is included and one dated the blackout Saturday is excluded.
 - **Speeches and testimony (D7):** for each voting member, items from the 6 months before the
   Fed-communication cutoff, capped at the 10 most recent, plus all of that member's dissent
-  statements.
+  statements. Video-only items are excluded (D18); the Chair's press conferences are added and a member
+  with fewer than 4 items gets a 12-month window (D19); monetary-policy items rank first (D20).
+  Every inclusion and exclusion is logged in `data/collection-logs/<snapshot>-speeches.json`.
 - **Economic data series (D8):** unemployment rate, payrolls, CPI and core CPI, PCE and core PCE
   inflation, real GDP, average hourly earnings, and the 10-year Treasury yield.
 - **Data as it was known then.** Backtests use economic data **as first released** (vintage
@@ -222,4 +224,7 @@ Model output varies, so every run is kept, including bad ones.
 | D15 | A December rehearsal run on a snapshot frozen as of the rehearsal day, after #2–#4; labeled rehearsal, never a prediction (AC12) | 2026-11-12 |
 | D16 | Every dissent has a **type** — *rate* (wanted a different rate decision) or *guidance* (accepted the rate, objected to the statement's guidance or bias) — and a **lean** (hawkish/dovish). April 2026's Hammack, Kashkari, and Logan are guidance / hawkish. Unclear cases are flagged for me, not guessed. The scorer treats rate and guidance dissents separately (§6) | 2026-11-12 |
 | D17 | Verification is automated: every collector ends by running `scripts/verify_snapshot.py`, which re-derives each fact by an independent route (vote counts vs. dissenters and roster; roster of 12 with a Chair; SEP dot counts vs. the page's stated participant count and recomputed medians vs. Table 1; each statement vs. a second extraction of the Fed's page; cutoffs). My manual job is skimming `tests/verification-report.md`. I still approve issues, decisions, and freezes | 2026-11-12 |
+| D18 | **Video-only items** are excluded from member evidence and logged as excluded with the reason; the slot goes to the next eligible text item | 2026-11-12 |
+| D19 | **Thin evidence:** the Chair's press-conference transcripts are added (same cutoffs; attributed to whoever was Chair at that press conference; not counted toward the 10). **Evidence floor:** a member with fewer than 4 eligible items in the 6-month window gets a 12-month window, logged | 2026-11-12 |
+| D20 | **Relevance:** items about monetary policy, inflation, or the economy rank ahead of other topics (e.g. bank supervision), then most recent first, still capped at 10. What was skipped and why is logged. Items whose topic is unclear are flagged for me, not guessed | 2026-11-12 |
 | Scope | Backtest September and October 2026 first; other meetings are stretch goals (§2) | 2026-11-12 |

@@ -4,6 +4,7 @@
 - Date: 2026-03-27
 - Venue: see source
 - Type: speech
+- Topic: economy
 - Source: https://www.philadelphiafed.org/the-economy/monetary-policy/260327-macroeconomics-and-monetary-policy-conference
 
 Philadelphia Fed President and CEO Anna Paulson delivered a keynote speech at the Federal Reserve Bank of San Francisco's Macroeconomics and Monetary Policy Conference, where she addressed key challenges facing monetary policymakers in the current economic environment.

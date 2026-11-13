@@ -4,6 +4,7 @@
 - Date: 2026-06-02
 - Venue: see source
 - Type: speech
+- Topic: economy
 - Source: https://www.clevelandfed.org/collections/speeches/2026/sp-20260602-it-takes-two-to-make-an-economy-go-right
 
 Thank you, Baiju, for that kind introduction. And thanks to the 50 Club of Cleveland for kicking off the discussions to make this event a reality, to the Greater Cleveland Partnership, for helping organize this event with us, and to the City Club for hosting us today.1

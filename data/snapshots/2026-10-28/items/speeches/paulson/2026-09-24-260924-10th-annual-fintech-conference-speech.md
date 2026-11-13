@@ -4,6 +4,7 @@
 - Date: 2026-09-24
 - Venue: see source
 - Type: speech
+- Topic: economy
 - Source: https://www.philadelphiafed.org/the-economy/monetary-policy/260924-10th-annual-fintech-conference-speech
 
 President and CEO Anna Paulson welcomes participants to the 10th Annual Fintech Conference at the Federal Reserve Bank of Philadelphia.

@@ -4,6 +4,7 @@
 - Date: 2026-03-06
 - Venue: see source
 - Type: speech
+- Topic: economy
 - Source: https://www.philadelphiafed.org/the-economy/monetary-policy/260306-2026-us-monetary-policy-forum
 
 Philadelphia Fed President and CEO Anna Paulson shared her thoughts on a report on the value of private-sector data for U.S. monetary policymaking, following its presentation at the 2026 U.S. Monetary Policy Forum.

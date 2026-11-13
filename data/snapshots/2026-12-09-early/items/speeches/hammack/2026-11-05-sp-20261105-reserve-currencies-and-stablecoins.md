@@ -4,6 +4,7 @@
 - Date: 2026-11-05
 - Venue: see source
 - Type: speech
+- Topic: unclear
 - Source: https://www.clevelandfed.org/collections/speeches/2026/sp-20261105-reserve-currencies-and-stablecoins
 
 Thank you to the Karl Brunner Institute of Macroeconomic Policy for the kind invitation to speak at the SNB and Its Watchers conference this year. I look forward to a great discussion with Hans, Thomas, and Carolyn. And thank you to Gianluca for moderating.

@@ -4,6 +4,7 @@
 - Date: 2026-10-12
 - Venue: see source
 - Type: speech
+- Topic: economy
 - Source: https://www.clevelandfed.org/collections/speeches/2026/sp-20261012-trimming-the-sails-communicating-my-reaction-function
 
 Thank you to the National Association of Business Economics for having me and for choosing Cleveland for this year’s annual meeting.1

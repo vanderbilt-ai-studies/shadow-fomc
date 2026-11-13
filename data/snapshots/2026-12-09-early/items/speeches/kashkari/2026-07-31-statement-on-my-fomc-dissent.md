@@ -4,6 +4,7 @@
 - Date: 2026-07-31
 - Venue: see source
 - Type: dissent_statement
+- Topic: n/a
 - Source: https://www.minneapolisfed.org/article/2026/statement-on-my-fomc-dissent
 
 I dissented against the FOMC’s policy action this week because I preferred to raise the target range for the federal funds rate by 0.25 percentage point.
