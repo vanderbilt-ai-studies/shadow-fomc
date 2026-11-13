@@ -57,4 +57,55 @@ def check_stale_members(ctx: Context) -> List[Result]:
     return [Result("Digests: members whose newest item is more than a month before the cutoff", INFO, ", ".join(stale))]
 
 
-CHECKS = [check_digest_quotes, check_stale_members]
+def check_stance_coverage(ctx: Context) -> List[Result]:
+    """D27: each member's strongest stance sentences (from their full items) appear in their digest;
+    the briefing carries the minutes' policy discussion and the Chair's latest conclusions."""
+    import build_digests as bd
+    import stance
+    folder = snap.REPO_ROOT / "data" / "digests" / ctx.name
+    if not (folder / "briefing.md").exists():
+        return []
+    items = ctx.manifest.get("items", [])
+    roster = next((i for i in items if i["type"] == "roster"), None)
+    if roster is None:
+        return []
+    import json
+    r = json.loads((ctx.dir / roster["path"]).read_text())
+    missing = []
+    for member in r["voters"]:
+        digest = folder / f"{bd.slug(member)}.md"
+        if not digest.exists():
+            missing.append(f"{member}: no digest")
+            continue
+        dtext = _norm(digest.read_text())
+        sents = []
+        for i in bd.member_items(items, member):
+            text = (ctx.dir / i["path"]).read_text()
+            if i["type"] == "press_conference":
+                text = bd.chair_answers(text, member.split()[-1])
+            sents += stance.strongest(bd.sentences(bd.body_of(text)), 3)
+        top = sorted(sents, key=lambda s: -stance.score(s))[:5]
+        lost = [s for s in top if _norm(s) not in dtext]
+        if lost:
+            missing.append(f"{member.split()[-1]}: {len(lost)} of top {len(top)} missing, e.g. \"{lost[0][:70]}\"")
+    btext = _norm((folder / "briefing.md").read_text())
+    mins = next((i for i in items if i["type"] == "minutes"), None)
+    if mins:
+        m = (ctx.dir / mins["path"]).read_text()
+        a, z = m.find("In their consideration of monetary policy"), m.find("Committee Policy Actions")
+        lost = [s for s in bd.sentences(m[a:z]) if _norm(s) not in btext] if a >= 0 and z > a else ["policy section not found"]
+        if lost:
+            missing.append(f"briefing: {len(lost)} minutes policy-discussion sentences missing")
+    chair = r.get("chair")
+    if chair:
+        for i in bd.member_items(items, chair)[:2]:
+            raw = (ctx.dir / i["path"]).read_text()
+            src = bd.chair_opening(raw, chair.split()[-1]) if i["type"] == "press_conference" else bd.body_of(raw)
+            lost = [s for s in stance.conclusion(bd.sentences(src), bd.CONCLUSION_SENTENCES) if _norm(s) not in btext]
+            if lost:
+                missing.append(f"briefing: conclusion of {i['id']} missing")
+    return [Result("Digests: strongest stance sentences, Chair conclusions, minutes policy discussion included (D27)",
+                   FAIL if missing else PASS, "; ".join(missing[:5]) or f"{len(r['voters'])} members covered")]
+
+
+CHECKS = [check_digest_quotes, check_stale_members, check_stance_coverage]

@@ -5,6 +5,11 @@ Snapshot `2026-10-28`. Verbatim sentences selected mechanically (D25); each cite
 Newest own item: 2026-07-31 (78 days before the Fed-communication cutoff 2026-10-17) — **STALE: more than a month before the cutoff; treat the current view as inferred**.
 Evidence status: **thin** (D22). No written essays, op-eds, or articles and no text speeches in the 12 months before the October or December cutoffs; every 2026 appearance on minneapolisfed.org is video-only. Evidence is his two 2026 dissent statements (May 1 'Why I Dissented', July 31 'Statement on My FOMC Dissent'). Planned hard case for the pilot (#5).
 
+### Key stance statements (strongest, newest first)
+- 2026-07-31: "I dissented against the FOMC’s policy action this week because I preferred to raise the target range for the federal funds rate by 0.25 percentage point." [speech:kashkari:2026-07-31:statement-on-my-fomc-dissent]
+- 2026-05-01: "In the recent easing cycle, the FOMC first adopted the language “In considering additional adjustments …” at its September 2024 meeting, when it cut the policy rate after having held it steady for 14 months, clearly establishing the understanding that any “additional adjustments” likely refer to cuts to the policy rate." [speech:kashkari:2026-05-01:why-i-dissented]
+- 2026-05-01: "Given that I viewed policy as mildly restrictive, some further cuts to the federal funds rate would likely be appropriate over time." [speech:kashkari:2026-05-01:why-i-dissented]
+
 ### 2026-07-31 · dissent statement · Statement on My FOMC Dissent
 - "I dissented against the FOMC’s policy action this week because I preferred to raise the target range for the federal funds rate by 0.25 percentage point." [speech:kashkari:2026-07-31:statement-on-my-fomc-dissent]
 - "Inflation has been elevated relative to our 2 percent target for more than five years." [speech:kashkari:2026-07-31:statement-on-my-fomc-dissent]

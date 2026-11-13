@@ -137,3 +137,54 @@ class DigestQuoteCheckTests(unittest.TestCase):
         (self.folder / "hammack.md").write_text(self.original.replace(
             "[speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote]", "[fed:roster]", 1))
         self.assertEqual(self.dg.check_digest_quotes(self.ctx())[0].status, self.vs.FAIL)
+
+
+class D27SelectionTests(unittest.TestCase):
+    """D27: stance/conclusion sentences rank first; both halves of a conditional are kept."""
+
+    def setUp(self):
+        import stance
+        self.st = stance
+
+    def test_conditional_kept_whole(self):
+        sents = ["Payrolls rose in August and wage growth eased a little over the summer months.",
+                 "If this continues in the data due over the next two weeks, I would be inclined to support holding the target for the federal funds rate at its current setting.",
+                 "If the incoming data for August show this improvement has been fleeting, then it may be appropriate to raise the policy rate when the FOMC meets on September 15 and 16.",
+                 "The housing sector remains soft and construction activity has slowed in recent months."]
+        picked = self.st.select(sents, 1)
+        self.assertIn(sents[1], picked)
+        self.assertIn(sents[2], picked)  # the hike half must not be dropped
+
+    def test_conclusion_outranks_keyword_dense_sentence(self):
+        dense = "Inflation, inflation expectations, the policy rate, and the labor market outlook all shape monetary policy risks and the outlook for rates."
+        verdict = "Unless I am confident that underlying inflation is moving to 2 percent, we have work to do."
+        self.assertGreater(self.st.score(verdict), self.st.score(dense))
+        self.assertEqual(self.st.strongest([dense, verdict], 1), [verdict])
+
+
+class D27CoverageCheckTests(unittest.TestCase):
+    def setUp(self):
+        self.folder = snap.REPO_ROOT / "data" / "digests" / "2026-09-16"
+        if not (self.folder / "waller.md").exists():
+            self.skipTest("digests not built")
+        import verify_snapshot as vs
+        from checks import digests
+        self.vs, self.dg = vs, digests
+        self.original = (self.folder / "waller.md").read_text()
+
+    def tearDown(self):
+        (self.folder / "waller.md").write_text(self.original)
+
+    def ctx(self):
+        return self.vs.Context("2026-09-16", SEP, snap.load_meetings()["2026-09-16"], snap.read_manifest(SEP))
+
+    def test_real_digests_cover_stance(self):
+        self.assertEqual(self.dg.check_stance_coverage(self.ctx())[0].status, self.vs.PASS)
+
+    def test_dropping_a_key_stance_sentence_fails(self):
+        lines = self.original.splitlines()
+        key = next(i for i, l in enumerate(lines) if l.startswith("### Key stance")) + 1
+        sentence = lines[key].split('"')[1]  # the quoted sentence; remove it everywhere in the digest
+        text = "\n".join(l for l in lines if sentence not in l)
+        (self.folder / "waller.md").write_text(text)
+        self.assertEqual(self.dg.check_stance_coverage(self.ctx())[0].status, self.vs.FAIL)

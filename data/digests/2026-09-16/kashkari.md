@@ -5,6 +5,14 @@ Snapshot `2026-09-16`. Verbatim sentences selected mechanically (D25); each cite
 Newest own item: 2026-07-31 (36 days before the Fed-communication cutoff 2026-09-05) — **STALE: more than a month before the cutoff; treat the current view as inferred**.
 Evidence status: **thin** (D22). No written essays, op-eds, or articles and no text speeches in the 12 months before the October or December cutoffs; every 2026 appearance on minneapolisfed.org is video-only. Evidence is his two 2026 dissent statements (May 1 'Why I Dissented', July 31 'Statement on My FOMC Dissent'). Planned hard case for the pilot (#5).
 
+### Key stance statements (strongest, newest first)
+- 2026-07-31: "I dissented against the FOMC’s policy action this week because I preferred to raise the target range for the federal funds rate by 0.25 percentage point." [speech:kashkari:2026-07-31:statement-on-my-fomc-dissent]
+- 2026-05-01: "In the recent easing cycle, the FOMC first adopted the language “In considering additional adjustments …” at its September 2024 meeting, when it cut the policy rate after having held it steady for 14 months, clearly establishing the understanding that any “additional adjustments” likely refer to cuts to the policy rate." [speech:kashkari:2026-05-01:why-i-dissented]
+- 2026-05-01: "Given that I viewed policy as mildly restrictive, some further cuts to the federal funds rate would likely be appropriate over time." [speech:kashkari:2026-05-01:why-i-dissented]
+- 2025-09-19: "Putting these questions and their potential answers together led me to support cutting the federal funds rate at this week’s FOMC meeting." [speech:kashkari:2025-09-19:three-questions]
+- 2025-09-19: "In my previous submissions to the Summary of Economic Projections (SEP), I had indicated that two 25-basis-point rate cuts would likely be appropriate this year (Figure 7)." [speech:kashkari:2025-09-19:three-questions]
+- 2025-09-19: "I even remain open to raising the policy rate further if economic conditions warrant it." [speech:kashkari:2025-09-19:three-questions]
+
 ### 2026-07-31 · dissent statement · Statement on My FOMC Dissent
 - "I dissented against the FOMC’s policy action this week because I preferred to raise the target range for the federal funds rate by 0.25 percentage point." [speech:kashkari:2026-07-31:statement-on-my-fomc-dissent]
 - "Inflation has been elevated relative to our 2 percent target for more than five years." [speech:kashkari:2026-07-31:statement-on-my-fomc-dissent]
@@ -35,8 +43,10 @@ Evidence status: **thin** (D22). No written essays, op-eds, or articles and no t
 ### 2025-09-19 · essay · Three Questions
 - "After several years of highly elevated inflation and with inflation moving sideways near 3 percent and likely climbing (Figure 5), I worry that the longer inflation remains elevated the greater the risk of unanchoring long-run inflation expectations." [speech:kashkari:2025-09-19:three-questions]
 - "Central bankers traditionally focus on a wage price spiral as the primary risk to losing our inflation anchor: Workers demand wage increases to keep up with inflation." [speech:kashkari:2025-09-19:three-questions]
-- "We’d need to see the labor market tighten a lot before a wage price spiral became a meaningful risk." [speech:kashkari:2025-09-19:three-questions]
 - "A second risk to long-run inflation expectations is one of some political development that damages Fed independence and reduces confidence that the FOMC will set rates appropriately to try to achieve our dual mandate goals." [speech:kashkari:2025-09-19:three-questions]
-- "After several years of elevated inflation, cutting rates in a time of high and rising inflation could lead people to conclude that we are satisfied with 3 percent inflation." [speech:kashkari:2025-09-19:three-questions]
+- "Unless there is some large increase in tariff rates from here or some other supply side shock, it is hard for me to see inflation climbing much higher than 3 percent given announced tariff rates and the relatively small share of imported goods in overall U.S. consumption." [speech:kashkari:2025-09-19:three-questions]
+- "Putting these questions and their potential answers together led me to support cutting the federal funds rate at this week’s FOMC meeting." [speech:kashkari:2025-09-19:three-questions]
+- "In my previous submissions to the Summary of Economic Projections (SEP), I had indicated that two 25-basis-point rate cuts would likely be appropriate this year (Figure 7)." [speech:kashkari:2025-09-19:three-questions]
 - "If the labor market proves more resilient than it seems at the moment or if inflation surprises to the upside, we should be prepared to pause and hold our policy rate." [speech:kashkari:2025-09-19:three-questions]
+- "I even remain open to raising the policy rate further if economic conditions warrant it." [speech:kashkari:2025-09-19:three-questions]
 

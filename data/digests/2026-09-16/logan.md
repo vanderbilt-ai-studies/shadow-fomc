@@ -4,6 +4,14 @@ Snapshot `2026-09-16`. Verbatim sentences selected mechanically (D25); each cite
 
 Newest own item: 2026-07-31 (36 days before the Fed-communication cutoff 2026-09-05) — **STALE: more than a month before the cutoff; treat the current view as inferred**.
 
+### Key stance statements (strongest, newest first)
+- 2026-02-10: "If so, this would tell me that our current policy stance is appropriate and no further rate cuts are needed to achieve our dual mandate goals." [speech:logan:2026-02-10:lkl260210]
+- 2026-02-10: "One challenge in judging whether reserves are ample is that the Committee hasn’t precisely defined “ample,” just that it means we don’t need to actively manage reserve supply to control the federal funds rate and other short-term interest rates." [speech:logan:2026-02-10:lkl260210]
+- 2025-09-30: "With non-housing-services inflation running above the rate consistent with overall 2-percent inflation, a modest further increase in labor market slack is likely necessary to finish restoring price stability." [speech:logan:2025-09-30:lkl250930]
+- 2025-09-30: "Monetary policy can ameliorate slack by lowering the policy rate to support demand." [speech:logan:2025-09-30:lkl250930]
+- 2025-09-30: "In these remarks, I will lay out the key elements of my economic outlook and why they lead me to conclude that the FOMC should proceed cautiously on further rate cuts." [speech:logan:2025-09-30:lkl250930]
+- 2025-09-25: "One might say that since all is fine for now, there’s no need to act." [speech:logan:2025-09-25:lkl250925]
+
 ### 2026-07-31 · dissent statement · Statement on FOMC dissent
 - "Inflation does not appear to be on course to sustainably achieve the Federal Open Market Committee’s 2 percent target." [speech:logan:2026-07-31:nr260731dissent]
 - "More than five years after the post-pandemic surge, prices have continued to rise too rapidly." [speech:logan:2026-07-31:nr260731dissent]
@@ -18,27 +26,23 @@ Newest own item: 2026-07-31 (36 days before the Fed-communication cutoff 2026-09
 - "To better balance the outlook and risks for the Fed’s dual mandate goals, I would have preferred to increase interest rates by one-quarter percentage point at this week’s meeting." [speech:logan:2026-07-31:nr260731dissent]
 
 ### 2026-07-16 · speech · Remarks on inflation, employment and monetary policy
-- "Through all those engagements, we expect and need the public to hold us to account for fulfilling the important mission you’ve trusted us with." [speech:logan:2026-07-16:lkl260716]
 - "Today, I’d like to tell you why I currently believe modestly higher interest rates would better balance the outlook and risks for the FOMC’s dual mandate goals." [speech:logan:2026-07-16:lkl260716]
 - "The FOMC targets a 2 percent inflation rate as measured by the price index for personal consumption expenditures, or PCE." [speech:logan:2026-07-16:lkl260716]
+- "Over the 12 months through May, the most recent data available, the PCE inflation rate was 4.1 percent." [speech:logan:2026-07-16:lkl260716]
+- "Another metric, the Consumer Price Index (CPI), showed this week that the one-month inflation rate eased in June." [speech:logan:2026-07-16:lkl260716]
+- "The Dallas Fed Trimmed Mean PCE inflation rate, for example, sets aside the most extreme price changes each month." [speech:logan:2026-07-16:lkl260716]
 - "History shows that when central banks try to hold down unemployment by accepting persistent inflation, they often end up with more inflation and more unemployment." [speech:logan:2026-07-16:lkl260716]
 - "If higher inflation becomes entrenched, we’d need sharper rate increases to bring it back to target, with a larger cost for the labor market." [speech:logan:2026-07-16:lkl260716]
 - "So, I currently believe modestly higher interest rates would better balance the outlook and risks for the FOMC’s maximum employment and price stability goals." [speech:logan:2026-07-16:lkl260716]
-- "If the outlook changes, I will update my policy views accordingly." [speech:logan:2026-07-16:lkl260716]
-
-### 2026-07-09 · speech · Opening remarks for ‘Market Liquidity and Leverage in a Digital Age’ panel
-- "Maintaining strong and efficient financial markets requires both market participants and the official sector to appropriately balance the benefits and risks of leverage and its interaction with market liquidity." [speech:logan:2026-07-09:lkl260709]
-- "I expect broader central clearing to strengthen the market by establishing stronger and more uniform risk management, mitigating settlement risk, freeing up space on intermediaries’ balance sheets and increasing transparency." [speech:logan:2026-07-09:lkl260709]
 
 ### 2026-06-03 · speech · Opening remarks for moderated conversation at The University of Texas at El Paso
 - "The Dallas Fed trimmed mean PCE inflation rate sets aside the most extreme price changes in each month." [speech:logan:2026-06-03:lkl260603]
 - "This technical factor currently has less influence on another measure that sets aside extreme price changes, the Cleveland Fed’s median PCE inflation rate." [speech:logan:2026-06-03:lkl260603]
 - "When consumers, workers and businesses expect higher inflation, those expectations feed back to prices and wages." [speech:logan:2026-06-03:lkl260603]
 - "Unanchored inflation expectations would make it more costly to restore price stability." [speech:logan:2026-06-03:lkl260603]
-- "I am closely watching movements in market prices for short-term and long-term inflation compensation, as well as surveys of inflation expectations." [speech:logan:2026-06-03:lkl260603]
+- "I value my FOMC colleagues’ perspectives and look forward to discussing the economic outlook and policy response with them at upcoming meetings." [speech:logan:2026-06-03:lkl260603]
 
 ### 2026-05-27 · speech · Opening remarks for ‘Monetary policy and imbalances’ panel
-- "I believe the Federal Open Market Committee (FOMC) could further promote market resilience and effective monetary policy implementation by centrally clearing our open market operations, even though they are not subject to the mandate." [speech:logan:2026-05-27:lkl260527]
 - "So lower fertility might reduce not just the growth rate of aggregate output, but also the growth rate of output per capita." [speech:logan:2026-05-27:lkl260527]
 - "Shifts in growth rates and fiscal positions could also affect the neutral interest rate." [speech:logan:2026-05-27:lkl260527]
 
@@ -59,12 +63,12 @@ Newest own item: 2026-07-31 (36 days before the Fed-communication cutoff 2026-09
 ### 2026-04-02 · speech · The banking system and the demand for reserves
 - "When the FOMC changes its monetary policy target, the Fed moves market rates to match the new target by changing the interest rate on reserves and other administered rates." [speech:logan:2026-04-02:lkl260402]
 - "For example, beyond the reserves they would choose to hold on their own, banks often hold additional reserves to satisfy liquidity regulations or supervisory expectations." [speech:logan:2026-04-02:lkl260402]
-- "I’ve focused on the details of the Fed’s balance sheet, but I’m sure you would also like to hear about the outlook for the economy and the FOMC’s policy decisions, and I trust Robert has plenty of questions for me on those topics." [speech:logan:2026-04-02:lkl260402]
 
 ### 2026-02-10 · speech · Outlook for the economy and monetary policy
-- "So, the current real fed funds rate—that is, the effective federal funds rate of 3.64 percent minus the 2 percent inflation target—now sits squarely within the range of neutral rate estimates.[1] Model-based estimates can be slow to respond to structural changes in the economy." [speech:logan:2026-02-10:lkl260210]
-- "The market proxies for the real neutral rate from Treasury Inflation Protected Securities and swaps suggest expectations for neutral real interest rates at the upper end of the model-based estimates and not far from the current policy rate.[2] All of this suggests to me that our current stance of policy may be very close to neutral and providing little restraint on economic activity and inflation." [speech:logan:2026-02-10:lkl260210]
+- "And greater balance in the labor market should ease pressures on core non-housing services inflation." [speech:logan:2026-02-10:lkl260210]
+- "If so, this would tell me that our current policy stance is appropriate and no further rate cuts are needed to achieve our dual mandate goals." [speech:logan:2026-02-10:lkl260210]
 - "If instead we see inflation coming down but with further material cooling in the labor market, cutting rates again could become appropriate." [speech:logan:2026-02-10:lkl260210]
+- "One challenge in judging whether reserves are ample is that the Committee hasn’t precisely defined “ample,” just that it means we don’t need to actively manage reserve supply to control the federal funds rate and other short-term interest rates." [speech:logan:2026-02-10:lkl260210]
 
 ### 2025-11-21 · speech · Opening remarks for panel titled ‘Economic uncertainty and the design and conduct of monet
 - "While I supported the September rate cut, I would have preferred to hold rates steady at our October meeting." [speech:logan:2025-11-21:lkl251121]
@@ -72,12 +76,7 @@ Newest own item: 2026-07-31 (36 days before the Fed-communication cutoff 2026-09
 - "The gradual cooling in the labor market during 2025, among other evidence, demonstrates that policy was at least modestly restrictive before the September and October rate cuts." [speech:logan:2025-11-21:lkl251121]
 
 ### 2025-10-31 · speech · Ample liquidity for a safe and efficient banking system
-- "I would have preferred to hold interest rates steady at this week’s FOMC meeting." [speech:logan:2025-10-31:lkl251031]
 - "The FOMC already mitigated downside risks by cutting rates at its previous meeting, in September." [speech:logan:2025-10-31:lkl251031]
-- "For those reasons, I did not see a need to cut rates this week." [speech:logan:2025-10-31:lkl251031]
-
-### 2025-09-30 · speech · Why I’ll be cautious about further rate cuts
-- "Another way to assess the restrictiveness of policy is to compare the fed funds target range to estimates of the neutral interest rate, the theoretical interest rate that would act as neither a headwind nor a tailwind to growth." [speech:logan:2025-09-30:lkl250930]
-- "Lowering the policy target too much would risk moving to a neutral or even accommodative stance that would prevent further progress on price stability." [speech:logan:2025-09-30:lkl250930]
-- "We will also learn more over time about the persistence of underlying inflation and the degree of downside risk to the labor market." [speech:logan:2025-09-30:lkl250930]
+- "And I’d find it difficult to cut rates again in December unless there is clear evidence that inflation will fall faster than expected or that the labor market will cool more rapidly." [speech:logan:2025-10-31:lkl251031]
+- "You may have noticed that I focused on a repo rate, TGCR, and not the fed funds rate, even though the FOMC targets the fed funds rate in setting monetary policy." [speech:logan:2025-10-31:lkl251031]
 

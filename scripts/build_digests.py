@@ -26,13 +26,16 @@ from typing import Dict, List, Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import snapshot as snap  # noqa: E402
+import stance  # noqa: E402
 
 OUT = snap.REPO_ROOT / "data" / "digests"
 STALE_DAYS = 31
 MEMBER_WORDS = 1600
 MINUTES_WORDS = 1100
-CHAIR_WORDS = 900
-SIGNAL_SENTENCES = 2
+CHAIR_WORDS = 1300
+SIGNAL_SENTENCES = 3
+KEY_STANCE = 6
+CONCLUSION_SENTENCES = 4
 
 POLICY_TERMS = [r"inflation", r"\bpolicy\b", r"restrictive", r"neutral", r"accommodat", r"\brates?\b", r"federal funds",
                 r"target range", r"tighten", r"\braise", r"\bhike", r"\bhold", r"\bcut", r"\blower", r"labou?r market",
@@ -54,6 +57,8 @@ def body_of(text: str) -> str:
 
 
 def sentences(text: str) -> List[str]:
+    if "¶" in text:  # separate blocks (e.g. press-conference answers): never join across them
+        return [s for block in text.split("¶") for s in sentences(block)]
     text = re.sub(r"\s+", " ", text).strip()
     parts = re.split(r"(?<=[.!?])\s+(?=[A-Z“\"(])|(?<=[.!?][\"”’)])\s+(?=[A-Z“\"(])", text)
     # Skip sentences that run across a PDF page break (they pick up the page header or number).
@@ -62,14 +67,21 @@ def sentences(text: str) -> List[str]:
 
 
 def score(s: str) -> float:
-    base = sum(len(re.findall(t, s, re.I)) for t in POLICY_TERMS)
-    return base + (2 if STANCE.search(s) and base else 0)
+    return stance.score(s)
 
 
 def top_sentences(text: str, n: int) -> List[str]:
-    sents = sentences(text)
-    ranked = sorted(range(len(sents)), key=lambda i: (-score(sents[i]), i))[:n]
-    return [sents[i] for i in sorted(ranked) if score(sents[i]) >= 2]
+    """Stance and conclusion sentences first, both halves of conditionals kept (D27)."""
+    return stance.select(sentences(text), n)
+
+
+def chair_opening(transcript: str, surname: str) -> str:
+    """The Chair's opening statement: his first block in the transcript, before the first question."""
+    pieces = re.split(r"(\b[A-Z][A-Z' .-]{2,40}\.\s)", transcript)
+    for k, p in enumerate(pieces):
+        if re.fullmatch(r"\b[A-Z][A-Z' .-]{2,40}\.\s", p or "") and surname.upper() in p and "CHAIR" in p:
+            return pieces[k + 1] if k + 1 < len(pieces) else ""
+    return ""
 
 
 def chair_answers(transcript: str, surname: str) -> str:
@@ -82,7 +94,7 @@ def chair_answers(transcript: str, surname: str) -> str:
             continue
         if speaking:
             out.append(p)
-    return " ".join(out)
+    return " ¶ ".join(out)  # ¶ separates answers so no sentence spans two of them
 
 
 def quote(s: str, item_id: str) -> str:
@@ -124,6 +136,20 @@ def build_member_digest(d: Path, member: str, notes: dict) -> str:
         lines.append(f"Evidence status: **{note['evidence']}** ({note['decision']}). {note['summary']}")
     lines.append("")
     budget = MEMBER_WORDS
+    # D27: this member's strongest stance sentences across all their items, always included.
+    key = []
+    for i in mine:
+        text = get(i)
+        if i["type"] == "press_conference":
+            text = chair_answers(text, member.split()[-1])
+        key += [(s, i) for s in stance.strongest(sentences(body_of(text)), 3)]
+    key = sorted(key, key=lambda x: (-stance.score(x[0]), x[1]["published_at"]))[:KEY_STANCE]
+    key = sorted(key, key=lambda x: x[1]["published_at"], reverse=True)
+    if key:
+        block = ["### Key stance statements (strongest, newest first)"] + \
+                [f'- {x[1]["published_at"][:10]}: "{x[0]}" [{x[1]["id"]}]' for x in key] + [""]
+        lines += block
+        budget -= words(block)
     per_item = [8, 7, 6, 5, 4, 4, 3, 3, 3, 3, 3, 3]
     for n, i in enumerate(mine):
         text = get(i)
@@ -197,9 +223,14 @@ def build_briefing(d: Path) -> str:
         L.append("")
     mins = next((i for i in items if i["type"] == "minutes"), None)
     if mins:
-        L += [f"## Minutes of the previous meeting — policy-relevant sentences [{mins['id']}]", ""]
-        picked = top_sentences(get(mins), 60)
-        out, used = [], 0
+        L += [f"## Minutes of the previous meeting [{mins['id']}]", "", "### Policy discussion (always included in full)"]
+        mtext = get(mins)
+        start = mtext.find("In their consideration of monetary policy")
+        end = mtext.find("Committee Policy Actions")
+        policy = sentences(mtext[start:end]) if start >= 0 and end > start else []
+        L += [quote(s, mins["id"]) for s in policy] + ["", "### Other policy-relevant sentences"]
+        picked = [s for s in top_sentences(mtext, 60) if s not in policy]
+        out, used = [], sum(len(s.split()) for s in policy)
         for snt in picked:
             if used + len(snt.split()) > MINUTES_WORDS:
                 break
@@ -214,8 +245,14 @@ def build_briefing(d: Path) -> str:
             text = get(i)
             if i["type"] == "press_conference":
                 text = chair_answers(text, chair.split()[-1])
-            picked = top_sentences(body_of(text), 7)
-            block = [f"### {i['published_at'][:10]} · {i['type'].replace('_', ' ')}"] + [quote(s, i["id"]) for s in picked]
+            raw = get(i)
+            if i["type"] == "press_conference":
+                concl = stance.conclusion(sentences(chair_opening(raw, chair.split()[-1])), CONCLUSION_SENTENCES)
+            else:
+                concl = stance.conclusion(sentences(body_of(raw)), CONCLUSION_SENTENCES)
+            picked = [s for s in top_sentences(body_of(text), 7) if s not in concl]
+            block = [f"### {i['published_at'][:10]} · {i['type'].replace('_', ' ')}", "Stance and key sentences:"] + \
+                    [quote(s, i["id"]) for s in picked] + ["Conclusion (always included):"] + [quote(s, i["id"]) for s in concl]
             if used + words(block) > CHAIR_WORDS and used:
                 break
             L += block + [""]
