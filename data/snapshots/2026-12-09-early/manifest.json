@@ -129,6 +129,87 @@
       "path": "items/fed_records/roster.json"
     },
     {
+      "id": "econ:UNRATE",
+      "type": "economic_data",
+      "title": "Unemployment rate (UNRATE) as of 2026-11-12",
+      "source_url": "https://alfred.stlouisfed.org/series?seid=UNRATE",
+      "published_at": "2026-11-06",
+      "retrieved_at": "2026-11-12T19:33:00-05:00",
+      "path": "items/econ_data/UNRATE.json"
+    },
+    {
+      "id": "econ:PAYEMS",
+      "type": "economic_data",
+      "title": "Nonfarm payrolls (PAYEMS) as of 2026-11-12",
+      "source_url": "https://alfred.stlouisfed.org/series?seid=PAYEMS",
+      "published_at": "2026-11-06",
+      "retrieved_at": "2026-11-12T19:33:00-05:00",
+      "path": "items/econ_data/PAYEMS.json"
+    },
+    {
+      "id": "econ:CPIAUCSL",
+      "type": "economic_data",
+      "title": "CPI inflation (CPIAUCSL) as of 2026-11-12",
+      "source_url": "https://alfred.stlouisfed.org/series?seid=CPIAUCSL",
+      "published_at": "2026-11-10",
+      "retrieved_at": "2026-11-12T19:33:00-05:00",
+      "path": "items/econ_data/CPIAUCSL.json"
+    },
+    {
+      "id": "econ:CPILFESL",
+      "type": "economic_data",
+      "title": "Core CPI inflation (CPILFESL) as of 2026-11-12",
+      "source_url": "https://alfred.stlouisfed.org/series?seid=CPILFESL",
+      "published_at": "2026-11-10",
+      "retrieved_at": "2026-11-12T19:33:00-05:00",
+      "path": "items/econ_data/CPILFESL.json"
+    },
+    {
+      "id": "econ:PCEPI",
+      "type": "economic_data",
+      "title": "PCE inflation (PCEPI) as of 2026-11-12",
+      "source_url": "https://alfred.stlouisfed.org/series?seid=PCEPI",
+      "published_at": "2026-10-29",
+      "retrieved_at": "2026-11-12T19:33:00-05:00",
+      "path": "items/econ_data/PCEPI.json"
+    },
+    {
+      "id": "econ:PCEPILFE",
+      "type": "economic_data",
+      "title": "Core PCE inflation (PCEPILFE) as of 2026-11-12",
+      "source_url": "https://alfred.stlouisfed.org/series?seid=PCEPILFE",
+      "published_at": "2026-10-29",
+      "retrieved_at": "2026-11-12T19:33:00-05:00",
+      "path": "items/econ_data/PCEPILFE.json"
+    },
+    {
+      "id": "econ:GDPC1",
+      "type": "economic_data",
+      "title": "Real GDP (GDPC1) as of 2026-11-12",
+      "source_url": "https://alfred.stlouisfed.org/series?seid=GDPC1",
+      "published_at": "2026-10-29",
+      "retrieved_at": "2026-11-12T19:33:00-05:00",
+      "path": "items/econ_data/GDPC1.json"
+    },
+    {
+      "id": "econ:CES0500000003",
+      "type": "economic_data",
+      "title": "Average hourly earnings (CES0500000003) as of 2026-11-12",
+      "source_url": "https://alfred.stlouisfed.org/series?seid=CES0500000003",
+      "published_at": "2026-11-06",
+      "retrieved_at": "2026-11-12T19:33:00-05:00",
+      "path": "items/econ_data/CES0500000003.json"
+    },
+    {
+      "id": "econ:DGS10",
+      "type": "economic_data",
+      "title": "10-year Treasury yield (DGS10) as of 2026-11-12",
+      "source_url": "https://alfred.stlouisfed.org/series?seid=DGS10",
+      "published_at": "2026-11-12",
+      "retrieved_at": "2026-11-12T19:33:00-05:00",
+      "path": "items/econ_data/DGS10.json"
+    },
+    {
       "id": "speech:warsh:2026-08-28:warsh20260828a-htm",
       "type": "speech",
       "title": "In Our Time",
@@ -301,6 +382,17 @@
       "topic": "economy"
     },
     {
+      "id": "speech:barr:2026-11-12:barr20261112a-htm",
+      "type": "speech",
+      "title": "American Inequality and the Future of AI",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/barr20261112a.htm",
+      "published_at": "2026-11-12T10:00:00-05:00",
+      "retrieved_at": "2026-11-13T00:04:51+00:00",
+      "path": "items/speeches/barr/2026-11-12-barr20261112a-htm.md",
+      "member": "Michael S. Barr",
+      "topic": "economy"
+    },
+    {
       "id": "speech:barr:2026-09-29:barr20260929a-htm",
       "type": "speech",
       "title": "Economic Conditions and Monetary Policy",
@@ -330,6 +422,17 @@
       "published_at": "2026-09-01T09:05:00-04:00",
       "retrieved_at": "2026-11-13T00:02:05+00:00",
       "path": "items/speeches/barr/2026-09-01-barr20260901a-htm.md",
+      "member": "Michael S. Barr",
+      "topic": "economy"
+    },
+    {
+      "id": "speech:barr:2026-07-14:barr20260714a-htm",
+      "type": "speech",
+      "title": "Will Artificial Intelligence Broadly Raise Living Standards or Drive Income and Wealth Inequality?",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/barr20260714a.htm",
+      "published_at": "2026-07-14T12:40:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:06+00:00",
+      "path": "items/speeches/barr/2026-07-14-barr20260714a-htm.md",
       "member": "Michael S. Barr",
       "topic": "economy"
     },
@@ -378,26 +481,15 @@
       "topic": "economy"
     },
     {
-      "id": "speech:barr:2026-11-12:barr20261112a-htm",
+      "id": "speech:barr:2026-02-17:barr20260217a-htm",
       "type": "speech",
-      "title": "American Inequality and the Future of AI",
-      "source_url": "https://www.federalreserve.gov/newsevents/speech/barr20261112a.htm",
-      "published_at": "2026-11-12T10:00:00-05:00",
-      "retrieved_at": "2026-11-13T00:04:51+00:00",
-      "path": "items/speeches/barr/2026-11-12-barr20261112a-htm.md",
+      "title": "What Will Artificial Intelligence Mean for the Labor Market and the Economy?",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/barr20260217a.htm",
+      "published_at": "2026-02-17T12:45:00-05:00",
+      "retrieved_at": "2026-11-13T00:11:13+00:00",
+      "path": "items/speeches/barr/2026-02-17-barr20260217a-htm.md",
       "member": "Michael S. Barr",
-      "topic": "unclear"
-    },
-    {
-      "id": "speech:barr:2026-07-14:barr20260714a-htm",
-      "type": "speech",
-      "title": "Will Artificial Intelligence Broadly Raise Living Standards or Drive Income and Wealth Inequality?",
-      "source_url": "https://www.federalreserve.gov/newsevents/speech/barr20260714a.htm",
-      "published_at": "2026-07-14T12:40:00-04:00",
-      "retrieved_at": "2026-11-13T00:02:06+00:00",
-      "path": "items/speeches/barr/2026-07-14-barr20260714a-htm.md",
-      "member": "Michael S. Barr",
-      "topic": "other"
+      "topic": "economy"
     },
     {
       "id": "speech:bowman:2026-11-10:bowman20261110a-htm",
@@ -477,6 +569,17 @@
       "topic": "economy"
     },
     {
+      "id": "speech:cook:2026-09-28:cook20260928a-htm",
+      "type": "speech",
+      "title": "An Update on AI and the Economy",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/cook20260928a.htm",
+      "published_at": "2026-09-28T13:25:00-04:00",
+      "retrieved_at": "2026-11-13T00:04:37+00:00",
+      "path": "items/speeches/cook/2026-09-28-cook20260928a-htm.md",
+      "member": "Lisa D. Cook",
+      "topic": "economy"
+    },
+    {
       "id": "speech:cook:2026-08-05:cook20260805a-htm",
       "type": "speech",
       "title": "Outlook for the U.S. and Alaskan Economies",
@@ -499,6 +602,28 @@
       "topic": "economy"
     },
     {
+      "id": "speech:cook:2026-05-27:cook20260527a-htm",
+      "type": "speech",
+      "title": "The Opportunities and Risks AI Presents for the Economy and Financial System",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/cook20260527a.htm",
+      "published_at": "2026-05-27T15:55:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:31+00:00",
+      "path": "items/speeches/cook/2026-05-27-cook20260527a-htm.md",
+      "member": "Lisa D. Cook",
+      "topic": "economy"
+    },
+    {
+      "id": "speech:cook:2026-02-24:cook20260224a-htm",
+      "type": "speech",
+      "title": "Opening Remarks for the “AI and Productivity across the Economy” Panel",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/cook20260224a.htm",
+      "published_at": "2026-02-24T09:30:00-05:00",
+      "retrieved_at": "2026-11-13T00:11:25+00:00",
+      "path": "items/speeches/cook/2026-02-24-cook20260224a-htm.md",
+      "member": "Lisa D. Cook",
+      "topic": "economy"
+    },
+    {
       "id": "speech:cook:2026-02-04:cook20260204a-htm",
       "type": "speech",
       "title": "Economic Outlook",
@@ -510,17 +635,6 @@
       "topic": "economy"
     },
     {
-      "id": "speech:cook:2026-09-28:cook20260928a-htm",
-      "type": "speech",
-      "title": "An Update on AI and the Economy",
-      "source_url": "https://www.federalreserve.gov/newsevents/speech/cook20260928a.htm",
-      "published_at": "2026-09-28T13:25:00-04:00",
-      "retrieved_at": "2026-11-13T00:04:37+00:00",
-      "path": "items/speeches/cook/2026-09-28-cook20260928a-htm.md",
-      "member": "Lisa D. Cook",
-      "topic": "unclear"
-    },
-    {
       "id": "speech:cook:2026-06-24:cook20260624a-htm",
       "type": "speech",
       "title": "Welcome Remarks",
@@ -529,7 +643,7 @@
       "retrieved_at": "2026-11-13T00:02:30+00:00",
       "path": "items/speeches/cook/2026-06-24-cook20260624a-htm.md",
       "member": "Lisa D. Cook",
-      "topic": "unclear"
+      "topic": "other"
     },
     {
       "id": "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote",
@@ -604,7 +718,7 @@
       "retrieved_at": "2026-11-13T00:04:54+00:00",
       "path": "items/speeches/hammack/2026-11-05-sp-20261105-reserve-currencies-and-stablecoins.md",
       "member": "Beth M. Hammack",
-      "topic": "unclear"
+      "topic": "other"
     },
     {
       "id": "speech:jefferson:2026-10-01:jefferson20261001a-htm",
@@ -692,7 +806,7 @@
       "retrieved_at": "2026-11-13T00:04:41+00:00",
       "path": "items/speeches/jefferson/2026-09-22-jefferson20260922a-htm.md",
       "member": "Philip N. Jefferson",
-      "topic": "unclear"
+      "topic": "other"
     },
     {
       "id": "speech:kashkari:2026-07-31:statement-on-my-fomc-dissent",
@@ -812,6 +926,17 @@
       "topic": "economy"
     },
     {
+      "id": "speech:logan:2026-04-02:lkl260402",
+      "type": "speech",
+      "title": "The banking system and the demand for reserves",
+      "source_url": "https://www.dallasfed.org/news/speeches/logan/2026/lkl260402",
+      "published_at": "2026-04-02",
+      "retrieved_at": "2026-11-13T00:03:21+00:00",
+      "path": "items/speeches/logan/2026-04-02-lkl260402.md",
+      "member": "Lorie K. Logan",
+      "topic": "economy"
+    },
+    {
       "id": "speech:logan:2026-02-10:lkl260210",
       "type": "speech",
       "title": "Outlook for the economy and monetary policy",
@@ -831,7 +956,7 @@
       "retrieved_at": "2026-11-13T00:03:15+00:00",
       "path": "items/speeches/logan/2026-07-09-lkl260709.md",
       "member": "Lorie K. Logan",
-      "topic": "unclear"
+      "topic": "other"
     },
     {
       "id": "speech:paulson:2026-11-10:261110-81st-annual-field-meeting-capstone-speech",
@@ -941,7 +1066,7 @@
       "retrieved_at": "2026-11-13T00:02:45+00:00",
       "path": "items/speeches/powell/2026-05-31-powell20260531a-htm.md",
       "member": "Jerome H. Powell",
-      "topic": "unclear"
+      "topic": "other"
     },
     {
       "id": "speech:powell:2026-01-11:powell20260111a-htm",
@@ -952,7 +1077,7 @@
       "retrieved_at": "2026-11-13T00:11:45+00:00",
       "path": "items/speeches/powell/2026-01-11-powell20260111a-htm.md",
       "member": "Jerome H. Powell",
-      "topic": "unclear"
+      "topic": "other"
     },
     {
       "id": "speech:waller:2026-11-10:waller20261110a-htm",
@@ -1063,87 +1188,6 @@
       "path": "items/speeches/waller/2026-01-30-waller20260130a-htm.md",
       "member": "Christopher J. Waller",
       "topic": "economy"
-    },
-    {
-      "id": "econ:UNRATE",
-      "type": "economic_data",
-      "title": "Unemployment rate (UNRATE) as of 2026-11-12",
-      "source_url": "https://alfred.stlouisfed.org/series?seid=UNRATE",
-      "published_at": "2026-11-06",
-      "retrieved_at": "2026-11-12T19:33:00-05:00",
-      "path": "items/econ_data/UNRATE.json"
-    },
-    {
-      "id": "econ:PAYEMS",
-      "type": "economic_data",
-      "title": "Nonfarm payrolls (PAYEMS) as of 2026-11-12",
-      "source_url": "https://alfred.stlouisfed.org/series?seid=PAYEMS",
-      "published_at": "2026-11-06",
-      "retrieved_at": "2026-11-12T19:33:00-05:00",
-      "path": "items/econ_data/PAYEMS.json"
-    },
-    {
-      "id": "econ:CPIAUCSL",
-      "type": "economic_data",
-      "title": "CPI inflation (CPIAUCSL) as of 2026-11-12",
-      "source_url": "https://alfred.stlouisfed.org/series?seid=CPIAUCSL",
-      "published_at": "2026-11-10",
-      "retrieved_at": "2026-11-12T19:33:00-05:00",
-      "path": "items/econ_data/CPIAUCSL.json"
-    },
-    {
-      "id": "econ:CPILFESL",
-      "type": "economic_data",
-      "title": "Core CPI inflation (CPILFESL) as of 2026-11-12",
-      "source_url": "https://alfred.stlouisfed.org/series?seid=CPILFESL",
-      "published_at": "2026-11-10",
-      "retrieved_at": "2026-11-12T19:33:00-05:00",
-      "path": "items/econ_data/CPILFESL.json"
-    },
-    {
-      "id": "econ:PCEPI",
-      "type": "economic_data",
-      "title": "PCE inflation (PCEPI) as of 2026-11-12",
-      "source_url": "https://alfred.stlouisfed.org/series?seid=PCEPI",
-      "published_at": "2026-10-29",
-      "retrieved_at": "2026-11-12T19:33:00-05:00",
-      "path": "items/econ_data/PCEPI.json"
-    },
-    {
-      "id": "econ:PCEPILFE",
-      "type": "economic_data",
-      "title": "Core PCE inflation (PCEPILFE) as of 2026-11-12",
-      "source_url": "https://alfred.stlouisfed.org/series?seid=PCEPILFE",
-      "published_at": "2026-10-29",
-      "retrieved_at": "2026-11-12T19:33:00-05:00",
-      "path": "items/econ_data/PCEPILFE.json"
-    },
-    {
-      "id": "econ:GDPC1",
-      "type": "economic_data",
-      "title": "Real GDP (GDPC1) as of 2026-11-12",
-      "source_url": "https://alfred.stlouisfed.org/series?seid=GDPC1",
-      "published_at": "2026-10-29",
-      "retrieved_at": "2026-11-12T19:33:00-05:00",
-      "path": "items/econ_data/GDPC1.json"
-    },
-    {
-      "id": "econ:CES0500000003",
-      "type": "economic_data",
-      "title": "Average hourly earnings (CES0500000003) as of 2026-11-12",
-      "source_url": "https://alfred.stlouisfed.org/series?seid=CES0500000003",
-      "published_at": "2026-11-06",
-      "retrieved_at": "2026-11-12T19:33:00-05:00",
-      "path": "items/econ_data/CES0500000003.json"
-    },
-    {
-      "id": "econ:DGS10",
-      "type": "economic_data",
-      "title": "10-year Treasury yield (DGS10) as of 2026-11-12",
-      "source_url": "https://alfred.stlouisfed.org/series?seid=DGS10",
-      "published_at": "2026-11-12",
-      "retrieved_at": "2026-11-12T19:33:00-05:00",
-      "path": "items/econ_data/DGS10.json"
     }
   ]
 }

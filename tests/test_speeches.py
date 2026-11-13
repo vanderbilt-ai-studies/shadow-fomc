@@ -197,3 +197,27 @@ class BrokenSpeechSnapshotTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class D24ClassifierTests(unittest.TestCase):
+    """D24: 'AI' is not off-topic; talks about labor markets, productivity, wages, or inflation are economy."""
+
+    FIX = Path(__file__).resolve().parent / "fixtures" / "speeches"
+
+    def topic(self, name):
+        d = json.loads((self.FIX / f"{name}.json").read_text())
+        return cs.classify_topic(d["title"], d["paragraphs"])
+
+    def test_cook_ai_talks_are_economy(self):
+        self.assertEqual(self.topic("cook-2026-09-28-ai-and-the-economy")["topic"], "economy")
+        self.assertEqual(self.topic("cook-2026-05-27-ai-risks")["topic"], "economy")
+
+    def test_barr_ai_talk_is_economy(self):
+        self.assertEqual(self.topic("barr-2026-11-12-inequality-and-ai")["topic"], "economy")
+
+    def test_supervision_talk_stays_other(self):
+        self.assertEqual(self.topic("bowman-2026-10-06-supervision")["topic"], "other")
+
+    def test_ai_alone_is_not_off_topic(self):
+        r = cs.classify_topic("AI", ["Artificial intelligence and AI tools are changing finance and AI research."] * 5)
+        self.assertEqual(r["other_terms"], 0)

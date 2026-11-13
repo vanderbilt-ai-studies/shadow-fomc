@@ -14,9 +14,16 @@
           "article/2026/why-i-dissented (dissent statement, included)",
           "article/2026/statement-on-my-fomc-dissent (dissent statement, included)"
         ],
-        "text_speeches": ["speeches/2025/...bank-of-japans-institute... (May 27, 2025, 7,571 characters, outside the window)"],
+        "text_speeches": [
+          "speeches/2025/...bank-of-japans-institute... (May 27, 2025, 7,571 characters, outside the window)"
+        ],
         "video_only_2026": 10
       }
+    },
+    "Jerome H. Powell": {
+      "evidence": "thin",
+      "decision": "D22 (applied to Powell 2026-11-12)",
+      "summary": "Former Chair, now a governor. Only 1 economy item in the October and December windows (even with the 12-month window); his other items are about Fed independence (Jan 11 statement, May 31 award remarks). His March and April 2026 press conferences as Chair fall in the September window only. Same treatment as Kashkari: profile marked thin evidence."
     }
   }
 }

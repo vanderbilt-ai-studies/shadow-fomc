@@ -4,10 +4,10 @@
  "windows": {
   "Kevin Warsh": "12 months (only 2 eligible items in 6 months) \u2014 D19",
   "John C. Williams": "6 months; economy reached back to 12 months for 5 item(s) \u2014 D21",
-  "Michael S. Barr": "6 months; economy reached back to 12 months for 3 item(s) \u2014 D21",
+  "Michael S. Barr": "6 months; economy reached back to 12 months for 4 item(s) \u2014 D21",
   "Michelle W. Bowman": "6 months; economy reached back to 12 months for 4 item(s) \u2014 D21",
-  "Lisa D. Cook": "6 months; economy reached back to 12 months for 2 item(s) \u2014 D21",
-  "Philip N. Jefferson": "6 months; economy reached back to 12 months for 5 item(s) \u2014 D21",
+  "Lisa D. Cook": "6 months; economy reached back to 12 months for 4 item(s) \u2014 D21",
+  "Philip N. Jefferson": "6 months; economy reached back to 12 months for 6 item(s) \u2014 D21",
   "Anna Paulson": "12 months (only 3 eligible items in 6 months) \u2014 D19",
   "Jerome H. Powell": "12 months (only 2 eligible items in 6 months) \u2014 D19",
   "Christopher J. Waller": "6 months; economy reached back to 12 months for 4 item(s) \u2014 D21",
@@ -26,7 +26,8 @@
    "reason": "rank 1: topic economy",
    "topic": "economy",
    "econ_terms": 89,
-   "other_terms": 14
+   "other_terms": 1,
+   "core_macro_terms": 40
   },
   {
    "member": "Kevin Warsh",
@@ -38,7 +39,8 @@
    "reason": "rank 2: topic economy",
    "topic": "economy",
    "econ_terms": 34,
-   "other_terms": 4
+   "other_terms": 0,
+   "core_macro_terms": 14
   },
   {
    "member": "John C. Williams",
@@ -50,7 +52,8 @@
    "reason": "over the cap of 10 (topic economy) \u2014 D20",
    "topic": "economy",
    "econ_terms": 59,
-   "other_terms": 1
+   "other_terms": 1,
+   "core_macro_terms": 0
   },
   {
    "member": "John C. Williams",
@@ -62,7 +65,8 @@
    "reason": "over the cap of 10 (topic economy) \u2014 D20",
    "topic": "economy",
    "econ_terms": 89,
-   "other_terms": 2
+   "other_terms": 1,
+   "core_macro_terms": 30
   },
   {
    "member": "John C. Williams",
@@ -74,7 +78,8 @@
    "reason": "rank 1: topic economy",
    "topic": "economy",
    "econ_terms": 63,
-   "other_terms": 6
+   "other_terms": 1,
+   "core_macro_terms": 22
   },
   {
    "member": "John C. Williams",
@@ -86,7 +91,8 @@
    "reason": "rank 2: topic economy",
    "topic": "economy",
    "econ_terms": 44,
-   "other_terms": 3
+   "other_terms": 1,
+   "core_macro_terms": 73
   },
   {
    "member": "John C. Williams",
@@ -98,7 +104,8 @@
    "reason": "rank 3: topic economy",
    "topic": "economy",
    "econ_terms": 71,
-   "other_terms": 3
+   "other_terms": 2,
+   "core_macro_terms": 23
   },
   {
    "member": "John C. Williams",
@@ -110,7 +117,8 @@
    "reason": "rank 4: topic economy",
    "topic": "economy",
    "econ_terms": 81,
-   "other_terms": 3
+   "other_terms": 2,
+   "core_macro_terms": 31
   },
   {
    "member": "John C. Williams",
@@ -122,7 +130,8 @@
    "reason": "rank 5: topic economy",
    "topic": "economy",
    "econ_terms": 68,
-   "other_terms": 2
+   "other_terms": 1,
+   "core_macro_terms": 23
   },
   {
    "member": "John C. Williams",
@@ -134,7 +143,8 @@
    "reason": "rank 6: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 74,
-   "other_terms": 2
+   "other_terms": 1,
+   "core_macro_terms": 23
   },
   {
    "member": "John C. Williams",
@@ -146,7 +156,8 @@
    "reason": "rank 7: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 81,
-   "other_terms": 3
+   "other_terms": 1,
+   "core_macro_terms": 26
   },
   {
    "member": "John C. Williams",
@@ -158,7 +169,8 @@
    "reason": "rank 8: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 75,
-   "other_terms": 2
+   "other_terms": 1,
+   "core_macro_terms": 21
   },
   {
    "member": "John C. Williams",
@@ -170,7 +182,8 @@
    "reason": "rank 9: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 119,
-   "other_terms": 1
+   "other_terms": 1,
+   "core_macro_terms": 77
   },
   {
    "member": "John C. Williams",
@@ -182,19 +195,21 @@
    "reason": "rank 10: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 52,
-   "other_terms": 2
+   "other_terms": 2,
+   "core_macro_terms": 0
   },
   {
    "member": "Michael S. Barr",
-   "date": "2026-02-17",
-   "title": "What Will Artificial Intelligence Mean for the Labor Market and the Economy?",
-   "url": "https://www.federalreserve.gov/newsevents/speech/barr20260217a.htm",
+   "date": "2025-10-08",
+   "title": "Economic Data and Research in Indian Country",
+   "url": "https://www.federalreserve.gov/newsevents/speech/barr20251008b.htm",
    "type": "speech",
    "decision": "excluded",
-   "reason": "outside the 6-month window (non-economy)",
-   "topic": "unclear",
-   "econ_terms": 99,
-   "other_terms": 145
+   "reason": "over the cap of 10 (topic economy) \u2014 D20",
+   "topic": "economy",
+   "econ_terms": 8,
+   "other_terms": 0,
+   "core_macro_terms": 1
   },
   {
    "member": "Michael S. Barr",
@@ -206,19 +221,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 13,
-   "other_terms": 110
-  },
-  {
-   "member": "Michael S. Barr",
-   "date": "2025-11-11",
-   "title": "AI and Central Banking",
-   "url": "https://www.federalreserve.gov/newsevents/speech/barr20251111a.htm",
-   "type": "speech",
-   "decision": "excluded",
-   "reason": "outside the 6-month window (non-economy)",
-   "topic": "other",
-   "econ_terms": 10,
-   "other_terms": 87
+   "other_terms": 110,
+   "core_macro_terms": 2
   },
   {
    "member": "Michael S. Barr",
@@ -230,7 +234,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 1,
-   "other_terms": 1
+   "other_terms": 1,
+   "core_macro_terms": 0
   },
   {
    "member": "Michael S. Barr",
@@ -242,7 +247,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 0,
-   "other_terms": 1
+   "other_terms": 1,
+   "core_macro_terms": 0
   },
   {
    "member": "Michael S. Barr",
@@ -254,7 +260,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 0,
-   "other_terms": 0
+   "other_terms": 0,
+   "core_macro_terms": 0
   },
   {
    "member": "Michael S. Barr",
@@ -266,7 +273,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 1,
-   "other_terms": 112
+   "other_terms": 108,
+   "core_macro_terms": 0
   },
   {
    "member": "Michael S. Barr",
@@ -278,7 +286,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 4,
-   "other_terms": 94
+   "other_terms": 72,
+   "core_macro_terms": 2
   },
   {
    "member": "Michael S. Barr",
@@ -290,7 +299,21 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 10,
-   "other_terms": 144
+   "other_terms": 144,
+   "core_macro_terms": 0
+  },
+  {
+   "member": "Michael S. Barr",
+   "date": "2026-06-06",
+   "title": "Deregulating in a Financial Boom: What Could Go Wrong?",
+   "url": "https://www.federalreserve.gov/newsevents/speech/barr20260606a.htm",
+   "type": "speech",
+   "decision": "excluded",
+   "reason": "over the cap of 10 (topic other) \u2014 D20",
+   "topic": "other",
+   "econ_terms": 27,
+   "other_terms": 86,
+   "core_macro_terms": 2
   },
   {
    "member": "Michael S. Barr",
@@ -302,7 +325,8 @@
    "reason": "over the cap of 10 (topic other) \u2014 D20",
    "topic": "other",
    "econ_terms": 2,
-   "other_terms": 10
+   "other_terms": 3,
+   "core_macro_terms": 0
   },
   {
    "member": "Michael S. Barr",
@@ -314,7 +338,8 @@
    "reason": "over the cap of 10 (topic other) \u2014 D20",
    "topic": "other",
    "econ_terms": 0,
-   "other_terms": 35
+   "other_terms": 35,
+   "core_macro_terms": 0
   },
   {
    "member": "Michael S. Barr",
@@ -326,91 +351,8 @@
    "reason": "rank 1: topic economy",
    "topic": "economy",
    "econ_terms": 49,
-   "other_terms": 15
-  },
-  {
-   "member": "Michael S. Barr",
-   "date": "2026-05-14",
-   "title": "Efficient and Effective Central Banking: Beyond the Balance Sheet",
-   "url": "https://www.federalreserve.gov/newsevents/speech/barr20260514a.htm",
-   "type": "speech",
-   "decision": "included",
-   "reason": "rank 2: topic economy",
-   "topic": "economy",
-   "econ_terms": 41,
-   "other_terms": 23
-  },
-  {
-   "member": "Michael S. Barr",
-   "date": "2026-04-14",
-   "title": "Rural Communities: Worth the Investment",
-   "url": "https://www.federalreserve.gov/newsevents/speech/barr20260414a.htm",
-   "type": "speech",
-   "decision": "included",
-   "reason": "rank 3: topic economy",
-   "topic": "economy",
-   "econ_terms": 12,
-   "other_terms": 7
-  },
-  {
-   "member": "Michael S. Barr",
-   "date": "2026-03-26",
-   "title": "Brief Remarks on the Economic Outlook and Monetary Policy",
-   "url": "https://www.federalreserve.gov/newsevents/speech/barr20260326a.htm",
-   "type": "speech",
-   "decision": "included",
-   "reason": "rank 4: topic economy",
-   "topic": "economy",
-   "econ_terms": 54,
-   "other_terms": 15
-  },
-  {
-   "member": "Michael S. Barr",
-   "date": "2026-03-24",
-   "title": "Developing Communities through Public-private Partnerships",
-   "url": "https://www.federalreserve.gov/newsevents/speech/barr20260324a.htm",
-   "type": "speech",
-   "decision": "included",
-   "reason": "rank 5: topic economy",
-   "topic": "economy",
-   "econ_terms": 13,
-   "other_terms": 5
-  },
-  {
-   "member": "Michael S. Barr",
-   "date": "2025-11-21",
-   "title": "Welcoming Remarks",
-   "url": "https://www.federalreserve.gov/newsevents/speech/barr20251121a.htm",
-   "type": "speech",
-   "decision": "included",
-   "reason": "rank 6: topic economy (reached back \u2014 D21)",
-   "topic": "economy",
-   "econ_terms": 16,
-   "other_terms": 0
-  },
-  {
-   "member": "Michael S. Barr",
-   "date": "2025-10-09",
-   "title": "The Economic Outlook and Monetary Policy",
-   "url": "https://www.federalreserve.gov/newsevents/speech/barr20251009a.htm",
-   "type": "speech",
-   "decision": "included",
-   "reason": "rank 7: topic economy (reached back \u2014 D21)",
-   "topic": "economy",
-   "econ_terms": 142,
-   "other_terms": 0
-  },
-  {
-   "member": "Michael S. Barr",
-   "date": "2025-10-08",
-   "title": "Economic Data and Research in Indian Country",
-   "url": "https://www.federalreserve.gov/newsevents/speech/barr20251008b.htm",
-   "type": "speech",
-   "decision": "included",
-   "reason": "rank 8: topic economy (reached back \u2014 D21)",
-   "topic": "economy",
-   "econ_terms": 8,
-   "other_terms": 0
+   "other_terms": 0,
+   "core_macro_terms": 18
   },
   {
    "member": "Michael S. Barr",
@@ -419,22 +361,115 @@
    "url": "https://www.federalreserve.gov/newsevents/speech/barr20260714a.htm",
    "type": "speech",
    "decision": "included",
-   "reason": "rank 9: topic other",
-   "topic": "other",
+   "reason": "rank 2: topic economy",
+   "topic": "economy",
    "econ_terms": 14,
-   "other_terms": 106
+   "other_terms": 0,
+   "core_macro_terms": 24
   },
   {
    "member": "Michael S. Barr",
-   "date": "2026-06-06",
-   "title": "Deregulating in a Financial Boom: What Could Go Wrong?",
-   "url": "https://www.federalreserve.gov/newsevents/speech/barr20260606a.htm",
+   "date": "2026-05-14",
+   "title": "Efficient and Effective Central Banking: Beyond the Balance Sheet",
+   "url": "https://www.federalreserve.gov/newsevents/speech/barr20260514a.htm",
    "type": "speech",
    "decision": "included",
-   "reason": "rank 10: topic other",
-   "topic": "other",
-   "econ_terms": 27,
-   "other_terms": 86
+   "reason": "rank 3: topic economy",
+   "topic": "economy",
+   "econ_terms": 41,
+   "other_terms": 23,
+   "core_macro_terms": 0
+  },
+  {
+   "member": "Michael S. Barr",
+   "date": "2026-04-14",
+   "title": "Rural Communities: Worth the Investment",
+   "url": "https://www.federalreserve.gov/newsevents/speech/barr20260414a.htm",
+   "type": "speech",
+   "decision": "included",
+   "reason": "rank 4: topic economy",
+   "topic": "economy",
+   "econ_terms": 12,
+   "other_terms": 0,
+   "core_macro_terms": 7
+  },
+  {
+   "member": "Michael S. Barr",
+   "date": "2026-03-26",
+   "title": "Brief Remarks on the Economic Outlook and Monetary Policy",
+   "url": "https://www.federalreserve.gov/newsevents/speech/barr20260326a.htm",
+   "type": "speech",
+   "decision": "included",
+   "reason": "rank 5: topic economy",
+   "topic": "economy",
+   "econ_terms": 54,
+   "other_terms": 8,
+   "core_macro_terms": 32
+  },
+  {
+   "member": "Michael S. Barr",
+   "date": "2026-03-24",
+   "title": "Developing Communities through Public-private Partnerships",
+   "url": "https://www.federalreserve.gov/newsevents/speech/barr20260324a.htm",
+   "type": "speech",
+   "decision": "included",
+   "reason": "rank 6: topic economy",
+   "topic": "economy",
+   "econ_terms": 13,
+   "other_terms": 4,
+   "core_macro_terms": 7
+  },
+  {
+   "member": "Michael S. Barr",
+   "date": "2026-02-17",
+   "title": "What Will Artificial Intelligence Mean for the Labor Market and the Economy?",
+   "url": "https://www.federalreserve.gov/newsevents/speech/barr20260217a.htm",
+   "type": "speech",
+   "decision": "included",
+   "reason": "rank 7: topic economy (reached back \u2014 D21)",
+   "topic": "economy",
+   "econ_terms": 99,
+   "other_terms": 1,
+   "core_macro_terms": 90
+  },
+  {
+   "member": "Michael S. Barr",
+   "date": "2025-11-21",
+   "title": "Welcoming Remarks",
+   "url": "https://www.federalreserve.gov/newsevents/speech/barr20251121a.htm",
+   "type": "speech",
+   "decision": "included",
+   "reason": "rank 8: topic economy (reached back \u2014 D21)",
+   "topic": "economy",
+   "econ_terms": 16,
+   "other_terms": 0,
+   "core_macro_terms": 0
+  },
+  {
+   "member": "Michael S. Barr",
+   "date": "2025-11-11",
+   "title": "AI and Central Banking",
+   "url": "https://www.federalreserve.gov/newsevents/speech/barr20251111a.htm",
+   "type": "speech",
+   "decision": "included",
+   "reason": "rank 9: topic economy (reached back \u2014 D21)",
+   "topic": "economy",
+   "econ_terms": 10,
+   "other_terms": 7,
+   "core_macro_terms": 8
+  },
+  {
+   "member": "Michael S. Barr",
+   "date": "2025-10-09",
+   "title": "The Economic Outlook and Monetary Policy",
+   "url": "https://www.federalreserve.gov/newsevents/speech/barr20251009a.htm",
+   "type": "speech",
+   "decision": "included",
+   "reason": "rank 10: topic economy (reached back \u2014 D21)",
+   "topic": "economy",
+   "econ_terms": 142,
+   "other_terms": 0,
+   "core_macro_terms": 66
   },
   {
    "member": "Michelle W. Bowman",
@@ -446,7 +481,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 3,
-   "other_terms": 12
+   "other_terms": 12,
+   "core_macro_terms": 0
   },
   {
    "member": "Michelle W. Bowman",
@@ -458,7 +494,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 2,
-   "other_terms": 84
+   "other_terms": 84,
+   "core_macro_terms": 1
   },
   {
    "member": "Michelle W. Bowman",
@@ -470,7 +507,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 1,
-   "other_terms": 30
+   "other_terms": 30,
+   "core_macro_terms": 0
   },
   {
    "member": "Michelle W. Bowman",
@@ -482,7 +520,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 3,
-   "other_terms": 18
+   "other_terms": 18,
+   "core_macro_terms": 0
   },
   {
    "member": "Michelle W. Bowman",
@@ -494,7 +533,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 7,
-   "other_terms": 138
+   "other_terms": 138,
+   "core_macro_terms": 2
   },
   {
    "member": "Michelle W. Bowman",
@@ -506,7 +546,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 7,
-   "other_terms": 81
+   "other_terms": 81,
+   "core_macro_terms": 1
   },
   {
    "member": "Michelle W. Bowman",
@@ -518,7 +559,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 2,
-   "other_terms": 45
+   "other_terms": 45,
+   "core_macro_terms": 1
   },
   {
    "member": "Michelle W. Bowman",
@@ -530,7 +572,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 0,
-   "other_terms": 24
+   "other_terms": 24,
+   "core_macro_terms": 0
   },
   {
    "member": "Michelle W. Bowman",
@@ -542,7 +585,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 1,
-   "other_terms": 65
+   "other_terms": 65,
+   "core_macro_terms": 1
   },
   {
    "member": "Michelle W. Bowman",
@@ -554,7 +598,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 0,
-   "other_terms": 22
+   "other_terms": 21,
+   "core_macro_terms": 0
   },
   {
    "member": "Michelle W. Bowman",
@@ -566,19 +611,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 1,
-   "other_terms": 47
-  },
-  {
-   "member": "Michelle W. Bowman",
-   "date": "2026-07-13",
-   "title": "Modernizing Financial Regulation",
-   "url": "https://www.federalreserve.gov/newsevents/speech/bowman20260713a.htm",
-   "type": "speech",
-   "decision": "excluded",
-   "reason": "non-economy limit of 2 reached \u2014 D21",
-   "topic": "other",
-   "econ_terms": 1,
-   "other_terms": 62
+   "other_terms": 47,
+   "core_macro_terms": 0
   },
   {
    "member": "Michelle W. Bowman",
@@ -590,7 +624,8 @@
    "reason": "non-economy limit of 2 reached \u2014 D21",
    "topic": "other",
    "econ_terms": 0,
-   "other_terms": 33
+   "other_terms": 6,
+   "core_macro_terms": 0
   },
   {
    "member": "Michelle W. Bowman",
@@ -602,7 +637,8 @@
    "reason": "non-economy limit of 2 reached \u2014 D21",
    "topic": "other",
    "econ_terms": 3,
-   "other_terms": 78
+   "other_terms": 71,
+   "core_macro_terms": 2
   },
   {
    "member": "Michelle W. Bowman",
@@ -611,10 +647,11 @@
    "url": "https://www.federalreserve.gov/newsevents/speech/bowman20260514a.htm",
    "type": "speech",
    "decision": "excluded",
-   "reason": "over the cap of 10 (topic other) \u2014 D20",
+   "reason": "non-economy limit of 2 reached \u2014 D21",
    "topic": "other",
    "econ_terms": 0,
-   "other_terms": 48
+   "other_terms": 47,
+   "core_macro_terms": 0
   },
   {
    "member": "Michelle W. Bowman",
@@ -626,7 +663,8 @@
    "reason": "over the cap of 10 (topic other) \u2014 D20",
    "topic": "other",
    "econ_terms": 3,
-   "other_terms": 37
+   "other_terms": 36,
+   "core_macro_terms": 0
   },
   {
    "member": "Michelle W. Bowman",
@@ -638,7 +676,8 @@
    "reason": "over the cap of 10 (topic other) \u2014 D20",
    "topic": "other",
    "econ_terms": 0,
-   "other_terms": 7
+   "other_terms": 7,
+   "core_macro_terms": 0
   },
   {
    "member": "Michelle W. Bowman",
@@ -650,7 +689,22 @@
    "reason": "over the cap of 10 (topic other) \u2014 D20",
    "topic": "other",
    "econ_terms": 1,
-   "other_terms": 73
+   "other_terms": 33,
+   "core_macro_terms": 0
+  },
+  {
+   "member": "Michelle W. Bowman",
+   "date": "2026-03-31",
+   "title": "Supporting Small Businesses",
+   "url": "https://www.federalreserve.gov/newsevents/speech/bowman20260331a.htm",
+   "type": "speech",
+   "decision": "excluded",
+   "reason": "over the cap of 10 (topic other) \u2014 D20",
+   "topic": "other",
+   "econ_terms": 9,
+   "other_terms": 10,
+   "core_macro_terms": 4,
+   "called_by": "owner"
   },
   {
    "member": "Michelle W. Bowman",
@@ -662,7 +716,8 @@
    "reason": "over the cap of 10 (topic other) \u2014 D20",
    "topic": "other",
    "econ_terms": 2,
-   "other_terms": 52
+   "other_terms": 52,
+   "core_macro_terms": 2
   },
   {
    "member": "Michelle W. Bowman",
@@ -674,7 +729,8 @@
    "reason": "rank 1: topic economy",
    "topic": "economy",
    "econ_terms": 316,
-   "other_terms": 7
+   "other_terms": 5,
+   "core_macro_terms": 108
   },
   {
    "member": "Michelle W. Bowman",
@@ -686,7 +742,8 @@
    "reason": "rank 2: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 103,
-   "other_terms": 3
+   "other_terms": 2,
+   "core_macro_terms": 41
   },
   {
    "member": "Michelle W. Bowman",
@@ -698,7 +755,8 @@
    "reason": "rank 3: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 170,
-   "other_terms": 31
+   "other_terms": 24,
+   "core_macro_terms": 75
   },
   {
    "member": "Michelle W. Bowman",
@@ -710,7 +768,8 @@
    "reason": "rank 4: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 189,
-   "other_terms": 27
+   "other_terms": 23,
+   "core_macro_terms": 64
   },
   {
    "member": "Michelle W. Bowman",
@@ -722,19 +781,8 @@
    "reason": "rank 5: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 137,
-   "other_terms": 18
-  },
-  {
-   "member": "Michelle W. Bowman",
-   "date": "2026-03-31",
-   "title": "Supporting Small Businesses",
-   "url": "https://www.federalreserve.gov/newsevents/speech/bowman20260331a.htm",
-   "type": "speech",
-   "decision": "included",
-   "reason": "rank 6: topic unclear",
-   "topic": "unclear",
-   "econ_terms": 9,
-   "other_terms": 10
+   "other_terms": 17,
+   "core_macro_terms": 57
   },
   {
    "member": "Michelle W. Bowman",
@@ -743,46 +791,24 @@
    "url": "https://www.federalreserve.gov/newsevents/speech/bowman20260714a.htm",
    "type": "speech",
    "decision": "included",
-   "reason": "rank 7: topic other",
+   "reason": "rank 6: topic other",
    "topic": "other",
    "econ_terms": 0,
-   "other_terms": 31
+   "other_terms": 10,
+   "core_macro_terms": 0
   },
   {
-   "member": "Lisa D. Cook",
-   "date": "2026-02-24",
-   "title": "Opening Remarks for the \u201cAI and Productivity across the Economy\u201d Panel",
-   "url": "https://www.federalreserve.gov/newsevents/speech/cook20260224a.htm",
+   "member": "Michelle W. Bowman",
+   "date": "2026-07-13",
+   "title": "Modernizing Financial Regulation",
+   "url": "https://www.federalreserve.gov/newsevents/speech/bowman20260713a.htm",
    "type": "speech",
-   "decision": "excluded",
-   "reason": "outside the 6-month window (non-economy)",
-   "topic": "unclear",
-   "econ_terms": 39,
-   "other_terms": 36
-  },
-  {
-   "member": "Lisa D. Cook",
-   "date": "2025-11-20",
-   "title": "A Policymaker\u2019s View of Financial Stability",
-   "url": "https://www.federalreserve.gov/newsevents/speech/cook20251120a.htm",
-   "type": "speech",
-   "decision": "excluded",
-   "reason": "outside the 6-month window (non-economy)",
-   "topic": "unclear",
-   "econ_terms": 23,
-   "other_terms": 30
-  },
-  {
-   "member": "Lisa D. Cook",
-   "date": "2026-05-08",
-   "title": "Perspectives on Tokenization and Implications for the Financial System",
-   "url": "https://www.federalreserve.gov/newsevents/speech/cook20260508a.htm",
-   "type": "speech",
-   "decision": "excluded",
-   "reason": "non-economy limit of 2 reached \u2014 D21",
-   "topic": "unclear",
-   "econ_terms": 3,
-   "other_terms": 3
+   "decision": "included",
+   "reason": "rank 7: topic other",
+   "topic": "other",
+   "econ_terms": 1,
+   "other_terms": 57,
+   "core_macro_terms": 1
   },
   {
    "member": "Lisa D. Cook",
@@ -792,9 +818,11 @@
    "type": "speech",
    "decision": "excluded",
    "reason": "non-economy limit of 2 reached \u2014 D21",
-   "topic": "unclear",
+   "topic": "other",
    "econ_terms": 7,
-   "other_terms": 14
+   "other_terms": 12,
+   "core_macro_terms": 1,
+   "called_by": "owner"
   },
   {
    "member": "Lisa D. Cook",
@@ -806,7 +834,8 @@
    "reason": "rank 1: topic economy",
    "topic": "economy",
    "econ_terms": 81,
-   "other_terms": 11
+   "other_terms": 0,
+   "core_macro_terms": 38
   },
   {
    "member": "Lisa D. Cook",
@@ -818,43 +847,8 @@
    "reason": "rank 2: topic economy",
    "topic": "economy",
    "econ_terms": 93,
-   "other_terms": 9
-  },
-  {
-   "member": "Lisa D. Cook",
-   "date": "2026-02-04",
-   "title": "Economic Outlook",
-   "url": "https://www.federalreserve.gov/newsevents/speech/cook20260204a.htm",
-   "type": "speech",
-   "decision": "included",
-   "reason": "rank 3: topic economy (reached back \u2014 D21)",
-   "topic": "economy",
-   "econ_terms": 113,
-   "other_terms": 12
-  },
-  {
-   "member": "Lisa D. Cook",
-   "date": "2025-11-03",
-   "title": "The Economic Outlook and Monetary Policy",
-   "url": "https://www.federalreserve.gov/newsevents/speech/cook20251103a.htm",
-   "type": "speech",
-   "decision": "included",
-   "reason": "rank 4: topic economy (reached back \u2014 D21)",
-   "topic": "economy",
-   "econ_terms": 88,
-   "other_terms": 4
-  },
-  {
-   "member": "Lisa D. Cook",
-   "date": "2026-06-24",
-   "title": "Welcome Remarks",
-   "url": "https://www.federalreserve.gov/newsevents/speech/cook20260624a.htm",
-   "type": "speech",
-   "decision": "included",
-   "reason": "rank 5: topic unclear",
-   "topic": "unclear",
-   "econ_terms": 4,
-   "other_terms": 8
+   "other_terms": 0,
+   "core_macro_terms": 43
   },
   {
    "member": "Lisa D. Cook",
@@ -863,34 +857,105 @@
    "url": "https://www.federalreserve.gov/newsevents/speech/cook20260527a.htm",
    "type": "speech",
    "decision": "included",
-   "reason": "rank 6: topic unclear",
-   "topic": "unclear",
+   "reason": "rank 3: topic economy",
+   "topic": "economy",
    "econ_terms": 46,
-   "other_terms": 97
+   "other_terms": 11,
+   "core_macro_terms": 26,
+   "called_by": "owner"
+  },
+  {
+   "member": "Lisa D. Cook",
+   "date": "2026-02-24",
+   "title": "Opening Remarks for the \u201cAI and Productivity across the Economy\u201d Panel",
+   "url": "https://www.federalreserve.gov/newsevents/speech/cook20260224a.htm",
+   "type": "speech",
+   "decision": "included",
+   "reason": "rank 4: topic economy (reached back \u2014 D21)",
+   "topic": "economy",
+   "econ_terms": 39,
+   "other_terms": 1,
+   "core_macro_terms": 14
+  },
+  {
+   "member": "Lisa D. Cook",
+   "date": "2026-02-04",
+   "title": "Economic Outlook",
+   "url": "https://www.federalreserve.gov/newsevents/speech/cook20260204a.htm",
+   "type": "speech",
+   "decision": "included",
+   "reason": "rank 5: topic economy (reached back \u2014 D21)",
+   "topic": "economy",
+   "econ_terms": 113,
+   "other_terms": 0,
+   "core_macro_terms": 64
+  },
+  {
+   "member": "Lisa D. Cook",
+   "date": "2025-11-20",
+   "title": "A Policymaker\u2019s View of Financial Stability",
+   "url": "https://www.federalreserve.gov/newsevents/speech/cook20251120a.htm",
+   "type": "speech",
+   "decision": "included",
+   "reason": "rank 6: topic economy (reached back \u2014 D21)",
+   "topic": "economy",
+   "econ_terms": 23,
+   "other_terms": 3,
+   "core_macro_terms": 0
+  },
+  {
+   "member": "Lisa D. Cook",
+   "date": "2025-11-03",
+   "title": "The Economic Outlook and Monetary Policy",
+   "url": "https://www.federalreserve.gov/newsevents/speech/cook20251103a.htm",
+   "type": "speech",
+   "decision": "included",
+   "reason": "rank 7: topic economy (reached back \u2014 D21)",
+   "topic": "economy",
+   "econ_terms": 88,
+   "other_terms": 0,
+   "core_macro_terms": 32
+  },
+  {
+   "member": "Lisa D. Cook",
+   "date": "2026-06-24",
+   "title": "Welcome Remarks",
+   "url": "https://www.federalreserve.gov/newsevents/speech/cook20260624a.htm",
+   "type": "speech",
+   "decision": "included",
+   "reason": "rank 8: topic other",
+   "topic": "other",
+   "econ_terms": 4,
+   "other_terms": 0,
+   "core_macro_terms": 2,
+   "called_by": "owner"
+  },
+  {
+   "member": "Lisa D. Cook",
+   "date": "2026-05-08",
+   "title": "Perspectives on Tokenization and Implications for the Financial System",
+   "url": "https://www.federalreserve.gov/newsevents/speech/cook20260508a.htm",
+   "type": "speech",
+   "decision": "included",
+   "reason": "rank 9: topic other",
+   "topic": "other",
+   "econ_terms": 3,
+   "other_terms": 3,
+   "core_macro_terms": 0,
+   "called_by": "owner"
   },
   {
    "member": "Philip N. Jefferson",
-   "date": "2025-11-21",
-   "title": "AI, the Economy, and Financial Stability",
-   "url": "https://www.federalreserve.gov/newsevents/speech/jefferson20251121a.htm",
+   "date": "2025-09-30",
+   "title": "Monetary Policy Frameworks and the U.S. Economic Outlook",
+   "url": "https://www.federalreserve.gov/newsevents/speech/jefferson20250930a.htm",
    "type": "speech",
    "decision": "excluded",
-   "reason": "outside the 6-month window (non-economy)",
-   "topic": "unclear",
-   "econ_terms": 36,
-   "other_terms": 80
-  },
-  {
-   "member": "Philip N. Jefferson",
-   "date": "2025-11-07",
-   "title": "AI and the Economy",
-   "url": "https://www.federalreserve.gov/newsevents/speech/jefferson20251107a.htm",
-   "type": "speech",
-   "decision": "excluded",
-   "reason": "outside the 6-month window (non-economy)",
-   "topic": "unclear",
-   "econ_terms": 52,
-   "other_terms": 59
+   "reason": "over the cap of 10 (topic economy) \u2014 D20",
+   "topic": "economy",
+   "econ_terms": 137,
+   "other_terms": 0,
+   "core_macro_terms": 45
   },
   {
    "member": "Philip N. Jefferson",
@@ -902,7 +967,8 @@
    "reason": "rank 1: topic economy",
    "topic": "economy",
    "econ_terms": 133,
-   "other_terms": 16
+   "other_terms": 0,
+   "core_macro_terms": 43
   },
   {
    "member": "Philip N. Jefferson",
@@ -914,7 +980,8 @@
    "reason": "rank 2: topic economy",
    "topic": "economy",
    "econ_terms": 19,
-   "other_terms": 3
+   "other_terms": 0,
+   "core_macro_terms": 11
   },
   {
    "member": "Philip N. Jefferson",
@@ -926,7 +993,8 @@
    "reason": "rank 3: topic economy",
    "topic": "economy",
    "econ_terms": 110,
-   "other_terms": 3
+   "other_terms": 2,
+   "core_macro_terms": 48
   },
   {
    "member": "Philip N. Jefferson",
@@ -938,7 +1006,8 @@
    "reason": "rank 4: topic economy",
    "topic": "economy",
    "econ_terms": 83,
-   "other_terms": 3
+   "other_terms": 2,
+   "core_macro_terms": 35
   },
   {
    "member": "Philip N. Jefferson",
@@ -950,7 +1019,8 @@
    "reason": "rank 5: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 130,
-   "other_terms": 12
+   "other_terms": 1,
+   "core_macro_terms": 89
   },
   {
    "member": "Philip N. Jefferson",
@@ -962,7 +1032,21 @@
    "reason": "rank 6: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 102,
-   "other_terms": 0
+   "other_terms": 0,
+   "core_macro_terms": 32
+  },
+  {
+   "member": "Philip N. Jefferson",
+   "date": "2025-11-21",
+   "title": "AI, the Economy, and Financial Stability",
+   "url": "https://www.federalreserve.gov/newsevents/speech/jefferson20251121a.htm",
+   "type": "speech",
+   "decision": "included",
+   "reason": "rank 7: topic economy (reached back \u2014 D21)",
+   "topic": "economy",
+   "econ_terms": 36,
+   "other_terms": 0,
+   "core_macro_terms": 10
   },
   {
    "member": "Philip N. Jefferson",
@@ -971,10 +1055,24 @@
    "url": "https://www.federalreserve.gov/newsevents/speech/jefferson20251117a.htm",
    "type": "speech",
    "decision": "included",
-   "reason": "rank 7: topic economy (reached back \u2014 D21)",
+   "reason": "rank 8: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 51,
-   "other_terms": 0
+   "other_terms": 0,
+   "core_macro_terms": 15
+  },
+  {
+   "member": "Philip N. Jefferson",
+   "date": "2025-11-07",
+   "title": "AI and the Economy",
+   "url": "https://www.federalreserve.gov/newsevents/speech/jefferson20251107a.htm",
+   "type": "speech",
+   "decision": "included",
+   "reason": "rank 9: topic economy (reached back \u2014 D21)",
+   "topic": "economy",
+   "econ_terms": 52,
+   "other_terms": 0,
+   "core_macro_terms": 27
   },
   {
    "member": "Philip N. Jefferson",
@@ -983,22 +1081,11 @@
    "url": "https://www.federalreserve.gov/newsevents/speech/jefferson20251003a.htm",
    "type": "speech",
    "decision": "included",
-   "reason": "rank 8: topic economy (reached back \u2014 D21)",
+   "reason": "rank 10: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 127,
-   "other_terms": 0
-  },
-  {
-   "member": "Philip N. Jefferson",
-   "date": "2025-09-30",
-   "title": "Monetary Policy Frameworks and the U.S. Economic Outlook",
-   "url": "https://www.federalreserve.gov/newsevents/speech/jefferson20250930a.htm",
-   "type": "speech",
-   "decision": "included",
-   "reason": "rank 9: topic economy (reached back \u2014 D21)",
-   "topic": "economy",
-   "econ_terms": 137,
-   "other_terms": 0
+   "other_terms": 0,
+   "core_macro_terms": 42
   },
   {
    "member": "Anna Paulson",
@@ -1028,7 +1115,8 @@
    "reason": "rank 1: topic economy",
    "topic": "economy",
    "econ_terms": 130,
-   "other_terms": 10
+   "other_terms": 1,
+   "core_macro_terms": 59
   },
   {
    "member": "Anna Paulson",
@@ -1040,7 +1128,8 @@
    "reason": "rank 2: topic economy",
    "topic": "economy",
    "econ_terms": 99,
-   "other_terms": 23
+   "other_terms": 0,
+   "core_macro_terms": 72
   },
   {
    "member": "Anna Paulson",
@@ -1052,7 +1141,8 @@
    "reason": "rank 3: topic economy",
    "topic": "economy",
    "econ_terms": 28,
-   "other_terms": 1
+   "other_terms": 0,
+   "core_macro_terms": 2
   },
   {
    "member": "Anna Paulson",
@@ -1064,7 +1154,8 @@
    "reason": "rank 4: topic economy",
    "topic": "economy",
    "econ_terms": 111,
-   "other_terms": 13
+   "other_terms": 3,
+   "core_macro_terms": 57
   },
   {
    "member": "Anna Paulson",
@@ -1076,7 +1167,8 @@
    "reason": "rank 5: topic economy",
    "topic": "economy",
    "econ_terms": 96,
-   "other_terms": 8
+   "other_terms": 1,
+   "core_macro_terms": 56
   },
   {
    "member": "Anna Paulson",
@@ -1088,7 +1180,8 @@
    "reason": "rank 6: topic economy",
    "topic": "economy",
    "econ_terms": 114,
-   "other_terms": 5
+   "other_terms": 2,
+   "core_macro_terms": 66
   },
   {
    "member": "Anna Paulson",
@@ -1100,7 +1193,8 @@
    "reason": "rank 7: topic economy",
    "topic": "economy",
    "econ_terms": 53,
-   "other_terms": 22
+   "other_terms": 20,
+   "core_macro_terms": 26
   },
   {
    "member": "Anna Paulson",
@@ -1112,7 +1206,8 @@
    "reason": "rank 8: topic economy",
    "topic": "economy",
    "econ_terms": 99,
-   "other_terms": 5
+   "other_terms": 0,
+   "core_macro_terms": 45
   },
   {
    "member": "Anna Paulson",
@@ -1124,7 +1219,8 @@
    "reason": "rank 9: topic other",
    "topic": "other",
    "econ_terms": 2,
-   "other_terms": 35
+   "other_terms": 33,
+   "core_macro_terms": 0
   },
   {
    "member": "Jerome H. Powell",
@@ -1136,7 +1232,8 @@
    "reason": "non-economy limit of 2 reached \u2014 D21",
    "topic": "other",
    "econ_terms": 1,
-   "other_terms": 0
+   "other_terms": 0,
+   "core_macro_terms": 1
   },
   {
    "member": "Jerome H. Powell",
@@ -1148,7 +1245,8 @@
    "reason": "non-economy limit of 2 reached \u2014 D21",
    "topic": "other",
    "econ_terms": 0,
-   "other_terms": 9
+   "other_terms": 9,
+   "core_macro_terms": 0
   },
   {
    "member": "Jerome H. Powell",
@@ -1160,7 +1258,8 @@
    "reason": "rank 1: topic economy",
    "topic": "economy",
    "econ_terms": 10,
-   "other_terms": 0
+   "other_terms": 0,
+   "core_macro_terms": 4
   },
   {
    "member": "Jerome H. Powell",
@@ -1172,7 +1271,8 @@
    "reason": "rank 2: topic economy",
    "topic": "economy",
    "econ_terms": 80,
-   "other_terms": 5
+   "other_terms": 5,
+   "core_macro_terms": 14
   },
   {
    "member": "Jerome H. Powell",
@@ -1184,7 +1284,8 @@
    "reason": "rank 3: topic economy",
    "topic": "economy",
    "econ_terms": 52,
-   "other_terms": 2
+   "other_terms": 2,
+   "core_macro_terms": 19
   },
   {
    "member": "Jerome H. Powell",
@@ -1193,10 +1294,12 @@
    "url": "https://www.federalreserve.gov/newsevents/speech/powell20260531a.htm",
    "type": "speech",
    "decision": "included",
-   "reason": "rank 4: topic unclear",
-   "topic": "unclear",
+   "reason": "rank 4: topic other",
+   "topic": "other",
    "econ_terms": 7,
-   "other_terms": 2
+   "other_terms": 2,
+   "core_macro_terms": 0,
+   "called_by": "owner"
   },
   {
    "member": "Jerome H. Powell",
@@ -1205,10 +1308,25 @@
    "url": "https://www.federalreserve.gov/newsevents/speech/powell20260111a.htm",
    "type": "speech",
    "decision": "included",
-   "reason": "rank 5: topic unclear",
-   "topic": "unclear",
+   "reason": "rank 5: topic other",
+   "topic": "other",
    "econ_terms": 5,
-   "other_terms": 0
+   "other_terms": 0,
+   "core_macro_terms": 0,
+   "called_by": "owner"
+  },
+  {
+   "member": "Christopher J. Waller",
+   "date": "2025-10-15",
+   "title": "Innovation at the Speed of AI",
+   "url": "https://www.federalreserve.gov/newsevents/speech/waller20251015a.htm",
+   "type": "speech",
+   "decision": "excluded",
+   "reason": "over the cap of 10 (topic economy) \u2014 D20",
+   "topic": "economy",
+   "econ_terms": 19,
+   "other_terms": 2,
+   "core_macro_terms": 16
   },
   {
    "member": "Christopher J. Waller",
@@ -1218,9 +1336,10 @@
    "type": "speech",
    "decision": "excluded",
    "reason": "outside the 6-month window (non-economy)",
-   "topic": "other",
+   "topic": "unclear",
    "econ_terms": 5,
-   "other_terms": 52
+   "other_terms": 1,
+   "core_macro_terms": 2
   },
   {
    "member": "Christopher J. Waller",
@@ -1232,19 +1351,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 0,
-   "other_terms": 14
-  },
-  {
-   "member": "Christopher J. Waller",
-   "date": "2025-10-15",
-   "title": "Innovation at the Speed of AI",
-   "url": "https://www.federalreserve.gov/newsevents/speech/waller20251015a.htm",
-   "type": "speech",
-   "decision": "excluded",
-   "reason": "outside the 6-month window (non-economy)",
-   "topic": "unclear",
-   "econ_terms": 19,
-   "other_terms": 44
+   "other_terms": 10,
+   "core_macro_terms": 0
   },
   {
    "member": "Christopher J. Waller",
@@ -1256,19 +1364,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 0,
-   "other_terms": 42
-  },
-  {
-   "member": "Christopher J. Waller",
-   "date": "2026-05-08",
-   "title": "Update On Federal Reserve Bank Operations",
-   "url": "https://www.federalreserve.gov/newsevents/speech/waller20260508a.htm",
-   "type": "speech",
-   "decision": "excluded",
-   "reason": "over the cap of 10 (topic unclear) \u2014 D20",
-   "topic": "unclear",
-   "econ_terms": 5,
-   "other_terms": 1
+   "other_terms": 33,
+   "core_macro_terms": 0
   },
   {
    "member": "Christopher J. Waller",
@@ -1280,7 +1377,22 @@
    "reason": "over the cap of 10 (topic other) \u2014 D20",
    "topic": "other",
    "econ_terms": 0,
-   "other_terms": 11
+   "other_terms": 11,
+   "core_macro_terms": 0
+  },
+  {
+   "member": "Christopher J. Waller",
+   "date": "2026-05-08",
+   "title": "Update On Federal Reserve Bank Operations",
+   "url": "https://www.federalreserve.gov/newsevents/speech/waller20260508a.htm",
+   "type": "speech",
+   "decision": "excluded",
+   "reason": "over the cap of 10 (topic other) \u2014 D20",
+   "topic": "other",
+   "econ_terms": 5,
+   "other_terms": 1,
+   "core_macro_terms": 0,
+   "called_by": "owner"
   },
   {
    "member": "Christopher J. Waller",
@@ -1292,7 +1404,8 @@
    "reason": "rank 1: topic economy",
    "topic": "economy",
    "econ_terms": 101,
-   "other_terms": 10
+   "other_terms": 1,
+   "core_macro_terms": 45
   },
   {
    "member": "Christopher J. Waller",
@@ -1304,7 +1417,8 @@
    "reason": "rank 2: topic economy",
    "topic": "economy",
    "econ_terms": 154,
-   "other_terms": 9
+   "other_terms": 0,
+   "core_macro_terms": 100
   },
   {
    "member": "Christopher J. Waller",
@@ -1316,7 +1430,8 @@
    "reason": "rank 3: topic economy",
    "topic": "economy",
    "econ_terms": 42,
-   "other_terms": 0
+   "other_terms": 0,
+   "core_macro_terms": 11
   },
   {
    "member": "Christopher J. Waller",
@@ -1328,7 +1443,8 @@
    "reason": "rank 4: topic economy",
    "topic": "economy",
    "econ_terms": 132,
-   "other_terms": 3
+   "other_terms": 0,
+   "core_macro_terms": 85
   },
   {
    "member": "Christopher J. Waller",
@@ -1340,7 +1456,8 @@
    "reason": "rank 5: topic economy",
    "topic": "economy",
    "econ_terms": 21,
-   "other_terms": 12
+   "other_terms": 9,
+   "core_macro_terms": 2
   },
   {
    "member": "Christopher J. Waller",
@@ -1352,7 +1469,8 @@
    "reason": "rank 6: topic economy",
    "topic": "economy",
    "econ_terms": 121,
-   "other_terms": 1
+   "other_terms": 0,
+   "core_macro_terms": 66
   },
   {
    "member": "Christopher J. Waller",
@@ -1364,7 +1482,8 @@
    "reason": "rank 7: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 114,
-   "other_terms": 2
+   "other_terms": 0,
+   "core_macro_terms": 50
   },
   {
    "member": "Christopher J. Waller",
@@ -1376,7 +1495,8 @@
    "reason": "rank 8: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 25,
-   "other_terms": 0
+   "other_terms": 0,
+   "core_macro_terms": 11
   },
   {
    "member": "Christopher J. Waller",
@@ -1388,7 +1508,8 @@
    "reason": "rank 9: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 93,
-   "other_terms": 8
+   "other_terms": 0,
+   "core_macro_terms": 47
   },
   {
    "member": "Christopher J. Waller",
@@ -1400,7 +1521,8 @@
    "reason": "rank 10: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 143,
-   "other_terms": 15
+   "other_terms": 1,
+   "core_macro_terms": 62
   },
   {
    "member": "Beth M. Hammack",
@@ -1430,7 +1552,8 @@
    "reason": "rank 1: topic economy",
    "topic": "economy",
    "econ_terms": 169,
-   "other_terms": 2
+   "other_terms": 0,
+   "core_macro_terms": 99
   },
   {
    "member": "Beth M. Hammack",
@@ -1442,7 +1565,8 @@
    "reason": "rank 2: topic economy",
    "topic": "economy",
    "econ_terms": 27,
-   "other_terms": 1
+   "other_terms": 1,
+   "core_macro_terms": 13
   },
   {
    "member": "Beth M. Hammack",
@@ -1454,7 +1578,8 @@
    "reason": "rank 3: topic economy",
    "topic": "economy",
    "econ_terms": 90,
-   "other_terms": 32
+   "other_terms": 32,
+   "core_macro_terms": 32
   },
   {
    "member": "Beth M. Hammack",
@@ -1466,7 +1591,8 @@
    "reason": "rank 4: topic economy",
    "topic": "economy",
    "econ_terms": 16,
-   "other_terms": 10
+   "other_terms": 10,
+   "core_macro_terms": 7
   },
   {
    "member": "Beth M. Hammack",
@@ -1478,7 +1604,8 @@
    "reason": "rank 5: topic economy",
    "topic": "economy",
    "econ_terms": 129,
-   "other_terms": 3
+   "other_terms": 1,
+   "core_macro_terms": 57
   },
   {
    "member": "Neel Kashkari",
@@ -1589,7 +1716,8 @@
    "reason": "rank 1: topic economy",
    "topic": "economy",
    "econ_terms": 76,
-   "other_terms": 1
+   "other_terms": 0,
+   "core_macro_terms": 44
   },
   {
    "member": "Lorie K. Logan",
@@ -1619,7 +1747,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 1,
-   "other_terms": 5
+   "other_terms": 5,
+   "core_macro_terms": 0
   },
   {
    "member": "Lorie K. Logan",
@@ -1631,7 +1760,8 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 0,
-   "other_terms": 3
+   "other_terms": 3,
+   "core_macro_terms": 0
   },
   {
    "member": "Lorie K. Logan",
@@ -1643,19 +1773,22 @@
    "reason": "outside the 6-month window (non-economy)",
    "topic": "other",
    "econ_terms": 0,
-   "other_terms": 4
+   "other_terms": 2,
+   "core_macro_terms": 0
   },
   {
    "member": "Lorie K. Logan",
-   "date": "2026-04-02",
-   "title": "The banking system and the demand for reserves",
-   "url": "https://www.dallasfed.org/news/speeches/logan/2026/lkl260402",
+   "date": "2026-05-10",
+   "title": "Look Up: Remarks at Duke University Economics Department Commencement",
+   "url": "https://www.dallasfed.org/news/speeches/logan/2026/lkl260510",
    "type": "speech",
    "decision": "excluded",
-   "reason": "over the cap of 10 (topic unclear) \u2014 D20",
-   "topic": "unclear",
-   "econ_terms": 19,
-   "other_terms": 14
+   "reason": "over the cap of 10 (topic other) \u2014 D20",
+   "topic": "other",
+   "econ_terms": 3,
+   "other_terms": 0,
+   "core_macro_terms": 2,
+   "called_by": "owner"
   },
   {
    "member": "Lorie K. Logan",
@@ -1667,7 +1800,8 @@
    "reason": "rank 1: topic economy",
    "topic": "economy",
    "econ_terms": 117,
-   "other_terms": 4
+   "other_terms": 0,
+   "core_macro_terms": 60
   },
   {
    "member": "Lorie K. Logan",
@@ -1679,7 +1813,8 @@
    "reason": "rank 2: topic economy",
    "topic": "economy",
    "econ_terms": 48,
-   "other_terms": 2
+   "other_terms": 0,
+   "core_macro_terms": 26
   },
   {
    "member": "Lorie K. Logan",
@@ -1691,7 +1826,22 @@
    "reason": "rank 3: topic economy",
    "topic": "economy",
    "econ_terms": 15,
-   "other_terms": 0
+   "other_terms": 0,
+   "core_macro_terms": 1
+  },
+  {
+   "member": "Lorie K. Logan",
+   "date": "2026-04-02",
+   "title": "The banking system and the demand for reserves",
+   "url": "https://www.dallasfed.org/news/speeches/logan/2026/lkl260402",
+   "type": "speech",
+   "decision": "included",
+   "reason": "rank 4: topic economy",
+   "topic": "economy",
+   "econ_terms": 19,
+   "other_terms": 14,
+   "core_macro_terms": 0,
+   "called_by": "owner"
   },
   {
    "member": "Lorie K. Logan",
@@ -1700,10 +1850,11 @@
    "url": "https://www.dallasfed.org/news/speeches/logan/2026/lkl260210",
    "type": "speech",
    "decision": "included",
-   "reason": "rank 4: topic economy (reached back \u2014 D21)",
+   "reason": "rank 5: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 91,
-   "other_terms": 4
+   "other_terms": 3,
+   "core_macro_terms": 36
   },
   {
    "member": "Lorie K. Logan",
@@ -1712,10 +1863,11 @@
    "url": "https://www.dallasfed.org/news/speeches/logan/2025/lkl251121",
    "type": "speech",
    "decision": "included",
-   "reason": "rank 5: topic economy (reached back \u2014 D21)",
+   "reason": "rank 6: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 87,
-   "other_terms": 10
+   "other_terms": 3,
+   "core_macro_terms": 32
   },
   {
    "member": "Lorie K. Logan",
@@ -1724,10 +1876,11 @@
    "url": "https://www.dallasfed.org/news/speeches/logan/2025/lkl251031",
    "type": "speech",
    "decision": "included",
-   "reason": "rank 6: topic economy (reached back \u2014 D21)",
+   "reason": "rank 7: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 84,
-   "other_terms": 5
+   "other_terms": 4,
+   "core_macro_terms": 20
   },
   {
    "member": "Lorie K. Logan",
@@ -1736,10 +1889,11 @@
    "url": "https://www.dallasfed.org/news/speeches/logan/2025/lkl250930",
    "type": "speech",
    "decision": "included",
-   "reason": "rank 7: topic economy (reached back \u2014 D21)",
+   "reason": "rank 8: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 168,
-   "other_terms": 2
+   "other_terms": 1,
+   "core_macro_terms": 88
   },
   {
    "member": "Lorie K. Logan",
@@ -1748,10 +1902,11 @@
    "url": "https://www.dallasfed.org/news/speeches/logan/2025/lkl250925",
    "type": "speech",
    "decision": "included",
-   "reason": "rank 8: topic economy (reached back \u2014 D21)",
+   "reason": "rank 9: topic economy (reached back \u2014 D21)",
    "topic": "economy",
    "econ_terms": 43,
-   "other_terms": 4
+   "other_terms": 4,
+   "core_macro_terms": 1
   },
   {
    "member": "Lorie K. Logan",
@@ -1760,22 +1915,12 @@
    "url": "https://www.dallasfed.org/news/speeches/logan/2026/lkl260709",
    "type": "speech",
    "decision": "included",
-   "reason": "rank 9: topic unclear",
-   "topic": "unclear",
+   "reason": "rank 10: topic other",
+   "topic": "other",
    "econ_terms": 5,
-   "other_terms": 1
-  },
-  {
-   "member": "Lorie K. Logan",
-   "date": "2026-05-10",
-   "title": "Look Up: Remarks at Duke University Economics Department Commencement",
-   "url": "https://www.dallasfed.org/news/speeches/logan/2026/lkl260510",
-   "type": "speech",
-   "decision": "included",
-   "reason": "rank 10: topic unclear",
-   "topic": "unclear",
-   "econ_terms": 3,
-   "other_terms": 1
+   "other_terms": 1,
+   "core_macro_terms": 0,
+   "called_by": "owner"
   },
   {
    "member": "Jerome H. Powell",

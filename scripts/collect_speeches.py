@@ -271,8 +271,11 @@ ECON_TERMS = [r"monetary policy", r"inflation", r"interest rates?", r"federal fu
               r"unemployment", r"employment", r"economic outlook", r"the economy", r"\bGDP\b", r"price stability",
               r"dual mandate", r"\bFOMC\b", r"tariffs?", r"recession", r"consumer spending", r"wage growth"]
 OTHER_TERMS = [r"supervision", r"supervisory", r"regulation", r"regulatory", r"capital requirements?", r"stress tests?",
-               r"community banks?", r"stablecoins?", r"payments? system", r"fintech", r"artificial intelligence",
-               r"\bAI\b", r"cyber", r"consumer protection", r"financial literacy", r"resolution planning", r"liquidity rules?"]
+               r"community banks?", r"stablecoins?", r"payments? system", r"fintech",
+               r"cyber", r"consumer protection", r"financial literacy", r"resolution planning", r"liquidity rules?"]
+# D24: "AI" is not an off-topic signal. An item that discusses any of these is economy regardless of other topics.
+CORE_MACRO_TERMS = [r"labou?r (?:market|demand|supply|force)s?", r"productivity", r"\bwages?\b", r"inflation"]
+CORE_MACRO_MIN = 5  # total mentions in the text that count as "discusses"
 
 
 TOPIC_CALLS_FILE = snap.REPO_ROOT / "data" / "topic-calls.json"
@@ -286,14 +289,17 @@ def classify_topic(title: str, paragraphs: List[str]) -> dict:
     def score(terms):
         return sum(len(re.findall(t, body, re.I)) + 5 * len(re.findall(t, title, re.I)) for t in terms)
     econ, other = score(ECON_TERMS), score(OTHER_TERMS)
+    core = sum(len(re.findall(t, body, re.I)) for t in CORE_MACRO_TERMS)
     share = econ / (econ + other) if econ + other else 0.0
-    if econ >= 8 and share >= 0.6:
+    if core >= CORE_MACRO_MIN:
+        topic = "economy"  # D24
+    elif econ >= 8 and share >= 0.6:
         topic = "economy"
     elif econ < 3 or share <= 0.3:
         topic = "other"
     else:
         topic = "unclear"
-    return {"topic": topic, "econ_terms": econ, "other_terms": other}
+    return {"topic": topic, "econ_terms": econ, "other_terms": other, "core_macro_terms": core}
 
 
 # ---------------------------------------------------------------- selection (D7, D18-D20)
