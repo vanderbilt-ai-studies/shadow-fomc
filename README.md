@@ -159,7 +159,9 @@ command when that issue is done.
    with macOS PDFKit (`scripts/tools/pdf_text.swift`), so this step needs a Mac.
 6. **Refresh member profiles** for any new voter or any member whose views have shifted; bump
    `profile_version` *(added by #5)*.
-7. **Collect economic data** on the night before the meeting *(added by #4)*.
+7. **Collect economic data** on or after the as-of date (the day before the data cutoff):
+   `python3 scripts/collect_econ_data.py <snapshot>` — needs your FRED key in `.env` (see
+   [data/README.md](data/README.md)). If run earlier, the snapshot is marked provisional.
 8. **Record market pricing** by hand, with a source for each number *(added by #11)*.
 9. **Validate and freeze:** `python3 scripts/snapshot.py validate <snapshot>`, then
    `python3 scripts/snapshot.py freeze <snapshot>`.

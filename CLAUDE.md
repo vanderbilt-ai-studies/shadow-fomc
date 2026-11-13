@@ -57,8 +57,9 @@ section an issue links to; don't load every snapshot or source into context.
 - **Keep every run**, including failed or odd ones. Runs use my seat's usage limits.
 - **Simulation label** on every output: *"Simulation — not statements by Federal Reserve
   officials."* Never present agent text as a real participant's words.
-- **Public sources only.** No logins, respect rate limits. Any API key stays in an environment
-  variable and is never committed. No Bloomberg screenshots or exports in the repo.
+- **Public sources only.** No logins, respect rate limits. The FRED key is read from `FRED_API_KEY`
+  or the git-ignored `.env` (`scripts/secrets_env.py`); never print, log, or commit it, and never
+  ask the owner to paste it into chat. Run `git status` before every commit to confirm `.env` is absent. No Bloomberg screenshots or exports in the repo.
 
 ## Layout
 
@@ -83,6 +84,7 @@ Python 3.9+ standard library only so far. Run from the repo root.
 | Create a snapshot folder | `python3 scripts/snapshot.py init <snapshot>` |
 | Collect Fed records (statement, SEP, votes, roster) | `python3 scripts/collect_fed_records.py <snapshot> [--refresh]` |
 | Collect voters' speeches, testimony, dissent statements | `python3 scripts/collect_speeches.py <snapshot> [--refresh]` |
+| Collect economic data as first known (needs FRED key in `.env`) | `python3 scripts/collect_econ_data.py <snapshot> [--refresh]` |
 | Verify all snapshots and rewrite the report | `python3 scripts/verify_snapshot.py [<snapshot> ...]` |
 | Check a snapshot against its cutoffs | `python3 scripts/snapshot.py validate <snapshot>` |
 | Freeze (validates first; one time only) | `python3 scripts/snapshot.py freeze <snapshot>` |

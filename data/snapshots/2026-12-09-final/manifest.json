@@ -1063,6 +1063,87 @@
       "path": "items/speeches/waller/2026-01-30-waller20260130a-htm.md",
       "member": "Christopher J. Waller",
       "topic": "economy"
+    },
+    {
+      "id": "econ:UNRATE",
+      "type": "economic_data",
+      "title": "Unemployment rate (UNRATE) as of 2026-11-12",
+      "source_url": "https://alfred.stlouisfed.org/series?seid=UNRATE",
+      "published_at": "2026-11-06",
+      "retrieved_at": "2026-11-12T19:33:20-05:00",
+      "path": "items/econ_data/UNRATE.json"
+    },
+    {
+      "id": "econ:PAYEMS",
+      "type": "economic_data",
+      "title": "Nonfarm payrolls (PAYEMS) as of 2026-11-12",
+      "source_url": "https://alfred.stlouisfed.org/series?seid=PAYEMS",
+      "published_at": "2026-11-06",
+      "retrieved_at": "2026-11-12T19:33:20-05:00",
+      "path": "items/econ_data/PAYEMS.json"
+    },
+    {
+      "id": "econ:CPIAUCSL",
+      "type": "economic_data",
+      "title": "CPI inflation (CPIAUCSL) as of 2026-11-12",
+      "source_url": "https://alfred.stlouisfed.org/series?seid=CPIAUCSL",
+      "published_at": "2026-11-10",
+      "retrieved_at": "2026-11-12T19:33:20-05:00",
+      "path": "items/econ_data/CPIAUCSL.json"
+    },
+    {
+      "id": "econ:CPILFESL",
+      "type": "economic_data",
+      "title": "Core CPI inflation (CPILFESL) as of 2026-11-12",
+      "source_url": "https://alfred.stlouisfed.org/series?seid=CPILFESL",
+      "published_at": "2026-11-10",
+      "retrieved_at": "2026-11-12T19:33:20-05:00",
+      "path": "items/econ_data/CPILFESL.json"
+    },
+    {
+      "id": "econ:PCEPI",
+      "type": "economic_data",
+      "title": "PCE inflation (PCEPI) as of 2026-11-12",
+      "source_url": "https://alfred.stlouisfed.org/series?seid=PCEPI",
+      "published_at": "2026-10-29",
+      "retrieved_at": "2026-11-12T19:33:20-05:00",
+      "path": "items/econ_data/PCEPI.json"
+    },
+    {
+      "id": "econ:PCEPILFE",
+      "type": "economic_data",
+      "title": "Core PCE inflation (PCEPILFE) as of 2026-11-12",
+      "source_url": "https://alfred.stlouisfed.org/series?seid=PCEPILFE",
+      "published_at": "2026-10-29",
+      "retrieved_at": "2026-11-12T19:33:20-05:00",
+      "path": "items/econ_data/PCEPILFE.json"
+    },
+    {
+      "id": "econ:GDPC1",
+      "type": "economic_data",
+      "title": "Real GDP (GDPC1) as of 2026-11-12",
+      "source_url": "https://alfred.stlouisfed.org/series?seid=GDPC1",
+      "published_at": "2026-10-29",
+      "retrieved_at": "2026-11-12T19:33:20-05:00",
+      "path": "items/econ_data/GDPC1.json"
+    },
+    {
+      "id": "econ:CES0500000003",
+      "type": "economic_data",
+      "title": "Average hourly earnings (CES0500000003) as of 2026-11-12",
+      "source_url": "https://alfred.stlouisfed.org/series?seid=CES0500000003",
+      "published_at": "2026-11-06",
+      "retrieved_at": "2026-11-12T19:33:20-05:00",
+      "path": "items/econ_data/CES0500000003.json"
+    },
+    {
+      "id": "econ:DGS10",
+      "type": "economic_data",
+      "title": "10-year Treasury yield (DGS10) as of 2026-11-12",
+      "source_url": "https://alfred.stlouisfed.org/series?seid=DGS10",
+      "published_at": "2026-11-12",
+      "retrieved_at": "2026-11-12T19:33:20-05:00",
+      "path": "items/econ_data/DGS10.json"
     }
   ]
 }
