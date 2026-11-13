@@ -1,0 +1,76 @@
+{
+  "member": "Beth M. Hammack",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-12",
+  "economy_view": {
+    "summary": "Inflation remains too high and has not made convincing progress. Headline PCE inflation was 3.7% (12-month) in July and about 4.1% annualized over six months. Core PCE inflation was 3.34% in July, unchanged from June and above its year-earlier level. The softer summer monthly core readings (about 3.0% annualized over three months) are welcome, but core PCE is still well above 2%. August CPI picked up again (headline +0.4% m/m, 12-month up to 3.7%), and Chair Warsh notes that more than half of PCE components are rising faster than 3%. Inflation has been above target for more than five years, and the pressures look broad based rather than confined to energy and tariffs. The labor market is stable to slightly stronger: unemployment fell to 4.1% in July and August, at or below her estimate of maximum employment, and August payrolls rose 162k. Wage growth is moderating (AHE about 3.1% y/y), so the labor market is not a source of downside concern. Growth is solid, led by AI-related investment, even though Q2 real GDP growth was only about 1.5% annualized. Financial conditions are supportive rather than restrictive: credit spreads are near historic lows, equities are near highs and lending standards are easing. The ex-post real funds rate (about 3.6% nominal less about 3.3% core PCE) is low. The 10-year yield has risen to about 4.96%. Risks: inflation is skewed to the upside (Middle East energy, AI-related demand, the risk that expectations drift after years above target); downside risks to activity are modest.",
+    "citations": [
+      "econ:PCEPI",
+      "econ:PCEPILFE",
+      "econ:CPIAUCSL",
+      "econ:CPILFESL",
+      "econ:UNRATE",
+      "econ:PAYEMS",
+      "econ:CES0500000003",
+      "econ:GDPC1",
+      "econ:DGS10",
+      "fed:minutes-2026-07-29",
+      "speech:warsh:2026-08-28:warsh20260828a-htm",
+      "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote",
+      "speech:hammack:2026-06-02:sp-20260602-it-takes-two-to-make-an-economy-go-right"
+    ]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "She dissented in July for a 25 bp increase because she did not see the stance as appropriately restrictive. Nothing since then removes that concern. Core PCE inflation is flat at 3.3%, headline CPI re-accelerated in August, and the labor market has firmed, with unemployment at 4.1%. That combination is the case her reaction function treats as calling for tightening: inflation elevated for years while the labor market is at maximum employment. Financial conditions, as she and the Chair both read them, are not restraining demand, and with inflation this high the real funds rate is low. The softer summer monthly prints are not enough to show that inflation is returning to 2% in a timely fashion. Moving now in a 25 bp step, her preferred increment, lowers the risk that inflation expectations drift and that a larger, costlier tightening is needed later.",
+    "citations": [
+      "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote",
+      "speech:hammack:2026-06-02:sp-20260602-it-takes-two-to-make-an-economy-go-right",
+      "speech:hammack:2025-11-06:sp-20251106-dual-mandate-on-economic-tightrope",
+      "fed:vote-record-2026-07-29",
+      "econ:PCEPILFE",
+      "econ:CPIAUCSL",
+      "econ:UNRATE",
+      "fed:minutes-2026-07-29",
+      "speech:warsh:2026-08-28:warsh20260828a-htm"
+    ]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "In July the majority held only to wait for intermeeting information before deciding whether a rate change was advisable, and many participants judged that tightening would likely be needed if inflation did not decline. At Jackson Hole, Chair Warsh set the standard as being confident that underlying inflation is moving to 2% 'clearly and at sufficient speed', or 'we have work to do'. He said the better summer readings do not show that underlying trends have meaningfully improved, that inflation is the predominant focus, that labor markets are at full employment, and that he could not describe financial conditions as restrictive. His stated reaction function is to tighten when underlying inflation is not falling and the labor market is at equilibrium. As of July, markets priced a near-certain September hike, and he did not push back. Barr and Cook have said they would support raising rates if inflation is not moderating sufficiently. Waller conditioned a hold on further progress in August inflation, and August CPI was mixed to firmer. A 25 bp increase is the most likely proposal. The risk to this call is a hold, if the Chair gives more weight to the softer three-month core PCE trend that Waller highlights.",
+    "citations": [
+      "fed:minutes-2026-07-29",
+      "speech:warsh:2026-08-28:warsh20260828a-htm",
+      "speech:warsh:2026-07-29:fomcpresconf20260729-pdf",
+      "speech:barr:2026-09-01:barr20260901a-htm",
+      "speech:cook:2026-08-05:cook20260805a-htm",
+      "speech:waller:2026-09-03:waller20260903a-htm",
+      "econ:CPIAUCSL",
+      "econ:CPILFESL",
+      "fed:vote-record-2026-07-29"
+    ]
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": [
+      "fed:roster",
+      "fed:vote-record-2026-07-29",
+      "fed:vote-record-2026-04-29",
+      "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote"
+    ]
+  },
+  "dissent_statement": null,
+  "dots": {
+    "2026": 4.125,
+    "2027": 3.875,
+    "2028": 3.5,
+    "Longer run": 3.5
+  },
+  "evidence_note": "Evidence status is normal per the profile, and member-notes.json does not flag Hammack. Her latest snapshot item is the July 31 dissent statement. No Hammack communication between Aug 1 and the Sep 5 cutoff is in the snapshot, so her September view is inferred by applying her stated reaction function to data released after July. The 'yes' vote depends on the expected proposal being a 25 bp increase; if the Chair proposed a hold, this profile implies a hawkish rate dissent, as in July. The dots are judgments consistent with her stated r-star views (Nov 2025) and her preference for 25 bp steps; she has not published dots.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

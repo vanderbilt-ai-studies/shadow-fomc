@@ -90,18 +90,31 @@ def as_of_date(cutoff: datetime) -> date:
     return (cutoff - timedelta(seconds=1)).astimezone(snap.ET).date()
 
 
+def _shift(d: str, months: int) -> str:
+    y, m = int(d[:4]), int(d[5:7])
+    total = y * 12 + (m - 1) + months
+    return f"{total // 12:04d}-{total % 12 + 1:02d}-{d[8:10]}"
+
+
 def derive(kind: Optional[str], obs: List[dict]) -> List[dict]:
-    values = [(o["date"], float(o["value"])) for o in obs if o["value"] not in (".", "")]
+    """Derived figures matched by calendar date, never by position, so a missing month
+    (e.g. a release skipped during a government shutdown) gives no value instead of a wrong one."""
+    values = {o["date"]: float(o["value"]) for o in obs if o["value"] not in (".", "")}
+    back = {"pct_change_12": -12, "monthly_change": -1, "annualized_qoq": -3}.get(kind)
     out = []
-    if kind == "pct_change_12":
-        for i in range(12, len(values)):
-            out.append({"date": values[i][0], "value": round(100 * (values[i][1] / values[i - 12][1] - 1), 2)})
-    elif kind == "monthly_change":
-        for i in range(1, len(values)):
-            out.append({"date": values[i][0], "value": round(values[i][1] - values[i - 1][1], 1)})
-    elif kind == "annualized_qoq":
-        for i in range(1, len(values)):
-            out.append({"date": values[i][0], "value": round(100 * ((values[i][1] / values[i - 1][1]) ** 4 - 1), 2)})
+    if back is None:
+        return out
+    for d in sorted(values):
+        prev = values.get(_shift(d, back))
+        if prev is None:
+            continue
+        if kind == "pct_change_12":
+            v = round(100 * (values[d] / prev - 1), 2)
+        elif kind == "monthly_change":
+            v = round(values[d] - prev, 1)
+        else:
+            v = round(100 * ((values[d] / prev) ** 4 - 1), 2)
+        out.append({"date": d, "value": v})
     return out
 
 

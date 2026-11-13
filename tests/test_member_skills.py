@@ -1,0 +1,108 @@
+"""Checks for issue #5: the member-output checker and the profile builder reject bad inputs.
+
+Run: python3 -m unittest discover -s tests -v
+"""
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import build_member_skills as bms  # noqa: E402
+import check_member_output as cmo  # noqa: E402
+import snapshot as snap  # noqa: E402
+
+SEP = snap.SNAPSHOTS_DIR / "2026-09-16"
+OCT = snap.SNAPSHOTS_DIR / "2026-10-28"
+
+
+def good_prediction():
+    c = ["fed:vote-record-2026-07-29", "econ:PCEPILFE"]
+    return {"member": "Beth M. Hammack", "snapshot": "2026-09-16", "mode": "standalone",
+            "economy_view": {"summary": "x", "citations": c},
+            "policy_preference": {"action": "raise", "change_bp": 25, "target_range": [3.75, 4.0], "citations": c},
+            "expected_proposal": {"action": "raise", "change_bp": 25, "target_range": [3.75, 4.0], "citations": c},
+            "vote": {"vote": "yes", "citations": c}, "dissent_statement": None,
+            "dots": {"2026": 4.125}, "evidence_note": None, "label": cmo.LABEL}
+
+
+class OutputCheckerTests(unittest.TestCase):
+    def setUp(self):
+        if not (SEP / "items").exists():
+            self.skipTest("snapshots not collected")
+        self.tmp = tempfile.TemporaryDirectory()
+        self.run = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write(self, pred, reasoning=None):
+        (self.run / "prediction.json").write_text(json.dumps(pred))
+        (self.run / "reasoning.md").write_text(reasoning or f"Inflation is high [econ:PCEPILFE].\n\n{cmo.LABEL}\n")
+        return cmo.check(SEP, self.run)
+
+    def test_good_output_passes(self):
+        self.assertEqual(self.write(good_prediction())["problems"], [])
+
+    def test_citation_from_a_later_snapshot_fails(self):
+        p = good_prediction()
+        p["vote"]["citations"] = ["fed:vote-record-2026-09-16"]  # the September outcome: only in October's snapshot
+        r = self.write(p)
+        self.assertFalse(r["ok"])
+        self.assertTrue(any("not in this snapshot" in x for x in r["problems"]))
+
+    def test_made_up_citation_in_reasoning_fails(self):
+        r = self.write(good_prediction(), f"Per [speech:hammack:2026-09-10:invented].\n\n{cmo.LABEL}\n")
+        self.assertFalse(r["ok"])
+
+    def test_no_vote_without_dissent_fails_and_missing_dots_fail(self):
+        p = good_prediction()
+        p["vote"]["vote"] = "no"
+        p["dots"] = None
+        r = self.write(p)
+        self.assertTrue(any("dissent statement" in x for x in r["problems"]))
+        self.assertTrue(any("dots" in x for x in r["problems"]))
+
+    def test_uncited_section_and_missing_label_fail(self):
+        p = good_prediction()
+        p["economy_view"]["citations"] = []
+        p["label"] = "Prediction"
+        r = self.write(p)
+        self.assertTrue(any("economy_view has no citations" in x for x in r["problems"]))
+        self.assertTrue(any("label" in x for x in r["problems"]))
+
+
+class ProfileBuilderTests(unittest.TestCase):
+    def setUp(self):
+        if not (SEP / "items").exists():
+            self.skipTest("snapshots not collected")
+        self.tmp = tempfile.TemporaryDirectory()
+        self.p = Path(self.tmp.name) / "x.md"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def problems(self, text):
+        self.p.write_text("- `profile_version`: 2026-11-12\n" + text)
+        return bms.check_profile(self.p, "2026-09-16")
+
+    def test_real_profiles_pass(self):
+        for name in ("hammack", "williams"):
+            self.assertEqual(bms.check_profile(bms.PROFILES / f"{name}.md", "2026-09-16"), [], name)
+
+    def test_hindsight_evidence_date_fails(self):
+        self.assertTrue(self.problems("- `evidence_through`: 2026-10-01\n"))
+
+    def test_citing_the_outcome_fails(self):
+        self.assertTrue(self.problems("- `evidence_through`: 2026-07-31\n- voted for the hike [fed:vote-record-2026-09-16]\n"))
+
+    def test_invented_quote_fails(self):
+        out = self.problems('- `evidence_through`: 2026-07-31\n- "a quote she never said at all" '
+                            '[speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote]\n')
+        self.assertTrue(any("quote not found" in x for x in out))
+
+
+if __name__ == "__main__":
+    unittest.main()

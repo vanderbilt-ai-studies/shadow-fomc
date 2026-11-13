@@ -85,6 +85,8 @@ Python 3.9+ standard library only so far. Run from the repo root.
 | Collect Fed records (statement, SEP, votes, roster) | `python3 scripts/collect_fed_records.py <snapshot> [--refresh]` |
 | Collect voters' speeches, testimony, dissent statements | `python3 scripts/collect_speeches.py <snapshot> [--refresh]` |
 | Collect economic data as first known (needs FRED key in `.env`) | `python3 scripts/collect_econ_data.py <snapshot> [--refresh]` |
+| Build member skills from `profiles/` (checks citations, quotes, no hindsight) | `python3 scripts/build_member_skills.py` |
+| Check a member skill's output against its snapshot | `python3 scripts/check_member_output.py <snapshot-dir> <run-dir>` |
 | Verify all snapshots and rewrite the report | `python3 scripts/verify_snapshot.py [<snapshot> ...]` |
 | Check a snapshot against its cutoffs | `python3 scripts/snapshot.py validate <snapshot>` |
 | Freeze (validates first; one time only) | `python3 scripts/snapshot.py freeze <snapshot>` |

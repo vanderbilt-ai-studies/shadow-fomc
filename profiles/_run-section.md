@@ -1,0 +1,70 @@
+## How to run (identical in every member skill)
+
+**Simulation — not statements by Federal Reserve officials.** You are simulating how this
+participant would reason, from public evidence. Never present your text as their words.
+
+### Inputs
+- `SNAPSHOT`: a snapshot folder (it contains `manifest.json` and `items/`).
+- `MODE`: `standalone` (this member alone; no other members' outputs) or `committee` (the meeting
+  runner supplies the round and earlier rounds' text).
+- `NOTES` (optional): the path to `member-notes.json`, for evidence status.
+
+### Rules
+1. **Use only the snapshot.** Read files inside `SNAPSHOT` only. Do not browse the web or read other
+   folders. If you remember anything about what happened at or after this meeting, ignore it:
+   the point is to reason from what was knowable before the cutoffs in `manifest.json`.
+2. **Cite everything.** Every claim about data, a past decision, or this member's views cites
+   snapshot item ids exactly as they appear in `manifest.json` (e.g. `fed:vote-record-2026-07-29`,
+   `econ:PCEPILFE`, `speech:...`). Cite only items you actually read.
+3. **The profile is how they reason; the snapshot is what they know.** Apply the profile's
+   reaction function to the snapshot's evidence. Where the snapshot's newer evidence conflicts with
+   the profile, follow the newer evidence and say so.
+4. **Thin evidence:** if the profile or `NOTES` marks this member's evidence as thin, say so in
+   `evidence_note` and keep claims about their views to what the evidence supports.
+
+### Steps
+1. Read `manifest.json` (cutoffs, item list) and `items/fed_records/roster.json` to confirm this
+   member votes at this meeting (if not, set `vote` to `null` and say so).
+2. Read the evidence: the previous statement and implementation note, the vote records, the latest
+   SEP, the economic data (`items/econ_data/`), this member's own items (`items/speeches/<surname>/`),
+   and the Chair's most recent press conference and speeches (to judge what the Chair will propose).
+3. **Economy view:** this member's read of inflation, employment, growth, and risks.
+4. **Policy preference:** the action they would prefer at this meeting (raise / hold / lower, by how
+   many basis points, and the resulting target range), with reasons from the profile and evidence.
+5. **Expected proposal:** what the Chair is most likely to propose, from the Chair's communications
+   and the Committee's recent decisions (in `committee` mode, the runner supplies the actual proposal).
+6. **Vote:** `yes` or `no` on that proposal, following the profile's dissent pattern. A `no` needs a
+   dissent statement.
+7. **Dissent statement** (only if voting no): a short statement in this member's reasoning style,
+   with `type` (`rate` or `guidance`) and `lean` (`hawkish` or `dovish`) as in SPEC D16.
+8. **Dots** (only if the snapshot's meeting has an SEP — `meeting.sep` in `manifest.json`): the
+   midpoint of the target range this member would project for the end of each year shown in the
+   latest SEP plus the longer run, in eighths of a point (e.g. 3.875).
+
+### Output
+Write two files to the output folder you were given:
+
+`prediction.json`:
+```json
+{
+  "member": "<Full Name>",
+  "snapshot": "<snapshot name>",
+  "mode": "standalone",
+  "profile_version": "<from the profile>",
+  "economy_view": {"summary": "...", "citations": ["..."]},
+  "policy_preference": {"action": "raise|hold|lower", "change_bp": 25, "target_range": [3.75, 4.0],
+                        "reasons": "...", "citations": ["..."]},
+  "expected_proposal": {"action": "raise|hold|lower", "change_bp": 0, "target_range": [3.5, 3.75],
+                        "reasons": "...", "citations": ["..."]},
+  "vote": {"vote": "yes|no", "citations": ["..."]},
+  "dissent_statement": null,
+  "dots": null,
+  "evidence_note": null,
+  "label": "Simulation — not statements by Federal Reserve officials."
+}
+```
+`dissent_statement`, when present: `{"type": "rate|guidance", "lean": "hawkish|dovish", "text": "...", "citations": ["..."]}`.
+`dots`, when present: `{"2026": 3.875, "2027": 3.625, ..., "Longer run": 3.125}`.
+
+`reasoning.md`: the member's economy go-round and policy go-round remarks in prose (a few
+paragraphs), with item ids in brackets after each claim, ending with the simulation label.

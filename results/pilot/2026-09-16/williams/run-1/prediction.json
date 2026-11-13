@@ -1,0 +1,93 @@
+{
+  "member": "John C. Williams",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-12",
+  "economy_view": {
+    "summary": "Growth is solid and near trend. Business investment tied to AI is strong, and real GDP grew 2.1 and 1.5 percent at annual rates in 2026 Q1 and Q2. The labor market is stable to slightly firmer: unemployment is 4.1 percent in July and August, payrolls rose 162,000 in August, and wage growth has slowed to about 3.1 percent year over year, so the labor market is not adding to inflation. Inflation is still well above 2 percent: PCE inflation is 3.7 percent and core PCE 3.3 percent through July. The June and July monthly readings were soft (3-month annualized core PCE is about 3.0 percent, down from earlier in the year). August CPI firmed, with headline up about 0.4 percent on the month and 12-month CPI inflation back up to 3.7 percent. Medium- and longer-term inflation expectations remain anchored, but short-term expectations have risen. His own year-end inflation forecast has slipped at each update (about 2-1/2 percent in March, about 3 percent in May, about 3-1/4 percent in July), and the Committee sees inflation risks as tilted to the upside. Financial conditions are not clearly restrictive: credit spreads are low, lending standards are easing, and the 10-year yield has risen to about 4.96 percent.",
+    "citations": [
+      "econ:GDPC1",
+      "econ:UNRATE",
+      "econ:PAYEMS",
+      "econ:CES0500000003",
+      "econ:PCEPI",
+      "econ:PCEPILFE",
+      "econ:CPIAUCSL",
+      "econ:CPILFESL",
+      "econ:DGS10",
+      "fed:minutes-2026-07-29",
+      "speech:williams:2026-07-15:wil260715",
+      "speech:williams:2026-05-04:wil260504",
+      "speech:williams:2026-03-03:wil260303",
+      "speech:williams:2026-04-16:wil260416",
+      "speech:warsh:2026-08-28:warsh20260828a-htm"
+    ]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "Judged on his own reading alone, this is a close call. Recent monthly inflation is roughly consistent with his July glide path to about 3-1/4 percent by year-end, and in July he called the stance 'well positioned'. But he anchors to the Committee's center and its leadership, and that center has moved toward tightening. The Chair said at Jackson Hole that the summer readings do not show underlying trends have meaningfully improved, that broad financial conditions are not restrictive, and that 'we have work to do' unless inflation is clearly moving to 2 percent. Three members already dissented for a hike in July. Many participants judged that tightening would likely be needed if inflation did not decline. Waller, Barr, and Cook all set conditional triggers for a hike if inflation did not keep moderating, and August CPI came in firmer. The profile's own trigger is partly met: inflation has run persistently above his successive forecasts, and short-term expectations are up, though longer-term expectations are still anchored. With unemployment at 4.1 percent, below the SEP median longer-run rate, there is little employment cost to a modest move. He would back a 25 basis point increase as a measured step to return inflation to 2 percent 'on a sustained basis' and to keep longer-term expectations anchored, not as the start of a preset sequence.",
+    "citations": [
+      "speech:williams:2026-07-15:wil260715",
+      "speech:williams:2026-05-04:wil260504",
+      "speech:williams:2026-03-03:wil260303",
+      "speech:warsh:2026-08-28:warsh20260828a-htm",
+      "speech:warsh:2026-07-29:fomcpresconf20260729-pdf",
+      "fed:vote-record-2026-07-29",
+      "fed:minutes-2026-07-29",
+      "speech:waller:2026-09-03:waller20260903a-htm",
+      "speech:barr:2026-09-01:barr20260901a-htm",
+      "speech:cook:2026-08-05:cook20260805a-htm",
+      "econ:CPIAUCSL",
+      "econ:CPILFESL",
+      "econ:UNRATE",
+      "fed:sep-2026-06-17"
+    ]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "Chair Warsh has framed the July hold as 'the beginning of the story, not the end' and 'watchful thinking, not watchful waiting'. He has described his reaction function as being more inclined to tighten when labor markets are at equilibrium and underlying inflation is not falling. At Jackson Hole he said the Fed's 'predominant focus right now should be on prices', put the six-month PCE change at 4.1 percent, and said financial conditions are not restrictive. He set a standard of being confident that inflation is moving to 2 percent 'clearly and at sufficient speed', or else 'we have work to do'. In July, markets fully priced a 25 basis point hike by September. The Committee's swing members have set conditional hike triggers, and August CPI was firmer. Three voters already favored a hike in July. The June SEP median already implied about one 25 basis point increase by year-end 2026. The main risk to this call is that soft June and July core PCE and Waller's measurement points lead the Chair to hold one more meeting. I put the probability of a 25 basis point hike at about 60 to 65 percent, against a hold.",
+    "citations": [
+      "speech:warsh:2026-07-29:fomcpresconf20260729-pdf",
+      "speech:warsh:2026-08-28:warsh20260828a-htm",
+      "speech:warsh:2026-07-14:warsh20260714a-htm",
+      "fed:minutes-2026-07-29",
+      "fed:vote-record-2026-07-29",
+      "fed:statement-2026-07-29",
+      "fed:sep-2026-06-17",
+      "speech:waller:2026-09-03:waller20260903a-htm",
+      "speech:barr:2026-09-01:barr20260901a-htm",
+      "speech:cook:2026-08-05:cook20260805a-htm",
+      "speech:logan:2026-07-31:nr260731dissent",
+      "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote",
+      "econ:CPIAUCSL",
+      "econ:PAYEMS",
+      "econ:DGS10"
+    ]
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": [
+      "fed:roster",
+      "fed:vote-record-2025-09-17",
+      "fed:vote-record-2025-10-29",
+      "fed:vote-record-2025-12-10",
+      "fed:vote-record-2026-01-28",
+      "fed:vote-record-2026-03-18",
+      "fed:vote-record-2026-04-29",
+      "fed:minutes-2026-07-29"
+    ]
+  },
+  "dissent_statement": null,
+  "dots": {
+    "2026": 3.875,
+    "2027": 3.625,
+    "2028": 3.375,
+    "Longer run": 3.0
+  },
+  "evidence_note": "Evidence status is normal (no entry in member-notes.json). His speeches mostly explain Committee decisions, so his personal preference is inferred mainly from the Chair's communications and the Committee's center, as the profile directs. His latest speech in the snapshot is from July 15, before the July meeting and Jackson Hole, so his view of the August data is inferred. The expected proposal (25 basis point hike vs. hold) is a close call. If the Chair proposes a hold, he would vote yes on that instead. Dots are placed near the June SEP medians, moved up for a September increase.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

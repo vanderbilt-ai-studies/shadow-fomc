@@ -30,6 +30,31 @@ class AsOfAndDerivedTests(unittest.TestCase):
         self.assertEqual(econ.as_of_date(snap.compute_cutoffs(meetings["2026-12-09-early"]).data), date(2026, 11, 27))
         self.assertEqual(econ.as_of_date(snap.compute_cutoffs(meetings["2026-09-16"]).data), date(2026, 9, 14))
 
+    def test_missing_month_gives_no_value_not_a_wrong_one(self):
+        # Oct 2025 CPI was never published (government shutdown). Position-based math compared
+        # Aug 2026 with Jul 2025 and overstated 12-month inflation (3.71% vs 3.35%).
+        obs = [{"date": f"2025-{m:02d}-01", "value": str(100 + m)} for m in range(1, 13) if m != 10] + \
+              [{"date": f"2026-{m:02d}-01", "value": str(112 + m)} for m in range(1, 9)]
+        out = {d["date"]: d["value"] for d in econ.derive("pct_change_12", obs)}
+        self.assertEqual(out["2026-08-01"], round(100 * (120 / 108 - 1), 2))  # Aug vs Aug, not vs Jul
+        self.assertNotIn("2026-10-01", out)
+        self.assertEqual(econ.derive("monthly_change", obs)[-1], {"date": "2026-08-01", "value": 1.0})
+        self.assertNotIn("2025-11-01", {d["date"] for d in econ.derive("monthly_change", obs)})  # Oct missing
+
+    def test_position_based_derived_value_fails_check(self):
+        src = snap.SNAPSHOTS_DIR / "2026-09-16"
+        if not (src / "items" / "econ_data").exists():
+            self.skipTest("economic data not collected")
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / "2026-09-16"
+            shutil.copytree(src, d)
+            p = d / "items/econ_data/CPIAUCSL.json"
+            r = json.loads(p.read_text())
+            r["derived"]["values"][-1]["value"] = 3.71  # the old, wrong figure
+            p.write_text(json.dumps(r))
+            ctx = vs.Context("2026-09-16", d, snap.load_meetings()["2026-09-16"], snap.read_manifest(d))
+            self.assertEqual(ec.check_derived(ctx)[0].status, vs.FAIL)
+
     def test_derived(self):
         months = [{"date": f"2025-{m:02d}-01", "value": str(100 + m)} for m in range(1, 13)] + \
                  [{"date": "2026-01-01", "value": "113.3"}]

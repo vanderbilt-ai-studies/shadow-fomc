@@ -1,8 +1,8 @@
 # Verification report
 
-Generated 2026-11-12 19:39 EST by `scripts/verify_snapshot.py`, which runs after every collector. **Skim the first two sections**; the table below is the detail.
+Generated 2026-11-12 19:49 EST by `scripts/verify_snapshot.py`, which runs after every collector. **Skim the first two sections**; the table below is the detail.
 
-**4 snapshots · 76 passed · 0 failed · 4 need you · 39 notes**
+**4 snapshots · 76 passed · 0 failed · 4 need you · 43 notes**
 
 ## Failed
 
@@ -25,7 +25,8 @@ None.
 | Manual spot-checks still open | INFO | 0 box(es) in tests/spot-checks.md not covered by automation or a cross-check |
 | Economic data: every agreed series present (D8) | PASS | 9 series |
 | Economic data: as-of and vintage dates before the data cutoff | PASS | as of 2026-09-14 |
-| Economic data: derived figures recompute from raw values | PASS | last 3 values of each derived series agree |
+| Economic data: derived figures recompute from raw values (matched by calendar date) | PASS | every derived value agrees |
+| Economic data: missing observations in a series | INFO | UNRATE: no observation before 2025-11-01; CPIAUCSL: no observation before 2025-11-01; CPILFESL: no observation before 2025-11-01 |
 | Economic data: latest values are the vintage in effect on the as-of date | PASS | all match ALFRED's revision history (DGS10 skipped: not revised) |
 | Economic data: latest values that are later estimates, not first releases | INFO | GDPC1 2026-04-01 (first release 24270.599, as-of value 24269.613) |
 | Economic data: values revised since (shows the snapshot isn't today's data) | INFO | PAYEMS 2026-08-01: 159075 then, 159068 now; PCEPI 2026-07-01: 131.659 then, 131.187 now; PCEPILFE 2026-07-01: 130.658 then, 130.148 now; GDPC1 2026-04-01: 24269.613 then, 24408.011 now; CES0500000003 2026-08-01: 37.75 then, 37.76 now |
@@ -59,7 +60,8 @@ None.
 | Manual spot-checks still open | INFO | 2 box(es) in tests/spot-checks.md not covered by automation or a cross-check |
 | Economic data: every agreed series present (D8) | PASS | 9 series |
 | Economic data: as-of and vintage dates before the data cutoff | PASS | as of 2026-10-26 |
-| Economic data: derived figures recompute from raw values | PASS | last 3 values of each derived series agree |
+| Economic data: derived figures recompute from raw values (matched by calendar date) | PASS | every derived value agrees |
+| Economic data: missing observations in a series | INFO | UNRATE: no observation before 2025-11-01; CPIAUCSL: no observation before 2025-11-01; CPILFESL: no observation before 2025-11-01 |
 | Economic data: latest values are the vintage in effect on the as-of date | PASS | all match ALFRED's revision history (DGS10 skipped: not revised) |
 | Economic data: latest values that are later estimates, not first releases | INFO | GDPC1 2026-04-01 (first release 24270.599, as-of value 24408.011) |
 | Economic data: values revised since (shows the snapshot isn't today's data) | INFO | PAYEMS 2026-09-01: 159044 then, 159128 now; PCEPI 2026-08-01: 131.579 then, 131.611 now; PCEPILFE 2026-08-01: 130.455 then, 130.489 now; CES0500000003 2026-09-01: 37.81 then, 37.86 now |
@@ -95,7 +97,8 @@ None.
 | Economic data: every agreed series present (D8) | PASS | 9 series |
 | Economic data: as-of and vintage dates before the data cutoff | PASS | as of 2026-11-12 |
 | Economic data: provisional — as-of date still in the future | NEEDS YOU | collected with today's data; rerun collect_econ_data.py on or after 2026-11-27 |
-| Economic data: derived figures recompute from raw values | PASS | last 3 values of each derived series agree |
+| Economic data: derived figures recompute from raw values (matched by calendar date) | PASS | every derived value agrees |
+| Economic data: missing observations in a series | INFO | UNRATE: no observation before 2025-11-01; CPIAUCSL: no observation before 2025-11-01; CPILFESL: no observation before 2025-11-01 |
 | Economic data: latest values are the vintage in effect on the as-of date | PASS | all match ALFRED's revision history (DGS10 skipped: not revised) |
 | Vote counts add up | PASS | 8 meetings, 15 dissents |
 | Dissent type and lean labeled | PASS | every dissent has type (rate/guidance) and lean |
@@ -130,7 +133,8 @@ None.
 | Economic data: every agreed series present (D8) | PASS | 9 series |
 | Economic data: as-of and vintage dates before the data cutoff | PASS | as of 2026-11-12 |
 | Economic data: provisional — as-of date still in the future | NEEDS YOU | collected with today's data; rerun collect_econ_data.py on or after 2026-12-07 |
-| Economic data: derived figures recompute from raw values | PASS | last 3 values of each derived series agree |
+| Economic data: derived figures recompute from raw values (matched by calendar date) | PASS | every derived value agrees |
+| Economic data: missing observations in a series | INFO | UNRATE: no observation before 2025-11-01; CPIAUCSL: no observation before 2025-11-01; CPILFESL: no observation before 2025-11-01 |
 | Economic data: latest values are the vintage in effect on the as-of date | PASS | all match ALFRED's revision history (DGS10 skipped: not revised) |
 | Vote counts add up | PASS | 8 meetings, 15 dissents |
 | Dissent type and lean labeled | PASS | every dissent has type (rate/guidance) and lean |

@@ -1,0 +1,85 @@
+{
+  "member": "Beth M. Hammack",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-12",
+  "economy_view": {
+    "summary": "Inflation is elevated, broad-based and persistent: headline PCE 3.4% and core PCE 3.0% (12-month, August), both above year-earlier rates; headline CPI rose to 4.0% in September with a 0.6% monthly gain, and core CPI is running about 3.4% annualized over three months. A softer 3-month core PCE reading (about 2.1% annualized) is noted but discounted as volatile; the 6-month rate is about 2.7%. Inflation has been above 2% for more than five years, pressures come from repeated supply shocks (energy, tariffs) and from AI-driven demand, and business contacts suggest an inflationary mindset may be forming. The labor market is stable near maximum employment (unemployment 4.2% in September; payroll gains modest but positive; wage growth easing to about 3.0%), with risks possibly tilting toward tightness. Growth is solid (real GDP 2.5% and 2.2% annualized in Q1 and Q2) and financial conditions are at most neutral despite higher long-term yields (10-year near 5.0% after peaking above 5.3% in early October). Inflation risks are skewed to the upside; labor market risks are roughly balanced.",
+    "citations": [
+      "econ:PCEPI",
+      "econ:PCEPILFE",
+      "econ:CPIAUCSL",
+      "econ:CPILFESL",
+      "econ:UNRATE",
+      "econ:PAYEMS",
+      "econ:CES0500000003",
+      "econ:GDPC1",
+      "econ:DGS10",
+      "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun",
+      "fed:minutes-2026-09-16",
+      "fed:sep-2026-09-16"
+    ]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "Applying her reaction function: with unemployment near her estimate of maximum employment, high inflation is the more pressing problem, and she has judged since June that policy is not appropriately restrictive. Her October 12 speech says a restrictive stance is needed to return inflation to 2% in a timely way, describes financial conditions as neutral even after the rise in yields, and states a preference for frequent, smaller adjustments made relatively quickly rather than waiting and risking a larger correction later. September's 25 bp increase took the range to 3-3/4 to 4 percent, which the Chair and several participants still described as not restrictive or only mildly so. The September CPI pickup and the persistence of core inflation near 3% argue against pausing. She would therefore raise another 25 bp, to 4 to 4-1/4 percent, which is also where the September SEP median puts the end-2026 rate.",
+    "citations": [
+      "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun",
+      "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote",
+      "speech:hammack:2026-06-02:sp-20260602-it-takes-two-to-make-an-economy-go-right",
+      "fed:implementation-note-2026-09-16",
+      "fed:minutes-2026-09-16",
+      "speech:warsh:2026-09-16:fomcpresconf20260916-pdf",
+      "fed:sep-2026-09-16",
+      "econ:CPIAUCSL",
+      "econ:PCEPILFE",
+      "econ:UNRATE"
+    ]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "The Chair commits to 'a discipline, not to a decision,' rejects data-point dependence, and in July preferred to 'buy time' before moving in September; this points to deliberate rather than back-to-back moves. The minutes say most participants saw another increase as likely appropriate 'by year end' rather than at the next meeting. The Vice Chair said there is 'no need for urgency' and that one further increase may be appropriate 'late this year'. Governor Jefferson noted that yields had risen further and that reaching a judgment 'may take more time'. Governor Waller said hikes 'do not need to come at consecutive meetings', and he reported that markets priced about an 85% chance of at least one hike by December rather than a certain move in October. The most likely proposal is therefore to hold at 3-3/4 to 4 percent, with a hawkish tone that leaves December open. A 25 bp increase is a meaningful alternative, given the September CPI rise and the hawkish signals from Logan and Paulson.",
+    "citations": [
+      "speech:warsh:2026-08-28:warsh20260828a-htm",
+      "speech:warsh:2026-09-16:fomcpresconf20260916-pdf",
+      "fed:minutes-2026-09-16",
+      "speech:williams:2026-09-29:wil260929",
+      "speech:jefferson:2026-10-01:jefferson20261001a-htm",
+      "speech:waller:2026-10-08:waller20261008a-htm",
+      "speech:logan:2026-10-01:lkl261001",
+      "speech:paulson:2026-09-24:260924-10th-annual-fintech-conference-speech",
+      "fed:vote-record-2026-09-16"
+    ]
+  },
+  "vote": {
+    "vote": "no",
+    "citations": [
+      "fed:roster",
+      "fed:vote-record-2026-07-29",
+      "fed:vote-record-2026-04-29",
+      "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote",
+      "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun"
+    ]
+  },
+  "dissent_statement": {
+    "type": "rate",
+    "lean": "hawkish",
+    "text": "At this meeting I dissented because I preferred to raise the target range for the federal funds rate by a further 1/4 percentage point. September's increase was an important step, but I do not yet see the policy stance as restrictive enough to return inflation to our 2 percent objective in a timely way. Inflation has been above target for more than five years. The pressures are broad-based and come from both supply shocks and strong demand, and the latest readings do not show convincing progress. With the unemployment rate near my estimate of maximum employment and financial conditions supportive of growth, I see little cost to continuing to trim the sails now. Waiting risks letting an inflationary mindset take hold and may require a larger course correction later. I look forward to continuing to work with my colleagues to deliver price stability and maximum employment.",
+    "citations": [
+      "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun",
+      "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote",
+      "econ:PCEPI",
+      "econ:PCEPILFE",
+      "econ:CPIAUCSL",
+      "econ:UNRATE",
+      "fed:minutes-2026-09-16"
+    ]
+  },
+  "dots": null,
+  "evidence_note": "Evidence status is normal. The profile was built from items through July 2026. The snapshot adds her October 12, 2026 speech, which is consistent with the profile and sharpens it: it calls for a restrictive stance and states a preference for frequent, smaller adjustments. The expected Chair proposal (a hold) is an inference from the Chair's and other participants' communications, not from a stated plan, so the predicted dissent depends on that inference. If the Chair proposes a 25 bp increase, she would vote yes.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

@@ -59,28 +59,48 @@ def check_dates(ctx: Context) -> List[Result]:
     return out
 
 
+def _months_earlier(d: str, n: int) -> str:
+    # Independent of the collector: plain calendar arithmetic on YYYY-MM-DD strings.
+    y, m = int(d[:4]), int(d[5:7]) - n
+    while m < 1:
+        y, m = y - 1, m + 12
+    return f"{y:04d}-{m:02d}-{d[8:10]}"
+
+
 def check_derived(ctx: Context) -> List[Result]:
     recs = _records(ctx)
     if not recs:
         return []
-    problems = []
+    problems, gaps = [], []
     for sid, r in recs.items():
-        if not r.get("derived"):
-            continue
         raw = {o["date"]: float(o["value"]) for o in r["observations"]}
         dates = sorted(raw)
-        for d in r["derived"]["values"][-3:]:
-            i = dates.index(d["date"])
-            if sid in ("CPIAUCSL", "CPILFESL", "PCEPI", "PCEPILFE", "CES0500000003"):
-                expect = 100 * (raw[dates[i]] / raw[dates[i - 12]] - 1)
-            elif sid == "PAYEMS":
-                expect = raw[dates[i]] - raw[dates[i - 1]]
+        step = 3 if FREQ.get(sid) == "q" else 1
+        missing = [d for a, b in zip(dates, dates[1:]) for d in [b] if FREQ.get(sid) != "d"
+                   and _months_earlier(b, step) != a]
+        if missing:
+            gaps.append(f"{sid}: no observation before {', '.join(missing[:3])}")
+        if not r.get("derived"):
+            continue
+        for d in r["derived"]["values"]:
+            n = 12 if sid in ("CPIAUCSL", "CPILFESL", "PCEPI", "PCEPILFE", "CES0500000003") else (3 if sid == "GDPC1" else 1)
+            prev = raw.get(_months_earlier(d["date"], n))
+            if prev is None:
+                problems.append(f"{sid} {d['date']}: derived value has no observation {n} months earlier")
+                continue
+            if sid == "PAYEMS":
+                expect = raw[d["date"]] - prev
+            elif sid == "GDPC1":
+                expect = 100 * ((raw[d["date"]] / prev) ** 4 - 1)
             else:
-                expect = 100 * ((raw[dates[i]] / raw[dates[i - 1]]) ** 4 - 1)
+                expect = 100 * (raw[d["date"]] / prev - 1)
             if abs(expect - d["value"]) > 0.051:
                 problems.append(f"{sid} {d['date']}: stored {d['value']}, recomputed {expect:.2f}")
-    return [Result("Economic data: derived figures recompute from raw values", FAIL if problems else PASS,
-                   "; ".join(problems) or "last 3 values of each derived series agree")]
+    out = [Result("Economic data: derived figures recompute from raw values (matched by calendar date)",
+                  FAIL if problems else PASS, "; ".join(problems[:5]) or "every derived value agrees")]
+    if gaps:
+        out.append(Result("Economic data: missing observations in a series", INFO, "; ".join(gaps)))
+    return out
 
 
 def check_vintage_in_effect(ctx: Context) -> List[Result]:
