@@ -145,9 +145,9 @@ Model output varies, so every run is kept, including bad ones.
 
 | Snapshot | Runs |
 | --- | --- |
-| September, October backtests | 3 each |
-| December (final) | 5 |
-| December (early) | 3 |
+| September, October backtests | 2 each (D26) |
+| December (early) | 3 (D26) |
+| December (final) | 3 (D26) |
 
 ## 6. Scoring
 
@@ -233,4 +233,6 @@ Model output varies, so every run is kept, including bad ones.
 | D22 | **Kashkari:** search minneapolisfed.org for his written essays, op-eds, or articles (not video) in the window. If none, his evidence is his two dissent statements; he is labeled **thin evidence** (`data/member-notes.json`, read by his profile in #5) and is a planned hard case in the pilot | 2026-11-12 |
 | D23 | **Topic calls:** the agent proposes economy or other, with a one-line reason from the text, for each item in `data/topic-calls.json`; the owner approves the list before any call is applied | 2026-11-12 |
 | D24 | **Classifier:** "AI" is not an off-topic signal. An item that discusses labor markets, productivity, wages, or inflation (5+ mentions) counts as economy regardless of its other topics. The 15 D23 topic calls were approved as proposed and applied. Powell is labeled thin evidence (same treatment as Kashkari, D22): 1 economy item in the October and December windows | 2026-11-12 |
+| D25 | **Cost:** per snapshot, build once (mechanically, `scripts/build_digests.py`) a shared economic briefing and a per-member evidence digest of verbatim quotes with item ids; member runs read one run packet (skill + briefing + digest) instead of full items and still cite snapshot item ids. Target about 25k tokens per member run. A check confirms every digest quote appears word for word in its cited item. Both the full-item and digest pilot results are kept | 2026-11-12 |
+| D26 | **Repeat runs** reduced: 2 per backtest meeting, 3 for the early December run, 3 for the final December run (supersedes D4's counts) | 2026-11-12 |
 | Scope | Backtest September and October 2026 first; other meetings are stretch goals (§2) | 2026-11-12 |

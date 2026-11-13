@@ -61,7 +61,9 @@ description: Shadow FOMC member skill for Beth M. Hammack (President, Federal Re
 participant would reason, from public evidence. Never present your text as their words.
 
 ### Inputs
-- `SNAPSHOT`: a snapshot folder (it contains `manifest.json` and `items/`).
+- `SNAPSHOT`: a snapshot folder (it contains `manifest.json` and `items/`), **or** a `PACKET`: a
+  single run packet built from one snapshot (shared economic briefing + this member's evidence
+  digest, D25). With a packet, read only the packet; every quote in it carries its snapshot item id.
 - `MODE`: `standalone` (this member alone; no other members' outputs) or `committee` (the meeting
   runner supplies the round and earlier rounds' text).
 - `NOTES` (optional): the path to `member-notes.json`, for evidence status.
@@ -73,10 +75,16 @@ participant would reason, from public evidence. Never present your text as their
 2. **Cite everything.** Every claim about data, a past decision, or this member's views cites
    snapshot item ids exactly as they appear in `manifest.json` (e.g. `fed:vote-record-2026-07-29`,
    `econ:PCEPILFE`, `speech:...`). Cite only items you actually read.
-3. **The profile is how they reason; the snapshot is what they know.** Apply the profile's
+3. **Profile citations are background only.** The ids in the Profile show where the profile came
+   from; they may not be in this snapshot. **Your outputs cite only items in this snapshot** (or ids
+   shown in the packet) that you actually read.
+4. **Stale evidence:** if this member's newest own item is **more than a month before** the
+   Fed-communication cutoff (the packet states this; otherwise compare dates in `manifest.json`),
+   say so in `evidence_note` and treat their current view as inferred, not stated.
+5. **The profile is how they reason; the snapshot is what they know.** Apply the profile's
    reaction function to the snapshot's evidence. Where the snapshot's newer evidence conflicts with
    the profile, follow the newer evidence and say so.
-4. **Thin evidence:** if the profile or `NOTES` marks this member's evidence as thin, say so in
+6. **Thin evidence:** if the profile or `NOTES` marks this member's evidence as thin, say so in
    `evidence_note` and keep claims about their views to what the evidence supports.
 
 ### Steps

@@ -1,8 +1,8 @@
 # Verification report
 
-Generated 2026-11-12 19:49 EST by `scripts/verify_snapshot.py`, which runs after every collector. **Skim the first two sections**; the table below is the detail.
+Generated 2026-11-12 20:10 EST by `scripts/verify_snapshot.py`, which runs after every collector. **Skim the first two sections**; the table below is the detail.
 
-**4 snapshots · 76 passed · 0 failed · 4 need you · 43 notes**
+**4 snapshots · 80 passed · 0 failed · 4 need you · 47 notes**
 
 ## Failed
 
@@ -23,6 +23,8 @@ None.
 | --- | --- | --- |
 | Nothing past its cutoff; manifest valid | PASS | 120 items |
 | Manual spot-checks still open | INFO | 0 box(es) in tests/spot-checks.md not covered by automation or a cross-check |
+| Digests: every quote appears word for word in its cited item (D25) | PASS | 524 quotes in 13 files |
+| Digests: members whose newest item is more than a month before the cutoff | INFO | bowman (2026-07-14, 53 days), hammack (2026-07-31, 36 days), jefferson (2026-07-16, 51 days), kashkari (2026-07-31, 36 days), logan (2026-07-31, 36 days), paulson (2026-05-19, 109 days), powell (2026-05-31, 97 days), williams (2026-07-15, 52 days) |
 | Economic data: every agreed series present (D8) | PASS | 9 series |
 | Economic data: as-of and vintage dates before the data cutoff | PASS | as of 2026-09-14 |
 | Economic data: derived figures recompute from raw values (matched by calendar date) | PASS | every derived value agrees |
@@ -58,6 +60,8 @@ None.
 | --- | --- | --- |
 | Nothing past its cutoff; manifest valid | PASS | 117 items |
 | Manual spot-checks still open | INFO | 2 box(es) in tests/spot-checks.md not covered by automation or a cross-check |
+| Digests: every quote appears word for word in its cited item (D25) | PASS | 519 quotes in 13 files |
+| Digests: members whose newest item is more than a month before the cutoff | INFO | kashkari (2026-07-31, 78 days), powell (2026-05-31, 139 days), warsh (2026-08-28, 50 days) |
 | Economic data: every agreed series present (D8) | PASS | 9 series |
 | Economic data: as-of and vintage dates before the data cutoff | PASS | as of 2026-10-26 |
 | Economic data: derived figures recompute from raw values (matched by calendar date) | PASS | every derived value agrees |
@@ -94,6 +98,8 @@ None.
 | --- | --- | --- |
 | Nothing past its cutoff; manifest valid | PASS | 112 items |
 | Manual spot-checks still open | INFO | 2 box(es) in tests/spot-checks.md not covered by automation or a cross-check |
+| Digests: every quote appears word for word in its cited item (D25) | PASS | 503 quotes in 13 files |
+| Digests: members whose newest item is more than a month before the cutoff | INFO | cook (2026-09-30, 59 days), jefferson (2026-10-01, 58 days), kashkari (2026-07-31, 120 days), powell (2026-05-31, 181 days), warsh (2026-08-28, 92 days), williams (2026-09-29, 60 days) |
 | Economic data: every agreed series present (D8) | PASS | 9 series |
 | Economic data: as-of and vintage dates before the data cutoff | PASS | as of 2026-11-12 |
 | Economic data: provisional — as-of date still in the future | NEEDS YOU | collected with today's data; rerun collect_econ_data.py on or after 2026-11-27 |
@@ -130,6 +136,8 @@ None.
 | --- | --- | --- |
 | Nothing past its cutoff; manifest valid | PASS | 112 items |
 | Manual spot-checks still open | INFO | 2 box(es) in tests/spot-checks.md not covered by automation or a cross-check |
+| Digests: every quote appears word for word in its cited item (D25) | PASS | 503 quotes in 13 files |
+| Digests: members whose newest item is more than a month before the cutoff | INFO | cook (2026-09-30, 59 days), jefferson (2026-10-01, 58 days), kashkari (2026-07-31, 120 days), powell (2026-05-31, 181 days), warsh (2026-08-28, 92 days), williams (2026-09-29, 60 days) |
 | Economic data: every agreed series present (D8) | PASS | 9 series |
 | Economic data: as-of and vintage dates before the data cutoff | PASS | as of 2026-11-12 |
 | Economic data: provisional — as-of date still in the future | NEEDS YOU | collected with today's data; rerun collect_econ_data.py on or after 2026-12-07 |

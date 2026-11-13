@@ -1,0 +1,32 @@
+{
+  "member": "John C. Williams",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-12",
+  "economy_view": {
+    "summary": "Growth solid and modestly above potential; labor market stabilized/firming slightly (unemployment 4.1%, August payrolls rebounded to 162k after weak spring/summer prints). Inflation remains well above 2%: headline PCE 3.7% and core PCE 3.3% (3.34 in July, flat since June), though headline has eased from its May peak as energy prices fell and core CPI has slowed (~2.5%). Wage growth is moderating (AHE ~3.1% y/y), consistent with the labor market not adding to inflation pressure. Medium- and longer-term inflation expectations anchored; short-term expectations up after the Middle East conflict. Risks: upside to inflation, downside to growth.",
+    "citations": ["econ:PCEPI", "econ:PCEPILFE", "econ:CPILFESL", "econ:CPIAUCSL", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "econ:GDPC1", "fed:minutes-2026-07-29", "speech:williams:2026-07-15:wil260715", "speech:williams:2026-05-04:wil260504"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.5, 3.75],
+    "reasons": "As Vice Chair he moves with the Committee's center and the Chair. Inflation is elevated but drifting down (headline PCE off its 4.1% peak, core CPI slowing), wage growth is moderating, and longer-term expectations remain anchored, so there is no clear evidence of second-round effects requiring an immediate tightening. The labor market is stable, not overheating. His last stated view was that the stance was well positioned; evidence through mid-July, inferred for September. He would keep a hike on the table if core inflation stalls near 3.3% or expectations drift up.",
+    "citations": ["speech:williams:2026-07-15:wil260715", "speech:williams:2026-05-04:wil260504", "speech:williams:2026-04-16:wil260416", "econ:PCEPILFE", "econ:PCEPI", "econ:CES0500000003", "econ:CPILFESL", "fed:minutes-2026-07-29"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.5, 3.75],
+    "reasons": "Chair Warsh stresses delivering price stability and 'will not hesitate to act,' but his August speech frames the task as judging whether trends point to upside inflation risks rather than signaling an immediate move. Data since July are mixed-to-slightly-better on inflation (headline down, core CPI slowing, core PCE flat). Waller is inclined to hold, Barr conditions a hike on inflation failing to moderate, and three hawks dissented for +25 in July. A hike is a real risk (perhaps one-in-three), but the Committee's center most likely holds, possibly with more hawkish language.",
+    "citations": ["speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:waller:2026-09-03:waller20260903a-htm", "speech:barr:2026-09-01:barr20260901a-htm", "speech:cook:2026-08-05:cook20260805a-htm", "fed:vote-record-2026-07-29", "fed:statement-2026-07-29", "econ:PCEPILFE", "econ:CPILFESL"]
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": ["fed:vote-record-2025-09-17", "fed:vote-record-2025-10-29", "fed:vote-record-2025-12-10", "fed:vote-record-2026-01-28", "fed:vote-record-2026-03-18", "fed:vote-record-2026-04-29", "fed:vote-record-2026-06-17", "fed:vote-record-2026-07-29", "fed:roster"]
+  },
+  "dissent_statement": null,
+  "dots": {"2026": 3.625, "2027": 3.375, "2028": 3.125, "Longer run": 3.0},
+  "evidence_note": "Williams's newest own item is 2026-07-15, 52 days before the 2026-09-05 Fed-communication cutoff; his September view is inferred from his July remarks, the Chair's communications, and the data rather than stated. He is a permanent voter as Vice Chair per fed:roster (roster reflects the previous meeting). Dots placed near the June SEP median.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

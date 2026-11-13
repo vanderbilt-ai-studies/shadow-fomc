@@ -106,3 +106,34 @@ class ProfileBuilderTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DigestQuoteCheckTests(unittest.TestCase):
+    """D25: a digest quote that isn't word for word in its cited item must fail."""
+
+    def setUp(self):
+        self.folder = snap.REPO_ROOT / "data" / "digests" / "2026-09-16"
+        if not (self.folder / "hammack.md").exists():
+            self.skipTest("digests not built")
+        import verify_snapshot as vs
+        from checks import digests
+        self.vs, self.dg = vs, digests
+        self.original = (self.folder / "hammack.md").read_text()
+
+    def tearDown(self):
+        (self.folder / "hammack.md").write_text(self.original)
+
+    def ctx(self):
+        return self.vs.Context("2026-09-16", SEP, snap.load_meetings()["2026-09-16"], snap.read_manifest(SEP))
+
+    def test_real_digests_pass(self):
+        self.assertEqual(self.dg.check_digest_quotes(self.ctx())[0].status, self.vs.PASS)
+
+    def test_altered_quote_fails(self):
+        (self.folder / "hammack.md").write_text(self.original.replace("too high for too long", "too high for a while", 1))
+        self.assertEqual(self.dg.check_digest_quotes(self.ctx())[0].status, self.vs.FAIL)
+
+    def test_quote_cited_to_wrong_item_fails(self):
+        (self.folder / "hammack.md").write_text(self.original.replace(
+            "[speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote]", "[fed:roster]", 1))
+        self.assertEqual(self.dg.check_digest_quotes(self.ctx())[0].status, self.vs.FAIL)

@@ -34,6 +34,30 @@ Run-1 used snapshots with a **data bug** that the September Williams run reporte
 - The model's training data ends in June 2026, before both meetings, so memorizing the outcome is unlikely but not ruled out (the probe is part of #12).
 - Two meetings × two members is a small sample, and Williams's votes are easy to predict once the Chair's proposal is right.
 
+## Digest version (D25): digest-run-1
+
+The same skills (with both template fixes applied), run on a **run packet** of skill, briefing and digest (~12k tokens) instead of full items. One read, no other tools.
+
+| Meeting | Member | Predicted vote | Preferred | Expected Chair proposal | Actual | Tokens (agent total) | Checker |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-09-16 | Hammack | **no** (rate, hawkish) | +25 bp | hold | yes on +25 ✗ (vote wrong) | 73,593 | pass |
+| 2026-09-16 | Williams | yes | **hold** | hold | yes on +25 (yes matches; preference ✗) | 72,361 | pass |
+| 2026-10-28 | Hammack | no (rate, hawkish) | +25 bp | hold | dissented for +25 ✓ | 74,295 | pass |
+| 2026-10-28 | Williams | yes | hold | hold | yes on hold ✓ | 75,565 | pass |
+
+**Votes:** 3 of 4 match literally, but September failed. Both September runs expected a **hold** when the Chair proposed a hike, so Hammack's vote is wrong and Williams's "yes" is right only by coincidence. Full-item runs (run-1, run-2) got all four right.
+
+**Diagnosis (before any change):** the mechanical selection in `build_digests.py` dropped the decisive September signals. It ranks sentences by policy-keyword density, which favours general remarks over conclusions:
+- Warsh's Jackson Hole conclusion ("we have work to do") is absent; his section is filled with sentences on innovation and forward guidance.
+- Waller's conditional is cut in half: the briefing keeps "inclined to support holding" and drops "it may be appropriate to raise the policy rate when the FOMC meets on September 15 and 16".
+- The July minutes' "tightening would likely be needed" is absent.
+
+The member template is not the cause; the digest selection is.
+
+**Tokens:** the packet is ~12k tokens, but each run used ~72–76k, versus ~130–155k for full items. Most of what remains is the agent framework's fixed overhead (system prompt and tool definitions, sent on each of the two model calls), not the evidence. With Claude Code subagents, 25k per run looks out of reach even with a perfect packet; putting the packet in the prompt (one call instead of two) would save roughly another third.
+
+**Transcription note:** these agents replied with their outputs instead of writing files. The Williams September run was saved verbatim. The other three were saved lightly condensed: votes, numbers, ranges, dots, and citation lists are identical; some prose is shortened. Future runs write their own files.
+
 ## AC4 judgment (owner)
 
 Both members lean the way their records suggest. Hammack's profile reflects her repeated case that policy wasn't restrictive enough, and it correctly produced her October dissent without being told about it. Williams' profile treats him as a consensus anchor rather than a dove, which is why it correctly moved with the September hike after months of calling policy "well positioned." The main limit is that Williams is easy to predict once the Chair's proposal is right, so his results say more about predicting the proposal than about his own views. Three of the four calls were votes with the majority, so the October Hammack dissent is the most meaningful result; the full committee runs will be the real test.
