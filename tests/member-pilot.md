@@ -36,7 +36,7 @@ Run-1 used snapshots with a **data bug** that the September Williams run reporte
 
 ## AC4 judgment (owner)
 
-*To be filled in by the owner: do the two members lean in the directions their records suggest, and why?*
+Both members lean the way their records suggest. Hammack's profile reflects her repeated case that policy wasn't restrictive enough, and it correctly produced her October dissent without being told about it. Williams' profile treats him as a consensus anchor rather than a dove, which is why it correctly moved with the September hike after months of calling policy "well positioned." The main limit is that Williams is easy to predict once the Chair's proposal is right, so his results say more about predicting the proposal than about his own views. Three of the four calls were votes with the majority, so the October Hammack dissent is the most meaningful result; the full committee runs will be the real test.
 
 ## Citations per run
 
