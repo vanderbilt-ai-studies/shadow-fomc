@@ -1,0 +1,22 @@
+{
+  "_note": "Owner decisions about individual members' evidence. Member profiles (#5) read this file. SPEC D22.",
+  "members": {
+    "Neel Kashkari": {
+      "evidence": "thin",
+      "decision": "D22",
+      "summary": "No written essays, op-eds, or articles and no text speeches in the 12 months before the October or December cutoffs; every 2026 appearance on minneapolisfed.org is video-only. Evidence is his two 2026 dissent statements (May 1 'Why I Dissented', July 31 'Statement on My FOMC Dissent'). Planned hard case for the pilot (#5).",
+      "search": {
+        "date": "2026-11-12",
+        "method": "minneapolisfed.org sitemap: every /article/ and /speeches/ page from 2025-2026 (198 articles checked for a Kashkari byline; 24 Kashkari speech pages checked for text length)",
+        "found_with_byline": [
+          "article/2025/potential-implications-of-announced-tariffs-for-monetary-policy (2025, outside the window)",
+          "article/2025/tariff-impacts-delayed-or-avoided (June 27, 2025, outside the window)",
+          "article/2026/why-i-dissented (dissent statement, included)",
+          "article/2026/statement-on-my-fomc-dissent (dissent statement, included)"
+        ],
+        "text_speeches": ["speeches/2025/...bank-of-japans-institute... (May 27, 2025, 7,571 characters, outside the window)"],
+        "video_only_2026": 10
+      }
+    }
+  }
+}

@@ -48,8 +48,9 @@ class SelectionTests(unittest.TestCase):
     def test_cutoff_and_window(self):
         days = ["2026-11-28", "2026-11-27", "2026-10-01", "2026-09-01", "2026-08-01", "2026-05-28", "2026-05-27"]
         kept, _, window = run([e(d) for d in days])
-        self.assertEqual(kept, ["2026-11-27", "2026-10-01", "2026-09-01", "2026-08-01", "2026-05-28"])
-        self.assertEqual(window, "6 months")
+        # Nov 28 is past the cutoff; May 27 is just outside 6 months but is an economy item, so D21 reaches back.
+        self.assertEqual(kept, ["2026-11-27", "2026-10-01", "2026-09-01", "2026-08-01", "2026-05-28", "2026-05-27"])
+        self.assertTrue(window.startswith("6 months") and "reached back to 12 months for 1" in window)
 
     def test_video_only_excluded_and_slot_refilled_d18(self):
         days = [f"2026-{m:02d}-15" for m in range(6, 12)] + ["2026-11-20"]
@@ -65,14 +66,23 @@ class SelectionTests(unittest.TestCase):
         self.assertTrue(window.startswith("12 months"))
         self.assertEqual(kept, ["2026-11-01", "2026-07-01", "2026-02-01", "2025-12-01"])  # Oct 2025 is beyond 12 months
 
-    def test_economy_ranked_first_then_newest_d20(self):
+    def test_economy_first_and_two_non_economy_slots_d20_d21(self):
         entries = [e(f"2026-11-{d:02d}", text=OTHER) for d in range(1, 12)] + \
                   [e(f"2026-07-{d:02d}") for d in range(1, 4)]
         kept, log, _ = run(entries)
         self.assertEqual(kept[:3], ["2026-07-03", "2026-07-02", "2026-07-01"])
-        self.assertEqual(len(kept), 10)
-        dropped = [x for x in log if "over the cap" in x["reason"]]
-        self.assertTrue(dropped and all(x["topic"] == "other" for x in dropped))
+        self.assertEqual(len(kept), 5)  # 3 economy + at most 2 non-economy
+        self.assertEqual(sum("non-economy limit" in x["reason"] for x in log), 5)  # 7 open slots, 2 used
+        self.assertEqual(sum("over the cap" in x["reason"] for x in log), 4)
+
+    def test_economy_reaches_back_12_months_before_off_topic_d21(self):
+        entries = [e(f"2026-10-{d:02d}", text=OTHER) for d in range(1, 11)] + \
+                  [e("2026-01-15"), e("2025-12-15"), e("2025-11-15")]  # Nov 15 2025 is beyond 12 months
+        kept, log, window = run(entries)
+        self.assertEqual(window.split(";")[0], "6 months")
+        self.assertIn("reached back", window)
+        self.assertEqual(kept[:2], ["2026-01-15", "2025-12-15"])
+        self.assertEqual(len(kept), 4)
 
     def test_dissent_statements_always_kept(self):
         kept, log, _ = cs.select_member("Ann B. Lee", [e(f"2026-10-{d:02d}") for d in range(1, 13)]
@@ -108,7 +118,7 @@ class BrokenSpeechSnapshotTests(unittest.TestCase):
         shutil.copytree(src, self.dir)
         self.manifest = snap.read_manifest(self.dir)
         log = json.loads((cs.LOG_DIR / f"{self.NAME}-speeches.json").read_text())
-        six_month = [m for m, w in log["windows"].items() if w == "6 months"]
+        six_month = [m for m, w in log["windows"].items() if w.startswith("6 months")]
         self.speeches = [i for i in self.manifest["items"] if i["id"].startswith("speech:")
                          and i["type"] == "speech" and i["member"] in six_month]
 
@@ -133,7 +143,7 @@ class BrokenSpeechSnapshotTests(unittest.TestCase):
         self.assertEqual([r for r in results if r.status == vs.FAIL], [])
 
     def test_item_before_window_fails(self):
-        self.add_copy(self.speeches[0], published_at="2026-01-05")
+        self.add_copy(self.speeches[0], published_at="2025-06-01")  # beyond even the 12-month reach-back
         self.assertEqual(sc.check_window_and_cap(self.ctx())[0].status, vs.FAIL)
 
     def test_eleventh_item_fails(self):
@@ -159,6 +169,17 @@ class BrokenSpeechSnapshotTests(unittest.TestCase):
         self.manifest["items"] = [i for i in self.manifest["items"] if i["type"] != "press_conference"]
         snap.write_manifest(self.dir, self.manifest)
         self.assertEqual(sc.check_press_conferences(self.ctx())[0].status, vs.FAIL)
+
+    def test_too_many_non_economy_fails(self):
+        real = sc._log
+        log = json.loads(json.dumps(real(self.ctx())))
+        log["log"] += [{"member": "Ann B. Lee", "date": f"2026-11-0{i}", "title": "x", "url": f"u{i}", "type": "speech",
+                        "decision": "included", "reason": "rank", "topic": "other"} for i in range(1, 4)]
+        sc._log = lambda ctx: log
+        try:
+            self.assertEqual(sc.check_relevance_ranking(self.ctx())[0].status, vs.FAIL)
+        finally:
+            sc._log = real
 
     def test_ranking_violation_fails(self):
         real = sc._log

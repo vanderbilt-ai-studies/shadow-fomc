@@ -36,6 +36,8 @@ PREFIX = "speech:"
 SOURCES_FILE = snap.REPO_ROOT / "data" / "member-sources.json"
 WINDOW_MONTHS = 6
 MAX_PER_MEMBER = 10
+NON_ECONOMY_SLOTS = 2  # D21
+FLOOR = 4  # D19
 DISSENT_HISTORY_DAYS = 365
 MIN_TEXT_CHARS = 1500
 BOILERPLATE = re.compile(
@@ -349,24 +351,42 @@ def select_member(member: str, candidates: List[dict], cutoff: datetime, meeting
         eligible.append(e)
 
     in_six = [e for e in eligible if published_date(e) >= six]
-    window = "6 months"
-    if len(in_six) < 4:
-        window = f"12 months (only {len(in_six)} eligible items in 6 months) — D19"
-        pool_items = eligible
-    else:
-        pool_items = in_six
-        for e in eligible:
-            if published_date(e) < six:
-                note(e, "excluded", "outside the 6-month window", **e["topic"])
-    rank = {"economy": 0, "unclear": 1, "other": 2}
-    newest_first = sorted(pool_items, key=lambda e: e["published"], reverse=True)
-    ordered = sorted(newest_first, key=lambda e: rank[e["topic"]["topic"]])  # stable: topic, then newest
-    for i, e in enumerate(ordered):
-        if i < MAX_PER_MEMBER:
-            kept.append(e)
-            note(e, "included", f"rank {i + 1}: topic {e['topic']['topic']}", **e["topic"])
+    extended = len(in_six) < FLOOR
+    window = f"12 months (only {len(in_six)} eligible items in 6 months) — D19" if extended else "6 months"
+
+    def newest(items):
+        return sorted(items, key=lambda e: e["published"], reverse=True)
+
+    # D20/D21: economy items first, newest first, reaching back up to 12 months for anyone.
+    economy = newest(e for e in eligible if e["topic"]["topic"] == "economy")
+    chosen = economy[:MAX_PER_MEMBER]
+    for e in economy[MAX_PER_MEMBER:]:
+        note(e, "excluded", f"over the cap of {MAX_PER_MEMBER} (topic economy) — D20", **e["topic"])
+    reached_back = [e for e in chosen if published_date(e) < six and not extended]
+    if reached_back:
+        window += f"; economy reached back to 12 months for {len(reached_back)} item(s) — D21"
+
+    # Then non-economy items (unclear before other), from the member's window, at most NON_ECONOMY_SLOTS.
+    non_economy = [e for e in eligible if e["topic"]["topic"] != "economy"]
+    in_window = [e for e in non_economy if extended or published_date(e) >= six]
+    for e in non_economy:
+        if e not in in_window:
+            note(e, "excluded", "outside the 6-month window (non-economy)", **e["topic"])
+    ranked = sorted(newest(in_window), key=lambda e: 0 if e["topic"]["topic"] == "unclear" else 1)
+    room = MAX_PER_MEMBER - len(chosen)
+    take = min(room, NON_ECONOMY_SLOTS)
+    for i, e in enumerate(ranked):
+        if i < take:
+            chosen.append(e)
+        elif i < room:
+            note(e, "excluded", f"non-economy limit of {NON_ECONOMY_SLOTS} reached — D21", **e["topic"])
         else:
             note(e, "excluded", f"over the cap of {MAX_PER_MEMBER} (topic {e['topic']['topic']}) — D20", **e["topic"])
+
+    for i, e in enumerate(chosen):
+        back = " (reached back — D21)" if e in reached_back else ""
+        kept.append(e)
+        note(e, "included", f"rank {i + 1}: topic {e['topic']['topic']}{back}", **e["topic"])
     return kept, log, window
 
 

@@ -1,5 +1,5 @@
 {
- "_note": "Owner's topic calls for speeches the classifier marked unclear (SPEC D20). Set call to \"economy\" or \"other\" and rerun collect_speeches.py; leave blank to keep it flagged.",
+ "_note": "Owner's topic calls for speeches the classifier marked unclear (SPEC D20, D23). 'proposed' and 'reason' are the agent's suggestion from the text; 'call' is applied only after the owner approves (set it to economy or other, or approve the proposals), then rerun collect_speeches.py.",
  "items": {
   "https://www.clevelandfed.org/collections/speeches/2026/sp-20261105-reserve-currencies-and-stablecoins": {
    "member": "Beth M. Hammack",
@@ -7,7 +7,9 @@
    "title": "Reserve Currencies and Stablecoins",
    "economy_terms": 26,
    "other_terms": 29,
-   "call": ""
+   "call": "",
+   "proposed": "other",
+   "reason": "About the dollar's reserve-currency role and stablecoins; says the dollar is only one factor she watches, not a policy outlook."
   },
   "https://www.federalreserve.gov/newsevents/speech/waller20260508a.htm": {
    "member": "Christopher J. Waller",
@@ -15,7 +17,9 @@
    "title": "Update On Federal Reserve Bank Operations",
    "economy_terms": 5,
    "other_terms": 1,
-   "call": ""
+   "call": "",
+   "proposed": "other",
+   "reason": "On Reserve Bank operations and independence (shared services, regional structure), not the economy or rates."
   },
   "https://www.federalreserve.gov/newsevents/speech/powell20260111a.htm": {
    "member": "Jerome H. Powell",
@@ -23,7 +27,9 @@
    "title": "Statement from Federal Reserve Chair Jerome H. Powell",
    "economy_terms": 5,
    "other_terms": 0,
-   "call": ""
+   "call": "",
+   "proposed": "other",
+   "reason": "Statement on DOJ subpoenas and political pressure; about Fed independence, with no economic outlook."
   },
   "https://www.federalreserve.gov/newsevents/speech/powell20260531a.htm": {
    "member": "Jerome H. Powell",
@@ -31,7 +37,9 @@
    "title": "Acceptance Remarks",
    "economy_terms": 7,
    "other_terms": 2,
-   "call": ""
+   "call": "",
+   "proposed": "other",
+   "reason": "Profile in Courage award remarks on public service and Fed independence; no outlook or policy view."
   },
   "https://www.federalreserve.gov/newsevents/speech/cook20260326a.htm": {
    "member": "Lisa D. Cook",
@@ -39,7 +47,9 @@
    "title": "Reflections on Financial Stability",
    "economy_terms": 7,
    "other_terms": 14,
-   "call": ""
+   "call": "",
+   "proposed": "other",
+   "reason": "Financial stability: walks through the Financial Stability Report's scenario method, not monetary policy."
   },
   "https://www.federalreserve.gov/newsevents/speech/cook20260508a.htm": {
    "member": "Lisa D. Cook",
@@ -47,7 +57,9 @@
    "title": "Perspectives on Tokenization and Implications for the Financial System",
    "economy_terms": 3,
    "other_terms": 3,
-   "call": ""
+   "call": "",
+   "proposed": "other",
+   "reason": "Tokenization and digital assets in the financial system (Dakar conference); no macro outlook."
   },
   "https://www.federalreserve.gov/newsevents/speech/cook20260527a.htm": {
    "member": "Lisa D. Cook",
@@ -55,7 +67,9 @@
    "title": "The Opportunities and Risks AI Presents for the Economy and Financial System",
    "economy_terms": 46,
    "other_terms": 97,
-   "call": ""
+   "call": "",
+   "proposed": "economy",
+   "reason": "AI's effects on productivity, labor demand, and the economy, alongside financial-stability risks; informs her macro view."
   },
   "https://www.federalreserve.gov/newsevents/speech/cook20260624a.htm": {
    "member": "Lisa D. Cook",
@@ -63,7 +77,9 @@
    "title": "Welcome Remarks",
    "economy_terms": 4,
    "other_terms": 8,
-   "call": ""
+   "call": "",
+   "proposed": "other",
+   "reason": "Short pre-recorded welcome to a small-business symposium; survey findings on small-firm AI use."
   },
   "https://www.federalreserve.gov/newsevents/speech/cook20260928a.htm": {
    "member": "Lisa D. Cook",
@@ -71,7 +87,9 @@
    "title": "An Update on AI and the Economy",
    "economy_terms": 90,
    "other_terms": 78,
-   "call": ""
+   "call": "",
+   "proposed": "economy",
+   "reason": "An update on AI and the economy: labor demand, productivity, and new graduates' job-finding."
   },
   "https://www.dallasfed.org/news/speeches/logan/2026/lkl260402": {
    "member": "Lorie K. Logan",
@@ -79,7 +97,9 @@
    "title": "The banking system and the demand for reserves",
    "economy_terms": 19,
    "other_terms": 14,
-   "call": ""
+   "call": "",
+   "proposed": "economy",
+   "reason": "Monetary policy implementation: banks' demand for reserves, IORB, and money-market rates (balance-sheet policy)."
   },
   "https://www.dallasfed.org/news/speeches/logan/2026/lkl260510": {
    "member": "Lorie K. Logan",
@@ -87,7 +107,9 @@
    "title": "Look Up: Remarks at Duke University Economics Department Commencement",
    "economy_terms": 3,
    "other_terms": 1,
-   "call": ""
+   "call": "",
+   "proposed": "other",
+   "reason": "Commencement speech with personal advice to graduates."
   },
   "https://www.dallasfed.org/news/speeches/logan/2026/lkl260709": {
    "member": "Lorie K. Logan",
@@ -95,7 +117,9 @@
    "title": "Opening remarks for ‘Market Liquidity and Leverage in a Digital Age’ panel",
    "economy_terms": 5,
    "other_terms": 1,
-   "call": ""
+   "call": "",
+   "proposed": "other",
+   "reason": "Opening remarks framing a panel on market liquidity and leverage in digital markets (market structure)."
   },
   "https://www.federalreserve.gov/newsevents/speech/barr20261112a.htm": {
    "member": "Michael S. Barr",
@@ -103,7 +127,9 @@
    "title": "American Inequality and the Future of AI",
    "economy_terms": 23,
    "other_terms": 51,
-   "call": ""
+   "call": "",
+   "proposed": "economy",
+   "reason": "Inequality and AI's effect on labor's share of income and workers; a view of the economy, not supervision."
   },
   "https://www.federalreserve.gov/newsevents/speech/bowman20260331a.htm": {
    "member": "Michelle W. Bowman",
@@ -111,7 +137,9 @@
    "title": "Supporting Small Businesses",
    "economy_terms": 9,
    "other_terms": 10,
-   "call": ""
+   "call": "",
+   "proposed": "other",
+   "reason": "Bank regulation: capital rules and risk weights for small-business lending."
   },
   "https://www.federalreserve.gov/newsevents/speech/jefferson20260922a.htm": {
    "member": "Philip N. Jefferson",
@@ -119,7 +147,9 @@
    "title": "Discount Window Modernization and Treasury Market Functioning",
    "economy_terms": 4,
    "other_terms": 1,
-   "call": ""
+   "call": "",
+   "proposed": "other",
+   "reason": "Discount-window modernization and Treasury market functioning (liquidity tools), not the policy stance."
   }
  }
 }

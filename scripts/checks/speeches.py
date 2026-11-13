@@ -68,14 +68,22 @@ def check_coverage(ctx: Context) -> List[Result]:
     counts: Dict[str, List[int]] = {v: [0, 0] for v in _voters(ctx)}
     for i in items:
         counts.setdefault(i.get("member", "?"), [0, 0])[1 if i["type"] == "dissent_statement" else 0] += 1
-    none = [m for m, (n, _) in counts.items() if n == 0]
-    thin = [f"{m.split()[-1]} {n}" for m, (n, _) in counts.items() if 0 < n < CAP]
+    from verify_snapshot import snap
+    notes_file = snap.REPO_ROOT / "data" / "member-notes.json"
+    notes = json.loads(notes_file.read_text()).get("members", {}) if notes_file.exists() else {}
+    thin = {m for m, x in notes.items() if x.get("evidence") == "thin"}
+    accepted = [m for m, (n, _) in counts.items() if n == 0 and m in thin]
+    none = [m for m, (n, _) in counts.items() if n == 0 and m not in thin]
+    few = [f"{m.split()[-1]} {n}" for m, (n, _) in counts.items() if 0 < n < CAP]
     out = [Result("Speeches: every voter has evidence", NEEDS_YOU if none else PASS,
                   f"no speeches in the window for: {', '.join(none)}" if none
                   else f"{len(counts)} voters, {sum(n for n, _ in counts.values())} items, "
                        f"{sum(d for _, d in counts.values())} dissent statements")]
-    if thin:
-        out.append(Result("Speeches: members with fewer than 10 in the window (hard case)", INFO, ", ".join(thin)))
+    if few:
+        out.append(Result("Speeches: members with fewer than 10 in the window (hard case)", INFO, ", ".join(few)))
+    if accepted:
+        out.append(Result("Speeches: thin evidence accepted by the owner (D22)", INFO,
+                          ", ".join(f"{m} ({counts[m][1]} dissent statements)" for m in accepted)))
     return out
 
 
@@ -106,7 +114,9 @@ def check_window_and_cap(ctx: Context) -> List[Result]:
                 problems.append(f"{i['id']}: dissent statement dated {d} outside {dissent_start}..{cutoff}")
         else:
             per_member[member] = per_member.get(member, 0) + 1
-            if d < start:
+            if d < start and i.get("topic") == "economy" and d >= twelve:
+                pass  # D21: economy items may reach back up to 12 months
+            elif d < start:
                 if member not in extended:
                     problems.append(f"{i['id']}: dated {d}, before the window start {start}, but the member's window wasn't extended")
                 elif in_six.get(member, 0) >= FLOOR:
@@ -231,11 +241,15 @@ def check_relevance_ranking(ctx: Context) -> List[Result]:
     for member in {x["member"] for x in log}:
         mine = [x for x in log if x["member"] == member and x.get("topic")]
         kept_other = [x for x in mine if x["decision"] == "included" and x["topic"] == "other"]
+        kept_non_econ = [x for x in mine if x["decision"] == "included" and x["topic"] != "economy"]
         dropped_econ = [x for x in mine if x["decision"] == "excluded" and x["topic"] == "economy"
-                        and "over the cap" in x["reason"]]
-        if kept_other and dropped_econ:
-            problems.append(f"{member.split()[-1]}: kept {len(kept_other)} other-topic, dropped {len(dropped_econ)} economy")
-    out.append(Result("Speeches: economy items ranked ahead of other topics (D20)", FAIL if problems else PASS,
+                        and ("over the cap" in x["reason"] or "outside" in x["reason"])]
+        if kept_non_econ and dropped_econ:
+            problems.append(f"{member.split()[-1]}: kept {len(kept_non_econ)} non-economy while dropping "
+                            f"{len(dropped_econ)} economy item(s) within 12 months (D21)")
+        if len(kept_non_econ) > 2:
+            problems.append(f"{member.split()[-1]}: {len(kept_non_econ)} non-economy items kept; limit is 2 (D21)")
+    out.append(Result("Speeches: economy first, reaching back 12 months; at most 2 non-economy (D20, D21)", FAIL if problems else PASS,
                       "; ".join(problems) or "ranking consistent"))
     unclear = [f"{x['member'].split()[-1]} {x['date']} \"{x['title'][:45]}\" ({x['decision']})"
                for x in log if x.get("topic") == "unclear"

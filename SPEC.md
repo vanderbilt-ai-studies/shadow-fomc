@@ -74,7 +74,9 @@ Every meeting gets a snapshot in `data/snapshots/<meeting-date>[-<variant>]/` wi
 - **Speeches and testimony (D7):** for each voting member, items from the 6 months before the
   Fed-communication cutoff, capped at the 10 most recent, plus all of that member's dissent
   statements. Video-only items are excluded (D18); the Chair's press conferences are added and a member
-  with fewer than 4 items gets a 12-month window (D19); monetary-policy items rank first (D20).
+  with fewer than 4 items gets a 12-month window (D19); monetary-policy items rank first (D20),
+  reaching back up to 12 months before any off-topic item is used, and off-topic items fill at most
+  2 slots (D21).
   Every inclusion and exclusion is logged in `data/collection-logs/<snapshot>-speeches.json`.
 - **Economic data series (D8):** unemployment rate, payrolls, CPI and core CPI, PCE and core PCE
   inflation, real GDP, average hourly earnings, and the 10-year Treasury yield.
@@ -227,4 +229,7 @@ Model output varies, so every run is kept, including bad ones.
 | D18 | **Video-only items** are excluded from member evidence and logged as excluded with the reason; the slot goes to the next eligible text item | 2026-11-12 |
 | D19 | **Thin evidence:** the Chair's press-conference transcripts are added (same cutoffs; attributed to whoever was Chair at that press conference; not counted toward the 10). **Evidence floor:** a member with fewer than 4 eligible items in the 6-month window gets a 12-month window, logged | 2026-11-12 |
 | D20 | **Relevance:** items about monetary policy, inflation, or the economy rank ahead of other topics (e.g. bank supervision), then most recent first, still capped at 10. What was skipped and why is logged. Items whose topic is unclear are flagged for me, not guessed | 2026-11-12 |
+| D21 | **Off-topic fill:** before filling a member's cap with non-economy items, reach back up to 12 months for economy items. Non-economy items (other or unclear) fill **at most 2** of the 10 slots. Applies to every member | 2026-11-12 |
+| D22 | **Kashkari:** search minneapolisfed.org for his written essays, op-eds, or articles (not video) in the window. If none, his evidence is his two dissent statements; he is labeled **thin evidence** (`data/member-notes.json`, read by his profile in #5) and is a planned hard case in the pilot | 2026-11-12 |
+| D23 | **Topic calls:** the agent proposes economy or other, with a one-line reason from the text, for each item in `data/topic-calls.json`; the owner approves the list before any call is applied | 2026-11-12 |
 | Scope | Backtest September and October 2026 first; other meetings are stretch goals (§2) | 2026-11-12 |
