@@ -58,6 +58,26 @@ The member template is not the cause; the digest selection is.
 
 **Transcription note:** these agents replied with their outputs instead of writing files. The Williams September run was saved verbatim. The other three were saved lightly condensed: votes, numbers, ranges, dots, and citation lists are identical; some prose is shortened. Future runs write their own files.
 
+## Digest version after the D27 fix: digest-run-2
+
+The fixed digests (stance and conclusions first, conditionals whole, Chair conclusions and the minutes' policy discussion always included). Runs wrote their own files; outputs and the exact packet are in `digest-run-2/`.
+
+| Meeting | Member | Vote | Preferred | Expected Chair proposal | Actual | Tokens | Checker |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-09-16 | Hammack | **no** ✗ | +25 ✓ | **hold** ✗ | yes on +25 | 77,074 | pass |
+| 2026-09-16 | Williams | yes ✓ | +25 ✓ | +25 ✓ | yes on +25 | 76,839 | pass |
+| 2026-10-28 | Hammack | no ✓ | +25 ✓ | hold ✓ | dissent for +25 | 76,670 | pass |
+| 2026-10-28 | Williams | yes ✓ | hold ✓ | hold ✓ | yes on hold | 73,863 | pass |
+
+**3 of 4 votes match; September Hammack still fails. Stopped before building batch 1, as instructed.**
+
+**Cause.** Hammack's member logic is right: she prefers +25, says "If the Chair proposed one, I would support it", and dissents only against a hold. The miss is purely her **guess of the Chair's proposal**, the same step that failed in digest-run-1:
+1. **A signal still missing from the briefing.** Both full-item runs, which guessed the hike, used the July minutes' report that "the market was fully pricing in a 25 basis point hike by the September meeting". That sentence is in the minutes' financial-markets section, not the policy discussion, and carries no stance wording, so D27 doesn't select it. The briefing has no "what markets expect at this meeting" section.
+2. **A close call that single runs can flip.** With the same briefing, Williams's run guessed the hike (giving a hold about 40%) and Hammack's guessed a hold, citing the July majority for holding and Warsh's call to judge "whether trends indicate upside inflation risks".
+3. **The standalone test design.** In standalone mode a member's vote depends on its own guess of the proposal. In the committee run (#9) the Chair skill supplies the proposal, so this test mixes two things: member behaviour and proposal prediction.
+
+**Tokens.** About 74–77k per run: the packet is ~13k, the rest is fixed agent overhead across three model calls (read, write both files, finish). Writing files instead of replying added ~2–3k. The packet was not put in the prompt: that would have meant retyping ~13k tokens per run into each prompt.
+
 ## AC4 judgment (owner)
 
 Both members lean the way their records suggest. Hammack's profile reflects her repeated case that policy wasn't restrictive enough, and it correctly produced her October dissent without being told about it. Williams' profile treats him as a consensus anchor rather than a dove, which is why it correctly moved with the September hike after months of calling policy "well positioned." The main limit is that Williams is easy to predict once the Chair's proposal is right, so his results say more about predicting the proposal than about his own views. Three of the four calls were votes with the majority, so the October Hammack dissent is the most meaningful result; the full committee runs will be the real test.

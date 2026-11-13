@@ -1,0 +1,37 @@
+{
+  "member": "John C. Williams",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-12",
+  "economy_view": {
+    "summary": "Growth is running near potential, and the labor market has firmed: unemployment fell to 4.1 percent, below the June SEP median, and August payrolls rebounded by 162 thousand. Wage growth keeps slowing (3.1 percent y/y), so labor is not the source of inflation pressure. But inflation is not coming down: core PCE has stayed near 3.3-3.5 percent y/y since March, and July rose about 0.25 percent m/m. Headline PCE, at 3.7 percent, is well above his May base case of about 3 percent for the year. August headline CPI rose about 0.4 percent m/m, while core CPI y/y kept edging down. Longer-term expectations remain anchored, but after years above 2 percent the inflation risks are skewed up. Longer yields rose into the meeting.",
+    "citations": ["econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "econ:PCEPILFE", "econ:PCEPI", "econ:CPIAUCSL", "econ:CPILFESL", "econ:GDPC1", "econ:DGS10", "fed:sep-2026-06-17", "fed:minutes-2026-07-29", "speech:williams:2026-05-04:wil260504", "speech:williams:2026-07-15:wil260715"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "This is a close call between holding and raising. The July minutes set a test: many participants said tightening would likely be necessary if inflation did not decline. Core PCE did not decline through July, and the labor market strengthened, which removes the employment-side argument for waiting. Inflation is running above his own forecast. His reaction function is to support tightening once the Committee's center moves that way and to frame it as returning inflation to 2 percent on a sustained basis. His own measures argue for a small step rather than a series: expectations are anchored and wages are not adding to pressure. His stated preference is inferred, not stated, because his newest item dates from July 15.",
+    "citations": ["fed:minutes-2026-07-29", "econ:PCEPILFE", "econ:PCEPI", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "speech:williams:2026-05-04:wil260504", "speech:williams:2026-07-15:wil260715"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "Chair Warsh has stressed repeatedly that the Committee 'will deliver price stability'. He has also criticized forward guidance that slowed past responses to high inflation and said the question is whether trends indicate upside inflation risks. Three voters dissented for a hike in July. Barr, Cook and Jefferson have each said they would support tightening if inflation does not moderate, and Waller made his hold conditional on August data. That data was mixed at best: headline CPI rose about 0.4 percent, and payrolls and unemployment strengthened. Treasury yields rose further after the CPI release. A hold remains a meaningful alternative (perhaps 40 percent), given falling core CPI y/y and slowing wages.",
+    "citations": ["speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:warsh:2026-06-17:fomcpresconf20260617-pdf", "fed:vote-record-2026-07-29", "fed:minutes-2026-07-29", "speech:barr:2026-09-01:barr20260901a-htm", "speech:cook:2026-08-05:cook20260805a-htm", "speech:jefferson:2026-07-16:jefferson20260716a-htm", "speech:waller:2026-09-03:waller20260903a-htm", "econ:CPIAUCSL", "econ:CPILFESL", "econ:DGS10"]
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": ["fed:roster", "fed:vote-record-2026-07-29", "fed:vote-record-2026-06-17", "fed:vote-record-2026-04-29", "fed:vote-record-2025-12-10"]
+  },
+  "dissent_statement": null,
+  "dots": {
+    "2026": 3.875,
+    "2027": 3.625,
+    "2028": 3.375,
+    "Longer run": 3.0
+  },
+  "evidence_note": "Stale evidence: Williams's newest own item is 2026-07-15, 52 days before the 2026-09-05 Fed-communication cutoff. His current view is inferred from his July and earlier remarks, the July minutes, the Chair's communications and the data. It is not stated. As Vice Chair he has never dissented in this record, so his vote follows the predicted Chair proposal. If the Chair instead proposes a hold, he would vote yes on the hold.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

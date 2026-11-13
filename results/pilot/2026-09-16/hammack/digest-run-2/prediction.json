@@ -1,0 +1,42 @@
+{
+  "member": "Beth M. Hammack",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-12",
+  "economy_view": {
+    "summary": "Inflation remains well above 2 percent and is moving sideways: core PCE was 3.34 percent over 12 months in July, unchanged from June, and headline PCE 3.7 percent. Core CPI's 12-month rate eased to 2.45 percent in August, but its monthly gain firmed to about 0.3 percent and headline CPI rose about 0.4 percent. The labor market is stable to firm: unemployment fell to 4.1 percent, below the June SEP median of 4.3, and August payrolls rebounded to +162k. Growth is moderate (Q2 real GDP +1.5 percent annualized). Wage growth is easing to about 3.1 percent. Risks to inflation remain to the upside after more than five years above target, and the rise in the 10-year yield to about 4.96 percent tightens financial conditions somewhat but has not yet shown up in lower inflation.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:CPILFESL", "econ:CPIAUCSL", "econ:UNRATE", "econ:PAYEMS", "econ:GDPC1", "econ:CES0500000003", "econ:DGS10", "fed:sep-2026-06-17", "fed:minutes-2026-07-29", "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "Her July condition for tightening still holds: inflation is too high for too long, with core PCE stuck around 3.3 percent, and the labor market is at or tighter than maximum employment, with unemployment down to 4.1 percent. She judged in July that the stance was not appropriately restrictive, and nothing in the data since then shows inflation falling enough to change that. She warned that waiting for clear evidence that inflation is embedded raises the cost of bringing it down. She prefers 25 bp steps.",
+    "citations": ["speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote", "speech:hammack:2026-06-02:sp-20260602-it-takes-two-to-make-an-economy-go-right", "econ:PCEPILFE", "econ:UNRATE", "econ:PAYEMS", "fed:vote-record-2026-07-29"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.5, 3.75],
+    "reasons": "The Committee has held at 3.5 to 3.75 percent since December, and in July most participants supported holding. Chair Warsh's August speech stressed judging underlying inflation component by component and noted that markets are confident the Fed will deliver price stability; it did not signal a move. Waller leaned toward holding if the improvement in inflation continued, and the staff expected inflation to decline in the second half. 12-month core CPI and core PCE did not rise. A 25 bp increase is a real possibility: Barr, Cook and Jefferson said they could support one if inflation did not moderate, and the August monthly CPI readings were firm. Still, a hold is the more likely proposal.",
+    "citations": ["fed:statement-2026-07-29", "fed:minutes-2026-07-29", "speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:waller:2026-09-03:waller20260903a-htm", "speech:barr:2026-09-01:barr20260901a-htm", "speech:cook:2026-08-05:cook20260805a-htm", "speech:jefferson:2026-07-16:jefferson20260716a-htm", "econ:CPILFESL", "econ:PCEPILFE"]
+  },
+  "vote": {
+    "vote": "no",
+    "citations": ["fed:roster", "fed:vote-record-2026-07-29", "fed:vote-record-2026-04-29", "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote"]
+  },
+  "dissent_statement": {
+    "type": "rate",
+    "lean": "hawkish",
+    "text": "I dissented again in favor of raising the federal funds rate by 25 basis points. Core PCE inflation has stayed around 3.3 percent, and inflation has now been above our 2 percent objective for more than five years. The labor market is stable, with the unemployment rate at 4.1 percent, at or below my estimate of maximum employment. Price stability is the more pressing goal. I do not see the current stance as appropriately restrictive. Acting now with a modest step would reduce the risk that we later need larger and more costly adjustments.",
+    "citations": ["econ:PCEPILFE", "econ:UNRATE", "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote", "speech:hammack:2026-06-02:sp-20260602-it-takes-two-to-make-an-economy-go-right"]
+  },
+  "dots": {
+    "2026": 4.125,
+    "2027": 3.875,
+    "2028": 3.5,
+    "Longer run": 3.5
+  },
+  "evidence_note": "Stale evidence: Hammack's newest own item is her July 31 dissent statement, 36 days before the September 5 Fed-communication cutoff, so her current view is inferred, not stated. The inference applies her July reasoning to the August data. The roster shows the previous meeting's voters; as a 2026 rotating voter she is assumed to vote. Dots are inferred: she earlier called 3.5 to 3.75 percent 'around neutral' (profile background), which sets the longer-run value.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

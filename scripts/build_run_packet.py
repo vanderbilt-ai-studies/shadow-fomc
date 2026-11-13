@@ -16,9 +16,10 @@ import snapshot as snap  # noqa: E402
 
 OUTPUT_INSTRUCTIONS = """
 ## Output for this run (packet mode)
-Reply with exactly two fenced blocks and nothing else: first ```json``` containing prediction.json
-(format above), then ```markdown``` containing reasoning.md (at most 400 words, item ids in brackets,
-ending with the simulation label). Cite only item ids that appear in this packet.
+Write your outputs yourself; nothing will be transcribed (D27). In a single message, make two Write
+calls: `prediction.json` (format above) and `reasoning.md` (at most 400 words, item ids in brackets,
+ending with the simulation label), both in the output folder named in your task. Then reply with one
+line: `done`. Cite only item ids that appear in this packet.
 """
 
 

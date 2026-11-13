@@ -1,0 +1,82 @@
+{
+  "member": "Beth M. Hammack",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-12",
+  "economy_view": {
+    "summary": "Inflation remains too high for too long and broad-based. Headline PCE inflation was 3.42 percent and core PCE 3.01 percent (12-month) in August, and CPI inflation jumped to 3.72 percent in September with a firm monthly core CPI reading (about 0.33 percent). Her baseline is that, given the breadth of pressures, inflation will take some time to return to 2 percent and that persistence risks entrenching an inflationary mindset. The labor market is near maximum employment: unemployment at 4.2 percent is little changed, though payroll gains are uneven (29k in September) and wage growth is easing to about 3 percent, so she does not see the labor market as a source of inflation but also not as a reason to hold back. Growth is solid (Q2 real GDP 2.2 percent annualized), the 10-year yield is near 5 percent, and inflation risks are tilted to the upside.",
+    "citations": [
+      "econ:PCEPI",
+      "econ:PCEPILFE",
+      "econ:CPIAUCSL",
+      "econ:CPILFESL",
+      "econ:UNRATE",
+      "econ:PAYEMS",
+      "econ:CES0500000003",
+      "econ:GDPC1",
+      "econ:DGS10",
+      "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun",
+      "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote",
+      "fed:minutes-2026-09-16"
+    ]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "Her reaction function moves to tightening when inflation stays elevated and the labor market stays stable. On October 12 she said a restrictive stance will be needed to reach 2 percent in a timely fashion and that persistently elevated inflation raises the risk of entrenchment. September's 25 bp increase took the range to 3.75-4.0 percent, but several participants still viewed policy as not restrictive or only mildly restrictive, and most expected another increase by year end. With September CPI inflation re-accelerating and core PCE stuck near 3 percent, she would prefer to take the next 25 bp step now rather than wait, consistent with her July dissent and her warning that waiting for definitive evidence raises the eventual cost.",
+    "citations": [
+      "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun",
+      "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote",
+      "speech:hammack:2026-06-02:sp-20260602-it-takes-two-to-make-an-economy-go-right",
+      "fed:statement-2026-09-16",
+      "fed:minutes-2026-09-16",
+      "fed:vote-record-2026-07-29",
+      "econ:CPIAUCSL",
+      "econ:PCEPILFE",
+      "econ:UNRATE"
+    ]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "The Committee raised 25 bp in September, and the median 2026 dot (4.125) implies one more 25 bp increase by year end, with most participants seeing another increase likely by year end rather than necessarily at this meeting. Vice Chair Williams said that after September there is no need for urgency and time to gather more information, with one further adjustment possibly appropriate late this year, which points to December. The Chair's communications stress delivering price stability but give no signal of a back-to-back move. A hold at 3.75-4.0 percent is the most likely proposal, though a 25 bp increase is a meaningful alternative.",
+    "citations": [
+      "fed:sep-2026-09-16",
+      "fed:minutes-2026-09-16",
+      "speech:williams:2026-09-29:wil260929",
+      "speech:warsh:2026-09-16:fomcpresconf20260916-pdf",
+      "speech:warsh:2026-08-28:warsh20260828a-htm",
+      "speech:waller:2026-10-08:waller20261008a-htm",
+      "fed:vote-record-2026-09-16"
+    ]
+  },
+  "vote": {
+    "vote": "no",
+    "citations": [
+      "fed:roster",
+      "fed:vote-record-2026-07-29",
+      "fed:vote-record-2026-04-29",
+      "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote",
+      "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun"
+    ]
+  },
+  "dissent_statement": {
+    "type": "rate",
+    "lean": "hawkish",
+    "text": "At this meeting I dissented in favor of raising the target range for the federal funds rate by 25 basis points, to 4 to 4-1/4 percent. September's increase was a welcome step, but inflation has now been above our 2 percent objective for more than five years, the latest readings show no clear progress, and pressures remain broad based. With the unemployment rate near my estimate of maximum employment, high inflation remains the more pressing problem. I do not yet see the policy stance as restrictive enough to return inflation to 2 percent in a timely fashion, and each month that inflation stays elevated raises the risk that an inflationary mindset becomes entrenched. Moving now, in a measured step, lowers the risk that larger and costlier adjustments are needed later. I value the range of views on the Committee and look forward to continuing to work with my colleagues to deliver price stability and maximum employment.",
+    "citations": [
+      "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun",
+      "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote",
+      "speech:hammack:2026-06-02:sp-20260602-it-takes-two-to-make-an-economy-go-right",
+      "fed:minutes-2026-09-16",
+      "econ:CPIAUCSL",
+      "econ:PCEPILFE",
+      "econ:UNRATE"
+    ]
+  },
+  "dots": null,
+  "evidence_note": "Evidence is current: her newest own item is 2026-10-12, five days before the 2026-10-17 Fed-communication cutoff, and it reaffirms the profile's hawkish reaction function. Voting status is taken from the roster, which lists the previous meeting's voters. No SEP at this meeting, so no dots. The main uncertainty is the expected proposal: if the Chair proposes a 25 bp increase she would vote yes, and her dissent at a hold depends on judging the Committee less restrictive than she wants, as in July.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

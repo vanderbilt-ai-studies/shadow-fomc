@@ -1,0 +1,71 @@
+{
+  "member": "John C. Williams",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-12",
+  "economy_view": {
+    "summary": "Inflation is unquestionably too high: headline PCE ran 3.42 percent and core PCE 3.01 percent over the 12 months to August, and headline CPI jumped to 3.72 percent in September, driven by energy and other sector-specific shocks, while core CPI was steadier at 2.57 percent. Medium- and longer-term inflation expectations remain well anchored and there is no evidence yet of spillover into broader, persistent inflation; wage growth is cooling (average hourly earnings 3.02 percent y/y) and the labor market is not adding to inflation pressures. Labor market is near full employment but soft at the margin: payroll gains were 29 thousand in September and unemployment ticked up to 4.2 percent. Growth is solid (real GDP 2.22 percent annualized in Q2). Risks to inflation are tilted to the upside; risks to employment broadly balanced.",
+    "citations": [
+      "speech:williams:2026-09-29:wil260929",
+      "econ:PCEPI",
+      "econ:PCEPILFE",
+      "econ:CPIAUCSL",
+      "econ:CPILFESL",
+      "econ:CES0500000003",
+      "econ:PAYEMS",
+      "econ:UNRATE",
+      "econ:GDPC1",
+      "fed:minutes-2026-09-16",
+      "fed:statement-2026-09-16"
+    ]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "After the September increase to 3-3/4 to 4 percent he said there is no need for urgency and time to gather more information, and that one further increase may be appropriate late this year if the economy evolves as he expects. With expectations anchored, wage growth slowing, no evidence of broad spillover, and softer September payrolls, he would prefer to hold at this meeting and keep a further increase in play for December, consistent with the SEP median for 2026 (4.125 midpoint). Newer evidence supersedes the profile's 'well positioned' framing: he supported the September tightening and signals one more step, so his bias is toward tightening, but not now.",
+    "citations": [
+      "speech:williams:2026-09-29:wil260929",
+      "fed:statement-2026-09-16",
+      "fed:sep-2026-09-16",
+      "fed:minutes-2026-09-16",
+      "econ:CES0500000003",
+      "econ:PAYEMS"
+    ]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "The Committee raised 25 bp in September by 12-0, and most participants judged another increase likely appropriate 'by year end', with the SEP median for 2026 implying one more 25 bp step. With two meetings left, the Vice Chair's own guidance points to 'late this year', i.e. December. Chair Warsh has stressed delivering price stability but avoids pre-committing via forward guidance, so a hold in October with a hawkish lean, leaving December open, is the most likely proposal. Upside risk: hawks (e.g. Hammack) and the September CPI jump could pull the Chair toward a move now; markets reportedly price about 50 bp of tightening in coming months.",
+    "citations": [
+      "fed:vote-record-2026-09-16",
+      "fed:minutes-2026-09-16",
+      "fed:sep-2026-09-16",
+      "speech:warsh:2026-09-16:fomcpresconf20260916-pdf",
+      "speech:warsh:2026-08-28:warsh20260828a-htm",
+      "speech:williams:2026-09-29:wil260929",
+      "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun",
+      "speech:waller:2026-10-08:waller20261008a-htm",
+      "econ:CPIAUCSL"
+    ]
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": [
+      "fed:roster",
+      "fed:vote-record-2025-10-29",
+      "fed:vote-record-2025-12-10",
+      "fed:vote-record-2026-01-28",
+      "fed:vote-record-2026-03-18",
+      "fed:vote-record-2026-04-29",
+      "fed:vote-record-2026-06-17",
+      "fed:vote-record-2026-07-29",
+      "fed:vote-record-2026-09-16"
+    ]
+  },
+  "dissent_statement": null,
+  "dots": null,
+  "evidence_note": "Newest own item is 2026-09-29, 18 days before the 2026-10-17 communication cutoff, so evidence is not stale. That speech supersedes the profile's 'well positioned' language from earlier in 2026: he supported the September increase and signaled one further increase may be appropriate late this year. No SEP at this meeting, so no dots. Williams is a permanent voter as Vice Chair per the roster. He would also vote yes on a 25 bp increase if the Chair proposed one.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}
