@@ -127,6 +127,686 @@
       "published_at": "2026-10-07T14:00:00-04:00",
       "retrieved_at": "2026-11-12T23:45:17+00:00",
       "path": "items/fed_records/roster.json"
+    },
+    {
+      "id": "speech:warsh:2026-08-28:warsh20260828a-htm",
+      "type": "speech",
+      "title": "In Our Time",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/warsh20260828a.htm",
+      "published_at": "2026-08-28T10:00:00-04:00",
+      "retrieved_at": "2026-11-13T00:01:55+00:00",
+      "path": "items/speeches/warsh/2026-08-28-warsh20260828a-htm.md",
+      "member": "Kevin Warsh"
+    },
+    {
+      "id": "speech:warsh:2026-07-14:warsh20260714a-htm",
+      "type": "testimony",
+      "title": "Semiannual Monetary Policy Report to the Congress",
+      "source_url": "https://www.federalreserve.gov/newsevents/testimony/warsh20260714a.htm",
+      "published_at": "2026-07-14T08:30:00-04:00",
+      "retrieved_at": "2026-11-13T00:01:56+00:00",
+      "path": "items/speeches/warsh/2026-07-14-warsh20260714a-htm.md",
+      "member": "Kevin Warsh"
+    },
+    {
+      "id": "speech:williams:2026-09-29:wil260929",
+      "type": "speech",
+      "title": "Unwavering Dedication",
+      "source_url": "https://www.newyorkfed.org/newsevents/speeches/2026/wil260929",
+      "published_at": "2026-09-29",
+      "retrieved_at": "2026-11-13T00:04:23+00:00",
+      "path": "items/speeches/williams/2026-09-29-wil260929.md",
+      "member": "John C. Williams"
+    },
+    {
+      "id": "speech:williams:2026-09-22:wil260922",
+      "type": "speech",
+      "title": "Do You Remember?",
+      "source_url": "https://www.newyorkfed.org/newsevents/speeches/2026/wil260922",
+      "published_at": "2026-09-22",
+      "retrieved_at": "2026-11-13T00:04:24+00:00",
+      "path": "items/speeches/williams/2026-09-22-wil260922.md",
+      "member": "John C. Williams"
+    },
+    {
+      "id": "speech:williams:2026-07-15:wil260715",
+      "type": "speech",
+      "title": "Stability of Thy Times",
+      "source_url": "https://www.newyorkfed.org/newsevents/speeches/2026/wil260715",
+      "published_at": "2026-07-15",
+      "retrieved_at": "2026-11-13T00:01:57+00:00",
+      "path": "items/speeches/williams/2026-07-15-wil260715.md",
+      "member": "John C. Williams"
+    },
+    {
+      "id": "speech:williams:2026-05-28:wil260528",
+      "type": "speech",
+      "title": "Productivity Growth and the Challenge of Real-Time Policymaking",
+      "source_url": "https://www.newyorkfed.org/newsevents/speeches/2026/wil260528",
+      "published_at": "2026-05-28",
+      "retrieved_at": "2026-11-13T00:01:59+00:00",
+      "path": "items/speeches/williams/2026-05-28-wil260528.md",
+      "member": "John C. Williams"
+    },
+    {
+      "id": "speech:williams:2026-05-04:wil260504",
+      "type": "speech",
+      "title": "There Is No Try",
+      "source_url": "https://www.newyorkfed.org/newsevents/speeches/2026/wil260504",
+      "published_at": "2026-05-04",
+      "retrieved_at": "2026-11-13T00:02:00+00:00",
+      "path": "items/speeches/williams/2026-05-04-wil260504.md",
+      "member": "John C. Williams"
+    },
+    {
+      "id": "speech:barr:2026-09-29:barr20260929a-htm",
+      "type": "speech",
+      "title": "Economic Conditions and Monetary Policy",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/barr20260929a.htm",
+      "published_at": "2026-09-29T12:40:00-04:00",
+      "retrieved_at": "2026-11-13T00:04:25+00:00",
+      "path": "items/speeches/barr/2026-09-29-barr20260929a-htm.md",
+      "member": "Michael S. Barr"
+    },
+    {
+      "id": "speech:barr:2026-09-23:barr20260923a-htm",
+      "type": "speech",
+      "title": "A Long-Term View on the Costs of Shelter",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/barr20260923a.htm",
+      "published_at": "2026-09-23T10:05:00-04:00",
+      "retrieved_at": "2026-11-13T00:04:26+00:00",
+      "path": "items/speeches/barr/2026-09-23-barr20260923a-htm.md",
+      "member": "Michael S. Barr"
+    },
+    {
+      "id": "speech:barr:2026-09-01:barr20260901a-htm",
+      "type": "speech",
+      "title": "Unlocking Opportunities for Workers and Entrepreneurs with a Criminal Record",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/barr20260901a.htm",
+      "published_at": "2026-09-01T09:05:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:05+00:00",
+      "path": "items/speeches/barr/2026-09-01-barr20260901a-htm.md",
+      "member": "Michael S. Barr"
+    },
+    {
+      "id": "speech:barr:2026-07-14:barr20260714a-htm",
+      "type": "speech",
+      "title": "Will Artificial Intelligence Broadly Raise Living Standards or Drive Income and Wealth Inequality?",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/barr20260714a.htm",
+      "published_at": "2026-07-14T12:40:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:06+00:00",
+      "path": "items/speeches/barr/2026-07-14-barr20260714a-htm.md",
+      "member": "Michael S. Barr"
+    },
+    {
+      "id": "speech:barr:2026-06-06:barr20260606a-htm",
+      "type": "speech",
+      "title": "Deregulating in a Financial Boom: What Could Go Wrong?",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/barr20260606a.htm",
+      "published_at": "2026-06-06T12:00:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:08+00:00",
+      "path": "items/speeches/barr/2026-06-06-barr20260606a-htm.md",
+      "member": "Michael S. Barr"
+    },
+    {
+      "id": "speech:barr:2026-05-20:barr20260520a-htm",
+      "type": "speech",
+      "title": "Measuring Financial Health",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/barr20260520a.htm",
+      "published_at": "2026-05-20T09:15:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:09+00:00",
+      "path": "items/speeches/barr/2026-05-20-barr20260520a-htm.md",
+      "member": "Michael S. Barr"
+    },
+    {
+      "id": "speech:barr:2026-05-14:barr20260514a-htm",
+      "type": "speech",
+      "title": "Efficient and Effective Central Banking: Beyond the Balance Sheet",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/barr20260514a.htm",
+      "published_at": "2026-05-14T19:00:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:10+00:00",
+      "path": "items/speeches/barr/2026-05-14-barr20260514a-htm.md",
+      "member": "Michael S. Barr"
+    },
+    {
+      "id": "speech:bowman:2026-10-14:bowman20261014a-htm",
+      "type": "speech",
+      "title": "Supervisory Modernization After Silicon Valley Bank",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/bowman20261014a.htm",
+      "published_at": "2026-10-14T22:55:00-04:00",
+      "retrieved_at": "2026-11-13T00:04:28+00:00",
+      "path": "items/speeches/bowman/2026-10-14-bowman20261014a-htm.md",
+      "member": "Michelle W. Bowman"
+    },
+    {
+      "id": "speech:bowman:2026-10-06:bowman20261006a-htm",
+      "type": "speech",
+      "title": "Modernizing the Regulatory and Supervisory Landscape",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/bowman20261006a.htm",
+      "published_at": "2026-10-06T10:45:00-04:00",
+      "retrieved_at": "2026-11-13T00:04:29+00:00",
+      "path": "items/speeches/bowman/2026-10-06-bowman20261006a-htm.md",
+      "member": "Michelle W. Bowman"
+    },
+    {
+      "id": "speech:bowman:2026-10-01:bowman20261001a-htm",
+      "type": "speech",
+      "title": "Modernizing Financial Regulation: Initial Observations from eSLR",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/bowman20261001a.htm",
+      "published_at": "2026-10-01T15:00:00-04:00",
+      "retrieved_at": "2026-11-13T00:04:30+00:00",
+      "path": "items/speeches/bowman/2026-10-01-bowman20261001a-htm.md",
+      "member": "Michelle W. Bowman"
+    },
+    {
+      "id": "speech:bowman:2026-09-29:bowman20260929a-htm",
+      "type": "speech",
+      "title": "Opening Remarks",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/bowman20260929a.htm",
+      "published_at": "2026-09-29T11:00:00-04:00",
+      "retrieved_at": "2026-11-13T00:04:31+00:00",
+      "path": "items/speeches/bowman/2026-09-29-bowman20260929a-htm.md",
+      "member": "Michelle W. Bowman"
+    },
+    {
+      "id": "speech:bowman:2026-09-18:bowman20260918b-htm",
+      "type": "speech",
+      "title": "Initial Findings from Independent Review of Silicon Valley Bank",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/bowman20260918b.htm",
+      "published_at": "2026-09-18T09:30:00-04:00",
+      "retrieved_at": "2026-11-13T00:04:32+00:00",
+      "path": "items/speeches/bowman/2026-09-18-bowman20260918b-htm.md",
+      "member": "Michelle W. Bowman"
+    },
+    {
+      "id": "speech:bowman:2026-09-18:bowman20260918a-htm",
+      "type": "speech",
+      "title": "The Final Chapter on Modernizing Bank Regulatory Stress Testing",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/bowman20260918a.htm",
+      "published_at": "2026-09-18T09:30:00-04:00",
+      "retrieved_at": "2026-11-13T00:04:34+00:00",
+      "path": "items/speeches/bowman/2026-09-18-bowman20260918a-htm.md",
+      "member": "Michelle W. Bowman"
+    },
+    {
+      "id": "speech:bowman:2026-07-14:bowman20260714a-htm",
+      "type": "speech",
+      "title": "Responsible Innovation and Financial Inclusion",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/bowman20260714a.htm",
+      "published_at": "2026-07-14T14:55:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:16+00:00",
+      "path": "items/speeches/bowman/2026-07-14-bowman20260714a-htm.md",
+      "member": "Michelle W. Bowman"
+    },
+    {
+      "id": "speech:bowman:2026-07-13:bowman20260713a-htm",
+      "type": "speech",
+      "title": "Modernizing Financial Regulation",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/bowman20260713a.htm",
+      "published_at": "2026-07-13T05:25:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:17+00:00",
+      "path": "items/speeches/bowman/2026-07-13-bowman20260713a-htm.md",
+      "member": "Michelle W. Bowman"
+    },
+    {
+      "id": "speech:bowman:2026-07-07:bowman20260707a-htm",
+      "type": "speech",
+      "title": "Opening Remarks on Sound Practices for Artificial Intelligence",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/bowman20260707a.htm",
+      "published_at": "2026-07-07T07:00:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:18+00:00",
+      "path": "items/speeches/bowman/2026-07-07-bowman20260707a-htm.md",
+      "member": "Michelle W. Bowman"
+    },
+    {
+      "id": "speech:bowman:2026-06-04:bowman20260604a-htm",
+      "type": "testimony",
+      "title": "Supervision and Regulation",
+      "source_url": "https://www.federalreserve.gov/newsevents/testimony/bowman20260604a.htm",
+      "published_at": "2026-06-04T10:00:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:20+00:00",
+      "path": "items/speeches/bowman/2026-06-04-bowman20260604a-htm.md",
+      "member": "Michelle W. Bowman"
+    },
+    {
+      "id": "speech:cook:2026-09-30:cook20260930a-htm",
+      "type": "speech",
+      "title": "The Dual Mandate in Rural America",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/cook20260930a.htm",
+      "published_at": "2026-09-30T15:25:00-04:00",
+      "retrieved_at": "2026-11-13T00:04:36+00:00",
+      "path": "items/speeches/cook/2026-09-30-cook20260930a-htm.md",
+      "member": "Lisa D. Cook"
+    },
+    {
+      "id": "speech:cook:2026-09-28:cook20260928a-htm",
+      "type": "speech",
+      "title": "An Update on AI and the Economy",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/cook20260928a.htm",
+      "published_at": "2026-09-28T13:25:00-04:00",
+      "retrieved_at": "2026-11-13T00:04:37+00:00",
+      "path": "items/speeches/cook/2026-09-28-cook20260928a-htm.md",
+      "member": "Lisa D. Cook"
+    },
+    {
+      "id": "speech:cook:2026-08-05:cook20260805a-htm",
+      "type": "speech",
+      "title": "Outlook for the U.S. and Alaskan Economies",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/cook20260805a.htm",
+      "published_at": "2026-08-05T16:05:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:28+00:00",
+      "path": "items/speeches/cook/2026-08-05-cook20260805a-htm.md",
+      "member": "Lisa D. Cook"
+    },
+    {
+      "id": "speech:cook:2026-07-15:cook20260715a-htm",
+      "type": "speech",
+      "title": "Economic Outlook",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/cook20260715a.htm",
+      "published_at": "2026-07-15T13:00:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:29+00:00",
+      "path": "items/speeches/cook/2026-07-15-cook20260715a-htm.md",
+      "member": "Lisa D. Cook"
+    },
+    {
+      "id": "speech:cook:2026-06-24:cook20260624a-htm",
+      "type": "speech",
+      "title": "Welcome Remarks",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/cook20260624a.htm",
+      "published_at": "2026-06-24T14:00:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:30+00:00",
+      "path": "items/speeches/cook/2026-06-24-cook20260624a-htm.md",
+      "member": "Lisa D. Cook"
+    },
+    {
+      "id": "speech:cook:2026-05-27:cook20260527a-htm",
+      "type": "speech",
+      "title": "The Opportunities and Risks AI Presents for the Economy and Financial System",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/cook20260527a.htm",
+      "published_at": "2026-05-27T15:55:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:31+00:00",
+      "path": "items/speeches/cook/2026-05-27-cook20260527a-htm.md",
+      "member": "Lisa D. Cook"
+    },
+    {
+      "id": "speech:cook:2026-05-08:cook20260508a-htm",
+      "type": "speech",
+      "title": "Perspectives on Tokenization and Implications for the Financial System",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/cook20260508a.htm",
+      "published_at": "2026-05-08T05:45:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:33+00:00",
+      "path": "items/speeches/cook/2026-05-08-cook20260508a-htm.md",
+      "member": "Lisa D. Cook"
+    },
+    {
+      "id": "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun",
+      "type": "speech",
+      "title": "Trimming the Sails: Communicating My Reaction Function",
+      "source_url": "https://www.clevelandfed.org/collections/speeches/2026/sp-20261012-trimming-the-sails-communicating-my-reaction-function",
+      "published_at": "2026-10-12",
+      "retrieved_at": "2026-11-13T00:04:39+00:00",
+      "path": "items/speeches/hammack/2026-10-12-sp-20261012-trimming-the-sails-communicating-my-reaction-fun.md",
+      "member": "Beth M. Hammack"
+    },
+    {
+      "id": "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote",
+      "type": "dissent_statement",
+      "title": "Statement from Federal Reserve Bank of Cleveland president Beth Hammack regarding her vote at the Federal Open Market Committee’s July 28–29 meeting",
+      "source_url": "https://www.clevelandfed.org/collections/speeches/2026/sp-20260731-statement-regarding-july-fomc-meeting-vote",
+      "published_at": "2026-07-31",
+      "retrieved_at": "2026-11-13T00:02:57+00:00",
+      "path": "items/speeches/hammack/2026-07-31-sp-20260731-statement-regarding-july-fomc-meeting-vote.md",
+      "member": "Beth M. Hammack"
+    },
+    {
+      "id": "speech:hammack:2026-06-02:sp-20260602-it-takes-two-to-make-an-economy-go-right",
+      "type": "speech",
+      "title": "It Takes Two to Make an Economy Go Right",
+      "source_url": "https://www.clevelandfed.org/collections/speeches/2026/sp-20260602-it-takes-two-to-make-an-economy-go-right",
+      "published_at": "2026-06-02",
+      "retrieved_at": "2026-11-13T00:02:59+00:00",
+      "path": "items/speeches/hammack/2026-06-02-sp-20260602-it-takes-two-to-make-an-economy-go-right.md",
+      "member": "Beth M. Hammack"
+    },
+    {
+      "id": "speech:hammack:2026-05-01:sp-20260501-statement-regarding-april-fomc-meeting-vote",
+      "type": "dissent_statement",
+      "title": "Statement from Federal Reserve Bank of Cleveland President Beth Hammack regarding her vote at the Federal Open Market Committee’s April 28–29, 2026 meeting",
+      "source_url": "https://www.clevelandfed.org/collections/speeches/2026/sp-20260501-statement-regarding-april-fomc-meeting-vote",
+      "published_at": "2026-05-01",
+      "retrieved_at": "2026-11-13T00:03:00+00:00",
+      "path": "items/speeches/hammack/2026-05-01-sp-20260501-statement-regarding-april-fomc-meeting-vote.md",
+      "member": "Beth M. Hammack"
+    },
+    {
+      "id": "speech:jefferson:2026-10-01:jefferson20261001a-htm",
+      "type": "speech",
+      "title": "The U.S. Economy and Monetary Policy",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/jefferson20261001a.htm",
+      "published_at": "2026-10-01T13:30:00-04:00",
+      "retrieved_at": "2026-11-13T00:04:40+00:00",
+      "path": "items/speeches/jefferson/2026-10-01-jefferson20261001a-htm.md",
+      "member": "Philip N. Jefferson"
+    },
+    {
+      "id": "speech:jefferson:2026-09-22:jefferson20260922a-htm",
+      "type": "speech",
+      "title": "Discount Window Modernization and Treasury Market Functioning",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/jefferson20260922a.htm",
+      "published_at": "2026-09-22T10:20:00-04:00",
+      "retrieved_at": "2026-11-13T00:04:41+00:00",
+      "path": "items/speeches/jefferson/2026-09-22-jefferson20260922a-htm.md",
+      "member": "Philip N. Jefferson"
+    },
+    {
+      "id": "speech:jefferson:2026-07-16:jefferson20260716a-htm",
+      "type": "speech",
+      "title": "Navigating Economic Shocks: A Monetary Policymaker’s Perspective",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/jefferson20260716a.htm",
+      "published_at": "2026-07-16T19:00:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:35+00:00",
+      "path": "items/speeches/jefferson/2026-07-16-jefferson20260716a-htm.md",
+      "member": "Philip N. Jefferson"
+    },
+    {
+      "id": "speech:jefferson:2026-05-27:jefferson20260527a-htm",
+      "type": "speech",
+      "title": "Global Economic Developments and the U.S. Economy",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/jefferson20260527a.htm",
+      "published_at": "2026-05-27T20:00:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:36+00:00",
+      "path": "items/speeches/jefferson/2026-05-27-jefferson20260527a-htm.md",
+      "member": "Philip N. Jefferson"
+    },
+    {
+      "id": "speech:kashkari:2026-09-30:neel-kashkari-qa-at-the-council-on-foreign-relations",
+      "type": "speech",
+      "title": "Neel Kashkari Q&A at the Council on Foreign Relations",
+      "source_url": "https://www.minneapolisfed.org/speeches/2026/neel-kashkari-qa-at-the-council-on-foreign-relations",
+      "published_at": "2026-09-30",
+      "retrieved_at": "2026-11-13T00:04:43+00:00",
+      "path": "items/speeches/kashkari/2026-09-30-neel-kashkari-qa-at-the-council-on-foreign-relations.md",
+      "member": "Neel Kashkari"
+    },
+    {
+      "id": "speech:kashkari:2026-07-31:statement-on-my-fomc-dissent",
+      "type": "dissent_statement",
+      "title": "Statement on My FOMC Dissent",
+      "source_url": "https://www.minneapolisfed.org/article/2026/statement-on-my-fomc-dissent",
+      "published_at": "2026-07-31",
+      "retrieved_at": "2026-11-13T00:03:04+00:00",
+      "path": "items/speeches/kashkari/2026-07-31-statement-on-my-fomc-dissent.md",
+      "member": "Neel Kashkari"
+    },
+    {
+      "id": "speech:kashkari:2026-06-26:neel-kashkari-at-the-aspen-ideas-festival-2026",
+      "type": "speech",
+      "title": "Neel Kashkari at the Aspen Ideas Festival 2026",
+      "source_url": "https://www.minneapolisfed.org/speeches/2026/neel-kashkari-at-the-aspen-ideas-festival-2026",
+      "published_at": "2026-06-26",
+      "retrieved_at": "2026-11-13T00:03:05+00:00",
+      "path": "items/speeches/kashkari/2026-06-26-neel-kashkari-at-the-aspen-ideas-festival-2026.md",
+      "member": "Neel Kashkari"
+    },
+    {
+      "id": "speech:kashkari:2026-06-02:neel-kashkari-at-2026-bank-of-korea-international-conference",
+      "type": "speech",
+      "title": "Neel Kashkari at 2026 Bank of Korea International Conference",
+      "source_url": "https://www.minneapolisfed.org/speeches/2026/neel-kashkari-at-2026-bank-of-korea-international-conference",
+      "published_at": "2026-06-02",
+      "retrieved_at": "2026-11-13T00:03:07+00:00",
+      "path": "items/speeches/kashkari/2026-06-02-neel-kashkari-at-2026-bank-of-korea-international-conference.md",
+      "member": "Neel Kashkari"
+    },
+    {
+      "id": "speech:kashkari:2026-05-13:qa-with-neel-kashkari-at-the-st-paul-area-chamber",
+      "type": "speech",
+      "title": "Q&A with Neel Kashkari at the St. Paul Area Chamber",
+      "source_url": "https://www.minneapolisfed.org/speeches/2026/qa-with-neel-kashkari-at-the-st-paul-area-chamber",
+      "published_at": "2026-05-13",
+      "retrieved_at": "2026-11-13T00:03:08+00:00",
+      "path": "items/speeches/kashkari/2026-05-13-qa-with-neel-kashkari-at-the-st-paul-area-chamber.md",
+      "member": "Neel Kashkari"
+    },
+    {
+      "id": "speech:kashkari:2026-05-07:neel-kashkari-qa-at-the-2026-investup-ceo-summit",
+      "type": "speech",
+      "title": "Neel Kashkari Q&A at the 2026 InvestUP CEO Summit",
+      "source_url": "https://www.minneapolisfed.org/speeches/2026/neel-kashkari-qa-at-the-2026-investup-ceo-summit",
+      "published_at": "2026-05-07",
+      "retrieved_at": "2026-11-13T00:03:09+00:00",
+      "path": "items/speeches/kashkari/2026-05-07-neel-kashkari-qa-at-the-2026-investup-ceo-summit.md",
+      "member": "Neel Kashkari"
+    },
+    {
+      "id": "speech:kashkari:2026-05-01:why-i-dissented",
+      "type": "dissent_statement",
+      "title": "Why I Dissented",
+      "source_url": "https://www.minneapolisfed.org/article/2026/why-i-dissented",
+      "published_at": "2026-05-01",
+      "retrieved_at": "2026-11-13T00:03:11+00:00",
+      "path": "items/speeches/kashkari/2026-05-01-why-i-dissented.md",
+      "member": "Neel Kashkari"
+    },
+    {
+      "id": "speech:logan:2026-10-02:lkl261002",
+      "type": "speech",
+      "title": "Welcome remarks for the Fifth Annual Workshop on the Macroeconomic Implications of Migration",
+      "source_url": "https://www.dallasfed.org/news/speeches/logan/2026/lkl261002",
+      "published_at": "2026-10-02",
+      "retrieved_at": "2026-11-13T00:04:44+00:00",
+      "path": "items/speeches/logan/2026-10-02-lkl261002.md",
+      "member": "Lorie K. Logan"
+    },
+    {
+      "id": "speech:logan:2026-10-01:lkl261001",
+      "type": "speech",
+      "title": "Opening remarks for moderated conversation at Voices of the Eleventh District",
+      "source_url": "https://www.dallasfed.org/news/speeches/logan/2026/lkl261001",
+      "published_at": "2026-10-01",
+      "retrieved_at": "2026-11-13T00:04:45+00:00",
+      "path": "items/speeches/logan/2026-10-01-lkl261001.md",
+      "member": "Lorie K. Logan"
+    },
+    {
+      "id": "speech:logan:2026-07-31:nr260731dissent",
+      "type": "dissent_statement",
+      "title": "Statement on FOMC dissent",
+      "source_url": "https://www.dallasfed.org/news/releases/2026/nr260731dissent",
+      "published_at": "2026-07-31",
+      "retrieved_at": "2026-11-13T00:03:12+00:00",
+      "path": "items/speeches/logan/2026-07-31-nr260731dissent.md",
+      "member": "Lorie K. Logan"
+    },
+    {
+      "id": "speech:logan:2026-07-16:lkl260716",
+      "type": "speech",
+      "title": "Remarks on inflation, employment and monetary policy",
+      "source_url": "https://www.dallasfed.org/news/speeches/logan/2026/lkl260716",
+      "published_at": "2026-07-16",
+      "retrieved_at": "2026-11-13T00:03:14+00:00",
+      "path": "items/speeches/logan/2026-07-16-lkl260716.md",
+      "member": "Lorie K. Logan"
+    },
+    {
+      "id": "speech:logan:2026-07-09:lkl260709",
+      "type": "speech",
+      "title": "Opening remarks for ‘Market Liquidity and Leverage in a Digital Age’ panel",
+      "source_url": "https://www.dallasfed.org/news/speeches/logan/2026/lkl260709",
+      "published_at": "2026-07-09",
+      "retrieved_at": "2026-11-13T00:03:15+00:00",
+      "path": "items/speeches/logan/2026-07-09-lkl260709.md",
+      "member": "Lorie K. Logan"
+    },
+    {
+      "id": "speech:logan:2026-06-03:lkl260603",
+      "type": "speech",
+      "title": "Opening remarks for moderated conversation at The University of Texas at El Paso",
+      "source_url": "https://www.dallasfed.org/news/speeches/logan/2026/lkl260603",
+      "published_at": "2026-06-03",
+      "retrieved_at": "2026-11-13T00:03:16+00:00",
+      "path": "items/speeches/logan/2026-06-03-lkl260603.md",
+      "member": "Lorie K. Logan"
+    },
+    {
+      "id": "speech:logan:2026-05-27:lkl260527",
+      "type": "speech",
+      "title": "Opening remarks for ‘Monetary policy and imbalances’ panel",
+      "source_url": "https://www.dallasfed.org/news/speeches/logan/2026/lkl260527",
+      "published_at": "2026-05-27",
+      "retrieved_at": "2026-11-13T00:03:17+00:00",
+      "path": "items/speeches/logan/2026-05-27-lkl260527.md",
+      "member": "Lorie K. Logan"
+    },
+    {
+      "id": "speech:logan:2026-05-10:lkl260510",
+      "type": "speech",
+      "title": "Look Up: Remarks at Duke University Economics Department Commencement",
+      "source_url": "https://www.dallasfed.org/news/speeches/logan/2026/lkl260510",
+      "published_at": "2026-05-10",
+      "retrieved_at": "2026-11-13T00:03:19+00:00",
+      "path": "items/speeches/logan/2026-05-10-lkl260510.md",
+      "member": "Lorie K. Logan"
+    },
+    {
+      "id": "speech:logan:2026-05-01:nr260501dissent",
+      "type": "dissent_statement",
+      "title": "Statement on FOMC dissent",
+      "source_url": "https://www.dallasfed.org/news/releases/2026/nr260501dissent",
+      "published_at": "2026-05-01",
+      "retrieved_at": "2026-11-13T00:03:20+00:00",
+      "path": "items/speeches/logan/2026-05-01-nr260501dissent.md",
+      "member": "Lorie K. Logan"
+    },
+    {
+      "id": "speech:paulson:2026-09-24:260924-10th-annual-fintech-conference-speech",
+      "type": "speech",
+      "title": "Opening Remarks",
+      "source_url": "https://www.philadelphiafed.org/the-economy/monetary-policy/260924-10th-annual-fintech-conference-speech",
+      "published_at": "2026-09-24",
+      "retrieved_at": "2026-11-13T00:04:47+00:00",
+      "path": "items/speeches/paulson/2026-09-24-260924-10th-annual-fintech-conference-speech.md",
+      "member": "Anna Paulson"
+    },
+    {
+      "id": "speech:paulson:2026-05-19:260519-2026-financial-markets-conference",
+      "type": "speech",
+      "title": "Navigating Uncertainty: Inflation, Labor Markets, and the Stance of Monetary Policy",
+      "source_url": "https://www.philadelphiafed.org/the-economy/monetary-policy/260519-2026-financial-markets-conference",
+      "published_at": "2026-05-19",
+      "retrieved_at": "2026-11-13T00:02:40+00:00",
+      "path": "items/speeches/paulson/2026-05-19-260519-2026-financial-markets-conference.md",
+      "member": "Anna Paulson"
+    },
+    {
+      "id": "speech:powell:2026-05-31:powell20260531a-htm",
+      "type": "speech",
+      "title": "Acceptance Remarks",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/powell20260531a.htm",
+      "published_at": "2026-05-31T20:30:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:45+00:00",
+      "path": "items/speeches/powell/2026-05-31-powell20260531a-htm.md",
+      "member": "Jerome H. Powell"
+    },
+    {
+      "id": "speech:waller:2026-10-08:waller20261008a-htm",
+      "type": "speech",
+      "title": "The Signaling Value of the Summary of Economic Projections",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/waller20261008a.htm",
+      "published_at": "2026-10-08T04:30:00-04:00",
+      "retrieved_at": "2026-11-13T00:04:48+00:00",
+      "path": "items/speeches/waller/2026-10-08-waller20261008a-htm.md",
+      "member": "Christopher J. Waller"
+    },
+    {
+      "id": "speech:waller:2026-10-01:waller20261001a-htm",
+      "type": "speech",
+      "title": "The Data Version of Godzilla versus Kong: FRED Takes on AI",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/waller20261001a.htm",
+      "published_at": "2026-10-01T10:00:00-04:00",
+      "retrieved_at": "2026-11-13T00:04:49+00:00",
+      "path": "items/speeches/waller/2026-10-01-waller20261001a-htm.md",
+      "member": "Christopher J. Waller"
+    },
+    {
+      "id": "speech:waller:2026-09-29:waller20260928a-htm",
+      "type": "speech",
+      "title": "Payments in the Age of AI Agents",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/waller20260928a.htm",
+      "published_at": "2026-09-29T15:00:00-04:00",
+      "retrieved_at": "2026-11-13T00:04:50+00:00",
+      "path": "items/speeches/waller/2026-09-29-waller20260928a-htm.md",
+      "member": "Christopher J. Waller"
+    },
+    {
+      "id": "speech:waller:2026-09-03:waller20260903a-htm",
+      "type": "speech",
+      "title": "The Economic Outlook and Some Comments on My Policy Communication",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/waller20260903a.htm",
+      "published_at": "2026-09-03T08:30:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:47+00:00",
+      "path": "items/speeches/waller/2026-09-03-waller20260903a-htm.md",
+      "member": "Christopher J. Waller"
+    },
+    {
+      "id": "speech:waller:2026-07-13:waller20260713a-htm",
+      "type": "speech",
+      "title": "Monetary Policy at a Crossroads",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/waller20260713a.htm",
+      "published_at": "2026-07-13T12:30:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:49+00:00",
+      "path": "items/speeches/waller/2026-07-13-waller20260713a-htm.md",
+      "member": "Christopher J. Waller"
+    },
+    {
+      "id": "speech:waller:2026-07-06:waller20260706a-htm",
+      "type": "speech",
+      "title": "Two Thoughts on the Transmission of Monetary Policy",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/waller20260706a.htm",
+      "published_at": "2026-07-06T11:00:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:50+00:00",
+      "path": "items/speeches/waller/2026-07-06-waller20260706a-htm.md",
+      "member": "Christopher J. Waller"
+    },
+    {
+      "id": "speech:waller:2026-06-22:waller20260622a-htm",
+      "type": "speech",
+      "title": "Welcoming Remarks on the International Role of the U.S. Dollar",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/waller20260622a.htm",
+      "published_at": "2026-06-22T09:00:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:51+00:00",
+      "path": "items/speeches/waller/2026-06-22-waller20260622a-htm.md",
+      "member": "Christopher J. Waller"
+    },
+    {
+      "id": "speech:waller:2026-05-22:waller20260522a-htm",
+      "type": "speech",
+      "title": "Policy Risks Have Changed",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/waller20260522a.htm",
+      "published_at": "2026-05-22T10:00:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:52+00:00",
+      "path": "items/speeches/waller/2026-05-22-waller20260522a-htm.md",
+      "member": "Christopher J. Waller"
+    },
+    {
+      "id": "speech:waller:2026-05-08:waller20260508a-htm",
+      "type": "speech",
+      "title": "Update On Federal Reserve Bank Operations",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/waller20260508a.htm",
+      "published_at": "2026-05-08T19:30:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:53+00:00",
+      "path": "items/speeches/waller/2026-05-08-waller20260508a-htm.md",
+      "member": "Christopher J. Waller"
+    },
+    {
+      "id": "speech:waller:2026-04-21:waller20260421a-htm",
+      "type": "speech",
+      "title": "Modernizing Federal Reserve Operations in the 21st Century",
+      "source_url": "https://www.federalreserve.gov/newsevents/speech/waller20260421a.htm",
+      "published_at": "2026-04-21T14:30:00-04:00",
+      "retrieved_at": "2026-11-13T00:02:55+00:00",
+      "path": "items/speeches/waller/2026-04-21-waller20260421a-htm.md",
+      "member": "Christopher J. Waller"
     }
   ]
 }

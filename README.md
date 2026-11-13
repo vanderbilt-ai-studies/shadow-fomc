@@ -151,7 +151,10 @@ command when that issue is done.
    roster. It then runs `scripts/verify_snapshot.py` automatically: skim
    `tests/verification-report.md` for anything failed or marked NEEDS YOU. If the previous
    meeting's minutes weren't out yet, rerun with `--refresh` after they are.
-5. **Collect speeches and testimony** after the blackout begins *(added by #3)*.
+5. **Collect speeches and testimony** after the blackout begins:
+   `python3 scripts/collect_speeches.py <snapshot> --refresh` — up to 10 items per voter from the 6 months
+   before the blackout, plus dissent statements. A new Reserve Bank president needs an entry in
+   `data/member-sources.json`. Then skim `tests/verification-report.md`.
 6. **Refresh member profiles** for any new voter or any member whose views have shifted; bump
    `profile_version` *(added by #5)*.
 7. **Collect economic data** on the night before the meeting *(added by #4)*.

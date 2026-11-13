@@ -14,7 +14,7 @@ One folder per meeting run input, defined in [`../meetings.json`](../meetings.js
 
 | Item types | Cutoff |
 | --- | --- |
-| `speech`, `testimony`, `interview`, `press_conference`, `dissent_statement` | **Fed communication:** midnight at the start of the second Saturday before the meeting |
+| `speech`, `testimony`, `interview`, `essay`, `press_conference`, `dissent_statement` | **Fed communication:** midnight at the start of the second Saturday before the meeting |
 | `statement`, `implementation_note`, `sep`, `minutes`, `vote_record`, `roster`, `economic_data` | **Data:** midnight at the start of the meeting's first day (i.e. through 11:59:59 p.m. the night before); for `-early`, the same instant as the Fed-communication cutoff |
 
 An item must be published **strictly before** its cutoff. A new type must be added to

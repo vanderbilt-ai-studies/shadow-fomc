@@ -80,6 +80,7 @@ Python 3.9+ standard library only so far. Run from the repo root.
 | Show every snapshot's cutoffs | `python3 scripts/snapshot.py cutoffs` |
 | Create a snapshot folder | `python3 scripts/snapshot.py init <snapshot>` |
 | Collect Fed records (statement, SEP, votes, roster) | `python3 scripts/collect_fed_records.py <snapshot> [--refresh]` |
+| Collect voters' speeches, testimony, dissent statements | `python3 scripts/collect_speeches.py <snapshot> [--refresh]` |
 | Verify all snapshots and rewrite the report | `python3 scripts/verify_snapshot.py [<snapshot> ...]` |
 | Check a snapshot against its cutoffs | `python3 scripts/snapshot.py validate <snapshot>` |
 | Freeze (validates first; one time only) | `python3 scripts/snapshot.py freeze <snapshot>` |

@@ -1,0 +1,10 @@
+{
+  "_note": "Where each voting member's speeches are published. Board members are found by name in the Board's speech and testimony feeds and need no entry. A Reserve Bank president needs an entry here; collect_speeches.py reports any roster voter without a source. Update when a president changes (SPEC D14).",
+  "presidents": {
+    "John C. Williams": {"source": "ny", "prefix": "wil"},
+    "Beth M. Hammack": {"source": "cle"},
+    "Neel Kashkari": {"source": "mpls", "person": "neel-kashkari"},
+    "Lorie K. Logan": {"source": "dal", "slug": "logan", "prefix": "lkl"},
+    "Anna Paulson": {"source": "phl", "page": "speeches-anna-paulson"}
+  }
+}

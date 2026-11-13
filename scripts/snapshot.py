@@ -48,6 +48,7 @@ ITEM_TYPES: Dict[str, str] = {
     "interview": FED_COMMUNICATION,
     "press_conference": FED_COMMUNICATION,
     "dissent_statement": FED_COMMUNICATION,
+    "essay": FED_COMMUNICATION,
     "statement": DATA,
     "implementation_note": DATA,
     "sep": DATA,
