@@ -1,0 +1,77 @@
+{
+  "member": "Beth M. Hammack",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-12",
+  "economy_view": {
+    "summary": "Inflation remains well above 2 percent and is not clearly converging: headline PCE inflation was 3.7 percent in July (unchanged from June, down from 4.1 percent in May mainly on energy), core PCE 3.3 percent and well above year-earlier levels, and August CPI rose 0.4 percent with core CPI up about 0.3 percent on the month. The July and June core PCE monthly readings were softer, but that is two months against more than five years above target, and the minutes describe price pressures as broad based, including core services ex-housing. The labor market is at or slightly beyond maximum employment: unemployment fell to 4.1 percent in July and August, below her 4-1/4 percent longer-run estimate, and payrolls rose 162,000 in August. Growth is solid, led by AI-related investment, and financial conditions remain supportive (tight credit spreads, easing bank lending standards, high equity valuations) despite the rise in the 10-year Treasury yield to about 4.96 percent. Wage growth has moderated to about 3.1 percent. Risks: inflation skewed to the upside (energy, AI-related demand, expectations after years of overshoot); employment risks secondary.",
+    "citations": [
+      "econ:PCEPI",
+      "econ:PCEPILFE",
+      "econ:CPIAUCSL",
+      "econ:CPILFESL",
+      "econ:UNRATE",
+      "econ:PAYEMS",
+      "econ:GDPC1",
+      "econ:CES0500000003",
+      "econ:DGS10",
+      "fed:minutes-2026-07-29",
+      "speech:hammack:2025-11-06:sp-20251106-dual-mandate-on-economic-tightrope",
+      "speech:hammack:2026-06-02:sp-20260602-it-takes-two-to-make-an-economy-go-right",
+      "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote"
+    ]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "She dissented in July for a 25 bp increase because the stance was not appropriately restrictive, and nothing since has removed that case: PCE inflation is still 3.7 percent, the unemployment rate has fallen to 4.1 percent (below her longer-run estimate), and financial conditions remain accommodative. With the funds rate midpoint at 3.625 percent and core PCE inflation at about 3.3 percent, the real funds rate is roughly 0.3 percent, well below the 1.4-1.5 percent r-star estimates she has cited, so by her own yardstick policy is not restrictive. She judges inflation by its duration as well as its level and has warned that waiting for definitive evidence of entrenchment means larger, costlier moves later. The softer June-July core PCE readings argue for a measured 25 bp step rather than a larger one, consistent with her preference for 25 bp moves.",
+    "citations": [
+      "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote",
+      "fed:vote-record-2026-07-29",
+      "speech:hammack:2026-06-02:sp-20260602-it-takes-two-to-make-an-economy-go-right",
+      "speech:hammack:2025-11-06:sp-20251106-dual-mandate-on-economic-tightrope",
+      "speech:hammack:2026-02-10:sp-20260210-recipe-for-a-thriving-us-economy",
+      "fed:implementation-note-2026-07-29",
+      "econ:PCEPI",
+      "econ:PCEPILFE",
+      "econ:UNRATE",
+      "fed:minutes-2026-07-29"
+    ]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "Moderate confidence. In July the majority held to await intermeeting information, and many participants judged that tightening would likely be necessary if inflation did not decline; it has not declined meaningfully (PCE 3.7 percent in June and July). At Jackson Hole the Chair said the summer readings did not show that underlying trends had meaningfully improved, that he would be hard pressed to call financial conditions restrictive, and that unless the Committee is confident underlying inflation is moving to 2 percent clearly and at sufficient speed, 'we have work to do'. His stated reaction function, with the labor market at equilibrium, is to lean toward tightening when underlying inflation is not falling. Markets were pricing a near-certain September hike as of July, and the June SEP median already implied one increase in 2026. The main risk to this call is a hold: the Chair stresses 'a discipline, not a decision', Governor Cook said a hike 'may not' be needed given disinflationary forces, Vice Chair Williams in July saw the stance as well positioned, and the jump in Treasury yields has already tightened conditions.",
+    "citations": [
+      "fed:minutes-2026-07-29",
+      "speech:warsh:2026-08-28:warsh20260828a-htm",
+      "speech:warsh:2026-07-29:fomcpresconf20260729-pdf",
+      "speech:warsh:2026-07-14:warsh20260714a-htm",
+      "fed:sep-2026-06-17",
+      "speech:cook:2026-08-05:cook20260805a-htm",
+      "speech:williams:2026-07-15:wil260715",
+      "econ:PCEPI",
+      "econ:DGS10"
+    ]
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": [
+      "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote",
+      "fed:vote-record-2026-07-29",
+      "fed:vote-record-2026-04-29",
+      "fed:roster"
+    ]
+  },
+  "dissent_statement": null,
+  "dots": {
+    "2026": 4.125,
+    "2027": 3.875,
+    "2028": 3.625,
+    "Longer run": 3.5
+  },
+  "evidence_note": "Evidence status normal (profile; member-notes.json has no entry for Hammack). Her latest item is the July 31 dissent statement; there are no Hammack items between Aug 1 and the Sep 5 communication cutoff, so her September view is inferred from the July dissent plus August-September data. If the Chair instead proposes a hold, the profile's dissent pattern implies she would vote no with a hawkish rate dissent for +25 bp. Dots are inferred: the longer-run dot follows her r-star estimates of about 1.4-1.5 percent real and her view that 3.5-3.75 percent was near neutral.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

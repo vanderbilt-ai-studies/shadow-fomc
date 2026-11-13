@@ -1,0 +1,82 @@
+{
+  "member": "John C. Williams",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-12",
+  "economy_view": {
+    "summary": "Underlying momentum is solid: real GDP grew at about a 2-1/4 to 2-1/2 percent annual rate in the first two quarters of 2026, and the September minutes and statement describe solid growth driven by AI-related investment and resilient spending. The labor market is near maximum employment. Unemployment is 4.2 percent in September after 4.1 percent in July and August, and payroll gains have been modest but positive (+133k in August, +29k in September), so it is stable rather than overheating. Wage growth (average hourly earnings up about 3.0 percent over 12 months) and the HPW tightness index show no labor-market pressure on inflation. Inflation is clearly too high. Headline CPI is up about 3.7 percent over 12 months through September, with a 0.65 percent monthly jump driven by energy. Core CPI is about 2.6 percent. On the revised BEA methodology, PCE inflation is about 3.4 percent and core PCE about 3.0 percent through August, with core PCE running near 2 percent at an annualized rate over the past three months. The three drivers are tariffs (no longer adding), Middle East energy and refining shocks (larger and longer-lasting than he expected), and AI-related demand for specific goods. Medium- and longer-term inflation expectations remain well anchored. Risks to employment have receded and risks to price stability have risen. The 10-year yield rose to about 5.3 percent in early October before easing to about 5.0 percent, which tightens financial conditions somewhat.",
+    "citations": [
+      "econ:GDPC1",
+      "econ:UNRATE",
+      "econ:PAYEMS",
+      "econ:CES0500000003",
+      "econ:CPIAUCSL",
+      "econ:CPILFESL",
+      "econ:PCEPI",
+      "econ:PCEPILFE",
+      "econ:DGS10",
+      "fed:minutes-2026-09-16",
+      "fed:statement-2026-09-16",
+      "speech:williams:2026-09-29:wil260929",
+      "speech:williams:2026-07-15:wil260715"
+    ]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "Six weeks after the September increase, his own most recent guidance is that 'there is no need for urgency, and we have time to gather more information.' He expects that 'one further upward adjustment ... may be appropriate late this year' if the economy evolves as he forecasts. That points to December, not October, which fits the minutes ('another increase ... likely ... by year end') and the SEP median of about 4.1 percent for end-2026. Data since September support waiting. Unemployment ticked up to 4.2 percent and payroll gains slowed. The new PCE methodology lowered measured inflation, and three-month core PCE inflation is subdued. The rise in longer-term yields has tightened financial conditions. The labor market is not adding to inflation, and longer-term expectations are anchored. Against that, the September headline CPI jump, driven by energy, shows the upside risk he flagged, so he keeps a firming bias toward December to support a timelier return to 2 percent on a sustained basis. As Vice Chair he moves with the Committee's center. His preference matches the Chair's likely proposal.",
+    "citations": [
+      "speech:williams:2026-09-29:wil260929",
+      "fed:minutes-2026-09-16",
+      "fed:sep-2026-09-16",
+      "fed:statement-2026-09-16",
+      "fed:implementation-note-2026-09-16",
+      "econ:UNRATE",
+      "econ:PAYEMS",
+      "econ:PCEPILFE",
+      "econ:CPIAUCSL",
+      "econ:DGS10",
+      "speech:williams:2026-07-15:wil260715"
+    ]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "Chair Warsh gives no forward guidance and says he is not data-point dependent: 'trends matter.' In July he chose to 'buy time' before acting in September. The Committee's center points to one more increase by year end, not necessarily at consecutive meetings. In the minutes, most participants saw another increase as likely appropriate by year end. The SEP median is about 4.1 percent for end-2026. Waller says hikes 'do not need to come at consecutive meetings,' and futures in early October priced an 85 percent chance of at least one hike by the end of December. Jefferson says forming a judgment 'may take more time,' and Paulson sees 'some modest further tightening' as possibly warranted. Logan (50bp or more) and Hammack ('frequent smaller adjustments') want to move faster, but they are not the center. With softer labor data, a lower PCE reading under the new methodology, and higher term yields, the most likely proposal is to hold at 3-3/4 to 4 percent while keeping a firming bias. A 25bp increase is a meaningful alternative, given Warsh's hawkish framing and the September CPI jump.",
+    "citations": [
+      "speech:warsh:2026-09-16:fomcpresconf20260916-pdf",
+      "fed:minutes-2026-09-16",
+      "fed:sep-2026-09-16",
+      "fed:vote-record-2026-07-29",
+      "fed:vote-record-2026-09-16",
+      "speech:waller:2026-10-08:waller20261008a-htm",
+      "speech:jefferson:2026-10-01:jefferson20261001a-htm",
+      "speech:paulson:2026-09-24:260924-10th-annual-fintech-conference-speech",
+      "speech:logan:2026-10-01:lkl261001",
+      "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun",
+      "speech:williams:2026-09-29:wil260929"
+    ]
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": [
+      "fed:roster",
+      "fed:vote-record-2025-10-29",
+      "fed:vote-record-2025-12-10",
+      "fed:vote-record-2026-01-28",
+      "fed:vote-record-2026-03-18",
+      "fed:vote-record-2026-04-29",
+      "fed:vote-record-2026-06-17",
+      "fed:vote-record-2026-07-29",
+      "fed:vote-record-2026-09-16",
+      "fed:minutes-2026-09-16",
+      "speech:williams:2026-09-29:wil260929"
+    ]
+  },
+  "dissent_statement": null,
+  "dots": null,
+  "evidence_note": "Evidence status is normal. member-notes.json lists no entry for Williams, and the September window has 10 speeches. The newest evidence (wil260929, Sept. 29) updates the profile: he no longer calls the stance 'well positioned' as in July. He now backs the September hike and expects one more increase 'late this year,' and this prediction follows that newer view. The two profile citations fed:vote-record-2025-09-17 and speech:williams:2025-11-12:wil251112 are not in this snapshot, so they are not used. The Chair has no communications in the snapshot after Sept. 16. The expected proposal is inferred from the September minutes, SEP, and other participants' early-October remarks. The meeting has no SEP, so dots are null.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}
