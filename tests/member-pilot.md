@@ -78,6 +78,19 @@ The fixed digests (stance and conclusions first, conditionals whole, Chair concl
 
 **Tokens.** About 74–77k per run: the packet is ~13k, the rest is fixed agent overhead across three model calls (read, write both files, finish). Writing files instead of replying added ~2–3k. The packet was not put in the prompt: that would have meant retyping ~13k tokens per run into each prompt.
 
+## Digest-run-3 (D28 market expectations, D29 voting rule): acceptance passed
+
+Scored per D28: each member's vote **on the actual Chair proposal**, read from its voting rule. Its own guess of the proposal is recorded, not scored. Scoring: `python3 scripts/score_member_runs.py digest-run-3 hammack williams`.
+
+| Meeting | Member | Actual proposal | Vote by rule | Actual | Preferred | Own guess of proposal | Tokens | Checker |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-09-16 | Hammack | +25 | yes ✓ | yes | +25 ✓ | hold (wrong; not scored) | 79,266 | pass |
+| 2026-09-16 | Williams | +25 | yes ✓ | yes | +25 ✓ | +25 | 79,229 | pass |
+| 2026-10-28 | Hammack | hold | no ✓ | no | +25 ✓ | hold | 78,343 | pass |
+| 2026-10-28 | Williams | hold | yes ✓ | yes | hold ✓ | hold | 74,769 | pass |
+
+**All 4 votes match on the actual proposal, and all 4 preferences match.** Hammack's September rule: no on a hold, yes on +25 (and on +50). In the committee run (D29) her vote needs no second call. Williams's September rule is `unclear` only for a cut or +50, so neither actual proposal would have needed a second call.
+
 ## AC4 judgment (owner)
 
 Both members lean the way their records suggest. Hammack's profile reflects her repeated case that policy wasn't restrictive enough, and it correctly produced her October dissent without being told about it. Williams' profile treats him as a consensus anchor rather than a dove, which is why it correctly moved with the September hike after months of calling policy "well positioned." The main limit is that Williams is easy to predict once the Chair's proposal is right, so his results say more about predicting the proposal than about his own views. Three of the four calls were votes with the majority, so the October Hammack dissent is the most meaningful result; the full committee runs will be the real test.

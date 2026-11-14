@@ -1,0 +1,48 @@
+{
+  "member": "John C. Williams",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-12",
+  "economy_view": {
+    "summary": "Inflation is unquestionably too high: headline CPI re-accelerated to 3.7 percent in September and headline PCE is about 3.4 percent, while core PCE is about 3.0 percent and core CPI about 2.6 percent. Spillovers from energy, tariff and AI-related price pressures into broader, persistent inflation are not yet evident, and longer-term inflation expectations remain anchored. The labor market is not adding to inflation pressure: wage growth has slowed to about 3.0 percent, payroll gains were soft in September (+29k) and unemployment ticked up to 4.2 percent. Growth is solid (about 2.2-2.5 percent annualized in the first half). Risks to inflation are tilted to the upside; labor-market risks are roughly balanced, with some softening in the latest data.",
+    "citations": ["speech:williams:2026-09-29:wil260929", "econ:CPIAUCSL", "econ:CPILFESL", "econ:PCEPI", "econ:PCEPILFE", "econ:CES0500000003", "econ:PAYEMS", "econ:UNRATE", "econ:GDPC1", "fed:minutes-2026-09-16"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "After the September increase he said there is no need for urgency and time to gather more information, and that one further upward adjustment may be appropriate late this year if the economy evolves as he forecasts. Mixed data since then (soft payrolls, a higher unemployment rate, slowing wages, core CPI still near 2.6 percent, anchored expectations) argue for waiting to December rather than moving now, while keeping a further 25 bp increase on the table.",
+    "citations": ["speech:williams:2026-09-29:wil260929", "econ:PAYEMS", "econ:UNRATE", "econ:CES0500000003", "econ:CPILFESL", "fed:minutes-2026-09-16"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "The Committee raised 25 bp unanimously in September, and most participants saw another increase likely by year end, not necessarily at the next meeting. The Chair's communications stress delivering price stability without signaling a specific October move, and the Vice Chair's own post-meeting remarks emphasized no urgency. Softer labor data in September make a pause in October with a tightening bias the most likely proposal; a 25 bp increase is the main alternative given headline CPI's jump and markets pricing further tightening.",
+    "citations": ["fed:vote-record-2026-09-16", "fed:statement-2026-09-16", "fed:minutes-2026-09-16", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "speech:warsh:2026-08-28:warsh20260828a-htm", "speech:williams:2026-09-29:wil260929", "speech:waller:2026-10-08:waller20261008a-htm", "econ:PAYEMS", "econ:CPIAUCSL"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "Easing with inflation 'unquestionably too high' and the Committee having just tightened is far from his reading; would dissent.",
+      "lower_25": "Same: reversing the September increase contradicts his stated view that a further increase, not a cut, may be appropriate.",
+      "hold": "Matches his 'no need for urgency' and wait-for-more-data framing; as Vice Chair he would explain it as the Committee's stance.",
+      "raise_25": "He has said one further 25 bp increase may be appropriate late this year; he would support it if the Chair proposes it now.",
+      "raise_50": "Larger than the single further adjustment he outlined, but he has never dissented against leadership; evidence does not settle it."
+    },
+    "guidance_conditions": "Comfortable with a hold paired with statement language leaving a further increase open; he would not object to tightening-bias wording consistent with 'one further upward adjustment may be appropriate late this year'.",
+    "citations": ["speech:williams:2026-09-29:wil260929", "fed:vote-record-2026-09-16", "fed:vote-record-2026-07-29", "fed:vote-record-2026-04-29"]
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": ["speech:williams:2026-09-29:wil260929", "fed:vote-record-2026-09-16"]
+  },
+  "dissent_statement": null,
+  "dots": null,
+  "evidence_note": "Newest own item is 2026-09-29, 18 days before the Fed-communication cutoff, so evidence is current, not stale. The Chair's latest communication in the packet is the 2026-09-16 press conference, so the expected proposal is inferred from the minutes and other members' remarks.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}
