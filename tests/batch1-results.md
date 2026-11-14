@@ -28,3 +28,23 @@ Each member skill was run alone on a D25/D27/D28 run packet (skill, briefing, an
 ## Owner review (batch 1)
 
 Batch 1 matched 9 of 10 votes on the actual Chair proposal. The Logan October miss is a dissent-threshold case: her pre-cutoff evidence pointed toward dissenting for more tightening, and she instead accepted the hold after the September hike. I am deliberately not revising her profile, because doing so after seeing October would fit the model to the answer and void the October test. A general rule such as 'members don't dissent right after a move in their direction' would contradict Hammack's October dissent, so the miss appears member-specific. Barr's and Paulson's preference for a hold in September is unobservable since neither dissented. December is the clean test.
+
+## Baselines (D31)
+
+| Predictor | Votes right | Mean dissent Brier |
+| --- | --- | --- |
+| Model (voting rule / dissent likelihood) | 9 of 10 | n/a (no likelihoods) |
+| Baseline 1: everyone votes with the majority | 10 of 10 | 0.026 |
+| Baseline 2: last meeting's dissenters dissent again | 9 of 10 | 0.034 |
+
+Baseline probabilities come from each snapshot's own 12-month vote records (D31): September base rate 16.7%, repeat rate 46.2%, fresh rate 12.7% (last dissenters: Hammack, Kashkari, Logan); October base rate 15.6%, no dissenters at the previous meeting, so baseline 2 equals baseline 1.
+
+Batch 1 predates D30, so there are no model probabilities and no model Brier score. Pilot (digest-run-3, Hammack and Williams) for reference:
+
+| Predictor | Votes right | Mean dissent Brier |
+| --- | --- | --- |
+| Model (voting rule / dissent likelihood) | 4 of 4 | n/a (no likelihoods) |
+| Baseline 1: everyone votes with the majority | 3 of 4 | 0.198 |
+| Baseline 2: last meeting's dissenters dissent again | 2 of 4 | 0.256 |
+
+**All 12 members (24 member-meetings):** model **21 of 24**; baseline 1 (everyone with the majority) **22 of 24**; baseline 2 (last dissenters dissent again) **19 of 24**. **On vote accuracy the model does not beat the simplest baseline.** It beats baseline 2. There were only two actual dissents in these 24: the model caught Hammack's October dissent, which baseline 1 misses, and missed Cook's, which both baselines also miss. Its two other errors are a false dissent (Logan, October) and an `unclear` (Kashkari, October). On Brier score, where model probabilities exist (batch 2), the model (0.121) is worse than baseline 1 (0.095) and baseline 2 (0.111). Its confident Cook miss costs more than the baselines' low flat rates. The scoring criteria are unchanged (D31).

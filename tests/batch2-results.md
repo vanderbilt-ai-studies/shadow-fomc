@@ -31,3 +31,19 @@ Same method as batch 1: each member skill run alone on its run packet. The vote 
 **Across all 12 members (pilot digest-run-3 + batch 1 + batch 2): 21 of 24 votes match on the actual proposal.** Every miss is a dissent call in October: Logan predicted to dissent but didn't, Cook predicted not to dissent but did, Kashkari unclear.
 
 **Tokens:** about 72–77k per run, ~751k for batch 2.
+
+## Owner review (batch 2)
+
+Batch 2 matched 8 of 10 votes. Across all 12 members the skills matched 21 of 24 votes, and all three misses are October dissent calls. Logan and Cook are mirror images: Logan signaled more tightening and did not dissent, while Cook signaled little and did. The finding is that public speeches reveal policy preferences but not dissent thresholds, so I am not revising either profile after seeing the answer. Waller's shifted views were handled correctly, and the thin-evidence members (Powell, Kashkari) were right or unclear rather than confidently wrong, which the Brier scores reflect.
+
+## Baselines (D31)
+
+| Predictor | Votes right | Mean dissent Brier |
+| --- | --- | --- |
+| Model (voting rule / dissent likelihood) | 8 of 10 | 0.121 (10 runs) |
+| Baseline 1: everyone votes with the majority | 9 of 10 | 0.095 |
+| Baseline 2: last meeting's dissenters dissent again | 8 of 10 | 0.111 |
+
+Baseline probabilities come from each snapshot's own 12-month vote records (D31): September base rate 16.7%, repeat rate 46.2%, fresh rate 12.7% (last dissenters: Hammack, Kashkari, Logan); October base rate 15.6%, no dissenters at the previous meeting, so baseline 2 equals baseline 1.
+
+**All 12 members (24 member-meetings):** model **21 of 24**; baseline 1 (everyone with the majority) **22 of 24**; baseline 2 (last dissenters dissent again) **19 of 24**. **On vote accuracy the model does not beat the simplest baseline.** It beats baseline 2. There were only two actual dissents in these 24: the model caught Hammack's October dissent, which baseline 1 misses, and missed Cook's, which both baselines also miss. Its two other errors are a false dissent (Logan, October) and an `unclear` (Kashkari, October). On Brier score, where model probabilities exist (batch 2), the model (0.121) is worse than baseline 1 (0.095) and baseline 2 (0.111). Its confident Cook miss costs more than the baselines' low flat rates. The scoring criteria are unchanged (D31).
