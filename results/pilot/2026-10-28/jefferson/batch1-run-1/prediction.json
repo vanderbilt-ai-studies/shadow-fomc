@@ -1,0 +1,48 @@
+{
+  "member": "Philip N. Jefferson",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation has been too high for too long and risks are tilted to the upside: headline CPI rose to 3.72% y/y in September from 3.35% in August, core CPI ticked up to 2.57%, and core PCE has been stuck near 3.0% through August. Longer-term expectations remain anchored, but persistent overshoots risk unanchoring them. Growth is solid (Q2 GDP 2.2% annualized, AI-related investment strong). The labor market is near full employment but softening at the margin: September payrolls rose only 29k and unemployment edged up to 4.2%. Risks to activity and employment are roughly balanced; risks to inflation are to the upside.",
+    "citations": ["speech:jefferson:2026-10-01:jefferson20261001a-htm", "econ:CPIAUCSL", "econ:CPILFESL", "econ:PCEPILFE", "econ:PCEPI", "econ:GDPC1", "econ:PAYEMS", "econ:UNRATE", "econ:CES0500000003", "fed:minutes-2026-09-16"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "The September hike was 'an important step' to keep expectations anchored; with longer-term expectations stable and the latest labor data softer, he would prefer to hold for now and gather more data, while keeping a further increase by year end on the table if inflation does not start to cool (the September CPI jump argues against signaling any easing). This matches his pattern of describing the stance as well positioned to respond to incoming data and the Vice Chair's view that there is no urgency and one more move may be appropriate late this year.",
+    "citations": ["speech:jefferson:2026-10-01:jefferson20261001a-htm", "speech:jefferson:2026-07-16:jefferson20260716a-htm", "speech:jefferson:2026-05-27:jefferson20260527a-htm", "speech:williams:2026-09-29:wil260929", "fed:minutes-2026-09-16", "econ:CPIAUCSL", "econ:PAYEMS", "econ:UNRATE"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "Minutes say most participants saw another increase as likely appropriate 'by year end', not necessarily now, and Vice Chair Williams said there is 'no need for urgency' with a further move possibly 'late this year', pointing to December. The Chair avoids forward guidance and stresses delivering price stability, so a hike is a real alternative (Waller notes markets price 50 bp in coming months, and September CPI was hot), but soft September payrolls and a 4.2% unemployment rate make a hold-and-reassess the more likely proposal.",
+    "citations": ["fed:minutes-2026-09-16", "speech:williams:2026-09-29:wil260929", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:waller:2026-10-08:waller20261008a-htm", "econ:CPIAUCSL", "econ:PAYEMS", "econ:UNRATE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "Easing one meeting after a hike, with inflation too high and risks tilted up, is far from his reading.",
+      "lower_25": "Same: a cut would undercut the September step he called important for anchoring expectations.",
+      "hold": "His preferred action: the stance is well positioned to respond to incoming data.",
+      "raise_25": "Consistent with his conditional reaction function (reconsider the stance if inflation does not cool) and with most participants expecting another hike by year end; he does not dissent against the Chair.",
+      "raise_50": "Larger than his gradual, data-dependent approach warrants with expectations anchored, but he has never dissented and would likely defer if the Chair proposed it."
+    },
+    "guidance_conditions": "Would accept statement language retaining a tightening bias; would be uncomfortable with wording signaling easing while inflation risks are tilted to the upside.",
+    "citations": ["speech:jefferson:2026-10-01:jefferson20261001a-htm", "speech:jefferson:2026-07-16:jefferson20260716a-htm", "fed:minutes-2026-09-16", "fed:vote-record-2026-09-16", "fed:vote-record-2026-07-29", "fed:vote-record-2026-06-17"]
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": ["speech:jefferson:2026-10-01:jefferson20261001a-htm", "fed:vote-record-2026-09-16", "fed:roster"]
+  },
+  "dissent_statement": null,
+  "dots": null,
+  "evidence_note": "Newest own item is 2026-10-01, 16 days before the Fed-communication cutoff, so not stale; it updates the July-based profile (labor-market risks now roughly balanced rather than skewed down). That speech does not state a preference for this meeting, so the hold preference is inferred. Roster lists Jefferson as a voter; it is the previous meeting's roster.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

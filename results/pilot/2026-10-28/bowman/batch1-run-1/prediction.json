@@ -1,0 +1,48 @@
+{
+  "member": "Michelle W. Bowman",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation remains well above target and is not improving: headline PCE 3.42% and core PCE 3.01% (12-month, August), headline CPI back up to 3.72% in September, though core CPI is a more modest 2.57%. The labor market has cooled: payroll gains are uneven and small (-10k July, +133k August, +29k September), unemployment ticked up to 4.2% in September, and wage growth slowed to 3.0%. Growth is solid (Q2 real GDP 2.2% annualized) and 10-year yields near 5% have tightened financial conditions. Upside inflation risks remain, but she would weigh the softening labor data more heavily than most colleagues and see risks as closer to two-sided than the September minutes suggested.",
+    "citations": ["econ:PCEPI", "econ:PCEPILFE", "econ:CPIAUCSL", "econ:CPILFESL", "econ:PAYEMS", "econ:UNRATE", "econ:CES0500000003", "econ:GDPC1", "econ:DGS10", "fed:minutes-2026-09-16"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "Her May framework supports withdrawing accommodation when policy is near neutral and inflation is above target, which is why she joined the September hike. That framework also says that once policy is restrictive, further restraint should come at a measured pace. With September payrolls weak, unemployment up to 4.2%, wages slowing and long yields near 5% adding restraint, she would prefer to hold this meeting and let the September move work. As in January, she would 'keep policy powder dry' and wait for the next data, leaving a December increase open if inflation does not ease.",
+    "citations": ["speech:bowman:2026-05-29:bowman20260529a-htm", "speech:bowman:2026-01-30:bowman20260130a-htm", "fed:vote-record-2026-09-16", "econ:PAYEMS", "econ:UNRATE", "econ:CES0500000003", "econ:DGS10", "econ:PCEPILFE"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "In September most participants expected another increase 'by year end', not necessarily at this meeting. Vice Chair Williams said there is 'no need for urgency' and that one further increase 'may be appropriate late this year', which points to December. Chair Warsh stresses price stability but has given no signal of back-to-back moves. Weak September payrolls and a rise in unemployment make a pause with a tightening bias the most likely proposal. This is a close call: Waller notes markets price 50 bp of tightening in the coming months, so a 25 bp increase is a real possibility.",
+    "citations": ["fed:minutes-2026-09-16", "speech:williams:2026-09-29:wil260929", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "speech:waller:2026-10-08:waller20261008a-htm", "econ:PAYEMS", "econ:UNRATE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "unclear",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "With inflation above 3% and policy only just above neutral, a large cut contradicts her own framework; she would dissent.",
+      "lower_25": "She leans toward protecting the labor market and has never dissented, but a cut one meeting after a hike, with core PCE near 3%, does not fit her May framework.",
+      "hold": "This is her preferred action: pause to assess the September hike against softening labor data.",
+      "raise_25": "She joined the September hike, her framework supports measured removal of accommodation with inflation above target, and she has no record of dissenting.",
+      "raise_50": "Her framework allows 'expeditious' tightening only when policy is accommodative; with the labor market softening, a 50 bp move goes beyond what she would back, but her no-dissent record makes a 'no' uncertain."
+    },
+    "guidance_conditions": "She would accept a hold that keeps a tightening bias pointing to December. She would be uncomfortable with wording that commits in advance to further increases regardless of labor market data.",
+    "citations": ["speech:bowman:2026-05-29:bowman20260529a-htm", "speech:bowman:2026-01-30:bowman20260130a-htm", "fed:vote-record-2026-09-16", "fed:vote-record-2026-07-29", "econ:PCEPILFE", "econ:PAYEMS"]
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": ["speech:bowman:2026-05-29:bowman20260529a-htm", "fed:vote-record-2026-09-16"]
+  },
+  "dissent_statement": null,
+  "dots": null,
+  "evidence_note": "Her newest own items (2026-10-14 and 2026-10-06) are about bank supervision, not monetary policy. Her newest monetary-policy item is 2026-05-29, more than a month before the 2026-10-17 communication cutoff, so her current policy view is inferred from her May framework, her September vote and the data, not stated.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

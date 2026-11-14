@@ -1,0 +1,53 @@
+{
+  "member": "Michelle W. Bowman",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation remains well above target: core PCE has held near 3.3-3.5 percent for months (3.34 percent in July) and headline PCE is 3.7 percent, though core CPI (2.45 percent) and wage growth (3.09 percent) are easing, consistent with her view that productivity is disinflationary. The labor market fragility she stressed earlier in the year has not materialized: unemployment fell to 4.1 percent, below the SEP longer-run median of 4.2, and August payrolls rebounded to +162k after weak May-July gains. Growth is moderate (1.5 percent annualized in Q2). Risks to inflation are to the upside per the staff and participants; downside labor risks have diminished but are not gone.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:CPILFESL", "econ:CPIAUCSL", "econ:CES0500000003", "econ:UNRATE", "econ:PAYEMS", "econ:GDPC1", "fed:sep-2026-06-17", "fed:minutes-2026-07-29", "speech:bowman:2026-01-16:bowman20260116a-htm", "speech:bowman:2026-01-30:bowman20260130a-htm"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "Her May 2026 framework says that with above-target inflation and no labor market slack, if policy is restrictive but not sufficiently so, the rate should rise at a measured pace; cuts were conditioned on a fragile labor market, which the data no longer show (unemployment 4.1 percent, payrolls rebounding). With core PCE near 3.3 percent, the real funds rate is thin, so policy is at most mildly restrictive. Her dovish lean and the easing in core CPI and wages argue for a measured 25 bp step rather than 50 bp. This applies her framework to newer data that conflict with her January view of policy as moderately restrictive and labor-market downside risks undiminished.",
+    "citations": ["speech:bowman:2026-05-29:bowman20260529a-htm", "speech:bowman:2026-01-30:bowman20260130a-htm", "econ:PCEPILFE", "econ:UNRATE", "econ:PAYEMS", "econ:CPILFESL", "econ:CES0500000003", "fed:sep-2026-06-17"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "In July three voters dissented for a 25 bp hike and many participants said tightening would likely be needed if inflation did not decline; core PCE has not declined. Markets fully priced a 25 bp hike by September. The Chair stresses delivering price stability and judging upside inflation risks, and cites market confidence as a credit to the Fed. Barr, Cook and Jefferson signaled readiness to raise if inflation did not moderate; Waller made a hike conditional on August data, which showed firmer headline CPI and a stronger labor market. A hold is the main alternative.",
+    "citations": ["fed:statement-2026-07-29", "fed:vote-record-2026-07-29", "fed:minutes-2026-07-29", "speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:barr:2026-09-01:barr20260901a-htm", "speech:cook:2026-08-05:cook20260805a-htm", "speech:jefferson:2026-07-16:jefferson20260716a-htm", "speech:waller:2026-09-03:waller20260903a-htm", "econ:CPIAUCSL", "econ:PAYEMS", "econ:UNRATE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "no",
+    "reasons": {
+      "lower_50": "Her framework conditions cuts on a fragile labor market helping disinflation; unemployment at 4.1 percent and rebounding payrolls do not meet that test while core PCE is 3.3 percent.",
+      "lower_25": "Same as lower_50: the conditions for cutting in her framework are not met.",
+      "hold": "No dissent record and a history of explaining close calls rather than dissenting; easing core CPI and wages and her January preference to keep powder dry make a hold acceptable.",
+      "raise_25": "Matches her framework of measured tightening when inflation is above target and there is no slack; her preferred action.",
+      "raise_50": "Her framework reserves expeditious moves for an accommodative stance; she sees policy as at least near neutral to mildly restrictive and favors a measured pace, as in 2023."
+    },
+    "guidance_conditions": "She would resist statement language signaling a pre-set series of hikes; she prefers a data-dependent, meeting-by-meeting stance and attention to downside labor-market risks.",
+    "citations": ["speech:bowman:2026-05-29:bowman20260529a-htm", "speech:bowman:2026-01-30:bowman20260130a-htm", "fed:vote-record-2025-09-17", "fed:vote-record-2025-10-29", "fed:vote-record-2025-12-10", "fed:vote-record-2026-01-28", "fed:vote-record-2026-03-18", "fed:vote-record-2026-04-29", "fed:vote-record-2026-06-17", "fed:vote-record-2026-07-29", "econ:UNRATE", "econ:PAYEMS", "econ:PCEPILFE"]
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": ["speech:bowman:2026-05-29:bowman20260529a-htm", "fed:vote-record-2026-07-29"]
+  },
+  "dissent_statement": null,
+  "dots": {
+    "2026": 3.875,
+    "2027": 3.625,
+    "2028": 3.375,
+    "Longer run": 3.0
+  },
+  "evidence_note": "Stale evidence: her newest own item is 2026-07-14 (53 days before the 2026-09-05 cutoff) and is on supervision, not monetary policy; her newest monetary-policy item is 2026-05-29. Her September view is inferred by applying her May framework to the data, not stated. The newer data (lower unemployment, payroll rebound, sticky core PCE) conflict with her January view of a fragile labor market and moderately restrictive policy; this run follows the newer evidence.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

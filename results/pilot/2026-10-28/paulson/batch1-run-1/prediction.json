@@ -1,0 +1,48 @@
+{
+  "member": "Anna Paulson",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation remains well above target after more than five years: headline CPI re-accelerated to 3.72% y/y in September and headline PCE was 3.42% in August, while core measures are elevated but steadier (core PCE 3.01% in August, core CPI 2.57% in September). The labor market is near maximum employment but has softened at the margin: unemployment ticked up to 4.2% in September, payroll gains were 29k, and wage growth has eased to about 3.0% y/y, so wages are not a source of inflation pressure. Growth is solid (Q1 2.5%, Q2 2.2% annualized). Inflation risks are tilted to the upside (energy, tariffs, the risk of expectations drifting after a long overshoot), while longer-term inflation expectations remain anchored and labor-market risks look broadly balanced.",
+    "citations": ["econ:CPIAUCSL", "econ:PCEPI", "econ:PCEPILFE", "econ:CPILFESL", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "econ:GDPC1", "fed:minutes-2026-09-16", "speech:paulson:2026-09-24:260924-10th-annual-fintech-conference-speech", "speech:paulson:2026-05-19:260519-2026-financial-markets-conference"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "The September hike moved policy closer to the restrictiveness she judged was needed. She sees 'some modest further tightening' as possibly warranted only 'if conditions evolve as I expect', and the data since then are mixed: headline CPI jumped, driven by energy, but core inflation is steady, payrolls are soft, unemployment rose to 4.2%, and wage growth is cooling. Because she balances inflation risks against labor-market risks, she would hold in October, gather another round of data, and keep a further 25 bp increase by December clearly on the table. A cut is off the table without sustained progress on inflation.",
+    "citations": ["speech:paulson:2026-09-24:260924-10th-annual-fintech-conference-speech", "speech:paulson:2026-05-19:260519-2026-financial-markets-conference", "speech:paulson:2026-03-27:260327-macroeconomics-and-monetary-policy-conference", "econ:CPIAUCSL", "econ:CPILFESL", "econ:PCEPILFE", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "Most participants expected another increase 'by year end', and the SEP's 2026 median of 4.125 implies a single further hike over the October and December meetings. The Vice Chair said there is 'no need for urgency' and that one further increase 'may be appropriate late this year', which points to December. The Chair has no communications in the packet after September, so his intent is uncertain. Soft September payrolls and steady core inflation make a pause in October somewhat more likely than a back-to-back hike. A 25 bp increase is a close alternative, given the hot headline CPI and Waller's report that markets expect 50 bp of tightening in the coming months.",
+    "citations": ["fed:minutes-2026-09-16", "fed:sep-2026-09-16", "speech:williams:2026-09-29:wil260929", "speech:waller:2026-10-08:waller20261008a-htm", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "fed:statement-2026-09-16", "econ:PAYEMS", "econ:CPIAUCSL"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "Cutting right after a hike, with inflation re-accelerating, contradicts her view that cuts need sustained progress on inflation.",
+      "lower_25": "Same reason: no sustained progress on inflation, and headline CPI rose in September.",
+      "hold": "This is her preferred action. It lets her assess mixed data after the September hike while keeping further tightening possible.",
+      "raise_25": "This is consistent with her stated view that some modest further tightening may be warranted. She has no dissents and would back the Committee's center.",
+      "raise_50": "A 50 bp move goes beyond the 'modest' tightening she has described, given the softening labor market, but she has never dissented."
+    },
+    "guidance_conditions": "Her vote does not hinge on the statement's wording for a hold or a 25 bp hike. She would be uncomfortable with language that signals easing or ends the tightening phase, since she sees inflation risks as tilted up and has said returning to 2% is non-negotiable.",
+    "citations": ["speech:paulson:2026-09-24:260924-10th-annual-fintech-conference-speech", "speech:paulson:2026-05-19:260519-2026-financial-markets-conference", "fed:vote-record-2025-10-29", "fed:vote-record-2025-12-10", "fed:vote-record-2026-01-28", "fed:vote-record-2026-03-18", "fed:vote-record-2026-04-29", "fed:vote-record-2026-06-17", "fed:vote-record-2026-07-29", "fed:vote-record-2026-09-16"]
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": ["speech:paulson:2026-09-24:260924-10th-annual-fintech-conference-speech", "fed:vote-record-2026-09-16", "fed:roster"]
+  },
+  "dissent_statement": null,
+  "dots": null,
+  "evidence_note": "The profile's evidence runs only through May 19, 2026, and marks it stale. The packet adds a newer own item from 2026-09-24, 23 days before the 2026-10-17 communication cutoff, so her evidence is not stale under Rule 4. That item supersedes the profile's May view that policy was 'in a good place': she supported the September hike and flagged possible modest further tightening. Her view on the October meeting itself is inferred, not stated. She is a voter per the roster, which lists the previous meeting's voters. There is no SEP at this meeting, so there are no dots.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

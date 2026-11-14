@@ -1,0 +1,48 @@
+{
+  "member": "Michael S. Barr",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation remains well above target and is not clearly moderating: core PCE has held near 3 percent on a 12-month basis (3.01 in August), headline PCE is 3.42, and September CPI jumped about 0.65 percent on the month with headline at 3.72 and core CPI edging up to 2.57. After more than five years above target, he sees an elevated risk of entrenchment, though longer-term expectations remain stable. The labor market is in rough balance but cooling at the margin: payroll gains slowed to 29k in September and unemployment ticked up to 4.2 percent; wage growth has eased to about 3 percent. GDP growth is solid. Inflation risks are tilted to the upside; labor-market risks have receded and look broadly balanced.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:CPIAUCSL", "econ:CPILFESL", "econ:PAYEMS", "econ:UNRATE", "econ:CES0500000003", "econ:GDPC1", "fed:minutes-2026-09-16", "speech:barr:2026-09-29:barr20260929a-htm", "speech:barr:2026-09-23:barr20260923a-htm", "speech:barr:2026-03-26:barr20260326a-htm"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "The September increase was the 'recalibration' he called for when inflation was not moderating sufficiently. Six weeks later the evidence is mixed: core PCE is flat near 3 percent rather than rising, wage growth is slowing, and payroll growth has softened, while the September CPI jump looks partly energy-driven. Under his own conditional rule he can take a bit more time to assess, but with a clear readiness to raise again by December if core inflation does not resume moderating. He would want the statement to keep an explicit tightening bias.",
+    "citations": ["speech:barr:2026-09-01:barr20260901a-htm", "speech:barr:2026-09-29:barr20260929a-htm", "econ:PCEPILFE", "econ:CES0500000003", "econ:PAYEMS", "econ:CPIAUCSL", "econ:CPILFESL", "fed:statement-2026-09-16"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "The Committee just raised 25 bp unanimously in September. Most participants saw another increase as likely appropriate 'by year end', and Vice Chair Williams said there is 'no need for urgency' and that a further increase 'may be appropriate late this year', which points to December rather than October. Soft September payrolls support waiting. The Chair's communications stress delivering price stability but give no signal of a back-to-back move. Risk: the September CPI jump and the market pricing that Waller describes could pull the hike forward to this meeting.",
+    "citations": ["fed:vote-record-2026-09-16", "fed:minutes-2026-09-16", "speech:williams:2026-09-29:wil260929", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "speech:waller:2026-10-08:waller20261008a-htm", "econ:PAYEMS"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "Easing with inflation well above target and upside risks would contradict his concern about entrenchment; he would dissent.",
+      "lower_25": "Same: no case for easing while core inflation is stuck near 3 percent and risks are tilted up.",
+      "hold": "Consistent with his rule to take a bit more time when the data are mixed, right after a September increase.",
+      "raise_25": "Consistent with his pledge to 'act decisively' if inflation is not moderating sufficiently, and with his record of never dissenting on monetary policy; he would support it.",
+      "raise_50": "His hawkish trigger could justify it, but softer payrolls and flat core PCE make a 50 bp step hard to square with his evidence; the record doesn't settle it."
+    },
+    "guidance_conditions": "On a hold, he would want the statement to keep a clear tightening bias, signalling readiness to raise further if inflation does not moderate. A hold paired with neutral or easing language would sit less comfortably, though given his record he would still likely vote yes.",
+    "citations": ["speech:barr:2026-09-01:barr20260901a-htm", "speech:barr:2026-09-29:barr20260929a-htm", "speech:barr:2026-03-26:barr20260326a-htm", "fed:vote-record-2026-07-29", "fed:vote-record-2026-09-16", "econ:PCEPILFE", "econ:PAYEMS"]
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": ["speech:barr:2026-09-01:barr20260901a-htm", "speech:barr:2026-09-29:barr20260929a-htm", "fed:vote-record-2026-09-16"]
+  },
+  "dissent_statement": null,
+  "dots": null,
+  "evidence_note": "His newest own item is 2026-09-29, 18 days before the 2026-10-17 Fed-communication cutoff, so his evidence is not stale. He has made no direct statement on the October decision, so his October preference is inferred from his September conditional rule and his September 29 remarks. Evidence is normal, not thin, but his monetary-policy view rests on a few speeches. The newer snapshot evidence (September 23 and 29 speeches) agrees with the profile.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

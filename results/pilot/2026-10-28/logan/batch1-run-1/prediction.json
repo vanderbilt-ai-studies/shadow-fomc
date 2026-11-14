@@ -1,0 +1,53 @@
+{
+  "member": "Lorie K. Logan",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation is not on course to 2 percent: headline PCE 3.42% and core PCE 3.01% y/y in August, headline CPI re-accelerated to 3.72% in September and core CPI to 2.57%. The labor market is balanced (unemployment 4.2%, wage growth easing to ~3.0%), though payroll gains are soft and uneven. Strong growth (Q2 GDP ~2.2% annualized) and resilient spending signal policy is still not restrictive. Risks to inflation are to the upside; the rise in the 10-year yield to about 5% may do some tightening work via term premiums, a partial offset.",
+    "citations": ["econ:PCEPI", "econ:PCEPILFE", "econ:CPIAUCSL", "econ:CPILFESL", "econ:UNRATE", "econ:CES0500000003", "econ:PAYEMS", "econ:GDPC1", "econ:DGS10", "speech:logan:2026-10-01:lkl261001", "speech:logan:2026-07-31:nr260731dissent", "fed:minutes-2026-09-16"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "She called September's hike 'an important first step' and estimates the range needs to rise 'an additional 50 basis points or more'; she prefers modest 25 bp steps near term to avoid sharper action later. Inflation data since September give no reason to wait; higher term premiums argue for gradual steps, not a pause.",
+    "citations": ["speech:logan:2026-10-01:lkl261001", "speech:logan:2026-07-31:nr260731dissent", "speech:logan:2026-07-16:lkl260716", "econ:CPIAUCSL", "econ:PCEPILFE", "econ:DGS10"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "After the September hike, the Vice Chair said there is 'no need for urgency' and that one further increase 'may be appropriate late this year', and most participants saw another increase likely 'by year end', pointing to December rather than October. Soft September payrolls and the run-up in long-term yields give the Chair grounds to wait one meeting. A 25 bp raise is a close alternative.",
+    "citations": ["speech:williams:2026-09-29:wil260929", "fed:minutes-2026-09-16", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "econ:PAYEMS", "econ:DGS10", "speech:paulson:2026-09-24:260924-10th-annual-fintech-conference-speech"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "no",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "Easing with inflation trending above target and policy not restrictive is the opposite of what she wants.",
+      "lower_25": "Same: she sees the stance as offsides on the easy side.",
+      "hold": "As in July, she would dissent from leaving policy unchanged when she estimates 50 bp or more of further tightening is needed and inflation re-accelerated.",
+      "raise_25": "Matches her preferred modest near-term step.",
+      "raise_50": "Larger than her preferred step but within the 50+ bp she says is needed; she supports moves in her preferred direction."
+    },
+    "guidance_conditions": "On a hold, a statement clearly signaling further increases are likely would ease but probably not remove her objection; any language implying the next move could be a cut would draw a guidance dissent (as in April 2026).",
+    "citations": ["speech:logan:2026-10-01:lkl261001", "speech:logan:2026-07-31:nr260731dissent", "speech:logan:2026-05-01:nr260501dissent", "fed:vote-record-2026-07-29", "fed:vote-record-2026-04-29"]
+  },
+  "vote": {
+    "vote": "no",
+    "citations": ["speech:logan:2026-10-01:lkl261001", "speech:logan:2026-07-31:nr260731dissent", "fed:vote-record-2026-07-29"]
+  },
+  "dissent_statement": {
+    "type": "rate",
+    "lean": "hawkish",
+    "text": "I dissented because I preferred to raise the target range by 25 basis points. September's increase was an important first step, but inflation is still trending above 2 percent, headline CPI inflation rose in September, and strong growth and resilient spending show policy is not yet restraining the economy. Higher long-term yields may do some of the work, but modest action now reduces the risk that elevated inflation becomes entrenched and requires sharper, costlier increases later.",
+    "citations": ["speech:logan:2026-10-01:lkl261001", "speech:logan:2026-07-31:nr260731dissent", "speech:logan:2026-07-16:lkl260716", "econ:CPIAUCSL", "econ:PCEPILFE", "econ:DGS10"]
+  },
+  "dots": null,
+  "evidence_note": "Newest own policy item is 2026-10-01 (15 days before the communication cutoff), so evidence is current; the 2026-10-02 item is non-policy welcome remarks. No SEP at this meeting, so no dots. Expected proposal (hold vs. raise_25) is a close call.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

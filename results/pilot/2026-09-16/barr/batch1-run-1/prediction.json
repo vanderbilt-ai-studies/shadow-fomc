@@ -1,0 +1,53 @@
+{
+  "member": "Michael S. Barr",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation remains well above 2 percent and has been for a protracted period: core PCE was 3.34 percent over 12 months in July, unchanged from June, and headline PCE 3.7 percent. But the summer data show tentative moderation: core PCE rose about 0.15 and 0.25 percent in June and July after 0.36 percent in May; 12-month core CPI eased from 2.82 percent in May to 2.45 percent in August, with roughly 2 percent annualized core CPI over June-August, although August core CPI (+0.29 percent m/m) and headline CPI (+0.40 percent m/m) were firmer. Wage growth slowed to 3.1 percent, so wages are not adding pressure. The labor market is solid (unemployment 4.1 percent, payrolls +162k in August) and growth is moderate (Q2 GDP 1.5 percent annualized). Longer-term expectations were reported well anchored, and the 10-year yield has risen to about 4.96 percent, tightening financial conditions. Risks to inflation stay skewed to the upside, and the risk of entrenchment after years of high inflation remains his central concern.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:CPILFESL", "econ:CPIAUCSL", "econ:CES0500000003", "econ:UNRATE", "econ:PAYEMS", "econ:GDPC1", "econ:DGS10", "fed:minutes-2026-07-29", "speech:barr:2026-09-01:barr20260901a-htm", "speech:barr:2026-03-26:barr20260326a-htm"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.5, 3.75],
+    "reasons": "His September trigger says that if trends give 'some confidence that inflation is moderating on a path to 2 percent' he would take more time, and otherwise act decisively to raise. The June-August core readings, slower wage growth, and the decline in headline PCE from the energy shock give him some, not full, confidence of moderation, so he prefers to hold while keeping an explicit tightening bias. Strong labor market conditions mean he sees no employment reason to avoid a hike if the October/December data disappoint, and he would not resist a 25 bp increase if the Committee judged the moderation insufficient.",
+    "citations": ["speech:barr:2026-09-01:barr20260901a-htm", "econ:PCEPILFE", "econ:CPILFESL", "econ:CES0500000003", "econ:PCEPI", "econ:UNRATE"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.5, 3.75],
+    "reasons": "A close call. The Committee held at 3.5-3.75 in July by 9-3, with most participants supporting a hold and many saying tightening would be needed if inflation did not decline. Chair Warsh framed the question as 'whether trends indicate upside inflation risks' and pointed to market confidence that the Fed will deliver price stability; centrist voters (Waller, Jefferson, Cook) set conditional triggers tied to whether inflation cools. Core inflation measures moderated over the summer and the 10-year yield rose, so a hold with continued firm price-stability language is the more likely proposal, though markets in July had priced a September hike and a 25 bp increase is a real alternative.",
+    "citations": ["fed:statement-2026-07-29", "fed:vote-record-2026-07-29", "fed:minutes-2026-07-29", "speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:waller:2026-09-03:waller20260903a-htm", "speech:jefferson:2026-07-16:jefferson20260716a-htm", "speech:cook:2026-08-05:cook20260805a-htm", "econ:PCEPILFE", "econ:CPILFESL", "econ:DGS10"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "With core PCE at 3.3 percent and entrenchment his main worry, he has said he wants evidence inflation is sustainably retreating before any further cut.",
+      "lower_25": "Same: inflation above target for a protracted period rules out easing now in his framework.",
+      "hold": "His trigger allows taking 'a bit more time' if data show moderation, which the summer core readings tentatively do; he has always voted with the Committee.",
+      "raise_25": "He said he would 'act decisively to raise rates' if inflation is not moderating sufficiently; a 25 bp hike is consistent with his concern and his record of voting with the Committee.",
+      "raise_50": "His 'act decisively' language could support a larger move, but with tentative moderation and a solid but not overheating economy the evidence does not settle whether he would back 50 bp."
+    },
+    "guidance_conditions": "On a hold, he would want the statement to keep a clear tightening bias / commitment to deliver price stability, consistent with his conditional trigger; he would be unlikely to dissent over wording given his record of no monetary-policy dissents.",
+    "citations": ["speech:barr:2026-09-01:barr20260901a-htm", "speech:barr:2026-03-24:barr20260324a-htm", "speech:barr:2026-03-26:barr20260326a-htm", "fed:vote-record-2026-07-29", "fed:vote-record-2026-06-17", "fed:vote-record-2026-04-29", "econ:PCEPILFE"]
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": ["speech:barr:2026-09-01:barr20260901a-htm", "fed:vote-record-2026-07-29"]
+  },
+  "dissent_statement": null,
+  "dots": {
+    "2026": 3.625,
+    "2027": 3.375,
+    "2028": 3.125,
+    "Longer run": 3.0
+  },
+  "evidence_note": "Newest own item is 2026-09-01, four days before the Fed-communication cutoff, so evidence is current and the conditional trigger is stated, not inferred. Much of his output is on regulation, AI, and inequality; his monetary-policy view rests on a few items, chiefly the 2026-09-01 speech. Dots are inferred from his reaction function; his own past dots are not identified in the packet.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}
