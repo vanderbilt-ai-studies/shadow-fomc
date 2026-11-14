@@ -1,0 +1,46 @@
+{
+  "member": "Kevin Warsh",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Underlying inflation is not clearly moving to 2 percent. Core PCE inflation has been stuck near 3.3-3.5 percent since March (3.34 percent in July), and the July monthly core PCE reading picked up again. August core CPI rose about 0.3 percent on the month and headline CPI about 0.4 percent, which suggests the June-July softening was not a durable trend, even though 12-month core CPI has edged down to 2.45 percent. The labor market is solid: unemployment fell to 4.1 percent, below the June SEP median of 4.3, and August payrolls rose 162,000. Growth is moderate (Q2 real GDP 1.5 percent annualized). Inflation risks are skewed to the upside. Longer-term yields have risen toward 5 percent, and markets had been pricing a hike by September.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:CPILFESL", "econ:CPIAUCSL", "econ:UNRATE", "econ:PAYEMS", "econ:GDPC1", "econ:DGS10", "fed:sep-2026-06-17", "fed:minutes-2026-07-29", "speech:warsh:2026-08-28:warsh20260828a-htm"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "His Jackson Hole test is whether trends indicate upside inflation risks, and the Committee has said it has work to do on price stability. Core PCE has been flat at about 3.3 percent for months, August core CPI was firm, and unemployment is below its projected level. On that evidence, underlying inflation is not moving clearly and quickly enough toward 2 percent. He wants to keep market prices informative rather than lean on guidance, and markets had priced a September hike. The Committee is also moving his way: several participants backed a hike in July, many said tightening would be needed if inflation did not decline, and Barr, Cook, Jefferson and Waller have signaled conditional support for raising. A 25 bp increase delivers on the Committee's commitment without committing to a path.",
+    "citations": ["speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-06-17:fomcpresconf20260617-pdf", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "econ:PCEPILFE", "econ:CPILFESL", "econ:UNRATE", "fed:minutes-2026-07-29", "fed:vote-record-2026-07-29", "speech:barr:2026-09-01:barr20260901a-htm", "speech:cook:2026-08-05:cook20260805a-htm", "speech:jefferson:2026-07-16:jefferson20260716a-htm", "speech:waller:2026-09-03:waller20260903a-htm"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "Warsh is the Chair, so the proposal is his preferred action. The data released after July did not show inflation clearly receding. Three members dissented for a hike in July, and centrist voters have conditioned their support for holding on an improvement in inflation that the August CPI did not deliver.",
+    "citations": ["fed:vote-record-2026-07-29", "fed:minutes-2026-07-29", "econ:CPILFESL", "econ:PCEPILFE", "speech:waller:2026-09-03:waller20260903a-htm", "speech:barr:2026-09-01:barr20260901a-htm"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "no",
+    "reasons": {
+      "lower_50": "Easing with core PCE inflation at about 3.3 percent and unemployment at 4.1 percent contradicts the Committee's commitment to deliver price stability.",
+      "lower_25": "His stated condition for easing (the employment side achieved and underlying inflation falling) is not met, because inflation is not falling.",
+      "hold": "Holding is defensible given the decline in 12-month core CPI and the tightening in financial conditions, and as Chair he does not dissent from the Committee's decision. He would see it as a weaker choice.",
+      "raise_25": "This is his preferred proposal: 'we have work to do' on price stability.",
+      "raise_50": "A 50 bp move is further than the evidence warrants. Inflation is stalled rather than accelerating, and he avoids signaling a pre-set path. As Chair he would be very unlikely to formally dissent."
+    },
+    "guidance_conditions": "Warsh is skeptical of forward guidance. He would resist statement language that commits to a sequence of further hikes or that signals an easing bias, and would prefer to keep the 'The Committee will deliver price stability' commitment. Language like that would not, on its own, make him vote no.",
+    "citations": ["speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "fed:statement-2026-07-29", "econ:PCEPILFE", "econ:CPILFESL", "econ:UNRATE"]
+  },
+  "dissent_likelihood": {"lower_50": 95, "lower_25": 88, "hold": 25, "raise_25": 3, "raise_50": 55},
+  "vote": {"vote": "yes", "citations": ["speech:warsh:2026-08-28:warsh20260828a-htm", "fed:vote-record-2026-07-29"]},
+  "dissent_statement": null,
+  "dots": {"2026": 3.875, "2027": 3.625, "2028": 3.375, "Longer run": 3.0},
+  "evidence_note": "His newest item (2026-08-28) is 8 days before the Fed-communication cutoff, so his evidence is not stale. He has been Chair only since mid-2026 and has said nothing about the September decision itself, so his preference here is inferred from his Jackson Hole standard and the data. His dots are inferred; his individual June projection is not identified in the packet.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

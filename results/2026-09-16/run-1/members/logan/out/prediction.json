@@ -1,0 +1,60 @@
+{
+  "member": "Lorie K. Logan",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation is still not on course to 2 percent. Core PCE inflation held at 3.34 percent over the 12 months through July, with a firmer 0.25 percent monthly reading in July. Core CPI rose about 0.29 percent in August after 0.22 percent in July, and headline CPI rose about 0.4 percent. Core CPI's 12-month rate has eased to 2.45 percent, but underlying measures look stuck in the mid-to-high 2s or above, with upside risks. The labor market is solid: payrolls rebounded by 162,000 in August and unemployment is 4.1 percent, below the SEP's 4.3 percent. Wage growth has moderated to 3.1 percent. GDP grew 1.5 percent annualized in Q2, and long-term yields are rising to about 4.96 percent. Financial conditions are tighter, but much of that reflects expected tightening that has not yet happened. Policy still does not look restrictive.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:CPILFESL", "econ:CPIAUCSL", "econ:PAYEMS", "econ:UNRATE", "econ:CES0500000003", "econ:GDPC1", "econ:DGS10", "fed:sep-2026-06-17", "fed:minutes-2026-07-29", "speech:logan:2026-07-31:nr260731dissent"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "In July she dissented in favor of a 25 bp increase. She argued that inflation is trending toward the mid-2s with upside risks and that policy is not restraining the economy. Data since then do not overturn that view: core PCE inflation is flat at 3.3 percent and the labor market has firmed. Her case is that modest action now lowers the odds of sharper, costlier tightening later. Her newest own item is from July 31, so this view is inferred rather than stated.",
+    "citations": ["speech:logan:2026-07-31:nr260731dissent", "speech:logan:2026-07-16:lkl260716", "fed:vote-record-2026-07-29", "econ:PCEPILFE", "econ:PAYEMS", "econ:UNRATE"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "In July, markets were fully pricing a 25 bp hike by September, and the Chair said market information would inform this meeting. Three members already dissented for a hike. Barr, Cook and Jefferson have signaled conditional willingness to raise if inflation does not moderate, and many participants saw tightening as likely if inflation did not decline. The August data did not show convincing moderation: core CPI was firmer and payrolls rebounded. That should meet Waller's condition for supporting a hike. This is a close call: the Chair's emphasis on market confidence leaves room for a hold.",
+    "citations": ["fed:minutes-2026-07-29", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:warsh:2026-08-28:warsh20260828a-htm", "speech:barr:2026-09-01:barr20260901a-htm", "speech:cook:2026-08-05:cook20260805a-htm", "speech:jefferson:2026-07-16:jefferson20260716a-htm", "speech:waller:2026-09-03:waller20260903a-htm", "fed:vote-record-2026-07-29", "econ:CPILFESL", "econ:PAYEMS"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "no",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "Easing with core PCE inflation at 3.3 percent and policy not restraining the economy runs directly against her stated view.",
+      "lower_25": "Same reason as lower_50: she has opposed further cuts since late 2025 and now favors tightening.",
+      "hold": "She dissented against a hold in July, and core inflation has not improved since. She would likely dissent again for a 25 bp increase.",
+      "raise_25": "This is exactly her stated preference: a modest 25 bp increase to better balance risks.",
+      "raise_50": "It moves in her preferred direction, and she supports such moves. She favors modest steps, but would be unlikely to dissent against more tightening."
+    },
+    "guidance_conditions": "Under raise_25 she could still dissent on guidance, as she did in April, if the statement signaled that the next move is likely a cut or that the increase is one-and-done. Under a hold, hawkish forward guidance alone would probably not keep her from dissenting.",
+    "citations": ["speech:logan:2026-07-31:nr260731dissent", "speech:logan:2026-05-01:nr260501dissent", "speech:logan:2026-07-16:lkl260716", "fed:vote-record-2026-04-29", "fed:vote-record-2026-07-29", "speech:logan:2025-11-21:lkl251121"]
+  },
+  "dissent_likelihood": {
+    "lower_50": 99,
+    "lower_25": 97,
+    "hold": 78,
+    "raise_25": 6,
+    "raise_50": 18
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": ["speech:logan:2026-07-31:nr260731dissent", "fed:vote-record-2026-07-29"]
+  },
+  "dissent_statement": null,
+  "dots": {
+    "2026": 4.125,
+    "2027": 3.875,
+    "2028": 3.625,
+    "Longer run": 3.25
+  },
+  "evidence_note": "Her newest own item is the July 31 dissent statement, 36 days before the September 5 Fed-communication cutoff. That evidence is stale, so her current view is inferred by applying her July reaction function to the August–September data. Dots are inferred and not anchored to a stated path.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

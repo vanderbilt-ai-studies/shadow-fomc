@@ -1,0 +1,46 @@
+{
+  "member": "Beth M. Hammack",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-12",
+  "economy_view": {
+    "summary": "Inflation is still well above 2 percent and not clearly declining: core PCE was 3.34% in July, unchanged from June, and headline PCE 3.7%. Headline CPI rose about 0.4% in August, and core CPI rose about 0.3%. The 12-month core CPI rate has eased to 2.45%, but she would weight the persistence and breadth of the overshoot more. The labor market is stable to firm: unemployment fell to 4.1% and August payrolls rose 162k after a soft early summer. Growth is moderate (1.5% annualized in Q2). Wage growth has slowed to 3.1%. She sees inflation risks skewed up, with the overshoot lasting long enough that it could affect expectations. Higher long-term yields (10-year near 4.96%) tighten conditions somewhat but partly reflect expected tightening.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:CPIAUCSL", "econ:CPILFESL", "econ:UNRATE", "econ:PAYEMS", "econ:GDPC1", "econ:CES0500000003", "econ:DGS10", "fed:minutes-2026-07-29", "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "She dissented for +25 bp in July because the stance was not 'appropriately restrictive' and inflation has been 'too high for too long'. The data since July do not weaken that case: core PCE is flat at about 3.3%, August CPI was firm, and the labor market has strengthened, with unemployment down to 4.1% and payrolls rebounding. With the labor market at or beyond her estimate of maximum employment, inflation is the more pressing problem. She prefers 25 bp steps.",
+    "citations": ["speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote", "speech:hammack:2026-06-02:sp-20260602-it-takes-two-to-make-an-economy-go-right", "fed:vote-record-2026-07-29", "econ:PCEPILFE", "econ:CPIAUCSL", "econ:UNRATE", "econ:PAYEMS"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "This is a close call between hold and +25. In July, many participants said tightening would likely be needed if inflation did not decline, and markets fully priced a 25 bp hike by September. Waller said he would back a hike if the August data showed recent improvement was fleeting, and August core CPI (+0.3% m/m) looks firmer than July. Barr, Cook and Jefferson have all said they could support raising rates if inflation does not moderate. The Chair repeatedly says the Committee 'will deliver price stability', but he avoids forward guidance, so a hold remains plausible.",
+    "citations": ["fed:minutes-2026-07-29", "speech:waller:2026-09-03:waller20260903a-htm", "speech:barr:2026-09-01:barr20260901a-htm", "speech:cook:2026-08-05:cook20260805a-htm", "speech:jefferson:2026-07-16:jefferson20260716a-htm", "speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "econ:CPILFESL"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "no",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "Easing with inflation above 3 percent and unemployment at 4.1% contradicts her whole reaction function; she opposed even an easing bias in April.",
+      "lower_25": "Same: she opposes any easing while inflation is above target and the labor market is stable.",
+      "hold": "She dissented against a hold in July. Since then inflation has not come down and the labor market has firmed, so the case for dissent is at least as strong.",
+      "raise_25": "This is her preferred action: a 25 bp step toward an appropriately restrictive stance.",
+      "raise_50": "It moves in her preferred direction, and she has not dissented when the Committee moves her way. She prefers 25 bp steps but would likely accept a larger move given the upside risks to inflation."
+    },
+    "guidance_conditions": "If the Committee holds and the statement carries any easing bias, or plays down future tightening, a dissent becomes near certain. A hold with an explicit tightening bias might lower the odds slightly but probably would not prevent a rate dissent. A +25 bp hike paired with language signaling it is the last one could make her uneasy, but it is unlikely to produce a dissent.",
+    "citations": ["fed:vote-record-2026-04-29", "fed:vote-record-2026-07-29", "speech:hammack:2026-05-01:sp-20260501-statement-regarding-april-fomc-meeting-vote", "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote"]
+  },
+  "dissent_likelihood": {"lower_50": 98, "lower_25": 95, "hold": 82, "raise_25": 3, "raise_50": 15},
+  "vote": {"vote": "yes", "citations": ["speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote", "fed:minutes-2026-07-29", "speech:waller:2026-09-03:waller20260903a-htm"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 3.875, "2028": 3.5, "Longer run": 3.5},
+  "evidence_note": "Her newest own item is dated 2026-07-31, 36 days before the 2026-09-05 Fed-communication cutoff, so her evidence is stale and her current view is inferred rather than stated. It is extrapolated from her July dissent and from the August data. The expected proposal (+25 bp versus hold) is a close call; if the Chair proposes a hold, the rule implies she votes no with a hawkish rate dissent. Dots are inferred: her 'around neutral' remarks at 3.5–3.75 percent in early 2026 suggest a longer-run rate near 3.5 percent.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

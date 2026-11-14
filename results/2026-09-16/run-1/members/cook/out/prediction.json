@@ -1,0 +1,49 @@
+{
+  "member": "Lisa D. Cook",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation is still too high and not clearly falling on the PCE measures. Core PCE held at 3.34 percent in June and July, and headline PCE was 3.7 percent in July. Core CPI has eased to 2.45 percent, but headline CPI rose to 3.35 percent in August. The labor market has firmed: unemployment is 4.1 percent, below the 4.3 percent SEP path, and payrolls rose 162k in August after weak months. Wage growth is moderating to 3.1 percent. GDP growth slowed to about 1.5 percent in Q2. Risks remain tilted to inflation, which has been above target for five years, and persistence is the main concern.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:CPILFESL", "econ:CPIAUCSL", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "econ:GDPC1", "fed:sep-2026-06-17", "speech:cook:2026-08-05:cook20260805a-htm", "speech:cook:2026-07-15:cook20260715a-htm"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "In August she said she was prepared to act if she did not see signs of continued disinflation soon, and that waiting was not a luxury the Committee had. Since then, core PCE inflation has stalled at 3.34 percent and the labor market has tightened, removing the employment-side reason to wait. Softer core CPI is not enough to offset that. She treats anchored expectations as a sign of credibility to be earned, not a reason to delay. A 25 bp step fits her conditional, incremental framing.",
+    "citations": ["speech:cook:2026-08-05:cook20260805a-htm", "speech:cook:2026-07-15:cook20260715a-htm", "econ:PCEPILFE", "econ:UNRATE", "econ:PAYEMS", "econ:CPILFESL"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "In July, three members dissented in favor of a hike. The minutes said many participants judged that tightening would likely be necessary if inflation did not decline, and markets fully priced a 25 bp hike by September. Since then, core PCE has not declined and the labor market has strengthened. Barr, Jefferson and Waller each set conditions under which they would hike. The Chair repeatedly pledges to 'deliver price stability' and is critical of delayed responses to inflation. Softer core CPI makes a hold possible, so this is a moderate-confidence call.",
+    "citations": ["fed:statement-2026-07-29", "fed:vote-record-2026-07-29", "fed:minutes-2026-07-29", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:warsh:2026-08-28:warsh20260828a-htm", "speech:barr:2026-09-01:barr20260901a-htm", "speech:waller:2026-09-03:waller20260903a-htm", "speech:jefferson:2026-07-16:jefferson20260716a-htm", "econ:PCEPILFE", "econ:UNRATE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "Easing contradicts her view that inflation risks outweigh employment risks, with unemployment below its natural rate.",
+      "lower_25": "Any cut while core PCE is stuck near 3.3 percent would run against her stated readiness to tighten.",
+      "hold": "She would prefer a hike but has no dissents on record. Softer core CPI gives her some cover to accept a hold, probably with a tightening bias.",
+      "raise_25": "This is her preferred action and matches her August conditional commitment.",
+      "raise_50": "She leans toward tightening but frames it as conditional and incremental. Whether she would back a larger step proposed by the Chair is not settled by the evidence."
+    },
+    "guidance_conditions": "If the proposal is a hold, she is more comfortable voting yes when the statement keeps a clear tightening bias. A hold paired with neutral or easing-leaning language would raise her dissent risk.",
+    "citations": ["speech:cook:2026-08-05:cook20260805a-htm", "speech:cook:2026-07-15:cook20260715a-htm", "fed:vote-record-2026-07-29", "fed:vote-record-2026-06-17", "fed:vote-record-2026-04-29", "econ:PCEPILFE", "econ:UNRATE"]
+  },
+  "dissent_likelihood": {"lower_50": 97, "lower_25": 92, "hold": 30, "raise_25": 4, "raise_50": 40},
+  "vote": {
+    "vote": "yes",
+    "citations": ["speech:cook:2026-08-05:cook20260805a-htm", "econ:PCEPILFE", "fed:vote-record-2026-07-29"]
+  },
+  "dissent_statement": null,
+  "dots": {"2026": 3.875, "2027": 3.625, "2028": 3.375, "Longer run": 3.125},
+  "evidence_note": "Her newest item is 2026-08-05, 31 days before the 2026-09-05 Fed-communication cutoff, so her current view is inferred rather than stated. It comes from applying her conditional August stance to the July PCE data and the August employment and CPI data. Her evidence is otherwise normal (not thin). The roster is the previous meeting's; she is a permanent Board voter.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

@@ -1,0 +1,46 @@
+{
+  "member": "Jerome H. Powell",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation remains well above 2 percent: 12-month core PCE was 3.34 percent in July, flat since June and above the June SEP median of 3.3 for 2026, and headline CPI rose about 0.4 percent in August. There are signs of moderation: 12-month core CPI fell from 2.82 percent in May to 2.45 percent in August, and wage growth slowed to 3.09 percent. The labor market is solid. Unemployment is 4.1 percent and payrolls rebounded by 162,000 in August after weak months. Growth is moderate (1.5 percent annualized in Q2). Inflation risks remain tilted to the upside, as the July minutes note, but longer-term inflation expectations are reported as well anchored. A balanced-risks reading favors patience with a readiness to tighten.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:CPIAUCSL", "econ:CPILFESL", "econ:CES0500000003", "econ:UNRATE", "econ:PAYEMS", "econ:GDPC1", "fed:sep-2026-06-17", "fed:minutes-2026-07-29"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.5, 3.75],
+    "reasons": "As Chair, he described the current setting as on the higher borderline of restrictive and the right place to be while the Committee balances risks. Core CPI has continued to moderate and wage growth has eased, so the case for a hike is not yet compelling. Core PCE is still stuck near 3.3 percent, so he would accept a statement that signals readiness to tighten. He has said that if the Committee needs to hike, it will signal that and then do it. This preference is inferred: his newest item is from May 31 and is not about policy.",
+    "citations": ["speech:powell:2026-03-18:fomcpresconf20260318-pdf", "speech:powell:2026-04-29:fomcpresconf20260429-pdf", "econ:CPILFESL", "econ:CES0500000003", "econ:PCEPILFE", "fed:minutes-2026-07-29"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.5, 3.75],
+    "reasons": "This is a close call between hold and a 25 bp hike. Chair Warsh stresses delivering price stability and judging trends in disaggregated inflation, and he notes that market prices show confidence the Fed will deliver. Waller conditioned his support for a hold on continued improvement in the data, and core CPI kept falling on a 12-month basis through August. Barr would also wait if inflation is moderating. Against this, markets in July priced a September hike and three members dissented for a hike in July. On balance a hold with a hawkish tilt is somewhat more likely.",
+    "citations": ["speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:waller:2026-09-03:waller20260903a-htm", "speech:barr:2026-09-01:barr20260901a-htm", "fed:minutes-2026-07-29", "fed:vote-record-2026-07-29", "econ:CPILFESL"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "no",
+    "reasons": {
+      "lower_50": "Cutting by 50 bp with core PCE above 3.3 percent and upside inflation risks is far from the data.",
+      "lower_25": "Any cut is inconsistent with the Committee's commitment on inflation and with the current data.",
+      "hold": "This matches his view as Chair that policy sits at the higher borderline of restrictive, and his pattern of backing the Committee's center.",
+      "raise_25": "He has said the Committee will hike if needed. As a former Chair with no recorded dissents, he would back a Chair's proposal for an incremental hike.",
+      "raise_50": "A 50 bp move without prior signaling conflicts with his emphasis on signaling moves in advance and with moderating core CPI."
+    },
+    "guidance_conditions": "He would support a hold either with neutral language or with a tightening bias. He is unlikely to dissent over wording unless the statement signals easing.",
+    "citations": ["speech:powell:2026-03-18:fomcpresconf20260318-pdf", "speech:powell:2026-04-29:fomcpresconf20260429-pdf", "fed:vote-record-2026-06-17", "fed:vote-record-2026-07-29", "econ:PCEPILFE", "econ:CPILFESL"]
+  },
+  "dissent_likelihood": {"lower_50": 95, "lower_25": 88, "hold": 10, "raise_25": 20, "raise_50": 70},
+  "vote": {"vote": "yes", "citations": ["fed:vote-record-2026-07-29", "fed:vote-record-2026-06-17", "speech:powell:2026-03-18:fomcpresconf20260318-pdf"]},
+  "dissent_statement": null,
+  "dots": {"2026": 3.875, "2027": 3.625, "2028": 3.375, "Longer run": 3.0},
+  "evidence_note": "Thin and stale evidence. Powell's newest own item is from 2026-05-31, 97 days before the 2026-09-05 Fed-communication cutoff, and it concerns Fed independence, not policy. His 2026 policy remarks were made as Chair and speak for the Committee. This member's current view is therefore inferred from his reaction function as Chair and from his record of no dissents. It is not stated by him.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

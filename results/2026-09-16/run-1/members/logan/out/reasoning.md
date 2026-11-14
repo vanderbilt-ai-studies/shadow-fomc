@@ -1,0 +1,13 @@
+# Lorie K. Logan — simulated remarks, September 2026
+
+**Economy go-round.** Inflation is still not on course to 2 percent. Core PCE inflation was 3.34 percent over the 12 months through July, unchanged from June [econ:PCEPILFE]. The July monthly reading was firmer than June's [econ:PCEPILFE]. Core CPI picked up in August, and headline CPI rose about 0.4 percent on the month [econ:CPILFESL] [econ:CPIAUCSL]. Core CPI's 12-month rate has eased to 2.45 percent [econ:CPILFESL]. Even so, my read of underlying inflation remains what it was in July: trending toward the mid-2s, not all the way to 2 percent, with upside risks [speech:logan:2026-07-31:nr260731dissent]. Inflation has now been above target for more than five years, and that raises the risk to expectations [speech:logan:2026-05-01:nr260501dissent] [fed:minutes-2026-07-29].
+
+The labor market is solid. Payrolls rebounded by 162,000 in August, and unemployment is 4.1 percent [econ:PAYEMS] [econ:UNRATE]. That is below the June SEP median of 4.3 percent [fed:sep-2026-06-17]. Wage growth has moderated to about 3.1 percent [econ:CES0500000003], and Q2 GDP grew at 1.5 percent [econ:GDPC1]. Longer-term yields have risen [econ:DGS10], but much of that tightening reflects expected policy moves that have not yet happened [fed:minutes-2026-07-29]. I still see no sign that policy is restraining the economy [speech:logan:2026-07-31:nr260731dissent].
+
+**Policy go-round.** I favor raising the target range by 25 basis points, to 3-3/4 to 4 percent. Without policy restraint, inflation will likely keep running above target [speech:logan:2026-07-31:nr260731dissent]. If higher inflation becomes entrenched, we would need sharper increases later, with larger costs for the labor market [speech:logan:2026-07-16:lkl260716]. With employment near our goal, a modest step now is the balanced approach [speech:logan:2026-07-31:nr260731dissent].
+
+I expect the Chair to propose a 25 basis point increase. Market pricing was looking for one by September [fed:minutes-2026-07-29]. Several colleagues have said they would act if inflation did not moderate [speech:barr:2026-09-01:barr20260901a-htm] [speech:cook:2026-08-05:cook20260805a-htm] [speech:waller:2026-09-03:waller20260903a-htm]. I would support that proposal.
+
+I would dissent against a hold, as I did in July [fed:vote-record-2026-07-29]. I would also object to statement language suggesting the next move is a cut [speech:logan:2026-05-01:nr260501dissent]. My newest own statement dates from July 31, so this view is inferred rather than stated.
+
+*Simulation — not statements by Federal Reserve officials.*

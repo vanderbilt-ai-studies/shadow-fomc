@@ -1,0 +1,46 @@
+{
+  "member": "Michael S. Barr",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation remains well above 2 percent after a protracted period, and the evidence of moderation is mixed. Headline PCE inflation has eased from 4.1 percent in May to 3.7 percent in July as energy prices fell, and 12-month core CPI inflation has drifted down to about 2.5 percent. But 12-month core PCE inflation is stuck near 3.3 percent, and monthly core CPI firmed in July and August (about 0.3 percent in August). The labor market is solid: unemployment is 4.1 percent, payrolls rose 162k in August after a soft summer, and wage growth has slowed to about 3.1 percent, which does not point to a wage-price spiral. Growth has slowed to about 1.5 percent annualized in Q2. Longer-term yields have risen to near 5 percent, tightening financial conditions. Risks to inflation are to the upside, with entrenchment in expectations the main concern; longer-term expectations were still described as well anchored in July.",
+    "citations": ["econ:PCEPI", "econ:PCEPILFE", "econ:CPIAUCSL", "econ:CPILFESL", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "econ:GDPC1", "econ:DGS10", "fed:minutes-2026-07-29", "speech:barr:2026-09-01:barr20260901a-htm", "speech:barr:2026-03-26:barr20260326a-htm"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.5, 3.75],
+    "reasons": "His September 1 trigger: if trends give some confidence that inflation is moderating toward 2 percent, take more time; if not, raise decisively. Falling headline PCE, lower 12-month core CPI, slowing wage growth and higher long-term yields give him just enough confidence to hold at this meeting. Flat core PCE and firmer monthly core CPI keep him close to the line, so he would want the Committee to signal that it is ready to tighten. This is a close call that could tip to a 25 bp increase.",
+    "citations": ["speech:barr:2026-09-01:barr20260901a-htm", "econ:PCEPI", "econ:PCEPILFE", "econ:CPILFESL", "econ:CES0500000003", "econ:DGS10", "fed:minutes-2026-07-29"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.5, 3.75],
+    "reasons": "Most participants supported holding in July, with many saying tightening would likely be needed if inflation did not decline. Since then, headline inflation and 12-month core CPI have come down. Waller says he would support a hold if the improvement continues. Warsh points to markets' confidence in price stability and gives no signal of a hike. This is a close call: markets had priced a September hike, and three members already dissented for +25.",
+    "citations": ["fed:minutes-2026-07-29", "fed:vote-record-2026-07-29", "speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:waller:2026-09-03:waller20260903a-htm", "speech:cook:2026-08-05:cook20260805a-htm"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "Inflation far above target with entrenchment risk; easing contradicts his stated conditions for cutting.",
+      "lower_25": "He wanted evidence that inflation is sustainably retreating before any cut; core PCE at 3.3 percent is not that.",
+      "hold": "His preferred action, given mixed but partly moderating inflation data; he has never dissented on monetary policy.",
+      "raise_25": "His trigger explicitly allows raising if inflation is not moderating sufficiently; flat core PCE makes this easy to support.",
+      "raise_50": "'Act decisively' leaves room for it, but mixed data and his consensus voting make a 50 bp jump at this meeting uncertain."
+    },
+    "guidance_conditions": "He would favor statement language keeping a tightening option open. An easing bias or language implying an extended hold despite flat core PCE would make him uneasy, though his record suggests he would still not dissent on guidance alone.",
+    "citations": ["speech:barr:2026-09-01:barr20260901a-htm", "speech:barr:2026-03-24:barr20260324a-htm", "speech:barr:2026-03-26:barr20260326a-htm", "fed:vote-record-2026-07-29", "fed:vote-record-2026-06-17", "fed:vote-record-2026-04-29", "econ:PCEPILFE"]
+  },
+  "dissent_likelihood": {"lower_50": 97, "lower_25": 90, "hold": 18, "raise_25": 12, "raise_50": 45},
+  "vote": {"vote": "yes", "citations": ["speech:barr:2026-09-01:barr20260901a-htm", "fed:vote-record-2026-07-29", "fed:minutes-2026-07-29"]},
+  "dissent_statement": null,
+  "dots": {"2026": 3.875, "2027": 3.625, "2028": 3.375, "Longer run": 3.0},
+  "evidence_note": "His newest item (2026-09-01) is 4 days before the communication cutoff, so the evidence is not stale. His monetary-policy view rests on a few short passages: the September 1 speech is mainly about financial inclusion, and most of his 2026 speeches cover regulation, the balance sheet and AI. Dots are inferred, not stated: one hike by year-end reflects his readiness to tighten, followed by a gradual move toward a neutral rate somewhat below current levels.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

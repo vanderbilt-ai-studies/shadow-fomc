@@ -1,0 +1,46 @@
+{
+  "member": "Christopher J. Waller",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation remains meaningfully above 2 percent: core PCE was 3.34 percent over 12 months in July, unchanged from June, and headline CPI rose about 0.4 percent in August (12-month 3.35 percent), partly on energy. Core CPI, his preferred guide to underlying inflation, kept drifting down on a 12-month basis (2.45 percent in August from 2.82 percent in May), though August's monthly gain (about 0.3 percent) was firmer than June and July. The labor market is near full employment and stable to firmer: payrolls rose 162k in August and unemployment is 4.1 percent, while wage growth has slowed to 3.1 percent, so wages are not adding pressure. Growth is moderate (1.5 percent annualized in Q2). Longer-term expectations remain anchored, but risks to inflation are to the upside given military conflicts, trade policy and AI.",
+    "citations": ["econ:PCEPILFE", "econ:CPIAUCSL", "econ:CPILFESL", "econ:PAYEMS", "econ:UNRATE", "econ:CES0500000003", "econ:GDPC1", "speech:waller:2026-09-03:waller20260903a-htm", "speech:waller:2026-07-13:waller20260713a-htm", "fed:minutes-2026-07-29"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.5, 3.75],
+    "reasons": "His stated Sep 3 rule: hold if disinflation continues, consider a hike if August shows the improvement was fleeting. August core CPI firmed month-on-month but kept falling on a 12-month basis, and the headline jump looks energy-driven, so he would read August as continued but slower progress rather than a reversal. With expectations anchored and wage growth slowing, he holds, but leans toward tightening at the next meeting if core inflation re-accelerates. A close call: the strong August payrolls and the stalled core PCE reading keep a 25 bp hike within his range.",
+    "citations": ["speech:waller:2026-09-03:waller20260903a-htm", "speech:waller:2026-07-13:waller20260713a-htm", "econ:CPILFESL", "econ:CPIAUCSL", "econ:PCEPILFE", "econ:CES0500000003", "econ:PAYEMS"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.5, 3.75],
+    "reasons": "The Chair has held at 3.5-3.75 for five meetings and in late August stressed that markets show confidence the Fed will deliver price stability, and that the task is to judge whether trends indicate upside risks. Most participants supported holding in July and conditioned tightening on inflation not declining; Barr and Waller set similar conditional rules. With core CPI still easing on a 12-month basis, a hold that keeps a tightening option open is the more likely proposal, though July market pricing for a September hike makes a 25 bp increase a real possibility.",
+    "citations": ["speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "fed:minutes-2026-07-29", "fed:vote-record-2026-07-29", "speech:barr:2026-09-01:barr20260901a-htm", "speech:waller:2026-09-03:waller20260903a-htm", "econ:CPILFESL"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "no",
+    "reasons": {
+      "lower_50": "He said he needs improvement on inflation or significant labor-market deterioration before cutting; neither has occurred.",
+      "lower_25": "Same: inflation well above target with a stable labor market rules out easing under his stated rule.",
+      "hold": "His Sep 3 rule supports holding if disinflation continues, and 12-month core CPI kept falling in August.",
+      "raise_25": "He said he would consider a hike if inflation came in hot, and in July said serious rules call for raising; a 25 bp move is within his reaction function, so he would not dissent.",
+      "raise_50": "He reserves significantly larger hikes for unanchored expectations; expectations remain anchored, so 50 bp exceeds what he has argued for."
+    },
+    "guidance_conditions": "He favored removing easing-bias language in May; he would object to statement wording that signals cuts, and would welcome language keeping a hike on the table if inflation does not keep falling.",
+    "citations": ["speech:waller:2026-09-03:waller20260903a-htm", "speech:waller:2026-07-13:waller20260713a-htm", "speech:waller:2026-05-22:waller20260522a-htm", "econ:CPILFESL", "econ:UNRATE"]
+  },
+  "dissent_likelihood": {"lower_50": 97, "lower_25": 92, "hold": 25, "raise_25": 15, "raise_50": 70},
+  "vote": {"vote": "yes", "citations": ["speech:waller:2026-09-03:waller20260903a-htm", "econ:CPILFESL"]},
+  "dissent_statement": null,
+  "dots": {"2026": 3.625, "2027": 3.375, "2028": 3.125, "Longer run": 3.0},
+  "evidence_note": "Newest own item is 2026-09-03, two days before the Fed-communication cutoff, so his reaction function is stated, not inferred. Per the profile, his January 2026 dovish dissent is treated as history; his July and September items govern. The longer-run dot is not stated in the packet and is an inference.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

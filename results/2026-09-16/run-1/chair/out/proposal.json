@@ -1,0 +1,32 @@
+{
+ "chair": "Kevin Warsh",
+ "snapshot": "2026-09-16",
+ "rule": "D33",
+ "proposal": {
+  "action": "raise",
+  "change_bp": 25,
+  "target_range": [
+   3.75,
+   4.0
+  ]
+ },
+ "proposal_key": "raise_25",
+ "expected_vote": {
+  "for": 12,
+  "against": 0
+ },
+ "expected_dissenters": [],
+ "close_call": true,
+ "chair_view_used": true,
+ "support_basis": "tie broken by the Chair's preference; preferred-policy counts {'lower_50': 0, 'lower_25': 0, 'hold': 6, 'raise_25': 6, 'raise_50': 0}",
+ "comparison_D32": {
+  "proposal_key": "raise_25",
+  "expected_vote": {
+   "for": 12,
+   "against": 0
+  }
+ },
+ "statement_guidance": null,
+ "citations": [],
+ "label": "Simulation \u2014 not statements by Federal Reserve officials."
+}

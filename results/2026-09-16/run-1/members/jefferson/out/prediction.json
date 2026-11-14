@@ -1,0 +1,46 @@
+{
+  "member": "Philip N. Jefferson",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Growth is moderate (Q2 real GDP 1.5% annualized after 2.1% in Q1) and the labor market has firmed: unemployment edged down to 4.1% in July-August and August payrolls rebounded by 162k after weak spring and summer gains. Inflation remains well above 2%: headline PCE has eased from 4.1% in May to 3.7% in July as energy prices fell back, but core PCE is stuck at 3.3-3.5% with no clear downtrend, and August CPI rose about 0.4% m/m. Core CPI (2.45% y/y) and wage growth (3.1% y/y, decelerating) are more encouraging. Inflation compensation and survey expectations remain anchored, but after a quick succession of shocks the risk of entrenchment is the main concern. Risks: inflation tilted to the upside; downside labor-market risks have receded.",
+    "citations": ["econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:PCEPI", "econ:PCEPILFE", "econ:CPIAUCSL", "econ:CPILFESL", "econ:CES0500000003", "fed:minutes-2026-07-29", "speech:jefferson:2026-07-16:jefferson20260716a-htm", "speech:jefferson:2026-05-27:jefferson20260527a-htm"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.5, 3.75],
+    "reasons": "Headline inflation has started to come down and core CPI and wage growth are easing, so the condition he set in July for reconsidering the stance (inflation not starting to cool soon) is not clearly met. Expectations remain anchored and long yields have risen, tightening financial conditions. But core PCE has not declined and the labor market is firm, so he holds with a clear readiness to tighten at a coming meeting if core inflation does not move down. As a centrist, he would accept a 25 bp increase if the Chair proposes it.",
+    "citations": ["speech:jefferson:2026-07-16:jefferson20260716a-htm", "econ:PCEPI", "econ:PCEPILFE", "econ:CPILFESL", "econ:CES0500000003", "econ:DGS10", "fed:minutes-2026-07-29"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.5, 3.75],
+    "reasons": "In July most participants supported holding, and many said tightening would likely be needed if inflation did not decline. Since then headline inflation has declined and core CPI has eased, and Waller and Barr tied their September votes to whether the improvement held up. The Chair stresses price stability and judging whether trends show upside risk, and he notes that markets are confident the Fed will deliver; he has not committed to a hike. A hold with strong price-stability language is the modal proposal, but a 25 bp increase is a close alternative given flat core PCE and market pricing of a hike.",
+    "citations": ["fed:minutes-2026-07-29", "fed:statement-2026-07-29", "speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:waller:2026-09-03:waller20260903a-htm", "speech:barr:2026-09-01:barr20260901a-htm", "econ:PCEPILFE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "With inflation near 3.7% and risks tilted up, a large cut contradicts his July warning about entrenched inflation.",
+      "lower_25": "Easing is inconsistent with his upside inflation risk assessment and a firm labor market.",
+      "hold": "His preferred action; the stance is 'well positioned' and inflation has begun to cool on a headline basis.",
+      "raise_25": "He flagged reconsidering the stance if inflation does not cool; flat core PCE makes a 25 bp hike acceptable, and he never dissents against the Chair.",
+      "raise_50": "Far from his incremental, data-dependent approach, but with no dissents on record he could still go along with the Chair."
+    },
+    "guidance_conditions": "Comfortable with statement language signaling readiness to tighten if inflation does not decline; would not support an easing bias.",
+    "citations": ["speech:jefferson:2026-07-16:jefferson20260716a-htm", "speech:jefferson:2026-05-27:jefferson20260527a-htm", "fed:vote-record-2026-07-29", "fed:vote-record-2026-06-17", "fed:vote-record-2026-04-29", "econ:PCEPILFE", "econ:UNRATE"]
+  },
+  "dissent_likelihood": {"lower_50": 90, "lower_25": 75, "hold": 5, "raise_25": 8, "raise_50": 45},
+  "vote": {"vote": "yes", "citations": ["fed:vote-record-2026-07-29", "speech:jefferson:2026-07-16:jefferson20260716a-htm"]},
+  "dissent_statement": null,
+  "dots": {"2026": 3.875, "2027": 3.625, "2028": 3.375, "Longer run": 3.0},
+  "evidence_note": "Jefferson's newest own item is 2026-07-16, 51 days before the 2026-09-05 Fed-communication cutoff; his current view is inferred, not stated. Dots and policy preference apply his July reaction function to August-September data. The roster lists him as a voter.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}
