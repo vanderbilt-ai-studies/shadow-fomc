@@ -29,6 +29,23 @@ REQUIRED = ["member", "snapshot", "economy_view", "policy_preference", "expected
 ID = re.compile(r"\b((?:fed|econ|speech):[A-Za-z0-9:._\-]+)")
 
 
+PROPOSALS = ("lower_50", "lower_25", "hold", "raise_25", "raise_50")
+
+
+def proposal_key(p: dict):
+    """{'action': 'raise', 'change_bp': 25} -> 'raise_25'; hold -> 'hold'."""
+    action, bp = p.get("action"), int(p.get("change_bp") or 0)
+    if action == "hold" or bp == 0:
+        return "hold" if action in ("hold", "raise", "lower") else None
+    key = f"{action}_{abs(bp)}"
+    return key if key in PROPOSALS else None
+
+
+def vote_on(pred: dict, actual_key: str) -> str:
+    """D28/D29: the member's vote on the actual proposal, derived from its voting rule."""
+    return (pred.get("voting_rule") or {}).get(actual_key, "unclear")
+
+
 def check(snapshot_dir: Path, run_dir: Path) -> dict:
     manifest = snap.read_manifest(snapshot_dir)
     items = {i["id"]: i for i in manifest["items"]}
@@ -57,11 +74,23 @@ def check(snapshot_dir: Path, run_dir: Path) -> dict:
         problems.append("a no vote needs a dissent statement with type and lean")
     if vote == "yes" and ds:
         problems.append("dissent statement given with a yes vote")
+    rule = pred.get("voting_rule")
+    if not isinstance(rule, dict):
+        problems.append("voting_rule missing (D29)")
+    else:
+        bad = [k for k in PROPOSALS if rule.get(k) not in ("yes", "no", "unclear")]
+        if bad:
+            problems.append(f"voting_rule needs yes/no/unclear for: {', '.join(bad)}")
+        if not rule.get("citations"):
+            problems.append("voting_rule has no citations")
+        exp = proposal_key(pred.get("expected_proposal") or {})
+        if exp and rule.get(exp) in ("yes", "no") and vote in ("yes", "no") and rule[exp] != vote:
+            problems.append(f"vote '{vote}' on the expected proposal contradicts voting_rule[{exp}] = '{rule[exp]}'")
     if bool(manifest["meeting"].get("sep")) != bool(pred.get("dots")):
         problems.append("dots must be present exactly when the meeting has an SEP")
 
     all_cites = set()
-    for section in ("economy_view", "policy_preference", "expected_proposal", "vote", "dissent_statement"):
+    for section in ("economy_view", "policy_preference", "expected_proposal", "vote", "dissent_statement", "voting_rule"):
         all_cites.update(cites(section))
     reasoning = run_dir / "reasoning.md"
     if reasoning.exists():

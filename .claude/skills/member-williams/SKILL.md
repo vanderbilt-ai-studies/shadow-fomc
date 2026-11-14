@@ -103,11 +103,17 @@ participant would reason, from public evidence. Never present your text as their
    many basis points, and the resulting target range), with reasons from the profile and evidence.
 5. **Expected proposal:** what the Chair is most likely to propose, from the Chair's communications
    and the Committee's recent decisions (in `committee` mode, the runner supplies the actual proposal).
-6. **Vote:** `yes` or `no` on that proposal, following the profile's dissent pattern. A `no` needs a
-   dissent statement.
-7. **Dissent statement** (only if voting no): a short statement in this member's reasoning style,
+6. **Voting rule (D29):** for each candidate proposal (`lower_50`, `lower_25`, `hold`, `raise_25`,
+   `raise_50`, each relative to the current target range), say whether this member would vote `yes`,
+   `no` (dissent), or `unclear`, with one reason line, following the profile's dissent pattern. Use
+   `unclear` only when the evidence genuinely doesn't settle it. If the member's vote could also
+   turn on the statement's wording (e.g. an easing or tightening bias), say so in `guidance_conditions`.
+   The committee run derives votes from this rule without calling you again.
+7. **Vote:** `yes` or `no` on the proposal you expect (step 5), consistent with your voting rule. A
+   `no` needs a dissent statement.
+8. **Dissent statement** (only if voting no): a short statement in this member's reasoning style,
    with `type` (`rate` or `guidance`) and `lean` (`hawkish` or `dovish`) as in SPEC D16.
-8. **Dots** (only if the snapshot's meeting has an SEP — `meeting.sep` in `manifest.json`): the
+9. **Dots** (only if the snapshot's meeting has an SEP — `meeting.sep` in `manifest.json`): the
    midpoint of the target range this member would project for the end of each year shown in the
    latest SEP plus the longer run, in eighths of a point (e.g. 3.875).
 
@@ -126,6 +132,9 @@ Write two files to the output folder you were given:
                         "reasons": "...", "citations": ["..."]},
   "expected_proposal": {"action": "raise|hold|lower", "change_bp": 0, "target_range": [3.5, 3.75],
                         "reasons": "...", "citations": ["..."]},
+  "voting_rule": {"lower_50": "no", "lower_25": "no", "hold": "yes", "raise_25": "yes", "raise_50": "unclear",
+                  "reasons": {"hold": "...", "raise_25": "...", "...": "..."},
+                  "guidance_conditions": null, "citations": ["..."]},
   "vote": {"vote": "yes|no", "citations": ["..."]},
   "dissent_statement": null,
   "dots": null,

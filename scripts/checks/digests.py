@@ -96,6 +96,12 @@ def check_stance_coverage(ctx: Context) -> List[Result]:
         lost = [s for s in bd.sentences(m[a:z]) if _norm(s) not in btext] if a >= 0 and z > a else ["policy section not found"]
         if lost:
             missing.append(f"briefing: {len(lost)} minutes policy-discussion sentences missing")
+    # D28: every market-expectations sentence the builder would select must be in the briefing.
+    getter = lambda it: (ctx.dir / it["path"]).read_text()  # noqa: E731
+    want = bd.market_expectations(ctx.dir, items, getter, r)
+    lost_mkt = [w for w in want if _norm(w.split('"')[1]) not in btext]
+    if lost_mkt:
+        missing.append(f"briefing: {len(lost_mkt)} market-expectations sentences missing")
     chair = r.get("chair")
     if chair:
         for i in bd.member_items(items, chair)[:2]:
@@ -104,7 +110,7 @@ def check_stance_coverage(ctx: Context) -> List[Result]:
             lost = [s for s in stance.conclusion(bd.sentences(src), bd.CONCLUSION_SENTENCES) if _norm(s) not in btext]
             if lost:
                 missing.append(f"briefing: conclusion of {i['id']} missing")
-    return [Result("Digests: strongest stance sentences, Chair conclusions, minutes policy discussion included (D27)",
+    return [Result("Digests: strongest stance sentences, Chair conclusions, minutes policy discussion, market expectations included (D27, D28)",
                    FAIL if missing else PASS, "; ".join(missing[:5]) or f"{len(r['voters'])} members covered")]
 
 

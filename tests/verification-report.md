@@ -1,6 +1,6 @@
 # Verification report
 
-Generated 2026-11-13 11:48 EST by `scripts/verify_snapshot.py`, which runs after every collector. **Skim the first two sections**; the table below is the detail.
+Generated 2026-11-14 13:07 EST by `scripts/verify_snapshot.py`, which runs after every collector. **Skim the first two sections**; the table below is the detail.
 
 **4 snapshots · 84 passed · 0 failed · 4 need you · 47 notes**
 
@@ -23,9 +23,9 @@ None.
 | --- | --- | --- |
 | Nothing past its cutoff; manifest valid | PASS | 120 items |
 | Manual spot-checks still open | INFO | 0 box(es) in tests/spot-checks.md not covered by automation or a cross-check |
-| Digests: every quote appears word for word in its cited item (D25) | PASS | 599 quotes in 13 files |
+| Digests: every quote appears word for word in its cited item (D25) | PASS | 604 quotes in 13 files |
 | Digests: members whose newest item is more than a month before the cutoff | INFO | bowman (2026-07-14, 53 days), hammack (2026-07-31, 36 days), jefferson (2026-07-16, 51 days), kashkari (2026-07-31, 36 days), logan (2026-07-31, 36 days), paulson (2026-05-19, 109 days), powell (2026-05-31, 97 days), williams (2026-07-15, 52 days) |
-| Digests: strongest stance sentences, Chair conclusions, minutes policy discussion included (D27) | PASS | 12 members covered |
+| Digests: strongest stance sentences, Chair conclusions, minutes policy discussion, market expectations included (D27, D28) | PASS | 12 members covered |
 | Economic data: every agreed series present (D8) | PASS | 9 series |
 | Economic data: as-of and vintage dates before the data cutoff | PASS | as of 2026-09-14 |
 | Economic data: derived figures recompute from raw values (matched by calendar date) | PASS | every derived value agrees |
@@ -61,9 +61,9 @@ None.
 | --- | --- | --- |
 | Nothing past its cutoff; manifest valid | PASS | 117 items |
 | Manual spot-checks still open | INFO | 2 box(es) in tests/spot-checks.md not covered by automation or a cross-check |
-| Digests: every quote appears word for word in its cited item (D25) | PASS | 559 quotes in 13 files |
+| Digests: every quote appears word for word in its cited item (D25) | PASS | 561 quotes in 13 files |
 | Digests: members whose newest item is more than a month before the cutoff | INFO | kashkari (2026-07-31, 78 days), powell (2026-05-31, 139 days), warsh (2026-08-28, 50 days) |
-| Digests: strongest stance sentences, Chair conclusions, minutes policy discussion included (D27) | PASS | 12 members covered |
+| Digests: strongest stance sentences, Chair conclusions, minutes policy discussion, market expectations included (D27, D28) | PASS | 12 members covered |
 | Economic data: every agreed series present (D8) | PASS | 9 series |
 | Economic data: as-of and vintage dates before the data cutoff | PASS | as of 2026-10-26 |
 | Economic data: derived figures recompute from raw values (matched by calendar date) | PASS | every derived value agrees |
@@ -100,9 +100,9 @@ None.
 | --- | --- | --- |
 | Nothing past its cutoff; manifest valid | PASS | 112 items |
 | Manual spot-checks still open | INFO | 2 box(es) in tests/spot-checks.md not covered by automation or a cross-check |
-| Digests: every quote appears word for word in its cited item (D25) | PASS | 555 quotes in 13 files |
+| Digests: every quote appears word for word in its cited item (D25) | PASS | 557 quotes in 13 files |
 | Digests: members whose newest item is more than a month before the cutoff | INFO | cook (2026-09-30, 59 days), jefferson (2026-10-01, 58 days), kashkari (2026-07-31, 120 days), powell (2026-05-31, 181 days), warsh (2026-08-28, 92 days), williams (2026-09-29, 60 days) |
-| Digests: strongest stance sentences, Chair conclusions, minutes policy discussion included (D27) | PASS | 12 members covered |
+| Digests: strongest stance sentences, Chair conclusions, minutes policy discussion, market expectations included (D27, D28) | PASS | 12 members covered |
 | Economic data: every agreed series present (D8) | PASS | 9 series |
 | Economic data: as-of and vintage dates before the data cutoff | PASS | as of 2026-11-12 |
 | Economic data: provisional — as-of date still in the future | NEEDS YOU | collected with today's data; rerun collect_econ_data.py on or after 2026-11-27 |
@@ -139,9 +139,9 @@ None.
 | --- | --- | --- |
 | Nothing past its cutoff; manifest valid | PASS | 112 items |
 | Manual spot-checks still open | INFO | 2 box(es) in tests/spot-checks.md not covered by automation or a cross-check |
-| Digests: every quote appears word for word in its cited item (D25) | PASS | 555 quotes in 13 files |
+| Digests: every quote appears word for word in its cited item (D25) | PASS | 557 quotes in 13 files |
 | Digests: members whose newest item is more than a month before the cutoff | INFO | cook (2026-09-30, 59 days), jefferson (2026-10-01, 58 days), kashkari (2026-07-31, 120 days), powell (2026-05-31, 181 days), warsh (2026-08-28, 92 days), williams (2026-09-29, 60 days) |
-| Digests: strongest stance sentences, Chair conclusions, minutes policy discussion included (D27) | PASS | 12 members covered |
+| Digests: strongest stance sentences, Chair conclusions, minutes policy discussion, market expectations included (D27, D28) | PASS | 12 members covered |
 | Economic data: every agreed series present (D8) | PASS | 9 series |
 | Economic data: as-of and vintage dates before the data cutoff | PASS | as of 2026-11-12 |
 | Economic data: provisional — as-of date still in the future | NEEDS YOU | collected with today's data; rerun collect_econ_data.py on or after 2026-12-07 |

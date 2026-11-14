@@ -71,3 +71,13 @@ def conclusion(sents: List[str], k: int) -> List[str]:
     """The last k prose sentences (skipping footnotes and references)."""
     prose = [s for s in sents if not NOT_PROSE.search(s)]
     return prose[-k:]
+
+
+# D28: what markets expect from upcoming meetings (pricing language plus a policy action or path).
+MARKET = re.compile(r"\b(?:priced in|pricing in|priced|pricing|market-implied|odds|probability|futures|investors (?:expected|placed|anticipated|saw)|Desk survey)\b", re.I)
+MARKET_ACTION = re.compile(r"\b(?:increase|hike|cut|reduction|tightening|easing|basis point|target range|policy (?:rate )?path|meeting)\b", re.I)
+
+
+def market(sents: List[str]) -> List[str]:
+    """Sentences about what markets price for policy (always included in the briefing)."""
+    return [s for s in sents if MARKET.search(s) and MARKET_ACTION.search(s)]

@@ -25,6 +25,8 @@ def good_prediction():
             "policy_preference": {"action": "raise", "change_bp": 25, "target_range": [3.75, 4.0], "citations": c},
             "expected_proposal": {"action": "raise", "change_bp": 25, "target_range": [3.75, 4.0], "citations": c},
             "vote": {"vote": "yes", "citations": c}, "dissent_statement": None,
+            "voting_rule": {"lower_50": "no", "lower_25": "no", "hold": "no", "raise_25": "yes", "raise_50": "unclear",
+                            "reasons": {"hold": "not restrictive enough"}, "guidance_conditions": None, "citations": c},
             "dots": {"2026": 4.125}, "evidence_note": None, "label": cmo.LABEL}
 
 
@@ -64,6 +66,25 @@ class OutputCheckerTests(unittest.TestCase):
         r = self.write(p)
         self.assertTrue(any("dissent statement" in x for x in r["problems"]))
         self.assertTrue(any("dots" in x for x in r["problems"]))
+
+    def test_voting_rule_required_and_consistent_d29(self):
+        p = good_prediction()
+        del p["voting_rule"]
+        self.assertTrue(any("voting_rule missing" in x for x in self.write(p)["problems"]))
+        p = good_prediction()
+        p["voting_rule"]["raise_25"] = "no"  # contradicts the yes vote on the expected +25 proposal
+        self.assertTrue(any("contradicts" in x for x in self.write(p)["problems"]))
+        p = good_prediction()
+        p["voting_rule"]["hold"] = "maybe"
+        self.assertTrue(any("yes/no/unclear" in x for x in self.write(p)["problems"]))
+
+    def test_vote_on_actual_proposal_d28(self):
+        p = good_prediction()
+        self.assertEqual(cmo.vote_on(p, "raise_25"), "yes")
+        self.assertEqual(cmo.vote_on(p, "hold"), "no")
+        self.assertEqual(cmo.vote_on(p, "raise_50"), "unclear")
+        self.assertEqual(cmo.proposal_key({"action": "raise", "change_bp": 25}), "raise_25")
+        self.assertEqual(cmo.proposal_key({"action": "hold", "change_bp": 0}), "hold")
 
     def test_uncited_section_and_missing_label_fail(self):
         p = good_prediction()

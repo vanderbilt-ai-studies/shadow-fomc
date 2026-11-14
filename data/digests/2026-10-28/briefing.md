@@ -29,6 +29,11 @@ Inflation remains elevated. Today's policy action will support a timelier return
 | 2026-07-29 | 3.5–3.75 | +0 bp | 9–3 | Beth M. Hammack (rate, hawkish, +25 bp); Neel Kashkari (rate, hawkish, +25 bp); Lorie K. Logan (rate, hawkish, +25 bp) | [fed:vote-record-2026-07-29] |
 | 2026-09-16 | 3.75–4.0 | +25 bp | 12–0 | none | [fed:vote-record-2026-09-16] |
 
+## Market expectations for this meeting (always included)
+
+- "The market-implied policy path, Treasury yields, near-term inflation compensation, and equity prices all increased, and the dollar depreciated." [fed:minutes-2026-09-16]
+- "Regarding expectations for U.S. monetary policy, the manager noted that the market-implied path for monetary policy had risen notably over the intermeeting period and that both market prices and market outreach indicated that investors placed high odds on a 25 basis point increase in the target range for the federal funds rate at the September meeting." [fed:minutes-2026-09-16]
+
 ## Latest SEP (2026-09-16) [fed:sep-2026-09-16]
 
 | Variable | 2026 | 2027 | 2028 | 2029 | Longer run |

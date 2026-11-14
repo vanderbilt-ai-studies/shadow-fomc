@@ -170,6 +170,20 @@ def build_member_digest(d: Path, member: str, notes: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def market_expectations(d: Path, items: List[dict], get, roster: Optional[dict]) -> List[str]:
+    """Pricing sentences from the minutes and the Chair's latest press conference (D28)."""
+    out = []
+    for i in items:
+        if i["type"] == "minutes":
+            out += [quote(s, i["id"]) for s in stance.market(sentences(get(i)))]
+    chair = (roster or {}).get("chair")
+    if chair:
+        pcs = [i for i in member_items(items, chair) if i["type"] == "press_conference"][:1]
+        for i in pcs:
+            out += [quote(s, i["id"]) for s in stance.market(sentences(chair_answers(get(i), chair.split()[-1])))]
+    return out
+
+
 def bp(change) -> str:
     return "" if change is None else "{:+.0f} bp".format(change * 100)
 
@@ -199,6 +213,10 @@ def build_briefing(d: Path) -> str:
             ch = "" if v["change"] is None else f"{v['change']*100:+.0f} bp"
             L.append(f"| {v['meeting']} | {v['target_range'][0]}–{v['target_range'][1]} | {ch} | {v['vote_for']}–{v['vote_against']} | {ds} | [{v['_id']}] |")
         L.append("")
+    # D28: market expectations for this meeting, always included in full.
+    mkt_lines = market_expectations(d, items, get, roster)
+    if mkt_lines:
+        L += ["## Market expectations for this meeting (always included)", ""] + mkt_lines + [""]
     sep_item = next((i for i in items if i["type"] == "sep"), None)
     if sep_item:
         s = json.loads(get(sep_item))
