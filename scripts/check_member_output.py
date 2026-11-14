@@ -46,6 +46,12 @@ def vote_on(pred: dict, actual_key: str) -> str:
     return (pred.get("voting_rule") or {}).get(actual_key, "unclear")
 
 
+def dissent_probability(pred: dict, actual_key: str):
+    """D30: the member's stated probability (0-1) of dissenting on the actual proposal, or None."""
+    v = (pred.get("dissent_likelihood") or {}).get(actual_key)
+    return None if v is None else float(v) / 100
+
+
 def check(snapshot_dir: Path, run_dir: Path) -> dict:
     manifest = snap.read_manifest(snapshot_dir)
     items = {i["id"]: i for i in manifest["items"]}
@@ -86,6 +92,16 @@ def check(snapshot_dir: Path, run_dir: Path) -> dict:
         exp = proposal_key(pred.get("expected_proposal") or {})
         if exp and rule.get(exp) in ("yes", "no") and vote in ("yes", "no") and rule[exp] != vote:
             problems.append(f"vote '{vote}' on the expected proposal contradicts voting_rule[{exp}] = '{rule[exp]}'")
+    lik = pred.get("dissent_likelihood")
+    if not isinstance(lik, dict):
+        problems.append("dissent_likelihood missing (D30)")
+    else:
+        for k in PROPOSALS:
+            v = lik.get(k)
+            if not isinstance(v, (int, float)) or not 0 <= v <= 100:
+                problems.append(f"dissent_likelihood[{k}] must be a number from 0 to 100")
+            elif isinstance(rule, dict) and ((rule.get(k) == "no" and v <= 50) or (rule.get(k) == "yes" and v >= 50)):
+                problems.append(f"dissent_likelihood[{k}] = {v} contradicts voting_rule[{k}] = '{rule.get(k)}'")
     if bool(manifest["meeting"].get("sep")) != bool(pred.get("dots")):
         problems.append("dots must be present exactly when the meeting has an SEP")
 

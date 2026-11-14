@@ -24,3 +24,7 @@ Each member skill was run alone on a D25/D27/D28 run packet (skill, briefing, an
 **Not changed:** rewriting Logan's dissent pattern after seeing October would fit the profile to the answer and void the October test. If a change is made, it should rest on pre-cutoff evidence and be judged on December, a meeting not used to tune it.
 
 **Tokens:** about 74–79k per run, ~765k for the ten.
+
+## Owner review (batch 1)
+
+Batch 1 matched 9 of 10 votes on the actual Chair proposal. The Logan October miss is a dissent-threshold case: her pre-cutoff evidence pointed toward dissenting for more tightening, and she instead accepted the hold after the September hike. I am deliberately not revising her profile, because doing so after seeing October would fit the model to the answer and void the October test. A general rule such as 'members don't dissent right after a move in their direction' would contradict Hammack's October dissent, so the miss appears member-specific. Barr's and Paulson's preference for a hold in September is unobservable since neither dissented. December is the clean test.

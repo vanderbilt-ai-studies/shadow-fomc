@@ -47,6 +47,10 @@ participant would reason, from public evidence. Never present your text as their
    `unclear` only when the evidence genuinely doesn't settle it. If the member's vote could also
    turn on the statement's wording (e.g. an easing or tightening bias), say so in `guidance_conditions`.
    The committee run derives votes from this rule without calling you again.
+   **Dissent likelihood (D30):** alongside the rule, give the probability (0–100) that this member
+   would dissent if each candidate proposal were made. Keep it consistent with the rule: `no` means
+   above 50, `yes` means below 50, `unclear` means somewhere in between. Use the full range: a close
+   call should look like 40–60, not 5 or 95.
 7. **Vote:** `yes` or `no` on the proposal you expect (step 5), consistent with your voting rule. A
    `no` needs a dissent statement.
 8. **Dissent statement** (only if voting no): a short statement in this member's reasoning style,
@@ -73,6 +77,7 @@ Write two files to the output folder you were given:
   "voting_rule": {"lower_50": "no", "lower_25": "no", "hold": "yes", "raise_25": "yes", "raise_50": "unclear",
                   "reasons": {"hold": "...", "raise_25": "...", "...": "..."},
                   "guidance_conditions": null, "citations": ["..."]},
+  "dissent_likelihood": {"lower_50": 95, "lower_25": 85, "hold": 30, "raise_25": 10, "raise_50": 55},
   "vote": {"vote": "yes|no", "citations": ["..."]},
   "dissent_statement": null,
   "dots": null,

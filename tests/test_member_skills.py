@@ -27,6 +27,7 @@ def good_prediction():
             "vote": {"vote": "yes", "citations": c}, "dissent_statement": None,
             "voting_rule": {"lower_50": "no", "lower_25": "no", "hold": "no", "raise_25": "yes", "raise_50": "unclear",
                             "reasons": {"hold": "not restrictive enough"}, "guidance_conditions": None, "citations": c},
+            "dissent_likelihood": {"lower_50": 97, "lower_25": 90, "hold": 70, "raise_25": 5, "raise_50": 40},
             "dots": {"2026": 4.125}, "evidence_note": None, "label": cmo.LABEL}
 
 
@@ -77,6 +78,18 @@ class OutputCheckerTests(unittest.TestCase):
         p = good_prediction()
         p["voting_rule"]["hold"] = "maybe"
         self.assertTrue(any("yes/no/unclear" in x for x in self.write(p)["problems"]))
+
+    def test_dissent_likelihood_required_and_consistent_d30(self):
+        p = good_prediction()
+        del p["dissent_likelihood"]
+        self.assertTrue(any("dissent_likelihood missing" in x for x in self.write(p)["problems"]))
+        p = good_prediction()
+        p["dissent_likelihood"]["hold"] = 20  # rule says 'no' (dissent) on a hold
+        self.assertTrue(any("contradicts voting_rule[hold]" in x for x in self.write(p)["problems"]))
+        p = good_prediction()
+        p["dissent_likelihood"]["raise_25"] = 140
+        self.assertTrue(any("0 to 100" in x for x in self.write(p)["problems"]))
+        self.assertEqual(cmo.dissent_probability(good_prediction(), "hold"), 0.7)
 
     def test_vote_on_actual_proposal_d28(self):
         p = good_prediction()

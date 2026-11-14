@@ -58,11 +58,13 @@ def score(run: str, surnames):
             pref = cmo.proposal_key(p.get("policy_preference") or {})
             guess = cmo.proposal_key(p.get("expected_proposal") or {})
             chk = cmo.check(snap.SNAPSHOTS_DIR / name, d)
+            prob = cmo.dissent_probability(p, act_key)
+            brier = None if prob is None else round((prob - (1.0 if actual_vote == "no" else 0.0)) ** 2, 4)
             rows.append({"snapshot": name, "member": member, "actual_proposal": act_key,
                          "vote_on_actual": derived, "actual_vote": actual_vote, "vote_ok": derived == actual_vote,
                          "preferred": pref, "actual_preferred": actual_pref, "pref_ok": pref == actual_pref,
                          "guessed_proposal": guess, "guess_ok": guess == act_key,
-                         "unclear": derived == "unclear", "checker_ok": chk["ok"], "problems": chk["problems"],
+                         "unclear": derived == "unclear", "dissent_prob": prob, "brier": brier, "checker_ok": chk["ok"], "problems": chk["problems"],
                          "citations": len(chk["citations"])})
     return rows
 
@@ -77,7 +79,12 @@ if __name__ == "__main__":
               f"{r['vote_on_actual']:7} vs {r['actual_vote']:3} {'OK' if r['vote_ok'] else 'WRONG'} | preferred "
               f"{r['preferred']} vs {r['actual_preferred']} {'OK' if r['pref_ok'] else 'WRONG'} | own guess "
               f"{r['guessed_proposal']} ({'right' if r['guess_ok'] else 'wrong'}) | {r['citations']} cites, checker "
-              f"{'pass' if r['checker_ok'] else r['problems']}")
+              f"{'pass' if r['checker_ok'] else r['problems']}"
+              + ("" if r["brier"] is None else f" | P(dissent) {r['dissent_prob']:.2f}, Brier {r['brier']:.3f}"))
     ok = sum(r["vote_ok"] for r in rows)
     print(f"votes on the actual proposal: {ok} of {len(rows)} match")
+    briers = [r["brier"] for r in rows if r["brier"] is not None]
+    if briers:
+        print(f"dissent Brier score (D30): mean {sum(briers) / len(briers):.3f} over {len(briers)} runs "
+              "(0 = perfect; 0.25 = always saying 50%)")
     sys.exit(0 if rows and ok == len(rows) else 1)
