@@ -145,9 +145,9 @@ Model output varies, so every run is kept, including bad ones.
 
 | Snapshot | Runs |
 | --- | --- |
-| September, October backtests | 2 each (D26) |
-| December (early) | 3 (D26) |
-| December (final) | 3 (D26) |
+| September, October backtests | stored batch outputs as run 1 + 1 fresh committee run each (D34) |
+| December (early) | 2 (D34) |
+| December (final) | 3 (D34) |
 
 ## 6. Scoring
 
@@ -241,6 +241,8 @@ Model output varies, so every run is kept, including bad ones.
 | D30 | **Dissent likelihood:** every member output gives a dissent probability (0–100%) for each candidate proposal alongside the yes/no/unclear rule, the same for all members, consistent with the rule. The scorer reports a Brier score for dissent predictions so close calls are distinguishable from confident misses. Applies to batch 2 and all committee runs; batch 1 is not rerun | 2026-11-14 |
 | D31 | **Dissent baselines** reported next to every member and committee result: (1) everyone votes with the majority; (2) last meeting's dissenters dissent again. Compared on vote accuracy and Brier score, with baselines given the historical dissent base rates (from the snapshot's own vote records) as their probabilities. If the model doesn't beat a baseline, that is reported as is; scoring criteria are not changed to look better | 2026-11-14 |
 | D32 | **Chair proposal (for #9):** the Chair skill does not propose its own preferred policy. After the first round it reads every member's preferred policy, voting rule, and dissent likelihoods, plus market expectations and the latest minutes, and proposes the option with the broadest support, using its own view only to break close calls. Its output states the expected vote count and expected dissenters. Tested on September and October with the stored batch 1/2 member outputs as the first round; scored against the actual decision | 2026-11-14 |
+| D33 | **Chair rule (primary; supersedes D32):** the Chair proposes the policy preferred by a majority of voters' first-round preferred policies (if no option has an absolute majority, the most-preferred option); on a tie, the Chair's own preference decides. The Chair still reports the expected vote count and dissenters. D32 ("broadest support") is kept as a secondary comparison rule: every committee run computes the proposal under both rules from the same first-round outputs and reports both; **D33's is the official prediction**. **D33 was chosen after seeing October** (where D32 proposed +25 and the actual decision was a hold), so October is in-sample for the Chair rule; **December is the clean test.** Committed 2026-11-14, before any December data | 2026-11-14 |
+| D34 | **Run counts (cost; supersedes D26):** backtests use the stored batch member outputs as run 1, plus one fresh full committee run each for September and October; December gets 2 early runs and 3 final runs. Note: batch 1 stored outputs lack D30 dissent likelihoods (derived from the voting rule where needed) | 2026-11-14 |
 | Scope | Backtest September and October 2026 first; other meetings are stretch goals (§2) | 2026-11-12 |
 
 ## 10. Known limitations
@@ -248,3 +250,4 @@ Model output varies, so every run is kept, including bad ones.
 - **Logan's dissent threshold (batch 1, October 2026).** Her profile predicts a hawkish dissent whenever policy is less restrictive than she wants; in October 2026 she supported the hold after the September hike despite saying on Oct 1 she wanted "an additional 50 basis points or more". Her profile is **deliberately unchanged**: revising it after seeing October would fit the model to the answer and void the October test. December is the clean test.
 - **Hindsight in profiles (D1):** profiles are written with November 2026 knowledge, though built only from evidence dated before the earliest backtest cutoff and checked for that.
 - **Non-dissenters' preferences are unobservable**; they are scored against the decision.
+- **Partial dot plot:** the simulation has 12 voters' dots versus about 18 actual participants, so its dots median is partial (September 2026: 3.875 from the 12 voters' stored outputs vs. 4.1 actual).
