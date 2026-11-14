@@ -1,0 +1,46 @@
+{
+  "member": "Kevin Warsh",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Underlying inflation is not moving clearly to 2 percent: 12-month core PCE has sat near 3 percent all year (3.01 in August), headline PCE is 3.42, and September CPI re-accelerated (headline 3.72, core 2.57, with a firm ~0.3 percent monthly core reading). Activity is solid (Q2 GDP 2.2 percent annualized) and the September minutes judged the labor market near full employment with risks broadly balanced; September payrolls were soft (+29k) and unemployment ticked to 4.2, while wage growth eased to 3.0 percent, which he discounts as a signal for inflation. Inflation risks remain skewed to the upside (energy, tariffs, broadening), longer-term expectations are still anchored, and he judged broad financial conditions not restrictive in September, though the 10-year yield near 5 percent has since tightened them somewhat.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:CPIAUCSL", "econ:CPILFESL", "econ:GDPC1", "econ:PAYEMS", "econ:UNRATE", "econ:CES0500000003", "econ:DGS10", "fed:minutes-2026-09-16", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "speech:warsh:2026-08-28:warsh20260828a-htm"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "His Jackson Hole standard is that the Committee must be confident underlying inflation is moving to target clearly and at sufficient speed, otherwise there is work to do; core PCE stalled near 3 percent and a hot September CPI fail that test. He was hard pressed to call financial conditions restrictive, most participants in September saw another increase as likely appropriate by year end, and he prefers acting on the data over waiting on guidance. A 25 bp step continues the incremental path begun in September without the larger signal a 50 bp move would send. A close call versus a hold: the Vice Chair stressed no urgency, payrolls softened and long yields have risen.",
+    "citations": ["speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "econ:PCEPILFE", "econ:CPIAUCSL", "econ:CPILFESL", "fed:minutes-2026-09-16", "speech:williams:2026-09-29:wil260929", "econ:PAYEMS", "econ:DGS10"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "As Chair he proposes what he prefers. The September minutes show most participants expected another increase by year end; Paulson sees modest further tightening warranted, Hammack wants a restrictive stance, Waller describes markets expecting 50 bp of tightening in coming months, and the hawkish trio dissented for a hike as recently as July. September CPI came in hot after the Vice Chair's late-September speech. Main risk to this call: Williams's 'no need for urgency' framing points to a December move instead.",
+    "citations": ["fed:minutes-2026-09-16", "speech:paulson:2026-09-24:260924-10th-annual-fintech-conference-speech", "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun", "speech:waller:2026-10-08:waller20261008a-htm", "fed:vote-record-2026-07-29", "speech:williams:2026-09-29:wil260929", "econ:CPIAUCSL"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "Easing with core inflation near 3 percent and risks tilted up contradicts his commitment that the Committee will deliver price stability.",
+      "lower_25": "Any cut reverses September's hike before underlying inflation has moved toward 2 percent; far from his preferred setting.",
+      "hold": "Not his preference, but a pause to gather data after September's hike is within reach of his view and the Chair votes with the Committee; he would not dissent.",
+      "raise_25": "His preferred action: another incremental step because underlying inflation is not clearly falling and financial conditions are not restrictive.",
+      "raise_50": "Consistent in direction, but a larger step than the data clearly require and a strong signal he would rather not send; it could also overshoot given soft payrolls and 5 percent long yields."
+    },
+    "guidance_conditions": "He dislikes forward guidance and rolling commentary; he would resist statement language that pre-commits to further hikes or signals an end to tightening, preferring meeting-by-meeting language.",
+    "citations": ["speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "econ:PCEPILFE", "econ:PAYEMS", "econ:DGS10"]
+  },
+  "dissent_likelihood": {"lower_50": 95, "lower_25": 88, "hold": 15, "raise_25": 3, "raise_50": 40},
+  "vote": {"vote": "yes", "citations": ["speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "fed:minutes-2026-09-16"]},
+  "dissent_statement": null,
+  "dots": null,
+  "evidence_note": "Stale evidence: the packet flags his newest own item as 2026-08-28, 50 days before the 2026-10-17 Fed-communication cutoff; the 2026-09-16 press conference is his latest on-record communication and there are no intermeeting remarks, so his October view is inferred from the profile, the September decision, and the data. The profile also notes he has been Chair only since mid-2026 with few items.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

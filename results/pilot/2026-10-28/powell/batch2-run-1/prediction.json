@@ -1,0 +1,46 @@
+{
+  "member": "Jerome H. Powell",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation remains well above 2 percent: headline CPI re-accelerated to 3.7 percent in September and core PCE was about 3.0 percent in August, with upside risks the Committee flagged in September. The labor market is near full employment but cooling at the margin (unemployment 4.2 percent in September, payroll gains of 29 thousand). Growth is solid (Q2 real GDP about 2.2 percent annualized). Longer-term inflation expectations remained anchored as of September, but the 10-year yield near 5 percent shows financial conditions have tightened. Risks: inflation tilted to the upside, labor market broadly balanced.",
+    "citations": ["econ:CPIAUCSL", "econ:CPILFESL", "econ:PCEPILFE", "econ:PCEPI", "econ:UNRATE", "econ:PAYEMS", "econ:GDPC1", "econ:DGS10", "econ:CES0500000003", "fed:minutes-2026-09-16", "fed:sep-2026-09-16"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "Inferred, not stated: no Powell item since 2026-05-31. Applying his Chair-era reaction function (weigh both sides of the mandate, move in steps the Committee has signaled), he would likely hold after the September hike. That would let the effect of that hike and of higher long yields be assessed, with soft payrolls and a 4.2 percent unemployment rate weighed against still-elevated inflation. The Committee's own signal pointed to a further increase 'by year end', not necessarily in October, and Williams saw 'no need for urgency'. He would be open to a 25 bp increase if the Committee judged it timely.",
+    "citations": ["speech:powell:2026-04-29:fomcpresconf20260429-pdf", "fed:minutes-2026-09-16", "speech:williams:2026-09-29:wil260929", "econ:UNRATE", "econ:PAYEMS", "econ:DGS10", "econ:PCEPILFE"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "Low-to-moderate confidence. Most participants expected another increase 'by year end', and the SEP 2026 median (4.1) implies one more 25 bp move this year. But Williams, the Vice Chair, said 'no need for urgency' and placed a further move 'late this year', and Paulson spoke of 'some modest further tightening' if conditions evolve as expected. With labor data softening and the staff expecting headline inflation to ease, a hold now and a hike in December looks somewhat more likely than a hike in October. Warsh stresses price stability and avoids forward guidance, so a 25 bp increase remains a strong alternative.",
+    "citations": ["fed:minutes-2026-09-16", "fed:sep-2026-09-16", "speech:williams:2026-09-29:wil260929", "speech:paulson:2026-09-24:260924-10th-annual-fintech-conference-speech", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:waller:2026-10-08:waller20261008a-htm"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "A large cut weeks after a unanimous hike, with inflation near 3 to 3.7 percent, would be far from the data and from the Committee's signal.",
+      "lower_25": "Reversing the September hike with inflation elevated and risks tilted up would be far from the data; he has never dissented, but this would be outside the Committee's center.",
+      "hold": "Consistent with 'no urgency' and the data-dependent framing; as a former Chair he would support the Committee's center.",
+      "raise_25": "The Committee signaled a likely further increase by year end, and he said 'If we need to hike, we will certainly signal that... and we will certainly do it'; he would support it.",
+      "raise_50": "Not signaled and larger than the Committee's step size, which cuts against his signal-first approach, but he has no dissent history and the SEP has four participants at two more hikes this year."
+    },
+    "guidance_conditions": "If the Committee holds, he would likely prefer the statement to keep a tightening bias consistent with the September signal of a further increase by year end; inferred, not stated.",
+    "citations": ["speech:powell:2026-04-29:fomcpresconf20260429-pdf", "fed:vote-record-2026-09-16", "fed:vote-record-2026-07-29", "fed:vote-record-2026-06-17", "fed:minutes-2026-09-16", "fed:sep-2026-09-16", "speech:williams:2026-09-29:wil260929"]
+  },
+  "dissent_likelihood": {"lower_50": 95, "lower_25": 85, "hold": 8, "raise_25": 10, "raise_50": 45},
+  "vote": {"vote": "yes", "citations": ["speech:powell:2026-04-29:fomcpresconf20260429-pdf", "fed:minutes-2026-09-16", "fed:vote-record-2026-09-16"]},
+  "dissent_statement": null,
+  "dots": null,
+  "evidence_note": "Thin and stale evidence. Powell's newest own item is 2026-05-31, 139 days before the 2026-10-17 communication cutoff. His recent items concern Fed independence, and his 2026 policy remarks were made as Chair speaking for the Committee. His current personal policy view is therefore inferred from his Chair-era reaction function and the Committee's center, not stated.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

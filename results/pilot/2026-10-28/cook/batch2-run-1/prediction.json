@@ -1,0 +1,49 @@
+{
+  "member": "Lisa D. Cook",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation is still too high and not clearly falling: core PCE has held near 3.0 percent (3.01 in August), headline CPI rose to 3.72 percent in September and core CPI ticked up to 2.57 percent. Five years above target keeps entrenchment risk high, and stable long-run expectations reassure only insofar as they reflect confidence the Fed will act. The labor market is near full employment (unemployment 4.2 percent) but softer at the margin: payroll gains of 29k in September and 3.0 percent wage growth, which is still slowing. Growth is solid (Q2 GDP 2.2 percent annualized). Risks are tilted to inflation, but softer hiring is a reason to watch the employment side again.",
+    "citations": ["econ:PCEPILFE", "econ:CPIAUCSL", "econ:CPILFESL", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "econ:GDPC1", "speech:cook:2026-08-05:cook20260805a-htm", "speech:cook:2026-07-15:cook20260715a-htm", "speech:cook:2026-09-28:cook20260928a-htm", "fed:minutes-2026-09-16"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "September's 25 bp increase acted on her August condition that she was 'prepared to act' without further disinflation. With that move just made, she would prefer to hold in October and see how it passes through, especially as September payrolls were soft and wage growth is easing. She would keep a clear tightening bias and be ready to support another increase by December if core inflation does not resume falling. She judges that the labor market can handle higher rates, so she leans toward hold only narrowly; a 25 bp increase is acceptable to her.",
+    "citations": ["fed:statement-2026-09-16", "speech:cook:2026-08-05:cook20260805a-htm", "speech:cook:2026-09-28:cook20260928a-htm", "econ:PAYEMS", "econ:CES0500000003", "econ:PCEPILFE", "fed:minutes-2026-09-16"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "Vice Chair Williams said there was 'no need for urgency' after September and that a further increase 'may be appropriate late this year'. Most participants expected another increase by year end, and the September SEP median for 2026 (4.125) implies one more hike, which points to December rather than October. Chair Warsh's communications stress price stability but give no forward guidance. The September CPI jump and Waller's note that markets price 50 bp in coming months make a 25 bp increase now a close alternative.",
+    "citations": ["speech:williams:2026-09-29:wil260929", "fed:minutes-2026-09-16", "fed:sep-2026-09-16", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "speech:waller:2026-10-08:waller20261008a-htm", "econ:CPIAUCSL"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "Easing with inflation risks dominant runs against her view that waiting is a luxury this environment does not allow; she warned lower rates could fuel inflation.",
+      "lower_25": "Same reasoning: core inflation is near 3 percent and not clearly falling, so a cut would undercut credibility.",
+      "hold": "Pausing after a fresh September hike, with a tightening bias, fits her risk-management approach and her unbroken record of supporting the Committee.",
+      "raise_25": "She said she would support an increase if needed to bring inflation down, and that the labor market can handle higher rates. The September CPI rise supports acting.",
+      "raise_50": "A larger step goes beyond her conditional, gradual framing, and payrolls are soft. But she has never dissented and treats inflation risks as dominant, so the outcome is not settled."
+    },
+    "guidance_conditions": "On a hold, she would want the statement to keep signalling that inflation remains elevated and that further firming may be needed; a hold read as an end to tightening would make her less comfortable, though a dissent on guidance alone is unlikely given her record.",
+    "citations": ["speech:cook:2026-08-05:cook20260805a-htm", "speech:cook:2026-09-28:cook20260928a-htm", "speech:cook:2026-07-15:cook20260715a-htm", "fed:vote-record-2026-07-29", "fed:vote-record-2026-09-16", "econ:CPIAUCSL", "econ:PAYEMS"]
+  },
+  "dissent_likelihood": {"lower_50": 93, "lower_25": 82, "hold": 12, "raise_25": 8, "raise_50": 42},
+  "vote": {
+    "vote": "yes",
+    "citations": ["speech:williams:2026-09-29:wil260929", "speech:cook:2026-08-05:cook20260805a-htm", "fed:vote-record-2026-09-16"]
+  },
+  "dissent_statement": null,
+  "dots": null,
+  "evidence_note": "Her newest item (2026-09-30) is 17 days before the 2026-10-17 communication cutoff, so her evidence is not stale. However, her two September items concern rural labor markets and AI and give no explicit view on the October decision; her preference for this meeting is inferred from her August conditional language and the September hike. The newer evidence agrees with the profile (inflation risks dominant, readiness to tighten).",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

@@ -1,0 +1,46 @@
+{
+  "member": "Kevin Warsh",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Activity is solid and the labor market is firm: unemployment has drifted down to 4.1 percent, below the June SEP median of 4.3, and payrolls rebounded by 162,000 in August. Underlying inflation is not clearly moving to 2 percent: 12-month core PCE has sat near 3.3-3.5 percent since March (3.34 in July), headline PCE is 3.7, and August CPI rose about 0.4 percent with core about 0.3 percent on the month, even though 12-month core CPI has eased to 2.45. Wage growth is slowing to 3.1 percent, but he does not treat wages as a reliable guide to inflation. Inflation risks are skewed up. Longer-term expectations remain anchored and markets have priced tightening, with the 10-year yield rising to about 4.96.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:CPIAUCSL", "econ:CPILFESL", "econ:CES0500000003", "econ:UNRATE", "econ:PAYEMS", "econ:GDPC1", "econ:DGS10", "fed:sep-2026-06-17", "fed:minutes-2026-07-29", "speech:warsh:2026-08-28:warsh20260828a-htm"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "By his Jackson Hole standard (underlying inflation must be moving to the objective clearly and at sufficient speed, or 'we have work to do'), the test is not met: core PCE has been flat at about 3.3 percent year over year for several months and August core CPI firmed. The employment side of the mandate is achieved, with unemployment at 4.1 percent. In July many participants said tightening would likely be needed if inflation did not decline, and markets had fully priced a September hike, a price signal he is reluctant to override. A single 25 bp step answers the test without pre-committing to a path, consistent with his aversion to forward guidance.",
+    "citations": ["speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:warsh:2026-06-17:fomcpresconf20260617-pdf", "econ:PCEPILFE", "econ:CPILFESL", "econ:UNRATE", "fed:minutes-2026-07-29", "fed:vote-record-2026-07-29"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "As Chair he sets the proposal. Three voters already dissented for a hike in July. Barr, Cook and Jefferson have each said they would support tightening if inflation does not cool, and Waller tied a hike to whether August data showed improvement to be fleeting. Markets priced a September hike, and the Chair did not push back on that pricing. A hike can likely command a broad majority.",
+    "citations": ["fed:vote-record-2026-07-29", "fed:minutes-2026-07-29", "speech:barr:2026-09-01:barr20260901a-htm", "speech:cook:2026-08-05:cook20260805a-htm", "speech:jefferson:2026-07-16:jefferson20260716a-htm", "speech:waller:2026-09-03:waller20260903a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:warsh:2026-08-28:warsh20260828a-htm"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "Easing with core PCE near 3.3 percent and unemployment at 4.1 percent contradicts his commitment that the Committee will deliver price stability.",
+      "lower_25": "His stated condition for easing (the employment mandate met and underlying inflation falling) is only half met, since inflation is not falling.",
+      "hold": "A hold is a defensible close call given easing core CPI and anchored expectations, and the Chair votes with the Committee's decision, so he would not dissent.",
+      "raise_25": "This is his preferred action, an incremental response to underlying inflation that is not moving clearly to 2 percent.",
+      "raise_50": "It goes beyond what the data require and would jolt markets he wants to read unfiltered. Still, the Chair does not dissent, so his vote is uncertain."
+    },
+    "guidance_conditions": "He opposes statement language that pre-commits to a path ('rolling commentary'); he would resist an explicit tightening-bias or easing-bias sentence, but as Chair would not dissent over wording.",
+    "citations": ["speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:warsh:2026-06-17:fomcpresconf20260617-pdf", "econ:PCEPILFE", "econ:UNRATE", "econ:CPILFESL"]
+  },
+  "dissent_likelihood": {"lower_50": 95, "lower_25": 88, "hold": 20, "raise_25": 3, "raise_50": 45},
+  "vote": {"vote": "yes", "citations": ["speech:warsh:2026-08-28:warsh20260828a-htm", "fed:vote-record-2026-07-29"]},
+  "dissent_statement": null,
+  "dots": {"2026": 3.875, "2027": 3.625, "2028": 3.375, "Longer run": 3.125},
+  "evidence_note": "His newest own item (2026-08-28) is 8 days before the 2026-09-05 Fed-communication cutoff, so the evidence is not stale. He has been Chair only since mid-2026 and avoids forward guidance, so his September preference is inferred from his Jackson Hole standard and the data, not stated. The packet roster is the previous meeting's voters.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

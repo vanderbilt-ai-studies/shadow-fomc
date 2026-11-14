@@ -1,0 +1,49 @@
+{
+  "member": "Christopher J. Waller",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation remains well above target and is not making continued progress: core PCE was 3.01% over 12 months in August, essentially unchanged since spring, and September CPI came in hot (headline 3.72% y/y after a 0.65% monthly jump; core CPI up about 0.33% on the month, 12-month rate up to 2.57%). The labor market is near full employment but cooling at the margin: unemployment edged up to 4.2% in September, payrolls rose only 29k, and wage growth has slowed to about 3.0%. Growth is solid (Q2 real GDP about 2.2% annualized). Longer-term inflation expectations remain stable, so this is not the unanchored case that calls for aggressive hikes, but inflation risks are tilted to the upside.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:CPIAUCSL", "econ:CPILFESL", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "econ:GDPC1", "fed:minutes-2026-09-16", "speech:waller:2026-10-08:waller20261008a-htm", "speech:waller:2026-07-13:waller20260713a-htm"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "His September rule was to hold if there was continued progress toward 2 percent and to consider a hike if inflation came in hot. Since September, core PCE has stalled near 3 percent and September CPI ran hot, so the hold condition is not met. With unemployment near its longer-run level and inflation well above target, he has said any serious policy rule calls for raising the rate. He also noted that a large majority of participants see at least one more hike this year as appropriate, and markets expect about 50 bp of further tightening, so he would rather move now than wait. He favors 25 bp rather than 50 because longer-term expectations remain anchored and the labor market is softening at the margin. This is a modest lean, and his January dovish dissent is set aside as history.",
+    "citations": ["speech:waller:2026-09-03:waller20260903a-htm", "speech:waller:2026-07-13:waller20260713a-htm", "speech:waller:2026-10-08:waller20261008a-htm", "econ:PCEPILFE", "econ:CPILFESL", "econ:CPIAUCSL", "fed:minutes-2026-09-16"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "The Committee hiked in September, and most participants see another increase as likely appropriate by year end rather than at this meeting specifically. Vice Chair Williams said there was no need for urgency and pointed to one more adjustment late this year. Weak September payrolls and a slight rise in unemployment give room to wait until December. This is a close call: Chair Warsh's repeated pledge to deliver price stability, together with hot September CPI, makes a 25 bp hike a real possibility.",
+    "citations": ["fed:statement-2026-09-16", "fed:minutes-2026-09-16", "speech:williams:2026-09-29:wil260929", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "fed:sep-2026-09-16", "econ:PAYEMS", "econ:UNRATE", "econ:CPIAUCSL"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "no",
+    "reasons": {
+      "lower_50": "Cutting with inflation stalled near 3 percent and the labor market near full employment contradicts his current stated rule; his January dovish case is no longer his view.",
+      "lower_25": "Same reasoning: no serious policy rule calls for easing when inflation is well above target and unemployment is near its longer-run level.",
+      "hold": "He prefers a hike but has stated conditional rules rather than dissenting since January; he would accept a hold that keeps a December hike clearly in view.",
+      "raise_25": "This matches his preference, given that inflation came in hot and there was no continued progress toward 2 percent.",
+      "raise_50": "He reserves larger, faster hikes for unanchored expectations; longer-term expectations remain stable and job growth is soft, so 50 bp goes too far."
+    },
+    "guidance_conditions": "His yes on a hold depends on the statement and communications keeping a further increase clearly in prospect (a tightening bias). A hold that signaled a pause or a return to neutral guidance would make a hawkish dissent much more likely.",
+    "citations": ["speech:waller:2026-09-03:waller20260903a-htm", "speech:waller:2026-07-13:waller20260713a-htm", "speech:waller:2026-05-22:waller20260522a-htm", "speech:waller:2026-10-08:waller20261008a-htm", "fed:vote-record-2026-01-28", "fed:vote-record-2026-09-16", "fed:minutes-2026-09-16"]
+  },
+  "dissent_likelihood": {"lower_50": 98, "lower_25": 93, "hold": 32, "raise_25": 5, "raise_50": 65},
+  "vote": {
+    "vote": "yes",
+    "citations": ["speech:waller:2026-09-03:waller20260903a-htm", "speech:waller:2026-10-08:waller20261008a-htm", "fed:minutes-2026-09-16"]
+  },
+  "dissent_statement": null,
+  "dots": null,
+  "evidence_note": "Evidence is current: his newest item (2026-10-08) is 9 days before the 2026-10-17 communication cutoff. That speech is about SEP signaling and does not state his preference for October, so his October preference is inferred from his September 3 reaction function applied to the September data. This is the planned shifted-views case: his January 2026 dovish dissent is treated as history, and his July to October hawkish statements govern.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}
