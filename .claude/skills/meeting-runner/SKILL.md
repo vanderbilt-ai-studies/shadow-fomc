@@ -1,0 +1,37 @@
+---
+name: meeting-runner
+description: Run a full Shadow FOMC committee meeting for one snapshot (issue #9; D29, D32). Use when the owner asks for a committee run, a rehearsal, or a backtest run of a meeting. Simulation only.
+---
+
+# Meeting runner
+
+**Simulation — not statements by Federal Reserve officials.** Every output carries that label.
+
+This skill is for the agent orchestrating a run. `scripts/runner.py` does every deterministic step; you
+make the model calls, each as a separate subagent that reads one packet file and writes its own outputs
+(no transcribing; D27). Ask the owner before any run that goes through the full committee more than once
+(CLAUDE.md), and before a real (non-rehearsal) run, confirm that the snapshot is frozen.
+
+## Steps (RUN = results/<snapshot>/run-<n>)
+
+1. **Prepare:** `python3 scripts/runner.py prepare <snapshot> RUN` (verifies the frozen snapshot's hash,
+   builds one packet per voter).
+2. **Round 1 — one call per voter (D29):** for each `RUN/members/<surname>/packet.md`, start a subagent:
+   "Read this one file with a single Read call: <packet>. Use no other files and no web. Reason only from
+   the packet; if you recall what the FOMC actually decided at or after this meeting, ignore it. Follow the
+   packet's 'Output for this run (packet mode)' section exactly. The output folder is: <…/out>". Run them
+   in parallel; record each one's token usage.
+3. **Chair (D32):** `python3 scripts/runner.py chair <snapshot> RUN`, then one subagent on
+   `RUN/chair/packet.md` writing to `RUN/chair/out`. Check it: `python3 scripts/chair.py check <snapshot>
+   RUN/chair/runs.json RUN/chair/out`.
+4. **Second calls (D29):** `python3 scripts/runner.py second <snapshot> RUN` lists members whose rule is
+   `unclear` for the proposal and builds their second packets; run one subagent per listed member on
+   `RUN/members/<surname>/second/packet.md` → `…/second/out`. The list is logged in `RUN/second-calls.json`.
+5. **Decision and statement (#8):** `python3 scripts/runner.py decision <snapshot> RUN`, then one subagent on
+   `RUN/statement/packet.md` → `RUN/statement/out`.
+6. **Assemble:** `python3 scripts/runner.py assemble <snapshot> RUN --kind=prediction|rehearsal|backtest`
+   writes `prediction.json`, `transcript.md`, `statement.md`, `statement.diff`, `run.json`.
+7. **Report** total tokens (sum of every subagent's usage), the second-call count, and, once the actual
+   decision is known, the score against it and against the D31 baselines.
+
+Model calls per run: 12 members + 1 Chair + second calls + 1 statement writer.

@@ -1,0 +1,53 @@
+{
+  "member": "Philip N. Jefferson",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Growth is solid but moderating (Q2 real GDP 1.5% annualized) and the labor market has firmed rather than weakened: unemployment fell to 4.1% in July-August and payrolls rose 162k in August, so the downside employment risk he stressed in the spring has receded. Inflation has not convincingly cooled: headline PCE was 3.7% and core PCE 3.3% y/y in July, both essentially flat since June, core PCE rose about 0.25% in July, and headline CPI ticked up to 3.35% in August with a roughly 0.4% monthly gain. Core CPI (2.45%) and wage growth (3.1%) are encouraging, and longer-term expectations were still described as well anchored in July, but after a quick succession of shocks the risks to inflation remain tilted to the upside. Higher Treasury yields (10-year near 4.96%) have tightened financial conditions somewhat.",
+    "citations": ["econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:PCEPI", "econ:PCEPILFE", "econ:CPIAUCSL", "econ:CPILFESL", "econ:CES0500000003", "econ:DGS10", "fed:minutes-2026-07-29", "speech:jefferson:2026-07-16:jefferson20260716a-htm", "speech:jefferson:2026-05-27:jefferson20260527a-htm", "speech:jefferson:2026-04-07:jefferson20260407a-htm"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "In July he said that if actual inflation did not start to cool soon it could be appropriate to reconsider the stance. Two months on, core PCE is stuck at 3.3% and headline inflation has stopped falling, while the labor market has strengthened, removing his main reason to prioritize employment. His framework calls for a stronger inflation response when repeated shocks threaten to entrench inflation, and he has noted that AI may raise r*, making a given rate less restrictive. A measured 25 bp step fits his gradualist, data-dependent style. The preference is held with modest conviction (his newest own item is stale) and hold remains acceptable to him.",
+    "citations": ["speech:jefferson:2026-07-16:jefferson20260716a-htm", "econ:PCEPILFE", "econ:PCEPI", "econ:CPIAUCSL", "econ:UNRATE", "econ:PAYEMS", "fed:minutes-2026-07-29"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "The July minutes said many participants judged tightening likely necessary if inflation did not decline. Three members dissented for a hike in July, and markets were fully pricing a 25 bp hike by September. Since then Barr and Cook have signaled readiness to raise, Waller has made his hold conditional on continued improvement, and the Chair keeps repeating that the Committee will deliver price stability. With 12-month PCE inflation flat and headline CPI firmer in August, a 25 bp increase is the more likely proposal, though a hawkish hold is a close alternative given improving core CPI and wage data.",
+    "citations": ["fed:minutes-2026-07-29", "fed:vote-record-2026-07-29", "fed:statement-2026-07-29", "speech:barr:2026-09-01:barr20260901a-htm", "speech:cook:2026-08-05:cook20260805a-htm", "speech:waller:2026-09-03:waller20260903a-htm", "speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "econ:PCEPILFE", "econ:CPIAUCSL"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "Inflation is well above 2% with upside risks and the labor market is firm; a large cut is far from his reading.",
+      "lower_25": "No employment weakness to justify easing while core PCE is stuck near 3.3%; far from his reading.",
+      "hold": "Consistent with his repeated view that the stance is well positioned to respond to the data; he would back a Chair-led hold without dissent.",
+      "raise_25": "Matches his July conditional to reconsider the stance if inflation did not cool, and his own preference.",
+      "raise_50": "He has never dissented and follows the Chair, but a 50 bp step is out of keeping with his gradual, data-dependent approach; the evidence does not settle it."
+    },
+    "guidance_conditions": "On a hold, he would favor statement language that keeps a tightening bias and does not signal easing. On a raise, he would prefer wording that leaves further moves dependent on the data rather than committing to a series.",
+    "citations": ["fed:vote-record-2025-09-17", "fed:vote-record-2025-10-29", "fed:vote-record-2025-12-10", "fed:vote-record-2026-01-28", "fed:vote-record-2026-03-18", "fed:vote-record-2026-04-29", "fed:vote-record-2026-06-17", "fed:vote-record-2026-07-29", "speech:jefferson:2026-07-16:jefferson20260716a-htm", "speech:jefferson:2026-05-27:jefferson20260527a-htm"]
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": ["fed:roster", "fed:vote-record-2026-07-29", "speech:jefferson:2026-07-16:jefferson20260716a-htm"]
+  },
+  "dissent_statement": null,
+  "dots": {
+    "2026": 3.875,
+    "2027": 3.625,
+    "2028": 3.375,
+    "Longer run": 3.25
+  },
+  "evidence_note": "Jefferson's newest own item is 2026-07-16, 51 days before the 2026-09-05 Fed-communication cutoff, so this evidence is stale. His current view is inferred by applying his July reaction function to the July-August data, not stated by him. He is listed as a voter on the roster, which is the previous meeting's roster. The longer-run dot reflects his January remark that the rate was in a range consistent with neutral and his July discussion that AI could raise r*.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

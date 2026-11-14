@@ -1,0 +1,25 @@
+{
+ "proposal_key": "raise_25",
+ "target_range": [
+  3.75,
+  4.0
+ ],
+ "vote_for": 12,
+ "vote_against": 0,
+ "dissents": [],
+ "statement_guidance": "Present the 25 bp increase to 3-3/4 to 4 percent as a measured step taken because core PCE inflation has stalled near 3.3 percent while the labor market has firmed (unemployment 4.1 percent). Keep the commitment that 'the Committee will deliver price stability' and say further adjustments depend on incoming data. Do not commit to a preset series of hikes (Bowman, Jefferson, Williams and the Chair oppose pre-commitment). Do not signal that policy is now sufficiently restrictive or that tightening is finished, and include no easing bias, to avoid hawkish guidance dissents from Hammack, Logan or Kashkari like those in April 2026.",
+ "votes": {
+  "Kevin Warsh": "yes",
+  "John C. Williams": "yes",
+  "Michael S. Barr": "yes",
+  "Michelle W. Bowman": "yes",
+  "Lisa D. Cook": "yes",
+  "Philip N. Jefferson": "yes",
+  "Anna Paulson": "yes",
+  "Jerome H. Powell": "yes",
+  "Christopher J. Waller": "yes",
+  "Beth M. Hammack": "yes",
+  "Neel Kashkari": "yes",
+  "Lorie K. Logan": "yes"
+ }
+}

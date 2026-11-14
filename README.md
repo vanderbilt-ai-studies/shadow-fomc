@@ -165,7 +165,9 @@ command when that issue is done.
 8. **Record market pricing** by hand, with a source for each number *(added by #11)*.
 9. **Validate and freeze:** `python3 scripts/snapshot.py validate <snapshot>`, then
    `python3 scripts/snapshot.py freeze <snapshot>`.
-10. **Run the meeting** the agreed number of times *(added by #9)*.
+10. **Run the meeting** the agreed number of times (D26), following `.claude/skills/meeting-runner/SKILL.md`:
+    `scripts/runner.py prepare` → one member call each → `runner.py chair` → Chair call → `runner.py second`
+    (second calls only for unclear rules, D29) → `runner.py decision` → statement call → `runner.py assemble`.
 11. **Publish before the decision:** commit and push the run outputs before 2 p.m. ET on
     decision day.
 12. **After the decision:** record the actual outcome, score it, and update the artifact

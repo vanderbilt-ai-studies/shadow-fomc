@@ -1,0 +1,53 @@
+{
+  "member": "Anna Paulson",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation remains well above 2 percent and has been for years: core PCE was 3.34 percent over the 12 months to July, unchanged from June, and headline PCE 3.7 percent, though core CPI has eased from 2.82 percent in May to 2.45 percent in August. The labor market is stable to firm: unemployment is 4.1 percent and payrolls rebounded by 162 thousand in August after weak gains in the spring. GDP growth has slowed to about 1.5 percent annualized in Q2. Longer-term inflation expectations remain anchored, but after a long stretch of above-target inflation and supply shocks the risks to inflation are skewed up, and with the economy near full employment there is less room for patience.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:CPILFESL", "econ:CPIAUCSL", "econ:UNRATE", "econ:PAYEMS", "econ:GDPC1", "econ:CES0500000003", "fed:minutes-2026-07-29", "speech:paulson:2026-05-19:260519-2026-financial-markets-conference", "speech:paulson:2026-03-27:260327-macroeconomics-and-monetary-policy-conference"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.5, 3.75],
+    "reasons": "In May she judged policy mildly restrictive and 'in a good place,' and said tightening would be needed if expectations began to embed supply-shock inflation. Since then core CPI inflation has drifted down, wage growth has eased to about 3.1 percent, and measures of longer-term inflation expectations remain anchored, so the trigger she named has not clearly been hit. But core PCE is stuck near 3.3 percent with unemployment at 4.1 percent, and she weights overheating more heavily when inflation has been above target for some time. So she would prefer to hold with a clear readiness to tighten, and would accept a 25 bp increase if the Committee's center moves there. This view is inferred, because her latest remarks are from May.",
+    "citations": ["speech:paulson:2026-05-19:260519-2026-financial-markets-conference", "speech:paulson:2026-03-27:260327-macroeconomics-and-monetary-policy-conference", "econ:PCEPILFE", "econ:CPILFESL", "econ:CES0500000003", "econ:UNRATE", "fed:minutes-2026-07-29"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.5, 3.75],
+    "reasons": "The Committee has held at 3.5 to 3.75 percent since January, and a majority held in July against three hawkish dissents. Waller said he would support a hold if the August data continued to show improvement, and core CPI did ease further. The Chair stresses delivering price stability and judging whether trends point to upside inflation risks, but he has not signaled a move. Barr, Cook and Jefferson say they are ready to hike if inflation does not moderate, and markets had priced a hike by September, so a 25 bp increase is a real alternative. Hold remains the modal proposal.",
+    "citations": ["fed:statement-2026-07-29", "fed:vote-record-2026-07-29", "speech:waller:2026-09-03:waller20260903a-htm", "speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:barr:2026-09-01:barr20260901a-htm", "speech:cook:2026-08-05:cook20260805a-htm", "speech:jefferson:2026-07-16:jefferson20260716a-htm", "fed:minutes-2026-07-29", "econ:CPILFESL"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "She said cuts are appropriate only after sustained progress on inflation, and core PCE is flat at about 3.3 percent.",
+      "lower_25": "Same reason: there has been no sustained progress on inflation, and she leans toward tightening, not easing.",
+      "hold": "This matches her May view that policy is mildly restrictive and in a good place, and the anchored expectations and easing core CPI support it.",
+      "raise_25": "She is open to tightening when inflation has stayed above target this long, and she moves with the Committee's center. She has no dissents on record.",
+      "raise_50": "A larger step goes beyond her incremental, credibility-based approach, but she has never dissented against the majority, so her vote is unsettled."
+    },
+    "guidance_conditions": "If a hold comes with statement language signaling an easing bias, she would be uncomfortable but would still most likely vote yes given her record. She would favor wording that keeps further tightening explicitly on the table.",
+    "citations": ["speech:paulson:2026-05-19:260519-2026-financial-markets-conference", "speech:paulson:2026-03-27:260327-macroeconomics-and-monetary-policy-conference", "fed:vote-record-2026-07-29", "fed:vote-record-2026-06-17", "fed:vote-record-2026-04-29", "econ:PCEPILFE"]
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": ["fed:vote-record-2026-07-29", "speech:paulson:2026-05-19:260519-2026-financial-markets-conference"]
+  },
+  "dissent_statement": null,
+  "dots": {
+    "2026": 3.625,
+    "2027": 3.375,
+    "2028": 3.125,
+    "Longer run": 3.0
+  },
+  "evidence_note": "Stale evidence: her newest item is from 2026-05-19, 109 days before the 2026-09-05 Fed-communication cutoff. Her September view, vote and dots are inferred by applying her stated reaction function to later data and Committee signals; they are not something she has stated.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

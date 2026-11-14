@@ -89,6 +89,10 @@ Python 3.9+ standard library only so far. Run from the repo root.
 | Check a member skill's output against its snapshot | `python3 scripts/check_member_output.py <snapshot-dir> <run-dir>` |
 | Build the briefing and member digests for a snapshot (D25) | `python3 scripts/build_digests.py <snapshot>` |
 | Assemble one member's run packet | `python3 scripts/build_run_packet.py <snapshot> <surname> <out-file>` |
+| Chair step (D32): packet, check, score | `python3 scripts/chair.py packet|check|score …` |
+| Statement writer (#8): packet, check, score | `python3 scripts/statement.py packet|check|score …` |
+| Committee run steps (#9; see `.claude/skills/meeting-runner/SKILL.md`) | `python3 scripts/runner.py prepare|chair|second|decision|assemble …` |
+| Score member runs with D31 baselines | `python3 scripts/score_member_runs.py <run-name> <surname> …` |
 | Verify all snapshots and rewrite the report | `python3 scripts/verify_snapshot.py [<snapshot> ...]` |
 | Check a snapshot against its cutoffs | `python3 scripts/snapshot.py validate <snapshot>` |
 | Freeze (validates first; one time only) | `python3 scripts/snapshot.py freeze <snapshot>` |

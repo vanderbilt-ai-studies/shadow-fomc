@@ -1,0 +1,46 @@
+{
+  "member": "Lisa D. Cook",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation remains too high and is not clearly continuing to fall on her preferred measures: 12-month core PCE inflation was 3.34 percent in both June and July, with the July monthly reading firmer (about 0.25 percent) than June, and headline PCE inflation is 3.7 percent. Core CPI inflation has eased on a 12-month basis (2.45 percent in August), but August core and headline CPI rose about 0.3 and 0.4 percent on the month. The labor market is stable to firm: unemployment fell to 4.1 percent, payrolls rebounded by 162 thousand in August, and wage growth slowed to 3.1 percent, so wages are not the main inflation driver. Growth is moderate (Q2 real GDP 1.5 percent annualized). She continues to see risks tilted toward inflation, with five years above target raising the risk of entrenchment; anchored expectations comfort her only as a sign of credibility.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:CPILFESL", "econ:CPIAUCSL", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "econ:GDPC1", "speech:cook:2026-08-05:cook20260805a-htm", "speech:cook:2026-07-15:cook20260715a-htm", "fed:minutes-2026-07-29"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "In August she said she was prepared to act if she did not see signs of continued disinflation soon and that the Committee lacks the luxury of waiting. Core PCE inflation has stalled at 3.3 percent rather than continuing down, headline inflation is 3.7 percent, and the labor market has firmed, so the employment-side cost of a modest increase looks limited. A 25 bp increase to 3-3/4 to 4 percent is the step she signaled; this preference is inferred, since her last remarks predate the cutoff by a month.",
+    "citations": ["speech:cook:2026-08-05:cook20260805a-htm", "econ:PCEPILFE", "econ:PCEPI", "econ:UNRATE", "econ:PAYEMS"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "The Chair has repeatedly stressed that the Committee will deliver price stability and that market information will inform the September decision; markets were fully pricing a 25 bp hike by September. In July many participants judged tightening likely necessary if inflation did not decline, three voters already dissented for a hike, and Barr, Jefferson and Waller signaled support for raising rates if inflation did not moderate. Core PCE inflation did not decline. A hold remains a real possibility given the drop in 12-month core CPI inflation and slower wage growth.",
+    "citations": ["speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:warsh:2026-08-28:warsh20260828a-htm", "fed:minutes-2026-07-29", "fed:vote-record-2026-07-29", "speech:barr:2026-09-01:barr20260901a-htm", "speech:jefferson:2026-07-16:jefferson20260716a-htm", "speech:waller:2026-09-03:waller20260903a-htm", "econ:PCEPILFE", "econ:CPILFESL"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "She sees inflation risks outweighing employment risks; a large cut contradicts her stated balance of risks.",
+      "lower_25": "Any easing with core PCE inflation at 3.3 percent and a firm labor market runs against her view that the Committee cannot afford to wait.",
+      "hold": "She would prefer a hike but has never dissented, and her conditional language does not establish that she would dissent against a hold, especially one paired with a tightening bias.",
+      "raise_25": "This is the action she signaled she was prepared to take if disinflation did not continue.",
+      "raise_50": "She favors acting but has spoken of an increase in singular, conditional terms; whether she would back a larger step or dissent for a smaller one is not settled by the evidence."
+    },
+    "guidance_conditions": "If the Committee holds, she would more readily accept it with statement language signaling readiness to tighten; a hold with neutral or easing-leaning language would raise her dissent risk.",
+    "citations": ["speech:cook:2026-08-05:cook20260805a-htm", "speech:cook:2026-07-15:cook20260715a-htm", "fed:vote-record-2026-07-29", "fed:vote-record-2026-06-17", "fed:vote-record-2026-04-29"]
+  },
+  "dissent_likelihood": {"lower_50": 97, "lower_25": 92, "hold": 30, "raise_25": 4, "raise_50": 42},
+  "vote": {"vote": "yes", "citations": ["speech:cook:2026-08-05:cook20260805a-htm", "econ:PCEPILFE"]},
+  "dissent_statement": null,
+  "dots": {"2026": 3.875, "2027": 3.625, "2028": 3.375, "Longer run": 3.0},
+  "evidence_note": "Her newest own item (2026-08-05) is 31 days before the 2026-09-05 Fed-communication cutoff, so it is more than a month old; her current view is inferred from that speech applied to later data, not stated. She has no recorded dissents in the vote records, so dissent probabilities rest on conditional language only.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

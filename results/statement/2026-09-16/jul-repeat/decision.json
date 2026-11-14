@@ -1,0 +1,24 @@
+{
+ "proposal_key": "hold",
+ "target_range": [
+  3.5,
+  3.75
+ ],
+ "vote_for": 9,
+ "vote_against": 3,
+ "dissents": [
+  {
+   "name": "Beth M. Hammack",
+   "preferred": "preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting"
+  },
+  {
+   "name": "Neel Kashkari",
+   "preferred": "preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting"
+  },
+  {
+   "name": "Lorie K. Logan",
+   "preferred": "preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting"
+  }
+ ],
+ "statement_guidance": "no change in guidance"
+}

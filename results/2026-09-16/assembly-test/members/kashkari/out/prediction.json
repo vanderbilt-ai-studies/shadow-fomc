@@ -1,0 +1,49 @@
+{
+  "member": "Neel Kashkari",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation has not durably faded since his July dissent: core PCE held at 3.34% y/y in July (about 0.25% m/m), headline PCE 3.7%, and August CPI rose 0.4% m/m with core CPI up about 0.29% m/m, firmer than July, even though core CPI y/y eased to 2.45%. Inflation has been above 2% for more than five years, and he sees supply-shock explanations as no reason for complacency (the 1970s lesson), with data-center investment adding demand. The labor market is solid: unemployment 4.1% in July-August, below the 4.3% he earlier called somewhat above maximum employment; payrolls rebounded by 162k in August; wage growth is cooling to 3.1%. GDP growth slowed to 1.5% in Q2. Risks to inflation are to the upside, with entrenchment the main concern.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:CPIAUCSL", "econ:CPILFESL", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "econ:GDPC1", "speech:kashkari:2026-07-31:statement-on-my-fomc-dissent", "speech:kashkari:2026-05-01:why-i-dissented", "fed:minutes-2026-07-29"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "His July rule was to tighten incrementally while inflation stays elevated and to slow or pause only if it durably fades. Core PCE is flat at 3.3%, headline inflation is about 3.4-3.7%, and unemployment has fallen to 4.1%. So the condition for pausing is not met, and a 25 bp step continues the series of small moves he favored. This is inferred, because his newest statement predates the cutoff by 36 days.",
+    "citations": ["speech:kashkari:2026-07-31:statement-on-my-fomc-dissent", "fed:vote-record-2026-07-29", "econ:PCEPILFE", "econ:CPIAUCSL", "econ:UNRATE"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "This is a close call between a hold and a 25 bp hike. Points toward a hike: in July many participants judged tightening likely necessary if inflation did not decline, and core PCE has not declined. By late July markets fully priced a 25 bp hike by September, and the 10-year yield climbed to about 4.96%. The Chair repeatedly pledges to 'deliver price stability'. Waller and Barr tied a hike to August data not showing improvement, and August CPI was firmer than July. Point toward a hold: core CPI y/y is easing, and the Chair avoids forward guidance.",
+    "citations": ["fed:minutes-2026-07-29", "econ:DGS10", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:warsh:2026-08-28:warsh20260828a-htm", "speech:waller:2026-09-03:waller20260903a-htm", "speech:barr:2026-09-01:barr20260901a-htm", "econ:CPIAUCSL", "econ:CPILFESL"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "no",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "Easing with core PCE at 3.3% and unemployment at 4.1% runs directly against his July case for tightening.",
+      "lower_25": "Any cut while inflation has been elevated for five-plus years risks entrenchment; he objected even to an easing bias in April.",
+      "hold": "He dissented for +25 bp at a hold in July, and inflation has not durably faded since, so he would likely dissent again.",
+      "raise_25": "This is exactly the incremental step he argued for in July.",
+      "raise_50": "He explicitly prefers a series of small moves over bolder action, but he is unlikely to dissent against tightening, so the call is close."
+    },
+    "guidance_conditions": "His vote on a hold could turn on the statement's wording. A hold with an explicit tightening bias (signaling that the next move is more likely a hike) lowers the odds that he dissents. Any easing bias would draw a dissent, as in April 2026, when he objected to guidance implying cuts.",
+    "citations": ["speech:kashkari:2026-07-31:statement-on-my-fomc-dissent", "speech:kashkari:2026-05-01:why-i-dissented", "fed:vote-record-2026-04-29", "fed:vote-record-2026-07-29"]
+  },
+  "dissent_likelihood": {"lower_50": 98, "lower_25": 95, "hold": 72, "raise_25": 5, "raise_50": 42},
+  "vote": {
+    "vote": "yes",
+    "citations": ["speech:kashkari:2026-07-31:statement-on-my-fomc-dissent", "fed:vote-record-2026-07-29", "fed:minutes-2026-07-29"]
+  },
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 3.875, "2028": 3.375, "Longer run": 3.125},
+  "evidence_note": "Thin and stale evidence. His views here rest on two 2026 dissent statements (May 1, July 31) and a September 2025 essay; every other 2026 appearance is video only. His newest item (2026-07-31) is 36 days before the 2026-09-05 Fed-communication cutoff, so his current view is inferred, not stated. The dots are especially uncertain: they assume a September hike plus one more 25 bp step by year-end if inflation stays elevated.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

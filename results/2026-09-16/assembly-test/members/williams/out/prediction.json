@@ -1,0 +1,53 @@
+{
+  "member": "John C. Williams",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-12",
+  "economy_view": {
+    "summary": "Growth is solid but moderating (Q2 real GDP about 1.5 percent annualized) and the labor market is stable to firmer: unemployment fell to 4.1 percent, below the June SEP median of 4.3, and August payrolls rebounded by 162 thousand. Inflation is not declining. Core PCE is stuck near 3.3 percent and headline PCE is at 3.7 percent, both above his May base case of about 3 percent for this year. August CPI was firmer month over month, although core CPI's 12-month rate eased to 2.45 percent. The labor market is not visibly adding to inflation: wage growth has slowed to about 3.1 percent. Medium- and longer-term expectations remain anchored, but short-term expectations have risen and the staff and participants see upside inflation risks.",
+    "citations": ["econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:PCEPILFE", "econ:PCEPI", "econ:CPIAUCSL", "econ:CPILFESL", "econ:CES0500000003", "fed:sep-2026-06-17", "fed:minutes-2026-07-29", "speech:williams:2026-05-04:wil260504", "speech:williams:2026-07-15:wil260715"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "Inferred, and close to a hold. His own indicators (anchored longer-term expectations and moderate wage growth) argue against urgency. But inflation is persistently above his forecast, the labor market has firmed, and the July minutes made tightening the Committee's stated response if inflation did not decline, which it has not. As a consensus anchor, he would favor a measured 25 bp step to return inflation to 2 percent on a sustained basis, in line with the Committee's center and the Chair.",
+    "citations": ["econ:PCEPILFE", "econ:UNRATE", "econ:CES0500000003", "fed:minutes-2026-07-29", "speech:williams:2026-05-04:wil260504", "speech:williams:2026-07-15:wil260715"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [3.75, 4.0],
+    "reasons": "In July, many participants judged that tightening would likely be needed if inflation did not decline. Core PCE has stayed at 3.3 percent and August CPI was firmer. Markets fully priced a September hike, and yields have kept rising. The Chair repeatedly pledges to deliver price stability, warns that forward guidance slowed the 2021 response to inflation, and calls core measures elevated. Swing voters set conditions that point toward a hike: Waller would raise if improvement proved fleeting, and Barr, Cook and Jefferson support raising if inflation does not moderate. With three July hawkish dissents, the center has likely moved to a 25 bp increase. A hold remains a real alternative.",
+    "citations": ["fed:minutes-2026-07-29", "fed:vote-record-2026-07-29", "econ:PCEPILFE", "econ:CPIAUCSL", "econ:CPILFESL", "econ:DGS10", "speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:warsh:2026-06-17:fomcpresconf20260617-pdf", "speech:waller:2026-09-03:waller20260903a-htm", "speech:barr:2026-09-01:barr20260901a-htm", "speech:cook:2026-08-05:cook20260805a-htm", "speech:jefferson:2026-07-16:jefferson20260716a-htm"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "unclear",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "A 50 bp cut with core PCE at 3.3 percent and unemployment at 4.1 percent would be far from his reading of the data, the one case in which the profile allows a break with leadership.",
+      "lower_25": "Also hard to square with inflation above his forecast, but he has never dissented and backed the Committee's earlier cuts.",
+      "hold": "He has described the current stance as well positioned through July, so he would readily support and explain a hold.",
+      "raise_25": "This is a measured step consistent with the July minutes' conditional tightening and with returning inflation to 2 percent on a sustained basis. He moves with the Chair and the center.",
+      "raise_50": "He would likely go along with the Chair, but anchored expectations and moderate wage growth give little case for a larger step."
+    },
+    "guidance_conditions": "He would back whatever statement language the Chair proposes. He would be most comfortable with a hike framed as a measured step that depends on the data, not as the start of a preset series.",
+    "citations": ["fed:vote-record-2026-07-29", "fed:vote-record-2026-06-17", "fed:minutes-2026-07-29", "econ:PCEPILFE", "econ:UNRATE", "econ:CES0500000003", "speech:williams:2026-07-15:wil260715", "speech:williams:2025-12-15:wil251215"]
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": ["fed:roster", "fed:vote-record-2026-07-29", "speech:williams:2026-07-15:wil260715"]
+  },
+  "dissent_statement": null,
+  "dots": {
+    "2026": 3.875,
+    "2027": 3.625,
+    "2028": 3.375,
+    "Longer run": 3.0
+  },
+  "evidence_note": "Williams's newest own item is from 2026-07-15, 52 days before the Fed-communication cutoff of 2026-09-05. That is stale, so his current view is inferred. It is built from his earlier reasoning, the Chair's communications, other voters' conditional signals and the data. The roster is the previous meeting's; he is Vice Chair and a voter. The expected proposal (a 25 bp hike rather than a hold) is the main uncertainty.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

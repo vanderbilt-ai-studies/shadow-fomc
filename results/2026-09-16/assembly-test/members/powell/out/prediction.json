@@ -1,0 +1,60 @@
+{
+  "member": "Jerome H. Powell",
+  "snapshot": "2026-09-16",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation is still well above 2 percent but no longer rising: headline PCE eased from 4.11 percent in May to 3.7 percent in July as energy prices fell, while core PCE is stuck near 3.3 percent (3.34 percent in July). Core CPI 12-month inflation drifted down to 2.45 percent in August, though the August monthly core reading (about 0.3 percent) was firmer than June and July. The labor market is solid and, if anything, tightening: unemployment fell to 4.1 percent, below the June SEP median of 4.3, payrolls rebounded by 162,000 in August after weak spring months, and wage growth slowed to 3.1 percent. Growth is moderate (1.5 percent annualized in Q2). Longer-term yields have risen toward 5 percent, tightening financial conditions. Inflation risks remain skewed to the upside, with expectations still anchored.",
+    "citations": ["econ:PCEPI", "econ:PCEPILFE", "econ:CPILFESL", "econ:CPIAUCSL", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "econ:GDPC1", "econ:DGS10", "fed:sep-2026-06-17", "fed:minutes-2026-07-29"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.5, 3.75],
+    "reasons": "Inferred, not stated (his newest own item is from May and is not about policy). As Chair he judged that the current setting sat at 'the higher borderline of restrictive' and was the right place to balance the risks, and he stressed signaling a hike before making one. Since July, headline inflation has eased and core CPI inflation has drifted lower, wage growth has moderated, and long yields have tightened financial conditions. That is enough improvement to keep waiting one more meeting, while he stays open to a hike if core inflation fails to come down. The tighter labor market (4.1 percent unemployment) and core PCE stuck near 3.3 percent make this a close call, not an easy hold.",
+    "citations": ["speech:powell:2026-03-18:fomcpresconf20260318-pdf", "speech:powell:2026-04-29:fomcpresconf20260429-pdf", "econ:PCEPI", "econ:PCEPILFE", "econ:CPILFESL", "econ:CES0500000003", "econ:DGS10", "econ:UNRATE", "fed:minutes-2026-07-29"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.5, 3.75],
+    "reasons": "Chair Warsh gave no explicit signal of a September hike. He avoids forward guidance and points to market confidence that the Fed will deliver price stability. The July majority held, and Waller tied a hold to the improvement continuing. Mixed August data (lower core CPI 12-month inflation but a firmer monthly reading) make a hold the modal proposal. A 25 bp hike is a real alternative, given that markets had priced one by September, three members dissented for a hike in July, and Barr and Cook say they are ready to act.",
+    "citations": ["speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "fed:statement-2026-07-29", "fed:vote-record-2026-07-29", "fed:minutes-2026-07-29", "speech:waller:2026-09-03:waller20260903a-htm", "speech:barr:2026-09-01:barr20260901a-htm", "speech:cook:2026-08-05:cook20260805a-htm", "econ:CPILFESL"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "no",
+    "reasons": {
+      "lower_50": "Cutting by 50 bp with core PCE inflation near 3.3 percent and unemployment at 4.1 percent is far from the data. A former Chair would dissent here.",
+      "lower_25": "Any cut contradicts the Committee's stated resolve to deliver price stability while inflation is elevated and the labor market is tight.",
+      "hold": "Matches his inferred preference and his past view that the current stance balances the risks. He has never dissented.",
+      "raise_25": "He would back the Chair and the Committee center on a modest hike. The minutes and market pricing laid the groundwork, so it would not be an unsignaled surprise.",
+      "raise_50": "A 50 bp hike would be an unsignaled jump that departs from his practice of signaling moves in advance, with inflation easing at the headline level. Still, his strong deference to the Chair keeps dissent from being certain."
+    },
+    "guidance_conditions": "On a hold, he would accept language with a tightening bias, such as readiness to raise rates if inflation does not decline. He would be uneasy with explicit easing-bias language while core inflation is near 3.3 percent. Wording is unlikely to turn him into a dissenter.",
+    "citations": ["speech:powell:2026-03-18:fomcpresconf20260318-pdf", "speech:powell:2026-04-29:fomcpresconf20260429-pdf", "fed:vote-record-2026-07-29", "fed:vote-record-2026-06-17", "fed:minutes-2026-07-29", "econ:PCEPILFE", "econ:UNRATE"]
+  },
+  "dissent_likelihood": {
+    "lower_50": 92,
+    "lower_25": 78,
+    "hold": 6,
+    "raise_25": 18,
+    "raise_50": 60
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": ["speech:powell:2026-03-18:fomcpresconf20260318-pdf", "fed:vote-record-2026-07-29", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf"]
+  },
+  "dissent_statement": null,
+  "dots": {
+    "2026": 3.875,
+    "2027": 3.625,
+    "2028": 3.375,
+    "Longer run": 3.0
+  },
+  "evidence_note": "Thin and stale evidence. Powell's newest own item is from 2026-05-31, 97 days before the 2026-09-05 Fed-communication cutoff, and his items since leaving the chair concern Fed independence, not policy. His March and April 2026 press-conference remarks spoke for the Committee as Chair, not for himself. His current view, vote, and dots are therefore inferred from his past reaction function (balancing risks, signaling moves in advance, no dissents) applied to the snapshot data; none of it is stated by him.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

@@ -1,0 +1,11 @@
+{
+ "proposal_key": "raise_25",
+ "target_range": [
+  3.75,
+  4.0
+ ],
+ "vote_for": 12,
+ "vote_against": 0,
+ "dissents": [],
+ "statement_guidance": null
+}
