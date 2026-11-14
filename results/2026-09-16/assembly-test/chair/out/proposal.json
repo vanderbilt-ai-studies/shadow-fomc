@@ -1,36 +1,32 @@
 {
-  "chair": "Kevin Warsh",
-  "snapshot": "2026-09-16",
-  "proposal": {"action": "raise", "change_bp": 25, "target_range": [3.75, 4.0]},
+ "chair": "Kevin Warsh",
+ "snapshot": "2026-09-16",
+ "rule": "D33",
+ "proposal": {
+  "action": "raise",
+  "change_bp": 25,
+  "target_range": [
+   3.75,
+   4.0
+  ]
+ },
+ "proposal_key": "raise_25",
+ "expected_vote": {
+  "for": 12,
+  "against": 0
+ },
+ "expected_dissenters": [],
+ "close_call": false,
+ "chair_view_used": false,
+ "support_basis": "absolute majority; preferred-policy counts {'lower_50': 0, 'lower_25': 0, 'hold': 4, 'raise_25': 8, 'raise_50': 0}",
+ "comparison_D32": {
   "proposal_key": "raise_25",
-  "expected_vote": {"for": 12, "against": 0},
-  "expected_dissenters": [],
-  "close_call": false,
-  "chair_view_used": false,
-  "support_basis": "raise_25 is the only option every voter rates 'yes' (12 yes, 0 no, 0 unclear) and has the fewest expected dissents (1.25). The next best option, hold, has 9 yes and 3 'no' votes from Hammack, Kashkari and Logan, who dissented for +25 bp in July (expected dissents 3.73). The gap of 2.48 expected dissents is more than one, so this is not a close call and the Chair's own preference was not needed to break a tie. Hold-preferring members Barr, Paulson, Powell and Waller all rate raise_25 'yes'. Their dissent likelihoods are low (Waller 25, Powell 18, Barr 10, Paulson 10), so none reaches the list of expected dissenters. Williams, Bowman, Cook, Jefferson, Hammack, Kashkari, Logan and Warsh prefer raise_25 outright. Cuts (lower_25, lower_50) have no support, and raise_50 draws 'no' votes from Bowman, Powell and Waller (5.64 expected dissents).",
-  "market_note": "Consistent with market pricing as of the July minutes, which said the market was 'fully pricing in a 25 basis point hike by the September meeting' and another by the end of Q1 next year, so a 25 bp increase should not be a surprise. It differs from the Desk survey median, which expected no change this year or next. The July minutes' signal that 'many participants' saw tightening as likely necessary if inflation did not decline prepared the ground for this move.",
-  "statement_guidance": "Present the 25 bp increase to 3-3/4 to 4 percent as a measured step taken because core PCE inflation has stalled near 3.3 percent while the labor market has firmed (unemployment 4.1 percent). Keep the commitment that 'the Committee will deliver price stability' and say further adjustments depend on incoming data. Do not commit to a preset series of hikes (Bowman, Jefferson, Williams and the Chair oppose pre-commitment). Do not signal that policy is now sufficiently restrictive or that tightening is finished, and include no easing bias, to avoid hawkish guidance dissents from Hammack, Logan or Kashkari like those in April 2026.",
-  "citations": [
-    "fed:minutes-2026-07-29",
-    "fed:statement-2026-07-29",
-    "fed:vote-record-2026-07-29",
-    "fed:vote-record-2026-04-29",
-    "fed:sep-2026-06-17",
-    "econ:PCEPILFE",
-    "econ:PCEPI",
-    "econ:CPILFESL",
-    "econ:CPIAUCSL",
-    "econ:UNRATE",
-    "econ:PAYEMS",
-    "econ:CES0500000003",
-    "speech:barr:2026-09-01:barr20260901a-htm",
-    "speech:waller:2026-09-03:waller20260903a-htm",
-    "speech:cook:2026-08-05:cook20260805a-htm",
-    "speech:jefferson:2026-07-16:jefferson20260716a-htm",
-    "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote",
-    "speech:kashkari:2026-07-31:statement-on-my-fomc-dissent",
-    "speech:logan:2026-07-31:nr260731dissent",
-    "speech:warsh:2026-08-28:warsh20260828a-htm"
-  ],
-  "label": "Simulation — not statements by Federal Reserve officials."
+  "expected_vote": {
+   "for": 12,
+   "against": 0
+  }
+ },
+ "statement_guidance": null,
+ "citations": [],
+ "label": "Simulation \u2014 not statements by Federal Reserve officials."
 }

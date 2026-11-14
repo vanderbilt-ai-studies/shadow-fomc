@@ -21,9 +21,10 @@ make the model calls, each as a separate subagent that reads one packet file and
    the packet; if you recall what the FOMC actually decided at or after this meeting, ignore it. Follow the
    packet's 'Output for this run (packet mode)' section exactly. The output folder is: <…/out>". Run them
    in parallel; record each one's token usage.
-3. **Chair (D32):** `python3 scripts/runner.py chair <snapshot> RUN`, then one subagent on
-   `RUN/chair/packet.md` writing to `RUN/chair/out`. Check it: `python3 scripts/chair.py check <snapshot>
-   RUN/chair/runs.json RUN/chair/out`.
+3. **Chair (D33 official, D32 comparison):** `python3 scripts/runner.py chair <snapshot> RUN` computes both
+   rules from the same first-round outputs, with no model call: D33 = the majority of preferred policies (ties to the
+   Chair's preference); D32 = broadest support. It writes `RUN/chair/out/proposal.json` (D33) and
+   `comparison.json` (both). The statement writer handles statement guidance.
 4. **Second calls (D29):** `python3 scripts/runner.py second <snapshot> RUN` lists members whose rule is
    `unclear` for the proposal and builds their second packets; run one subagent per listed member on
    `RUN/members/<surname>/second/packet.md` → `…/second/out`. The list is logged in `RUN/second-calls.json`.
@@ -34,4 +35,6 @@ make the model calls, each as a separate subagent that reads one packet file and
 7. **Report** total tokens (sum of every subagent's usage), the second-call count, and, once the actual
    decision is known, the score against it and against the D31 baselines.
 
-Model calls per run: 12 members + 1 Chair + second calls + 1 statement writer.
+Model calls per run: 12 members + second calls + 1 statement writer (the Chair step is computed).
+
+8. **Score** (once the actual decision is known): `python3 scripts/score_committee.py <snapshot> RUN --md RUN/score.md`.

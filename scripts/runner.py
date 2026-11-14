@@ -76,11 +76,21 @@ def prepare(snapshot: str, run_dir: Path, allow_unfrozen: bool):
 
 
 def chair(snapshot: str, run_dir: Path):
+    """D33 (official) and D32 (comparison) from the same first-round outputs; no model call."""
     voters = roster(snapshot)["voters"]
     rm = runs_map(run_dir, voters)
-    (run_dir / "chair" / "out").mkdir(parents=True, exist_ok=True)
-    (run_dir / "chair" / "packet.md").write_text(chair_mod.build_packet(snapshot, rm))
-    print(f"chair packet: {run_dir}/chair/packet.md")
+    out = run_dir / "chair" / "out"
+    out.mkdir(parents=True, exist_ok=True)
+    res = chair_mod.decide(snapshot, rm)
+    (out / "proposal.json").write_text(json.dumps(res["proposal"], indent=1))
+    (out / "comparison.json").write_text(json.dumps(res["comparison"], indent=1))
+    c = res["comparison"]
+    (out / "reasoning.md").write_text(
+        f"Chair rule D33 (official): **{c['D33']['proposal_key']}**, {c['D33']['how']}; preferred-policy counts "
+        f"{c['D33']['preference_counts']}; expected vote {c['D33']['expected_vote']['for']}-{c['D33']['expected_vote']['against']}.\n\n"
+        f"Comparison rule D32 (broadest support): **{c['D32']['proposal_key']}**, expected vote "
+        f"{c['D32']['expected_vote']['for']}-{c['D32']['expected_vote']['against']}.\n\n{LABEL}\n")
+    print(f"D33 (official): {c['D33']['proposal_key']} ({c['D33']['how']}); D32 (comparison): {c['D32']['proposal_key']}")
 
 
 def proposal(run_dir: Path) -> dict:

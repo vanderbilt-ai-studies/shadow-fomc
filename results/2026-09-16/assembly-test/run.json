@@ -2,8 +2,8 @@
  "snapshot": "2026-09-16",
  "snapshot_hash": "UNFROZEN:376a96e43b641d813ddf6371b69d889ad9da117ff0f73d249957dfe09a770874",
  "kind": "backtest",
- "code_version": "1c388f4",
- "assembled_at": "2026-11-14T13:45:16-05:00",
+ "code_version": "0513475",
+ "assembled_at": "2026-11-14T13:52:32-05:00",
  "profile_versions": {
   "Kevin Warsh": "2026-11-14",
   "John C. Williams": "2026-11-12",

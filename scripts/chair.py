@@ -4,6 +4,7 @@
 Usage:
     python3 scripts/chair.py packet <snapshot> <runs.json> <out-file>
         runs.json maps each voter's surname to the folder holding their first-round prediction.json
+    python3 scripts/chair.py decide <snapshot> <runs.json> <out-dir>   # D33 official + D32 comparison (no model call)
     python3 scripts/chair.py check <snapshot> <runs.json> <proposal-dir>
     python3 scripts/chair.py score <snapshot> <proposal-dir>
 
@@ -51,6 +52,71 @@ def tally(first: Dict[str, dict]) -> Dict[str, dict]:
                 "likely_dissenters": sorted(n.split()[-1] for n, m in first.items()
                                             if m["rule"].get(k) == "no" or m["lik"][k] > 50)}
     return t
+
+
+def current_range(snapshot: str) -> list:
+    recs = sorted((snap.SNAPSHOTS_DIR / snapshot / "items" / "fed_records").glob("vote-record-*.json"))
+    return json.loads(recs[-1].read_text())["target_range"]
+
+
+def apply(key: str, rng: list) -> dict:
+    bp = 0 if key == "hold" else int(key.split("_")[1]) * (1 if key.startswith("raise") else -1)
+    return {"action": key.split("_")[0], "change_bp": abs(bp), "target_range": [rng[0] + bp / 100, rng[1] + bp / 100]}
+
+
+def expected(first: Dict[str, dict], key: str) -> dict:
+    dissenters = sorted(((n, m["lik"][key]) for n, m in first.items()
+                         if m["rule"].get(key) == "no" or m["lik"][key] > 50), key=lambda x: -x[1])
+    unclear = sorted(n for n, m in first.items() if m["rule"].get(key) == "unclear" and m["lik"][key] <= 50)
+    return {"expected_vote": {"for": len(first) - len(dissenters), "against": len(dissenters)},
+            "expected_dissenters": [{"member": n, "likelihood": l} for n, l in dissenters],
+            "unclear_members": unclear, "expected_dissents_sum": round(sum(m["lik"][key] for m in first.values()) / 100, 2)}
+
+
+def rule_d33(first: Dict[str, dict], chair_name: str) -> dict:
+    """D33 (primary): the option preferred by a majority of first-round preferred policies (most-preferred if no
+    absolute majority); ties go to the Chair's own preference."""
+    prefs = {n: cmo.proposal_key(m["pred"].get("policy_preference") or {}) for n, m in first.items()}
+    counts = {k: sum(1 for v in prefs.values() if v == k) for k in cmo.PROPOSALS}
+    top = max(counts.values())
+    tied = [k for k, c in counts.items() if c == top]
+    chair_pref = prefs.get(chair_name)
+    if len(tied) == 1:
+        key, how = tied[0], ("absolute majority" if top > len(first) / 2 else "most preferred (no absolute majority)")
+    elif chair_pref in tied:
+        key, how = chair_pref, "tie broken by the Chair's preference"
+    else:
+        order = list(cmo.PROPOSALS)
+        cp = order.index(chair_pref) if chair_pref in order else order.index("hold")
+        key, how = min(tied, key=lambda k: abs(order.index(k) - cp)), "tie broken toward the Chair's preference"
+    return {"rule": "D33", "proposal_key": key, "how": how, "preference_counts": counts,
+            "preferences": prefs, "chair_preference": chair_pref}
+
+
+def rule_d32(first: Dict[str, dict]) -> dict:
+    """D32 (comparison): broadest support, i.e. fewest expected dissents, then most yes votes."""
+    t = tally(first)
+    key = min(cmo.PROPOSALS, key=lambda k: (t[k]["expected_dissents"], -t[k]["yes"]))
+    return {"rule": "D32", "proposal_key": key, "tally": t}
+
+
+def decide(snapshot: str, runs_file: Path) -> dict:
+    roster = json.loads((snap.SNAPSHOTS_DIR / snapshot / "items" / "fed_records" / "roster.json").read_text())
+    first = load_round(runs_file)
+    rng = current_range(snapshot)
+    d33, d32 = rule_d33(first, roster["chair"]), rule_d32(first)
+    out = {}
+    for r in (d33, d32):
+        out[r["rule"]] = {**r, "proposal": apply(r["proposal_key"], rng), **expected(first, r["proposal_key"])}
+    official = out["D33"]
+    proposal = {"chair": roster["chair"], "snapshot": snapshot, "rule": "D33",
+                "proposal": official["proposal"], "proposal_key": official["proposal_key"],
+                "expected_vote": official["expected_vote"], "expected_dissenters": official["expected_dissenters"],
+                "close_call": official["how"].startswith("tie"), "chair_view_used": official["how"].startswith("tie"),
+                "support_basis": f"{official['how']}; preferred-policy counts {official['preference_counts']}",
+                "comparison_D32": {"proposal_key": out["D32"]["proposal_key"], "expected_vote": out["D32"]["expected_vote"]},
+                "statement_guidance": None, "citations": [], "label": cmo.LABEL}
+    return {"proposal": proposal, "comparison": out}
 
 
 def build_packet(snapshot: str, runs_file: Path) -> str:
@@ -142,6 +208,15 @@ if __name__ == "__main__":
         text = build_packet(sys.argv[2], Path(sys.argv[3]))
         Path(sys.argv[4]).write_text(text)
         print(f"{sys.argv[4]}: ≈ {len(text) // 4:,} tokens")
+    elif cmd == "decide" and len(sys.argv) == 5:
+        res = decide(sys.argv[2], Path(sys.argv[3]))
+        out = Path(sys.argv[4])
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "proposal.json").write_text(json.dumps(res["proposal"], indent=1))
+        (out / "comparison.json").write_text(json.dumps(res["comparison"], indent=1))
+        c = res["comparison"]
+        print(f"D33 (official): {c['D33']['proposal_key']} ({c['D33']['how']}), expected {c['D33']['expected_vote']}; "
+              f"D32 (comparison): {c['D32']['proposal_key']}, expected {c['D32']['expected_vote']}")
     elif cmd == "check" and len(sys.argv) == 5:
         probs = check(sys.argv[2], Path(sys.argv[3]), Path(sys.argv[4]))
         print("PASS" if not probs else "\n".join(f"FAIL: {x}" for x in probs))

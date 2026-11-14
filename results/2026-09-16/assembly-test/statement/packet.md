@@ -49,7 +49,7 @@ Voting against the monetary policy action were Beth M. Hammack, Neel Kashkari, a
 - Proposal: raise_25 → target range 3-3/4 to 4 percent
 - Vote: 12 – 0
 - Dissenters: none
-- Chair's statement guidance: Present the 25 bp increase to 3-3/4 to 4 percent as a measured step taken because core PCE inflation has stalled near 3.3 percent while the labor market has firmed (unemployment 4.1 percent). Keep the commitment that 'the Committee will deliver price stability' and say further adjustments depend on incoming data. Do not commit to a preset series of hikes (Bowman, Jefferson, Williams and the Chair oppose pre-commitment). Do not signal that policy is now sufficiently restrictive or that tightening is finished, and include no easing bias, to avoid hawkish guidance dissents from Hammack, Logan or Kashkari like those in April 2026.
+- Chair's statement guidance: none given
 
 # Economic briefing — snapshot `2026-09-16`
 
