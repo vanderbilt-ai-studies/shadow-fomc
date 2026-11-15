@@ -254,7 +254,7 @@ def featured_example(rec: dict) -> dict:
         "statement": {"edits": sentence_edits(rec["statement"]["previous"], rec["statement"]["simulated"]), "sentences_changed": len(st.get("sim_changed", [])),
                       "previous_sentences": st.get("previous_sentences")},
         "score": {"decision_right": dec.get("D33 right"), "actual": act, "market": dec.get("market"),
-                  "votes_right": votes.get("members_right_on_actual_proposal"), "majority_right": votes.get("baseline1_right"),
+                  "votes_right": votes.get("members_right_on_actual_proposal"), "fed_changed": st.get("fed_changed"), "majority_right": votes.get("baseline1_right"),
                   "misses": votes.get("misses", []), "similarity": st.get("word_similarity"),
                   "false_dissents": sorted(set(votes.get("predicted_dissenters", [])) - set(act.get("dissenters", []))),
                   "missed_dissents": sorted(set(act.get("dissenters", [])) - set(votes.get("predicted_dissenters", []))),
@@ -318,7 +318,8 @@ def summary_cards(backtests: List[dict], headline: dict) -> List[dict]:
         cards.append({"key": "votes", "title": "Votes and dissents",
                       "tone": "behind" if (stored and sb > sm) or fm < fb else ("tie" if fm == fb else "ahead"), "model": f"{fm} of {fn} votes; {caught} of {actual_d} real dissents caught",
                       "baseline": f"majority {fb} of {fn}" + (f"; stored round: model {sm} vs majority {sb} of {sn}" if stored else ""),
-                      "verdict": verdict, "detail": [f"{b['meeting_end']}: missed {', '.join(s['votes']['misses']) or 'none'}" for b, s in scored]})
+                      "verdict": verdict, "detail": [f"{b['meeting_end']}: simulated votes that differed from the actual votes: "
+                                 f"{', '.join('the simulated ' + n.split()[-1] for n in s['votes']['misses']) or 'none'}" for b, s in scored]})
         sts = [(b, s["statement"]) for b, s in scored if "word_similarity" in s.get("statement", {})]
         if sts:
             all_beat = all(x["word_similarity"] > x["copy_last_baseline_similarity"] for _, x in sts)
@@ -357,19 +358,111 @@ def summary_cards(backtests: List[dict], headline: dict) -> List[dict]:
     return cards
 
 
+OPT_TEXT = {"lower_50": "a 1/2-point cut", "lower_25": "a 1/4-point cut", "hold": "a hold", "raise_25": "a 1/4-point rise",
+            "raise_50": "a 1/2-point rise"}
+
+
+def opt_text(k) -> str:
+    return OPT_TEXT.get(k, str(k))
+
+
+def surname(name: str) -> str:
+    return name.split()[-1]
+
+
+def names(ns: List[str], simulated: bool) -> str:
+    """D39: agents are 'the simulated [Name]'; real officials are named plainly (in Actual segments only)."""
+    xs = [("the simulated " if simulated else "") + surname(n) for n in ns]
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1] if xs else "no one"
+
+
+def change_key(change) -> str:
+    return sc.smr.key_for(change)
+
+
+def flow_steps(f: dict, rec: dict) -> List[dict]:
+    """The six how-it-works steps, each with labeled example segments (D39): Inputs, Simulated, Actual."""
+    c, m, ch, v, st, scr = f["collect"], f["members"], f["chair"], f["vote"], f["statement"], f["score"]
+    actual = sc.smr.actual(rec["meeting_end"])
+    act_d = actual["dissents"] if actual else []
+    act_key = change_key(actual["change"]) if actual else None
+    counts = lambda cs: ", ".join(f"{n} {'member preferred' if n == 1 else 'members preferred'} {opt_text(k)}"  # noqa: E731
+                                  for k, n in cs.items() if n)
+    ex = m["example"]
+    ex_actual = next((d for d in act_d if d["name"] == ex["name"]), None)
+    dissent_pref = lambda d: opt_text(change_key(d.get("preferred_change", 0)))  # noqa: E731
+    long_ = lambda iso: (datetime.fromisoformat(iso) - __import__("datetime").timedelta(seconds=1)).strftime("%B %-d, %Y")  # noqa: E731
+    steps = [
+        {"name": "Collect", "tag": "frozen, dated public inputs",
+         "text": "Only public material published before the meeting's cutoff goes in: Fed records, members' speeches and votes, and "
+                 "economic data as first released. The bundle is then frozen so nothing can change.",
+         "segments": [{"label": "Inputs", "text": f"{c['items']} items: {c['speeches']} speeches and other remarks by members, "
+                       f"{c['fed_records']} Fed records and {c['economic_series']} economic data series. Members' own words stop at "
+                       f"{long_(c['fed_communication_cutoff'])}; data stops at {long_(c['data_cutoff'])}."}]},
+        {"name": "Members", "tag": f"{m['n']} AI members",
+         "text": "Each member is an AI skill built from that official's public record. It reads the bundle and gives a view of the economy, "
+                 "the rate move it prefers, a rule for how it would vote on each option, and its odds of dissenting.",
+         "segments": [{"label": "Simulated", "text": f"{counts(m['counts'])}. The simulated {surname(ex['name'])} preferred "
+                       f"{opt_text(ex['preferred'])} and put the odds of dissenting against {opt_text(ex['proposal'])} at "
+                       f"{ex['dissent_likelihood']}%."}]
+         + ([{"label": "Actual", "text": (f"{surname(ex['name'])} dissented, preferring {dissent_pref(ex_actual)}." if ex_actual else
+                                          f"{surname(ex['name'])} voted with the majority.")
+              + " Members who don't dissent don't publish a preference."}] if actual else [])},
+        {"name": "Chair", "tag": "majority of preferences (D33)",
+         "text": "The proposal is the option most members prefer; a tie goes to the Chair. It is computed, not written by a model.",
+         "segments": [{"label": "Simulated", "text": f"{counts(ch['counts'])}, so the simulated proposal was {opt_text(ch['D33'])} "
+                       f"({ch['how']}). The older \"broadest support\" rule (D32) would have proposed {opt_text(ch['D32'])}."}]
+         + ([{"label": "Actual", "text": f"The Committee decided on {opt_text(act_key)}."}] if actual else [])},
+        {"name": "Vote", "tag": "rules decide; unclear members get a second call",
+         "text": "Each member votes by its own rule. A member whose rule is unclear on the proposal is asked again.",
+         "segments": [{"label": "Simulated", "text": f"{v['for']}–{v['against']}, " + (f"{names([d['name'] for d in v['dissents']], True)} dissent." if v["dissents"]
+                       else "no dissents.") + (f" Second calls went to {names(v['second_calls'], True)}." if v["second_calls"] else "")}]
+         + ([{"label": "Actual", "text": f"{actual['vote_for']}–{actual['vote_against']}, " +
+              (f"{names([d['name'] for d in act_d], False)} dissent, preferring {dissent_pref(act_d[0])}." if act_d else "no dissents.")}] if actual else [])},
+        {"name": "Statement", "tag": "edits the last statement",
+         "text": "Like the real Committee, the writer edits the previous statement for the decision and any dissents instead of starting over.",
+         "segments": [{"label": "Simulated", "text": f"changed {st['sentences_changed']} of {st['previous_sentences']} sentences from the previous statement"
+                       + (" and added new text" if any(not e["from"] for e in st["edits"]) else "") + ":", "edits": st["edits"]}]
+         + ([{"label": "Actual", "text": f"the Fed changed {len(scr.get('fed_changed') or [])} of {st['previous_sentences']} sentences:",
+              "edits": sentence_edits(rec["statement"]["previous"], rec["statement"]["actual"])}] if rec["statement"].get("actual") else [])},
+        {"name": "Score", "tag": "vs. market, copy-last, majority",
+         "text": "After the meeting, every prediction is graded against what actually happened and against simple baselines anyone could produce.",
+         "segments": [{"label": "Simulated", "text": f"{opt_text(ch['D33'])}, {v['for']}–{v['against']}: decision {'right' if scr['decision_right'] else 'wrong'}; "
+                       f"{scr['votes_right']} member votes right (majority baseline {scr['majority_right']}); statement similarity "
+                       f"{scr['similarity']} (copying the last statement: {scr['copy_last']})."}]
+         + ([{"label": "Actual", "text": f"{opt_text(act_key)}, {actual['vote_for']}–{actual['vote_against']}"
+              + (f", {names([d['name'] for d in act_d], False)} dissent" if act_d else "") + "."
+              + (f" Market pricing gave this outcome {scr['market']['probability_on_actual']}%." if scr.get("market") else "")}] if actual else [])},
+    ]
+    return steps
+
+
+def key_finding_segments(f: dict) -> List[dict]:
+    sc_ = f.get("score", {})
+    fd, md = sc_.get("false_dissents", []), sc_.get("missed_dissents", [])
+    if not (fd or md):
+        return []
+    sim = []
+    if fd:
+        sim.append(f"{names(fd, True)} {'dissents' if len(fd) == 1 else 'dissent'}")
+    if md:
+        sim.append(f"{names(md, True)} {'does' if len(md) == 1 else 'do'} not")
+    act = []
+    if md:
+        act.append(f"{names(md, False)} {'dissents' if len(md) == 1 else 'dissent'}")
+    if fd:
+        act.append(f"{names(fd, False)} {'does' if len(fd) == 1 else 'do'} not")
+    return [{"label": "Simulated", "text": " and ".join(sim) + "."}, {"label": "Actual", "text": " and ".join(act) + "."}]
+
+
 def summary(backtests: List[dict], headline: dict) -> dict:
     feat = sorted(backtests, key=lambda b: (len(((b["scores"].get(b["runs"][0]["run"]) or {}).get("actual") or {}).get("dissenters", [])),
                                              b["meeting_end"]), reverse=True)
     f = featured_example(feat[0]) if feat else None
-    sc_ = (f or {}).get("score", {})
-    parts = []
-    if sc_.get("false_dissents"):
-        parts.append(f"predicted {', '.join(sc_['false_dissents'])} would dissent (did not)")
-    if sc_.get("missed_dissents"):
-        parts.append(f"predicted {', '.join(sc_['missed_dissents'])} would not (did)")
-    return {"repo": repo_facts(), "featured": f, "cards": summary_cards(backtests, headline),
-            "key_finding": KEY_FINDING,
-            "key_finding_evidence": (f"At the {long_date(f['meeting_end'])} meeting the model {' and '.join(parts)}." if parts else "")}
+    return {"repo": repo_facts(), "featured": f, "steps": flow_steps(f, feat[0]) if f else [],
+            "cards": summary_cards(backtests, headline), "key_finding": KEY_FINDING,
+            "key_finding_meeting": f["meeting_end"] if f else None,
+            "key_finding_segments": key_finding_segments(f) if f else []}
 
 
 def build(results_dir: Path) -> dict:

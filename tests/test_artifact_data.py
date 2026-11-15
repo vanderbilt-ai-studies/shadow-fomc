@@ -92,6 +92,73 @@ class ArtifactDataTests(unittest.TestCase):
         self.assertEqual((card["status"], card["tone"]), ("ready", "pending"))
         self.assertIn("hold", card["model"])
 
+    # ---- D39: every summary example that names a member says Simulated or Actual
+
+    def surnames(self):
+        return sorted({m["name"].split()[-1] for b in self.data["backtests"] for m in b["runs"][0]["members"]})
+
+    @staticmethod
+    def label_problems(summary: dict, surnames: list) -> list:
+        segs = [(f"step {st['name']}", g) for st in summary.get("steps", []) for g in st["segments"]]
+        segs += [("key finding", g) for g in summary.get("key_finding_segments", [])]
+        problems = []
+        for where, g in segs:
+            text = g["text"] + " " + " ".join(e["from"] + " " + e["to"] for e in g.get("edits") or [])
+            named = [n for n in surnames if re.search(rf"\b{n}\b", text)]
+            if named and g["label"] not in ("Simulated", "Actual"):
+                problems.append(f"{where}: names {named} without a Simulated/Actual label ({g['label']})")
+            if g["label"] == "Simulated":
+                bare = [n for n in surnames if re.search(rf"(?<!simulated ){n}\b", g["text"])]
+                if bare:
+                    problems.append(f"{where}: simulated agent(s) {bare} not called 'the simulated [Name]'")
+        for c in summary.get("cards", []):
+            for field in ("model", "baseline", "verdict"):
+                named = [n for n in surnames if re.search(rf"\b{n}\b", c.get(field) or "")]
+                if named:
+                    problems.append(f"card {c['key']}.{field}: names {named} without a label")
+        return problems
+
+    def test_summary_examples_label_simulated_and_actual(self):
+        S = self.data["summary"]
+        self.assertEqual(self.label_problems(S, self.surnames()), [])
+        if S.get("steps"):
+            vote = next(st for st in S["steps"] if st["name"] == "Vote")
+            labels = [g["label"] for g in vote["segments"]]
+            self.assertEqual(labels[0], "Simulated")
+            if any(b["scores"].get(b["runs"][0]["run"]) for b in self.data["backtests"]):
+                self.assertIn("Actual", labels)  # actual shown next to simulated where it exists
+
+    def test_label_check_catches_unlabeled_and_bare_names(self):
+        if not self.data["summary"].get("steps"):
+            self.skipTest("no featured meeting")
+        names = self.surnames()
+        bad1 = json.loads(json.dumps(self.data["summary"]))
+        bad1["steps"][3]["segments"][0]["label"] = "Example"
+        self.assertTrue(any("without a Simulated/Actual label" in p for p in self.label_problems(bad1, names)))
+        bad2 = json.loads(json.dumps(self.data["summary"]))
+        bad2["steps"][3]["segments"][0]["text"] = bad2["steps"][3]["segments"][0]["text"].replace("the simulated ", "")
+        self.assertTrue(any("not called 'the simulated" in p for p in self.label_problems(bad2, names)))
+
+    def test_page_script_parses(self):
+        """A quoting slip in the page script blanks the whole page; node --check catches it (skipped without node)."""
+        import shutil
+        import subprocess
+        import tempfile
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node not installed")
+        js = PAGE.read_text().split('<script src="data.js"></script>', 1)[1].split("<script>", 1)[1].split("</script>", 1)[0]
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
+            f.write(js)
+        r = subprocess.run([node, "--check", f.name], capture_output=True, text=True)
+        Path(f.name).unlink()
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_member_rows_on_page_are_labeled(self):
+        html = PAGE.read_text()
+        for s in ("simulated: dissent", "simulated: yes", "actual: dissent", "actual: yes", "Simulated dissenters", "Actual dissenters"):
+            self.assertIn(s, html)
+
     def test_label_stripped_from_member_text(self):
         self.assertEqual(bad.strip_label("Text.\n\n*Simulation — not statements by Federal Reserve officials.*"), "Text.")
 

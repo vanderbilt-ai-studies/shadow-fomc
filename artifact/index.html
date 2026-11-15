@@ -151,6 +151,10 @@ tr:last-child td { border-bottom: 0; }
 .flow .panel { display: grid; gap: 8px; padding: 2px 0 14px; font-size: 0.95rem; min-width: 0; overflow-wrap: anywhere; }
 .flow .panel .ex { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; display: grid; gap: 6px; }
 .flow .panel .ex .eyebrow { color: var(--accent); }
+.seg { display: grid; gap: 4px; }
+.seg + .seg { border-top: 1px dashed var(--rule); padding-top: 8px; }
+.lab { font: 600 0.78rem var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; }
+.seg-simulated .lab { color: var(--accent); } .seg-actual .lab { color: var(--ink); } .seg-inputs .lab { color: var(--muted); }
 .edit { display: grid; gap: 2px; font-size: 0.9rem; }
 .edit del { background: var(--del); color: var(--no); } .edit ins { background: var(--ins); text-decoration: none; border-bottom: 2px solid var(--yes); }
 .flow-tools { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -258,23 +262,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
     if (!S) { el.hidden = true; return; }
     const R = S.repo, F = S.featured;
     const meet = F ? day(F.meeting_end) : "";
-    const steps = [];
-    if (F) {
-      const c = F.collect, m = F.members, ch = F.chair, v = F.vote, st = F.statement, sc = F.score;
-      const cnt = (counts) => Object.entries(counts).filter(([, n]) => n).map(([k, n]) => n + " preferred " + opt(k).toLowerCase()).join(", ");
-      steps.push({ name: "Collect", tag: "frozen, dated public inputs", text: "Only public material published before the meeting's cutoff goes in: Fed records, members' speeches and votes, and economic data as first released. The bundle is then frozen so nothing can change.",
-        ex: c.items + " items for the " + meet + " meeting: " + c.speeches + " speeches and other remarks by members, " + c.fed_records + " Fed records and " + c.economic_series + " economic data series. Members' own words stop at " + minusDay(c.fed_communication_cutoff) + "; data stops at " + minusDay(c.data_cutoff) + "." });
-      steps.push({ name: "Members", tag: m.n + " AI members", text: "Each member is an AI skill built from that official's public record. It reads the bundle and gives a view of the economy, the rate move it prefers, a rule for how it would vote on each option, and its odds of dissenting.",
-        ex: cnt(m.counts) + ". " + m.example.name + " preferred " + opt(m.example.preferred).toLowerCase() + " and put the odds of dissenting against " + opt(m.example.proposal).toLowerCase() + " at " + m.example.dissent_likelihood + "%." });
-      steps.push({ name: "Chair", tag: "majority of preferences (D33)", text: "The proposal is the option most members prefer; a tie goes to the Chair. It is computed, not written by a model.",
-        ex: cnt(ch.counts) + ", so the proposal was " + opt(ch.D33).toLowerCase() + " (" + ch.how + "). The older \"broadest support\" rule (D32) would have proposed " + opt(ch.D32).toLowerCase() + "." });
-      steps.push({ name: "Vote", tag: "rules decide; unclear members get a second call", text: "Each member votes by its own rule. A member whose rule is unclear on the proposal is asked again.",
-        ex: "The vote was " + v.for + "–" + v.against + ". " + (v.dissents.length ? words(v.dissents.map((x) => x.name)) + " dissented, preferring to " + v.dissents[0].preferred + ". " : "No one dissented. ") + (v.second_calls.length ? "Second calls: " + words(v.second_calls) + "." : "") });
-      steps.push({ name: "Statement", tag: "edits the last statement", text: "Like the real Committee, the writer edits the previous statement for the decision and any dissents instead of starting over.",
-        ex: "Changed " + st.sentences_changed + " of " + st.previous_sentences + " sentences from the previous statement" + (st.edits.some((e) => !e.from) ? " and added new text" : "") + ":", edits: st.edits });
-      steps.push({ name: "Score", tag: "vs. market, copy-last, majority", text: "After the meeting, every prediction is graded against what actually happened and against simple baselines anyone could produce.",
-        ex: "Decision " + (sc.decision_right ? "right" : "wrong") + " (actual: " + opt(sc.actual.decision).toLowerCase() + ", " + sc.actual.vote + ", dissenters " + words(sc.actual.dissenters) + "). " + (sc.market ? "Market pricing gave the actual outcome " + sc.market.probability_on_actual + "%. " : "") + "Member votes right: " + sc.votes_right + " (majority baseline " + sc.majority_right + "). Statement similarity " + sc.similarity + " vs. " + sc.copy_last + " for copying the last statement." });
-    }
+    const steps = S.steps || [];
     const cardsHtml = S.cards.map((c) => "<div class='card" + (c.key === "december" ? " head" : "") + "'><p class='eyebrow'>" + esc(c.title) + (c.meeting_end ? " · " + esc(day(c.meeting_end)) + " meeting" : "") + "</p>" +
       "<span class='chip tone " + esc(c.tone || "") + "'>" + esc({ ahead: "ahead of baselines", tie: "ties best baseline", behind: "behind a baseline", mixed: "mixed", pending: "pending" }[c.tone] || "") + "</span>" +
       (c.status === "pending" ? "<p class='big'>Pending until the " + esc(day(c.meeting_end)) + " decision</p>" : "<div class='row'><span>Model</span><span>" + esc(c.model) + "</span></div><div class='row'><span>Baseline</span><span>" + esc(c.baseline) + "</span></div>") +
@@ -287,8 +275,9 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
         "<div class='flow-tools'><button type='button' id='open-all'>Open all steps</button><button type='button' id='close-all'>Close all</button></div>" +
         "<ol class='flow'>" + steps.map((s, i) => "<li id='step-" + i + "'><span class='num' aria-hidden='true'>" + (i + 1) + "</span>" +
           "<button type='button' class='step' aria-expanded='false' aria-controls='panel-" + i + "'><b>" + esc(s.name) + "</b><span>" + esc(s.tag) + "</span></button>" +
-          "<div class='panel' id='panel-" + i + "' hidden><p>" + esc(s.text) + "</p><div class='ex'><span class='eyebrow'>" + esc(meet) + " example</span><p>" + esc(s.ex) + "</p>" +
-          (s.edits ? s.edits.map((e) => "<div class='edit'>" + (e.from ? "<del>" + esc(e.from) + "</del>" : "") + (e.to ? "<ins>" + esc(e.to) + "</ins>" : "") + "</div>").join("") : "") +
+          "<div class='panel' id='panel-" + i + "' hidden><p>" + esc(s.text) + "</p><div class='ex'><span class='eyebrow'>" + esc(meet) + " example</span>" +
+          s.segments.map((g) => "<div class='seg seg-" + esc(g.label.toLowerCase()) + "'><p><strong class='lab'>" + esc(g.label) + ":</strong> " + esc(g.text) + "</p>" +
+            (g.edits ? g.edits.map((e) => "<div class='edit'>" + (e.from ? "<del>" + esc(e.from) + "</del>" : "") + (e.to ? "<ins>" + esc(e.to) + "</ins>" : "") + "</div>").join("") : "") + "</div>").join("") +
           "</div></div></li>").join("") + "</ol></div>" : "") +
       "<div style='display:grid;gap:10px'><h2>What's built</h2><div class='built'>" +
         "<div><span class='v'>" + R.skills_total + "</span><span class='l'>Claude skills: " + R.member_skills + " members, plus " + esc(words(R.other_skills.map((x) => x.replace(/-/g, " ")))) + "</span></div>" +
@@ -296,7 +285,8 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
         "<div><span class='v'>" + (R.tests == null ? "—" : R.tests) + "</span><span class='l'>automated tests</span></div>" +
         "<div><span class='v'>" + R.decisions + "</span><span class='l'>recorded design decisions</span></div></div></div>" +
       "<div style='display:grid;gap:10px'><h2>Results at a glance</h2><p class='note'>Backtests on past meetings, plus the headline prediction. Each card compares the model with the best simple baseline.</p><div class='glance'>" + cardsHtml + "</div></div>" +
-      "<p class='finding'><span>Key finding: " + esc(S.key_finding) + "</span>" + (S.key_finding_evidence ? "<small>" + esc(S.key_finding_evidence) + "</small>" : "") + "</p>" +
+      "<p class='finding'><span>Key finding: " + esc(S.key_finding) + "</span>" + ((S.key_finding_segments || []).length ? "<small>" + esc(day(S.key_finding_meeting)) + " meeting. " +
+        S.key_finding_segments.map((g) => "<strong class='lab'>" + esc(g.label) + ":</strong> " + esc(g.text)).join(" ") + "</small>" : "") + "</p>" +
       "<p><a class='jump' href='#details'>Jump to details ↓</a></p>";
     const setOpen = (li, open) => { li.classList.toggle("open", open); li.querySelector(".step").setAttribute("aria-expanded", String(open)); li.querySelector(".panel").hidden = !open; };
     el.querySelectorAll(".flow li").forEach((li) => li.querySelector(".step").addEventListener("click", () => setOpen(li, !li.classList.contains("open"))));
@@ -324,7 +314,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
       html += "<div class='card'><p class='eyebrow'>" + esc(v) + " run · " + r.runs.length + " run" + (r.runs.length > 1 ? "s" : "") + (r.mock ? " · <span class='chip warn'>TEST DATA</span>" : "") + "</p>" +
         "<p class='big'>" + esc(opt(dec)) + "</p><p class='muted'>" + esc(range(rng)) + "</p>" + (P.pooled_counts ? splitBar(P.pooled_counts) : "") +
         "<dl class='kv'><dt>Pooled split</dt><dd class='mono'>" + esc(splitText(P)) + "</dd><dt>Rule</dt><dd>" + esc(P.how || r.runs[0].chair.D33_how || "") + "</dd>" +
-        "<dt>Dissenters</dt><dd>" + esc((P.predicted_dissenters || []).join(", ") || "none predicted") + "</dd>" +
+        "<dt>Simulated dissenters</dt><dd>" + esc((P.predicted_dissenters || []).join(", ") || "none predicted") + "</dd>" +
         "<dt>Score</dt><dd>" + (S ? "decision " + mark(S.decision_right) + " · actual " + esc(opt(S.actual_decision)) + ", " + esc(S.actual_vote) : "<span class='muted'>Placeholder until the decision</span>") + "</dd></dl></div>";
     });
     el.innerHTML = html + "</div>";
@@ -344,19 +334,19 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
     html += "<div class='cols'>" +
       "<div class='card'><p class='eyebrow'>Simulated decision</p><p class='big'>" + esc(opt(r.chair.D33)) + "</p><p class='muted'>" + esc(range(r.decision.target_range)) + " · vote <span class='num'>" + r.vote.for + "–" + r.vote.against + "</span></p>" +
       "<dl class='kv'><dt>Chair rule</dt><dd>" + esc(r.chair.D33_how) + " (D33)</dd><dt>Comparison</dt><dd>" + esc(opt(r.chair.D32)) + " under broadest support (D32)</dd>" +
-      "<dt>Dissenters</dt><dd>" + esc(r.dissents.map((d) => d.name).join(", ") || "none") + "</dd><dt>Second calls</dt><dd>" + esc(r.second_calls.join(", ") || "none") + "</dd></dl></div>" +
-      "<div class='card'><p class='eyebrow'>Actual decision</p>" + (act ? "<p class='big'>" + esc(opt(act.decision)) + "</p><p class='muted'>" + esc(range(act.range)) + " · vote <span class='num'>" + esc(act.vote) + "</span></p><dl class='kv'><dt>Dissenters</dt><dd>" + esc(act.dissenters.join(", ") || "none") + "</dd><dt>Decision</dt><dd>" + mark(sc.decision["D33 right"]) + " simulation · " + (sc.decision.market ? mark(sc.decision.market.right) + " market (" + sc.decision.market.probability_on_actual + "% on actual)" : "no market pricing") + "</dd></dl>" : "<p class='big muted'>Pending</p>") + "</div>" +
-      "<div class='card'><p class='eyebrow'>Pooled across runs (D35)</p>" + (P.pooled_counts ? splitBar(P.pooled_counts) : "") + "<dl class='kv'><dt>Split</dt><dd class='mono'>" + esc(splitText(P)) + "</dd><dt>Runs</dt><dd>" + esc(P.runs) + " (stored batch round + fresh run)</dd><dt>Official</dt><dd>" + esc(opt(P.decision)) + " · " + esc(P.how) + "</dd><dt>Dissenters</dt><dd>" + esc((P.predicted_dissenters || []).join(", ") || "none") + "</dd></dl></div>" +
+      "<dt>Simulated dissenters</dt><dd>" + esc(r.dissents.map((d) => d.name).join(", ") || "none") + "</dd><dt>Second calls</dt><dd>" + esc(r.second_calls.join(", ") || "none") + "</dd></dl></div>" +
+      "<div class='card'><p class='eyebrow'>Actual decision</p>" + (act ? "<p class='big'>" + esc(opt(act.decision)) + "</p><p class='muted'>" + esc(range(act.range)) + " · vote <span class='num'>" + esc(act.vote) + "</span></p><dl class='kv'><dt>Actual dissenters</dt><dd>" + esc(act.dissenters.join(", ") || "none") + "</dd><dt>Decision</dt><dd>" + mark(sc.decision["D33 right"]) + " simulation · " + (sc.decision.market ? mark(sc.decision.market.right) + " market (" + sc.decision.market.probability_on_actual + "% on actual)" : "no market pricing") + "</dd></dl>" : "<p class='big muted'>Pending</p>") + "</div>" +
+      "<div class='card'><p class='eyebrow'>Pooled across runs (D35)</p>" + (P.pooled_counts ? splitBar(P.pooled_counts) : "") + "<dl class='kv'><dt>Split</dt><dd class='mono'>" + esc(splitText(P)) + "</dd><dt>Runs</dt><dd>" + esc(P.runs) + " (stored batch round + fresh run)</dd><dt>Official</dt><dd>" + esc(opt(P.decision)) + " · " + esc(P.how) + "</dd><dt>Simulated dissenters</dt><dd>" + esc((P.predicted_dissenters || []).join(", ") || "none") + "</dd></dl></div>" +
       "</div>";
-    html += "<div><h3>Members, fresh run</h3><p class='note'>Preferred policy, vote on the proposal, and dissent likelihood on it (the line marks 50%). Open a member for their simulated go-round; every bracketed id links to its source.</p></div>";
-    html += "<div class='members'><div class='head-row eyebrow'><span>Member</span><span class='pref'>Preferred</span><span>Vote</span><span class='lik'>Dissent likelihood</span><span></span></div>" +
+    html += "<div><h3>Simulated members, fresh run</h3><p class='note'>Each row is a simulated member: its preferred policy, its vote on the simulated proposal, and its dissent likelihood (the line marks 50%). Where the real vote is known it is shown with an 'actual' tag. Open a member for their simulated go-round; every bracketed id links to its source.</p></div>";
+    html += "<div class='members'><div class='head-row eyebrow'><span>Simulated member</span><span class='pref'>Simulated preference</span><span>Simulated vote</span><span class='lik'>Simulated dissent odds</span><span></span></div>" +
       r.members.map((m) => {
         const lk = m.dissent_likelihood == null ? null : m.dissent_likelihood;
-        const actualMark = act ? (actualDissenters.has(m.name) ? " <span class='chip solid-no' title='Dissented at the actual meeting'>actual: dissent</span>" : "") : "";
+        const actualMark = act ? (actualDissenters.has(m.name) ? " <span class='chip solid-no' title='Dissented at the actual meeting'>actual: dissent</span>" : " <span class='chip' title='Voted with the majority at the actual meeting'>actual: yes</span>") : "";
         return "<details class='member'><summary><span class='name'>" + esc(m.name) + actualMark + "</span><span class='pref'><span class='chip info'>" + esc(opt(m.preferred)) + "</span></span>" +
-          "<span><span class='chip " + (m.vote === "no" ? "no" : "yes") + "'>" + (m.vote === "no" ? "dissent" : "yes") + "</span></span>" +
+          "<span><span class='chip " + (m.vote === "no" ? "no" : "yes") + "'>" + (m.vote === "no" ? "simulated: dissent" : "simulated: yes") + "</span></span>" +
           "<span class='lik'>" + (lk == null ? "<span class='num'>—</span>" : "<span class='bar'><i class='" + (lk > 50 ? "hi" : "") + "' style='width:" + lk + "%'></i></span><span class='num'>" + lk + "%</span>") + "</span></summary>" +
-          "<div class='body'><p class='mobile-meta' style='display:none;gap:8px;flex-wrap:wrap'><span class='chip info'>prefers " + esc(opt(m.preferred)) + "</span><span class='chip'>dissent likelihood " + esc(lk) + "%</span></p>" + paras(m.reasoning, M.citations) + "<p class='note'>" + esc(D.label) + "</p></div></details>";
+          "<div class='body'><p class='eyebrow'>Simulated go-round of the simulated " + esc(m.name) + "</p><p class='mobile-meta' style='display:none;gap:8px;flex-wrap:wrap'><span class='chip info'>simulated: prefers " + esc(opt(m.preferred)) + "</span><span class='chip'>simulated dissent odds " + esc(lk) + "%</span></p>" + paras(m.reasoning, M.citations) + "<p class='note'>" + esc(D.label) + "</p></div></details>";
       }).join("") + "</div>";
     $("meeting-sec").innerHTML = html;
     $("meeting-sec").querySelectorAll(".switch button").forEach((b) => b.addEventListener("click", () => { cur = +b.dataset.i; renderMeeting(); }));
