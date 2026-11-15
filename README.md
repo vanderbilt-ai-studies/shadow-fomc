@@ -177,5 +177,13 @@ command when that issue is done.
     `python3 scripts/pool_runs.py <snapshot> results/<snapshot>/run-1/chair/runs.json results/<snapshot>/run-2/chair/runs.json … --md results/<snapshot>/pooled-d35.md --json results/<snapshot>/pooled-d35.json`
 11. **Publish before the decision:** commit and push the run outputs before 2 p.m. ET on
     decision day.
-12. **After the decision:** record the actual outcome, score it, and update the artifact
-    *(added by #12, #10)*.
+12. **After the decision:** once a later snapshot has the meeting's vote record and statement, score each run
+    and the pooled result: `python3 scripts/score_committee.py <snapshot> results/<snapshot>/run-<n> --md results/<snapshot>/run-<n>/score.md`
+    and rerun `pool_runs.py` (step 10). For a backtest, run the memorization probe (D5): for each meeting,
+    `python3 scripts/memorization_probe.py prompt <decision-day> results/memorization-probe/<decision-day>/answer.json`
+    gives the prompt for one fresh input-free call; then
+    `python3 scripts/memorization_probe.py score <decision-day> results/memorization-probe/<decision-day>/answer.json`
+    and `python3 scripts/memorization_probe.py summary results/memorization-probe --md results/memorization-probe/README.md`.
+13. **Update the page:** `python3 scripts/build_artifact_data.py` regenerates `artifact/data.js` from `results/`
+    (the page itself never changes). Preview locally with `python3 -m http.server 8765 --directory artifact`
+    and open http://localhost:8765. Don't publish it without the owner's OK.
