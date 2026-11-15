@@ -21,6 +21,7 @@ import json
 import re
 import subprocess
 import sys
+import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -189,6 +190,188 @@ def variant_info(meetings: Dict[str, dict], day: Optional[str]) -> Dict[str, dic
     return info
 
 
+# ---------------------------------------------------------------- executive summary (all from data)
+
+KEY_FINDING = "Speeches reveal what members want, but not when they'll dissent."
+
+
+def repo_facts() -> dict:
+    skills = sorted(p.parent.name for p in (ROOT / ".claude" / "skills").glob("*/SKILL.md"))
+    members = [x for x in skills if x.startswith("member-")]
+    spec = (ROOT / "SPEC.md").read_text()
+    try:
+        tests = unittest.TestLoader().discover(str(ROOT / "tests")).countTestCases()
+    except Exception:  # noqa: BLE001 - a count is optional on the page
+        tests = None
+    pipeline = [p.stem for p in sorted((ROOT / "scripts").glob("collect_*.py"))] + \
+        [n for n in ("build_digests", "verify_snapshot", "snapshot") if (ROOT / "scripts" / f"{n}.py").exists()]
+    return {"skills_total": len(skills), "member_skills": len(members), "other_skills": [x for x in skills if x not in members],
+            "tests": tests, "decisions": len(re.findall(r"^\| D\d+ \|", spec, re.M)), "pipeline": pipeline,
+            "snapshots": len(snap.load_meetings())}
+
+
+def sentence_edits(old_text: str, new_text: Optional[str], limit: int = 4) -> List[dict]:
+    """Whole-sentence edits from the previous statement to the simulated one (replaced, removed, added)."""
+    if not new_text:
+        return []
+    a, b = stmt.sentences(old_text), stmt.sentences(new_text)
+    out = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op == "equal":
+            continue
+        olds, news = a[i1:i2], b[j1:j2]
+        for k in range(max(len(olds), len(news))):
+            out.append({"from": olds[k] if k < len(olds) else "", "to": news[k] if k < len(news) else ""})
+    return out[:limit]
+
+
+def featured_example(rec: dict) -> dict:
+    """A real example for each step of the flow, from one stored backtest run."""
+    r = rec["runs"][0]
+    sc_ = rec["scores"].get(r["run"]) or {}
+    manifest = json.loads((snap.SNAPSHOTS_DIR / rec["snapshot"] / "manifest.json").read_text())["items"]
+    types = {}
+    for it in manifest:
+        types[it["type"]] = types.get(it["type"], 0) + 1
+    top = max(r["members"], key=lambda m: m["dissent_likelihood"] or 0)
+    st = sc_.get("statement") or {}
+    dec, votes = sc_.get("decision") or {}, sc_.get("votes") or {}
+    act = sc_.get("actual") or {}
+    return {
+        "meeting_end": rec["meeting_end"], "snapshot": rec["snapshot"],
+        "collect": {"items": len(manifest), "speeches": types.get("speech", 0) + types.get("testimony", 0) + types.get("essay", 0)
+                    + types.get("dissent_statement", 0) + types.get("press_conference", 0),
+                    "economic_series": types.get("economic_data", 0), "fed_records": sum(v for k, v in types.items() if k in
+                    ("statement", "minutes", "sep", "vote_record", "implementation_note", "roster")),
+                    "fed_communication_cutoff": rec["cutoffs"]["fed_communication"], "data_cutoff": rec["cutoffs"]["data"]},
+        "members": {"counts": r["chair"]["counts"], "n": len(r["members"]),
+                    "example": {"name": top["name"], "preferred": top["preferred"], "dissent_likelihood": top["dissent_likelihood"],
+                                "proposal": r["chair"]["D33"]}},
+        "chair": {"D33": r["chair"]["D33"], "how": r["chair"]["D33_how"], "D32": r["chair"]["D32"], "counts": r["chair"]["counts"]},
+        "vote": {"for": r["vote"]["for"], "against": r["vote"]["against"],
+                 "dissents": [{"name": x["name"], "preferred": x.get("preferred")} for x in r["dissents"]],
+                 "second_calls": r["second_calls"]},
+        "statement": {"edits": sentence_edits(rec["statement"]["previous"], rec["statement"]["simulated"]), "sentences_changed": len(st.get("sim_changed", [])),
+                      "previous_sentences": st.get("previous_sentences")},
+        "score": {"decision_right": dec.get("D33 right"), "actual": act, "market": dec.get("market"),
+                  "votes_right": votes.get("members_right_on_actual_proposal"), "majority_right": votes.get("baseline1_right"),
+                  "misses": votes.get("misses", []), "similarity": st.get("word_similarity"),
+                  "false_dissents": sorted(set(votes.get("predicted_dissenters", [])) - set(act.get("dissenters", []))),
+                  "missed_dissents": sorted(set(act.get("dissenters", [])) - set(votes.get("predicted_dissenters", []))),
+                  "caught_dissents": sorted(set(act.get("dissenters", [])) & set(votes.get("predicted_dissenters", []))),
+                  "copy_last": st.get("copy_last_baseline_similarity")},
+    }
+
+
+def stored_round_votes(snapshot: str) -> Optional[dict]:
+    """Member votes on the actual proposal for the stored first round (batch outputs), with the majority baseline."""
+    f = ROOT / "results" / "chair" / snapshot / "run-1" / "runs.json"
+    rec = sc.smr.actual(snap.load_meetings()[snapshot]["meeting_end"])
+    if not f.exists() or not rec:
+        return None
+    key, act = sc.smr.key_for(rec["change"]), {d["name"] for d in rec["dissents"]}
+    first = chair_mod.load_round(f)
+    model = sum(cmo.vote_on(m["pred"], key) == ("no" if n in act else "yes") for n, m in first.items())
+    return {"n": len(first), "model": model, "majority": sum(n not in act for n in first)}
+
+
+def long_date(iso: str) -> str:
+    d = datetime.strptime(iso, "%Y-%m-%d")
+    return f"{d:%B} {d.day}, {d.year}"
+
+
+def month(iso: str) -> str:
+    return datetime.strptime(iso, "%Y-%m-%d").strftime("%B")
+
+
+def summary_cards(backtests: List[dict], headline: dict) -> List[dict]:
+    scored = [(b, b["scores"].get(b["runs"][0]["run"])) for b in backtests]
+    scored = [(b, s) for b, s in scored if s and not s.get("error")]
+    n = len(scored)
+    cards = []
+    if n:
+        def official_right(b, s):
+            ps = (b.get("pooled") or {}).get("score") or {}
+            return ps["decision_right"] if ps.get("available") else s["decision"]["D33 right"]
+        model = sum(official_right(b, s) for b, s in scored)
+        market = sum(bool(s["decision"].get("market") and s["decision"]["market"]["right"]) for _, s in scored)
+        nochange = sum(s["decision"]["baseline right"] for _, s in scored)
+        best_name, best = max((("market pricing", market), ("no change", nochange)), key=lambda x: x[1])
+        verdict = (f"Right at {model} of {n} meetings, but so was {best_name}: no edge over the market yet." if model == best else
+                   f"Beat the best baseline ({best_name}, {best} of {n})." if model > best else
+                   f"Behind {best_name} ({best} of {n}).")
+        cards.append({"key": "rate", "title": "Rate decision", "tone": "tie" if model == best else ("ahead" if model > best else "behind"),
+                      "model": f"{model} of {n} right",
+                      "baseline": f"market {market} of {n}; no change {nochange} of {n}", "verdict": verdict,
+                      "detail": [f"{b['meeting_end']}: {s['decision']['D33 (official)']} vs actual {s['actual']['decision']}" for b, s in scored]})
+        stored = [x for x in (stored_round_votes(b["snapshot"]) for b, _ in scored) if x]
+        fm = sum(int(s["votes"]["members_right_on_actual_proposal"].split()[0]) for _, s in scored)
+        fb = sum(int(s["votes"]["baseline1_right"].split()[0]) for _, s in scored)
+        fn = sum(int(s["votes"]["members_right_on_actual_proposal"].split()[-1]) for _, s in scored)
+        sm, sb, sn = (sum(x[k] for x in stored) for k in ("model", "majority", "n")) if stored else (None, None, None)
+        actual_d = sum(len(s["actual"]["dissenters"]) for _, s in scored)
+        caught = sum(len(set(s["actual"]["dissenters"]) & set(s["votes"]["predicted_dissenters"])) for _, s in scored)
+        rel = lambda a, b: "beats" if a > b else ("ties" if a == b else "trails")  # noqa: E731
+        verdict = ((f"The simple 'everyone votes with the majority' baseline beats the model on stored member votes ({sb} vs {sm} of {sn}). "
+                    if stored and sb > sm else f"On stored member votes the model {rel(sm, sb)} the majority baseline ({sm} vs {sb} of {sn}). " if stored else "")
+                   + f"In the fresh runs the model {rel(fm, fb)} it ({fm} vs {fb} of {fn}).")
+        cards.append({"key": "votes", "title": "Votes and dissents",
+                      "tone": "behind" if (stored and sb > sm) or fm < fb else ("tie" if fm == fb else "ahead"), "model": f"{fm} of {fn} votes; {caught} of {actual_d} real dissents caught",
+                      "baseline": f"majority {fb} of {fn}" + (f"; stored round: model {sm} vs majority {sb} of {sn}" if stored else ""),
+                      "verdict": verdict, "detail": [f"{b['meeting_end']}: missed {', '.join(s['votes']['misses']) or 'none'}" for b, s in scored]})
+        sts = [(b, s["statement"]) for b, s in scored if "word_similarity" in s.get("statement", {})]
+        if sts:
+            all_beat = all(x["word_similarity"] > x["copy_last_baseline_similarity"] for _, x in sts)
+            precise = all(x["changed_precision"] in (1.0, None) for _, x in sts)
+            cards.append({"key": "statement", "title": "Statement", "tone": "ahead" if all_beat else "behind", "model": "similarity " + " · ".join(f"{month(b['meeting_end'])} {x['word_similarity']}" for b, x in sts),
+                          "baseline": "copy last " + " · ".join(f"{month(b['meeting_end'])} {x['copy_last_baseline_similarity']}" for b, x in sts),
+                          "verdict": ("Beats copy-last at every meeting" if all_beat else "Does not beat copy-last at every meeting")
+                          + (", changing only sentences the Fed also changed." if precise else "."),
+                          "detail": [f"{b['meeting_end']}: {x['word_similarity']} vs {x['copy_last_baseline_similarity']}; changed sentences "
+                                     f"precision {x['changed_precision']}, recall {x['changed_recall']}" for b, x in sts]})
+        dots = [(b, s["dots"]) for b, s in scored if s.get("dots")]
+        if dots:
+            won = [h for _, dd in dots for h, e in dd["abs_error"].items() if h in dd["baseline_abs_error"] and e < dd["baseline_abs_error"][h]]
+            lost = [h for _, dd in dots for h, e in dd["abs_error"].items() if h in dd["baseline_abs_error"] and e > dd["baseline_abs_error"][h]]
+            total = sum(len([h for h in dd["abs_error"] if h in dd["baseline_abs_error"]]) for _, dd in dots)
+            cards.append({"key": "dots", "title": "Rate projections (dots)",
+                          "tone": "mixed" if won and lost else ("ahead" if won else "behind"), "model": f"closer on {len(won)} of {total} horizons",
+                          "baseline": "repeat the last projections", "partial": dots[0][1]["note"],
+                          "verdict": (f"Mixed: closer for {', '.join(won) or 'none'}; further for {', '.join(lost) or 'none'}." if won and lost else
+                                      "Closer at every horizon." if won and not lost else "Not closer at any horizon."),
+                          "detail": [f"{b['meeting_end']}: median {dd['simulated_median']} vs actual {dd['actual_median']}" for b, dd in dots]})
+    runs = headline.get("runs_by_variant") or {}
+    if runs:
+        v = "final" if "final" in runs else sorted(runs)[0]
+        P = runs[v].get("pooled") or {}
+        ps = P.get("score") or {}
+        cards.insert(0, {"key": "december", "title": "Headline prediction", "meeting_end": headline["meeting_end"], "status": "ready",
+                      "tone": "pending" if not ps.get("available") else ("ahead" if ps["decision_right"] else "behind"),
+                      "model": f"{P.get('decision')} ({v} runs, {P.get('pooled_split')})",
+                      "baseline": "scored after the decision" if not ps.get("available") else f"actual {ps['actual_decision']}",
+                      "verdict": ("Prediction committed; score pending." if not ps.get("available") else
+                                  ("Right." if ps["decision_right"] else "Wrong.")), "mock": bool(runs[v].get("mock"))})
+    else:
+        cards.insert(0, {"key": "december", "title": "Headline prediction", "meeting_end": headline.get("meeting_end"), "status": "pending", "tone": "pending",
+                      "model": "Pending", "baseline": "", "verdict": "Predictions are committed before the 2 p.m. ET announcement, then scored."})
+    return cards
+
+
+def summary(backtests: List[dict], headline: dict) -> dict:
+    feat = sorted(backtests, key=lambda b: (len(((b["scores"].get(b["runs"][0]["run"]) or {}).get("actual") or {}).get("dissenters", [])),
+                                             b["meeting_end"]), reverse=True)
+    f = featured_example(feat[0]) if feat else None
+    sc_ = (f or {}).get("score", {})
+    parts = []
+    if sc_.get("false_dissents"):
+        parts.append(f"predicted {', '.join(sc_['false_dissents'])} would dissent (did not)")
+    if sc_.get("missed_dissents"):
+        parts.append(f"predicted {', '.join(sc_['missed_dissents'])} would not (did)")
+    return {"repo": repo_facts(), "featured": f, "cards": summary_cards(backtests, headline),
+            "key_finding": KEY_FINDING,
+            "key_finding_evidence": (f"At the {long_date(f['meeting_end'])} meeting the model {' and '.join(parts)}." if parts else "")}
+
+
 def build(results_dir: Path) -> dict:
     meetings = snap.load_meetings()
     recs = []
@@ -206,13 +389,15 @@ def build(results_dir: Path) -> dict:
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     except OSError:
         commit = ""
-    return {"label": cmo.LABEL, "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    out = {"label": cmo.LABEL, "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "code_version": commit, "results_dir": str(results_dir.relative_to(ROOT)) if results_dir.is_relative_to(ROOT) else "external (test)",
             "headline": {"meeting_end": head_day, "variants": variants or ["early", "final"],
                          "variant_info": variant_info(meetings, head_day),
                          "runs_by_variant": {r["variant"] or "main": r for r in headline}},
             "backtests": sorted(backtests, key=lambda r: r["meeting_end"], reverse=True),
             "limitations": limitations()}
+    out["summary"] = summary(out["backtests"], out["headline"])
+    return out
 
 
 def main(argv: List[str]) -> Path:

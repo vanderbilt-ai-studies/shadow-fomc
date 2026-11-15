@@ -130,6 +130,48 @@ tr:last-child td { border-bottom: 0; }
 .limits { margin: 0; padding-left: 1.2rem; display: grid; gap: 10px; max-width: 46rem; }
 .note { font-size: 0.88rem; color: var(--muted); max-width: 46rem; }
 .flag { border-left: 3px solid var(--warn); padding: 8px 12px; background: var(--surface); font-size: 0.9rem; max-width: 46rem; }
+/* Executive summary */
+.exec { display: grid; gap: 28px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+.exec h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: -0.025em; }
+.exec .what { font-size: 1.12rem; max-width: 42rem; }
+.exec h2 { font-size: 1.2rem; }
+.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 46rem; }
+.flow li { position: relative; padding-left: 44px; padding-bottom: 6px; }
+.flow li::before { content: ""; position: absolute; left: 15px; top: 34px; bottom: -6px; width: 2px; background: var(--rule); }
+.flow li:last-child::before { display: none; }
+.flow .num { position: absolute; left: 0; top: 4px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: 500 0.85rem var(--font-mono); border: 2px solid var(--ink); background: var(--paper); color: var(--ink); }
+.flow li.open .num { background: var(--ink); color: var(--paper); }
+.flow button.step { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; width: 100%; padding: 8px 0; }
+.flow button.step:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.flow button.step b { font-size: 1.05rem; font-weight: 700; }
+.flow button.step span { color: var(--muted); font-size: 0.92rem; }
+.flow button.step::after { content: "+"; margin-left: auto; font: 500 1rem var(--font-mono); color: var(--muted); }
+.flow li.open button.step::after { content: "–"; }
+[hidden] { display: none !important; }
+.flow .panel { display: grid; gap: 8px; padding: 2px 0 14px; font-size: 0.95rem; min-width: 0; overflow-wrap: anywhere; }
+.flow .panel .ex { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; display: grid; gap: 6px; }
+.flow .panel .ex .eyebrow { color: var(--accent); }
+.edit { display: grid; gap: 2px; font-size: 0.9rem; }
+.edit del { background: var(--del); color: var(--no); } .edit ins { background: var(--ins); text-decoration: none; border-bottom: 2px solid var(--yes); }
+.flow-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.flow-tools button { font: 600 0.85rem var(--font-body); color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.built { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .built { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.built div { border-top: 2px solid var(--ink); padding-top: 8px; display: grid; gap: 2px; align-content: start; }
+.built .v { font: 500 1.8rem/1.1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.built .l { font-size: 0.88rem; color: var(--muted); }
+.glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 12px; }
+.glance .card { gap: 8px; }
+.glance .card.head { grid-column: 1 / -1; }
+.glance .card.head .big { font-size: 1.4rem; }
+.glance .row { display: grid; grid-template-columns: 4.6rem 1fr; gap: 8px; font-size: 0.9rem; }
+.glance .row span:first-child { color: var(--muted); }
+.glance .verdict { font-size: 0.92rem; border-top: 1px solid var(--rule); padding-top: 8px; }
+.tone { justify-self: start; }
+.tone.ahead { color: var(--yes); } .tone.behind { color: var(--no); } .tone.tie, .tone.mixed { color: var(--warn); } .tone.pending { color: var(--muted); }
+.finding { font-size: 1.15rem; font-weight: 600; max-width: 44rem; border-left: 4px solid var(--accent); padding: 6px 0 6px 14px; display: grid; gap: 4px; }
+.finding small { font-size: 0.88rem; font-weight: 400; color: var(--muted); }
+.jump { font-weight: 600; }
 footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size: 0.85rem; color: var(--muted); }
 
 @media (max-width: 640px) {
@@ -144,9 +186,11 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
 <div class="simbar"><div class="wrap"><strong>SHADOW FOMC</strong><span id="label">Simulation — not statements by Federal Reserve officials.</span></div></div>
 
 <main class="wrap" id="app">
-  <section class="lede">
-    <p class="eyebrow">A simulated Federal Open Market Committee</p>
-    <h1>Shadow FOMC</h1>
+  <section class="exec" id="summary" aria-labelledby="summary-title"></section>
+
+  <section class="lede" id="details">
+    <p class="eyebrow">Details · a simulated Federal Open Market Committee</p>
+    <h2 style="font-size:1.9rem">About the simulation</h2>
     <p>Twelve agents, one per voting member of the FOMC, read only what was public before each meeting's cutoff and then meet: each gives a read of the economy, a preferred policy and a voting rule; a Chair rule picks the proposal; members vote; a statement writer edits the last statement. The prediction is committed before the real decision is announced, then scored against what the Committee actually did.</p>
   </section>
 
@@ -204,6 +248,61 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
     const total = Object.values(counts).reduce((a, b) => a + b, 0) || 1;
     return "<div class='split' role='img' aria-label='" + esc(Object.entries(counts).filter(([, c]) => c).map(([k, c]) => c + " " + opt(k)).join(", ")) + "'>" +
       Object.entries(counts).filter(([, c]) => c).map(([k, c]) => "<div class='o-" + k + "' style='width:" + (100 * c / total) + "%' title='" + c + " " + esc(opt(k)) + "'>" + c + " " + esc(SHORT[k] || k) + "</div>").join("") + "</div>";
+  }
+
+  /* ---------- Executive summary (every number from data.js) ---------- */
+  const minusDay = (iso) => { const d = new Date(iso); d.setTime(d.getTime() - 1000); return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }); };
+  const words = (arr) => arr.length <= 1 ? arr.join("") : arr.slice(0, -1).join(", ") + " and " + arr[arr.length - 1];
+  function summaryRender() {
+    const S = D.summary, el = $("summary");
+    if (!S) { el.hidden = true; return; }
+    const R = S.repo, F = S.featured;
+    const meet = F ? day(F.meeting_end) : "";
+    const steps = [];
+    if (F) {
+      const c = F.collect, m = F.members, ch = F.chair, v = F.vote, st = F.statement, sc = F.score;
+      const cnt = (counts) => Object.entries(counts).filter(([, n]) => n).map(([k, n]) => n + " preferred " + opt(k).toLowerCase()).join(", ");
+      steps.push({ name: "Collect", tag: "frozen, dated public inputs", text: "Only public material published before the meeting's cutoff goes in: Fed records, members' speeches and votes, and economic data as first released. The bundle is then frozen so nothing can change.",
+        ex: c.items + " items for the " + meet + " meeting: " + c.speeches + " speeches and other remarks by members, " + c.fed_records + " Fed records and " + c.economic_series + " economic data series. Members' own words stop at " + minusDay(c.fed_communication_cutoff) + "; data stops at " + minusDay(c.data_cutoff) + "." });
+      steps.push({ name: "Members", tag: m.n + " AI members", text: "Each member is an AI skill built from that official's public record. It reads the bundle and gives a view of the economy, the rate move it prefers, a rule for how it would vote on each option, and its odds of dissenting.",
+        ex: cnt(m.counts) + ". " + m.example.name + " preferred " + opt(m.example.preferred).toLowerCase() + " and put the odds of dissenting against " + opt(m.example.proposal).toLowerCase() + " at " + m.example.dissent_likelihood + "%." });
+      steps.push({ name: "Chair", tag: "majority of preferences (D33)", text: "The proposal is the option most members prefer; a tie goes to the Chair. It is computed, not written by a model.",
+        ex: cnt(ch.counts) + ", so the proposal was " + opt(ch.D33).toLowerCase() + " (" + ch.how + "). The older \"broadest support\" rule (D32) would have proposed " + opt(ch.D32).toLowerCase() + "." });
+      steps.push({ name: "Vote", tag: "rules decide; unclear members get a second call", text: "Each member votes by its own rule. A member whose rule is unclear on the proposal is asked again.",
+        ex: "The vote was " + v.for + "–" + v.against + ". " + (v.dissents.length ? words(v.dissents.map((x) => x.name)) + " dissented, preferring to " + v.dissents[0].preferred + ". " : "No one dissented. ") + (v.second_calls.length ? "Second calls: " + words(v.second_calls) + "." : "") });
+      steps.push({ name: "Statement", tag: "edits the last statement", text: "Like the real Committee, the writer edits the previous statement for the decision and any dissents instead of starting over.",
+        ex: "Changed " + st.sentences_changed + " of " + st.previous_sentences + " sentences from the previous statement" + (st.edits.some((e) => !e.from) ? " and added new text" : "") + ":", edits: st.edits });
+      steps.push({ name: "Score", tag: "vs. market, copy-last, majority", text: "After the meeting, every prediction is graded against what actually happened and against simple baselines anyone could produce.",
+        ex: "Decision " + (sc.decision_right ? "right" : "wrong") + " (actual: " + opt(sc.actual.decision).toLowerCase() + ", " + sc.actual.vote + ", dissenters " + words(sc.actual.dissenters) + "). " + (sc.market ? "Market pricing gave the actual outcome " + sc.market.probability_on_actual + "%. " : "") + "Member votes right: " + sc.votes_right + " (majority baseline " + sc.majority_right + "). Statement similarity " + sc.similarity + " vs. " + sc.copy_last + " for copying the last statement." });
+    }
+    const cardsHtml = S.cards.map((c) => "<div class='card" + (c.key === "december" ? " head" : "") + "'><p class='eyebrow'>" + esc(c.title) + (c.meeting_end ? " · " + esc(day(c.meeting_end)) + " meeting" : "") + "</p>" +
+      "<span class='chip tone " + esc(c.tone || "") + "'>" + esc({ ahead: "ahead of baselines", tie: "ties best baseline", behind: "behind a baseline", mixed: "mixed", pending: "pending" }[c.tone] || "") + "</span>" +
+      (c.status === "pending" ? "<p class='big'>Pending until the " + esc(day(c.meeting_end)) + " decision</p>" : "<div class='row'><span>Model</span><span>" + esc(c.model) + "</span></div><div class='row'><span>Baseline</span><span>" + esc(c.baseline) + "</span></div>") +
+      (c.partial ? "<div class='row'><span>Note</span><span>" + esc(c.partial) + "</span></div>" : "") +
+      "<p class='verdict'>" + esc(c.verdict) + (c.mock ? " <span class='chip warn'>TEST DATA</span>" : "") + "</p></div>").join("");
+    el.innerHTML =
+      "<div style='display:grid;gap:14px'><p class='eyebrow'>Executive summary</p><h1 id='summary-title'>Shadow FOMC</h1>" +
+      "<p class='what'>A simulated version of the Federal Reserve's rate-setting committee, the FOMC: " + R.member_skills + " AI members, each built from a real official's public speeches and votes. Before each meeting it predicts the interest-rate decision, the vote and the statement, then grades itself against what the real committee did and against simple baselines.</p></div>" +
+      (steps.length ? "<div style='display:grid;gap:10px'><h2>How it works</h2><p class='note'>Click a step for what it does and a real example from the " + esc(meet) + " meeting run.</p>" +
+        "<div class='flow-tools'><button type='button' id='open-all'>Open all steps</button><button type='button' id='close-all'>Close all</button></div>" +
+        "<ol class='flow'>" + steps.map((s, i) => "<li id='step-" + i + "'><span class='num' aria-hidden='true'>" + (i + 1) + "</span>" +
+          "<button type='button' class='step' aria-expanded='false' aria-controls='panel-" + i + "'><b>" + esc(s.name) + "</b><span>" + esc(s.tag) + "</span></button>" +
+          "<div class='panel' id='panel-" + i + "' hidden><p>" + esc(s.text) + "</p><div class='ex'><span class='eyebrow'>" + esc(meet) + " example</span><p>" + esc(s.ex) + "</p>" +
+          (s.edits ? s.edits.map((e) => "<div class='edit'>" + (e.from ? "<del>" + esc(e.from) + "</del>" : "") + (e.to ? "<ins>" + esc(e.to) + "</ins>" : "") + "</div>").join("") : "") +
+          "</div></div></li>").join("") + "</ol></div>" : "") +
+      "<div style='display:grid;gap:10px'><h2>What's built</h2><div class='built'>" +
+        "<div><span class='v'>" + R.skills_total + "</span><span class='l'>Claude skills: " + R.member_skills + " members, plus " + esc(words(R.other_skills.map((x) => x.replace(/-/g, " ")))) + "</span></div>" +
+        "<div><span class='v'>" + R.pipeline.length + "</span><span class='l'>data pipeline scripts (collect Fed records, speeches, economic data; build digests; verify; freeze)</span></div>" +
+        "<div><span class='v'>" + (R.tests == null ? "—" : R.tests) + "</span><span class='l'>automated tests</span></div>" +
+        "<div><span class='v'>" + R.decisions + "</span><span class='l'>recorded design decisions</span></div></div></div>" +
+      "<div style='display:grid;gap:10px'><h2>Results at a glance</h2><p class='note'>Backtests on past meetings, plus the headline prediction. Each card compares the model with the best simple baseline.</p><div class='glance'>" + cardsHtml + "</div></div>" +
+      "<p class='finding'><span>Key finding: " + esc(S.key_finding) + "</span>" + (S.key_finding_evidence ? "<small>" + esc(S.key_finding_evidence) + "</small>" : "") + "</p>" +
+      "<p><a class='jump' href='#details'>Jump to details ↓</a></p>";
+    const setOpen = (li, open) => { li.classList.toggle("open", open); li.querySelector(".step").setAttribute("aria-expanded", String(open)); li.querySelector(".panel").hidden = !open; };
+    el.querySelectorAll(".flow li").forEach((li) => li.querySelector(".step").addEventListener("click", () => setOpen(li, !li.classList.contains("open"))));
+    const oa = $("open-all"), ca = $("close-all");
+    if (oa) oa.addEventListener("click", () => el.querySelectorAll(".flow li").forEach((li) => setOpen(li, true)));
+    if (ca) ca.addEventListener("click", () => el.querySelectorAll(".flow li").forEach((li) => setOpen(li, false)));
   }
 
   /* ---------- December headline ---------- */
@@ -344,6 +443,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
   }
 
   function renderMeeting() { meeting(); statement(); dots(); }
+  summaryRender();
   headline();
   if (B.length) renderMeeting(); else $("meeting-sec").innerHTML = "<p class='note'>No backtest results yet.</p>";
   scoreboard(); limits();
