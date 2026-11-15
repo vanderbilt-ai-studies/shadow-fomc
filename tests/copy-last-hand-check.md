@@ -2,7 +2,7 @@
 
 The copy-last baseline predicts that the September 16, 2026 statement is the July 29, 2026 statement unchanged. The scorer reports **changed sentences: none** (precision undefined, recall 0 of 6) and **word similarity 0.644**. This worksheet lays out every number so it can be checked by hand against the two statements: [July](https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm), [September](https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm).
 
-**Owner check:** - [ ] My hand calculation matches the numbers below.
+**Owner check:** - [x] My hand calculation matches the numbers below. *Owner note: "Recomputed independently on 2026-11-15; numbers match; one display typo fixed."* (The typo: the 30-word run below was shown ending "…at a solid pace", 31 words; the match ends at "solid", because July has "pace" and September "pace.".)
 
 ## 1. Which July sentences did the Fed change? (D3, primary metric)
 
@@ -41,7 +41,7 @@ The 13 matched runs (length | text):
 | 5 | vote: The Committee decided to |
 | 8 | the target range for the federal funds rate |
 | 2 | to 3-3/4 |
-| 30 | percent, in support of the Federal Reserve's dual mandate. The Committee is continuing its policy of maintaining ample reserves in the banking system. Economic activity is expanding at a solid pace |
+| 30 | percent, in support of the Federal Reserve's dual mandate. The Committee is continuing its policy of maintaining ample reserves in the banking system. Economic activity is expanding at a solid |
 | 1 | elevated |
 | 3 | in part, to |
 | 2 | Productivity growth |

@@ -109,6 +109,11 @@ class CopyLastHandCheckTests(unittest.TestCase):
         matched = sum(m.size for m in difflib.SequenceMatcher(None, a, b).get_matching_blocks())
         self.assertEqual((len(a), len(b), matched), (167, 131, 96))  # section 2
         self.assertEqual(round(2 * 96 / 298, 3), 0.644)
+        sheet = (snap.REPO_ROOT / "tests" / "copy-last-hand-check.md").read_text()
+        rows = [ln.split("|")[1:3] for ln in sheet.split("The 13 matched runs", 1)[1].splitlines()
+                if ln.startswith("| ") and ln.split("|")[1].strip().isdigit()]
+        blocks = [" ".join(a[m.a:m.a + m.size]) for m in difflib.SequenceMatcher(None, a, b).get_matching_blocks() if m.size]
+        self.assertEqual([(int(n), t.strip()) for n, t in rows], [(len(x.split()), x) for x in blocks])  # displayed runs exact
         scored = stmt.score("2026-09-16", snap.REPO_ROOT / "results" / "2026-09-16" / "run-1" / "statement" / "out")
         self.assertEqual(scored["copy_last_baseline_similarity"], 0.644)
         self.assertEqual(scored["fed_changed"], [i - 1 for i in changed])
