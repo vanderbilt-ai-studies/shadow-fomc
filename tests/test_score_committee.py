@@ -119,6 +119,19 @@ class CopyLastHandCheckTests(unittest.TestCase):
         self.assertEqual(scored["fed_changed"], [i - 1 for i in changed])
 
 
+class DotsLabelTests(unittest.TestCase):
+    def test_label_uses_the_seps_participant_count(self):
+        sep = sc.actual_sep("2026-09-16")
+        if not sep:
+            self.skipTest("September SEP not available")
+        self.assertEqual(sc.sep_participants(sep), 18)
+        self.assertEqual(sc.dots_label(12, sep), "12 voters of 18 participants who submitted projections")
+
+    def test_label_falls_back_without_note_and_without_sep(self):
+        self.assertEqual(sc.sep_participants({"participants_per_horizon": {"2026": 17, "2027": 16}}), 17)
+        self.assertNotIn("19", sc.dots_label(12, None))
+
+
 class RehearsalAndReportTests(unittest.TestCase):
     def test_scorer_refuses_rehearsal_runs(self):
         with tempfile.TemporaryDirectory() as tmp:

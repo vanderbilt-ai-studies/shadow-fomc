@@ -28,6 +28,7 @@ import score_member_runs as smr  # noqa: E402
 import snapshot as snap  # noqa: E402
 import statement as stmt  # noqa: E402
 import market_pricing as mp  # noqa: E402
+from checks import fed_records as fr_checks  # noqa: E402
 
 
 def actual_sep(meeting_end: str):
@@ -41,6 +42,24 @@ def actual_sep(meeting_end: str):
 def snapshot_sep(snapshot: str):
     fs = sorted((snap.SNAPSHOTS_DIR / snapshot / "items" / "fed_records").glob("sep-*.json"))
     return json.loads(fs[-1].read_text()) if fs else None
+
+
+def sep_participants(sep: dict):
+    """D38: how many participants submitted projections for this SEP, read from the SEP's own sentence
+    ("Eighteen participants submitted ..."), falling back to the largest per-horizon dot count."""
+    note = sep.get("participants_note")
+    per = fr_checks.expected_participants(note, list(sep.get("dots") or {})) if note else None
+    if per:
+        return max(per.values())
+    counts = (sep.get("participants_per_horizon") or {}).values()
+    return max(counts) if counts else None
+
+
+def dots_label(n_voters: int, sep) -> str:
+    """D38 display label for the partial dot comparison (no numbers change)."""
+    n = sep_participants(sep) if sep else None
+    return (f"{n_voters} voters of {n} participants who submitted projections" if n else
+            f"{n_voters} voters; participant count known once the SEP is released")
 
 
 TYPES = ("rate", "guidance")
@@ -140,7 +159,7 @@ def score(snapshot: str, run: Path) -> dict:
         prior_med = {h: float(v) for h, v in prior["variables"][prior["fed_funds_variable"]]["median"].items() if v} if prior else {}
         sim = pred["dots"]["median"]
         common = [h for h in sim if h in actual_med]
-        out["dots"] = {"note": pred["dots"]["partial"], "simulated_median": sim, "actual_median": actual_med,
+        out["dots"] = {"note": dots_label(len(pred["votes"]), sep), "simulated_median": sim, "actual_median": actual_med,
                        "baseline_repeat_last_sep": prior_med,
                        "abs_error": {h: round(abs(sim[h] - actual_med[h]), 3) for h in common},
                        "baseline_abs_error": {h: round(abs(prior_med[h] - actual_med[h]), 3) for h in common if h in prior_med}}

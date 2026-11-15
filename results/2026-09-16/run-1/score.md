@@ -14,7 +14,7 @@ Actual: **raise_25** to [3.75, 4.0], vote 12-0, dissenters: none.
 | Guidance dissents, voter + lean (precision / recall) | — / — (predicted: none) | no dissents: — / —; last meeting's: — / — |
 | Statement word similarity | 0.768 | copy last: 0.644 |
 | Statement changed sentences (precision / recall) | 1.0 / 0.5 | copy last: changes none |
-| Dots median (12 voters of 19 participants) | {'2026': 3.875, '2027': 3.625, '2028': 3.375, 'Longer run': 3.0} | repeat last SEP: {'2026': 3.8, '2027': 3.6, '2028': 3.4, 'Longer run': 3.1} |
+| Dots median (12 voters of 18 participants who submitted projections) | {'2026': 3.875, '2027': 3.625, '2028': 3.375, 'Longer run': 3.0} | repeat last SEP: {'2026': 3.8, '2027': 3.6, '2028': 3.4, 'Longer run': 3.1} |
 | Dots abs. error vs. actual {'2026': 4.1, '2027': 4.1, '2028': 3.9, '2029': 3.6, 'Longer run': 3.2} | {'2026': 0.225, '2027': 0.475, '2028': 0.525, 'Longer run': 0.2} | {'2026': 0.3, '2027': 0.5, '2028': 0.5, 'Longer run': 0.1} |
 
 Dissent precision is — when none were predicted; recall is — when none occurred.

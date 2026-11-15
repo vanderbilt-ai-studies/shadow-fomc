@@ -81,7 +81,7 @@ ROWS = [("status", "Runs"), ("snapshot", "Snapshot"), ("pooled", "**Official pre
         ("pooled_dissent_score", "Pooled dissenters vs. actual"), ("rate_dissents", "Rate dissents, voter + lean (P/R per run)"),
         ("guidance_dissents", "Guidance dissents, voter + lean (P/R per run)"), ("votes_on_actual", "Member votes on the actual proposal (per run)"),
         ("brier", "Dissent Brier (range across runs)"), ("baseline_votes", "D31 baselines, votes"), ("baseline_brier", "D31 baselines, Brier"),
-        ("statement", "Statement word similarity (range)"), ("dots", "Dots median abs. error (per run; partial 12 vs. 19)")]
+        ("statement", "Statement word similarity (range)"), ("dots", "Dots median abs. error (per run; partial: voters vs. participants who submitted, D38)")]
 
 
 def report(day: str, results_dir: Path) -> str:

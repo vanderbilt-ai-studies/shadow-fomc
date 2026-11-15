@@ -136,6 +136,10 @@ def meeting_record(snapshot: str, snap_dir: Path, results_dir: Path) -> Optional
     meetings = snap.load_meetings()
     m = meetings[snapshot]
     runs = [run_record(r) for r in run_dirs]
+    sep = sc.actual_sep(m["meeting_end"]) if m.get("sep") else None
+    for r in runs:
+        if r["dots"]:
+            r["dots"] = dict(r["dots"], partial=sc.dots_label(len(r["members"]), sep))  # D38: real participant count
     scores = {r.name: safe_score(snapshot, r) for r in run_dirs}
     cites = manifest_index(snapshot)
     _, prev_text = stmt.previous_statement(snapshot)

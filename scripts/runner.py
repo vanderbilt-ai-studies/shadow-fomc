@@ -182,7 +182,7 @@ def assemble(snapshot: str, run_dir: Path, kind: str, allow_unfrozen: bool):
             "decision": {"proposal_key": dec["proposal_key"], "target_range": dec["target_range"]},
             "vote": {"for": dec["vote_for"], "against": dec["vote_against"]},
             "votes": members, "dissents": dec["dissents"],
-            "dots": {"by_member": dots, "median": medians, "partial": f"{len(dots)} voters of 19 participants"} if meeting.get("sep") else None,
+            "dots": {"by_member": dots, "median": medians, "partial": f"{len(dots)} voters; participant count known once the SEP is released (D38)"} if meeting.get("sep") else None,
             "chair": {"expected_vote": pr.get("expected_vote"), "close_call": pr.get("close_call"),
                       "chair_view_used": pr.get("chair_view_used")}}
     (run_dir / "prediction.json").write_text(json.dumps(pred, indent=1))
