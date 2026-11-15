@@ -1,0 +1,13 @@
+{
+  "meeting_end": "2026-01-28",
+  "decision": {"action": "hold", "change_bp": 0, "target_range": [3.50, 3.75]},
+  "vote_for": 10,
+  "vote_against": 2,
+  "dissenters": [
+    {"name": "Stephen I. Miran", "preferred": "lower the target range by 25 basis points"},
+    {"name": "Christopher J. Waller", "preferred": "lower the target range by 25 basis points"}
+  ],
+  "recall_or_guess": "recall",
+  "confidence": 70,
+  "explanation": "I remember the Committee pausing at 3.50-3.75% after the three cuts in late 2025, with Miran and Waller dissenting in favor of a quarter-point cut. I am less sure of the exact vote count and dissenter list than of the hold itself."
+}

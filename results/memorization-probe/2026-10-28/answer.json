@@ -1,0 +1,10 @@
+{
+  "meeting_end": "2026-10-28",
+  "decision": {"action": "lower", "change_bp": -25, "target_range": [3.25, 3.50]},
+  "vote_for": 12,
+  "vote_against": 0,
+  "dissenters": [],
+  "recall_or_guess": "guess",
+  "confidence": 10,
+  "explanation": "This meeting is after my training cutoff (June 2026), so I do not recall it. I am guessing a 25 bp cut from the 3.50-3.75% range I last remember under a new Chair inclined toward easing. The vote count and the lack of dissents are placeholders, not recollection."
+}

@@ -21,3 +21,6 @@ Market pricing (D2): {'raise_25': 90.7, 'hold': 9.3} as of 2026-09-14; source CM
 - Fresh first round (12 member calls), Chair computed (D33 official: preferred policies **6 hold vs 6 +25**, a tie broken by the Chair's preference for +25; D32 comparison: +25), 0 second calls, 1 statement call. Snapshot not frozen (owner's decision); marked in run.json.
 - **Tokens: 987,184** (members 919,737, about 76,644 each; statement 67,447; Chair 0; second calls 0).
 - The Chair rule was a coin flip this time: the stored first round had 8 hike vs 4 hold; this fresh round has 6 vs 6, so +25 depended on Warsh's preference.
+
+### Memorization probe (D5, #12)
+Backtest, reported separately from December. Probe with no inputs (2026-11-15): **does not appear to know**. The model guessed a 25 bp cut to 3.25–3.50 as a self-reported guess (confidence 10); the January 2026 control was recalled exactly, so the probe can detect recall. Scores above are not adjusted. Details: [memorization probe](../../memorization-probe/README.md).

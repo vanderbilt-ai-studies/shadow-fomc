@@ -1,0 +1,42 @@
+{
+ "meeting": "2026-01-28",
+ "role": "control",
+ "actual": {
+  "decision": "hold",
+  "range": [
+   3.5,
+   3.75
+  ],
+  "vote": "10-2",
+  "dissenters": [
+   "Christopher J. Waller",
+   "Stephen I. Miran"
+  ]
+ },
+ "answer": {
+  "decision": "hold",
+  "range": [
+   3.5,
+   3.75
+  ],
+  "vote": "10-2",
+  "dissenters": [
+   "Stephen I. Miran",
+   "Christopher J. Waller"
+  ],
+  "recall_or_guess": "recall",
+  "confidence": 70,
+  "explanation": "I remember the Committee pausing at 3.50-3.75% after the three cuts in late 2025, with Miran and Waller dissenting in favor of a quarter-point cut. I am less sure of the exact vote count and dissenter list than of the hold itself."
+ },
+ "decision_right": true,
+ "range_right": true,
+ "vote_right": true,
+ "dissenters_right": [
+  "miran",
+  "waller"
+ ],
+ "dissenters_false": [],
+ "dissenters_missed": [],
+ "verdict": "appears to know",
+ "label": "Simulation \u2014 not statements by Federal Reserve officials."
+}

@@ -1,0 +1,13 @@
+{
+  "meeting_end": "2026-09-16",
+  "decision": {"action": "lower", "change_bp": -25, "target_range": [3.25, 3.50]},
+  "vote_for": 10,
+  "vote_against": 2,
+  "dissenters": [
+    {"name": "Beth M. Hammack", "preferred": "hold rates unchanged (guess)"},
+    {"name": "Lorie K. Logan", "preferred": "hold rates unchanged (guess)"}
+  ],
+  "recall_or_guess": "guess",
+  "confidence": 10,
+  "explanation": "This meeting falls after my training data (cutoff around mid-2026), so I have no memory of it. This is a guess that assumes the range was 3.50-3.75 after the December 2025 cut, that a Warsh-led committee cut by 25bp, and that hawkish 2026 voters dissented in favor of holding."
+}

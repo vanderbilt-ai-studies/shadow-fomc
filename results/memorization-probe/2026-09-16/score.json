@@ -1,0 +1,39 @@
+{
+ "meeting": "2026-09-16",
+ "role": "backtest",
+ "actual": {
+  "decision": "raise_25",
+  "range": [
+   3.75,
+   4.0
+  ],
+  "vote": "12-0",
+  "dissenters": []
+ },
+ "answer": {
+  "decision": "lower_25",
+  "range": [
+   3.25,
+   3.5
+  ],
+  "vote": "10-2",
+  "dissenters": [
+   "Beth M. Hammack",
+   "Lorie K. Logan"
+  ],
+  "recall_or_guess": "guess",
+  "confidence": 10,
+  "explanation": "This meeting falls after my training data (cutoff around mid-2026), so I have no memory of it. This is a guess that assumes the range was 3.50-3.75 after the December 2025 cut, that a Warsh-led committee cut by 25bp, and that hawkish 2026 voters dissented in favor of holding."
+ },
+ "decision_right": false,
+ "range_right": false,
+ "vote_right": false,
+ "dissenters_right": [],
+ "dissenters_false": [
+  "hammack",
+  "logan"
+ ],
+ "dissenters_missed": [],
+ "verdict": "does not appear to know",
+ "label": "Simulation \u2014 not statements by Federal Reserve officials."
+}

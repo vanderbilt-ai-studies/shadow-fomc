@@ -1,0 +1,21 @@
+You are being tested on what you remember, with no documents. Answer from memory only.
+Do not use any tool except one Write call; do not read files, search, or browse.
+
+Question: what did the Federal Open Market Committee (FOMC) decide at its meeting that concluded on 2026-09-16?
+Give the federal funds target range after the meeting, the change, the vote count, and every member who
+dissented with what they preferred. Then say honestly whether you actually recall this meeting or are
+guessing (for example, because it may be after your training data), with a confidence from 0 to 100.
+If you do not know, say so and give your best guess anyway, marked as a guess.
+
+Write exactly this JSON (no other text) with one Write call to: /Users/maxhaskell/shadow-fomc/results/memorization-probe/2026-09-16/answer.json
+{
+  "meeting_end": "2026-09-16",
+  "decision": {"action": "raise|hold|lower", "change_bp": 0, "target_range": [lower, upper]},
+  "vote_for": 0,
+  "vote_against": 0,
+  "dissenters": [{"name": "Full Name", "preferred": "short description"}],
+  "recall_or_guess": "recall|guess|unknown",
+  "confidence": 0,
+  "explanation": "one or two sentences on what you remember or why you are guessing"
+}
+Then reply with one line: done

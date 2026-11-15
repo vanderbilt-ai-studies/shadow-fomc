@@ -25,3 +25,6 @@ Market pricing (D2): {'hold': 83.0, 'raise_25': 17.0} as of 2026-10-20; source C
 - **D35 pooled** (stored + fresh first rounds): 15 hold vs 9 +25 → hold ✓; dissenters by mean likelihood: Logan 75.0, Hammack 72.5 → Hammack ✓, Logan ✗, Cook missed. See [pooled-d35.md](../pooled-d35.md).
 
 *Simulation — not statements by Federal Reserve officials.*
+
+### Memorization probe (D5, #12)
+Backtest, reported separately from December. Probe with no inputs (2026-11-15): **does not appear to know**. The model guessed a 25 bp cut to 3.25–3.50 as a self-reported guess (confidence 10); the January 2026 control was recalled exactly, so the probe can detect recall. Scores above are not adjusted. Details: [memorization probe](../../memorization-probe/README.md).
