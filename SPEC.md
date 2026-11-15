@@ -147,7 +147,9 @@ Model output varies, so every run is kept, including bad ones.
 | --- | --- |
 | September, October backtests | stored batch outputs as run 1 + 1 fresh committee run each (D34) |
 | December (early) | 2 (D34) |
-| December (final) | 3 (D34) |
+| December (final) | 3 (D34); 2 acceptable if usage limits prevent 3 (D35) |
+
+The official prediction for any snapshot with repeated runs pools all runs' first-round preferred policies (D35).
 
 ## 6. Scoring
 
@@ -160,6 +162,8 @@ Model output varies, so every run is kept, including bad ones.
 
 - **Across repeat runs:** the scorer reports each run and the spread across runs, not only the
   best one.
+- **Pooled official prediction (D35):** `scripts/pool_runs.py` pools all runs' first-round preferred
+  policies and reports the pooled split, the official decision, and dissenters by mean likelihood.
 - **12-member dots caveat:** the real plot has 19 anonymous dots. Until non-voters are added,
   the scorer reports the 12-member median next to the real 19-member median and labels the
   comparison as partial.
@@ -243,6 +247,7 @@ Model output varies, so every run is kept, including bad ones.
 | D32 | **Chair proposal (for #9):** the Chair skill does not propose its own preferred policy. After the first round it reads every member's preferred policy, voting rule, and dissent likelihoods, plus market expectations and the latest minutes, and proposes the option with the broadest support, using its own view only to break close calls. Its output states the expected vote count and expected dissenters. Tested on September and October with the stored batch 1/2 member outputs as the first round; scored against the actual decision | 2026-11-14 |
 | D33 | **Chair rule (primary; supersedes D32):** the Chair proposes the policy preferred by a majority of voters' first-round preferred policies (if no option has an absolute majority, the most-preferred option); on a tie, the Chair's own preference decides. The Chair still reports the expected vote count and dissenters. D32 ("broadest support") is kept as a secondary comparison rule: every committee run computes the proposal under both rules from the same first-round outputs and reports both; **D33's is the official prediction**. **D33 was chosen after seeing October** (where D32 proposed +25 and the actual decision was a hold), so October is in-sample for the Chair rule; **December is the clean test.** Committed 2026-11-14, before any December data | 2026-11-14 |
 | D34 | **Run counts (cost; supersedes D26):** backtests use the stored batch member outputs as run 1, plus one fresh full committee run each for September and October; December gets 2 early runs and 3 final runs. Note: batch 1 stored outputs lack D30 dissent likelihoods (derived from the voting rule where needed) | 2026-11-14 |
+| D35 | **Pooled official prediction across repeat runs (pre-registered 2026-11-15, before any December data):** the September fresh run showed the official D33 call can be a 6–6 coin flip in a single run. For any snapshot with repeated runs, the official prediction pools all runs' first-round preferred policies (e.g., 3 runs × 12 members = 36): the official decision is the pooled majority, the Chair's preference breaks exact ties, and predicted dissenters are members whose mean dissent likelihood across runs (on the official decision) is above 50%. The pooled split is reported so close calls are visible. Per-run D33 and D32 results are still reported. **Fallback:** if usage limits prevent 3 final December runs, 2 final runs are acceptable and pooled the same way. *Implementation (`scripts/pool_runs.py`):* as in D33, with no absolute majority the most-preferred option wins; the Chair's preference is the Chair's most frequent first-round preference across the pooled runs; if the Chair's own runs split evenly on the tied options, the tie is reported as unresolved for the owner rather than broken by the agent; batch 1 stored outputs use D30 likelihoods derived from the voting rule (yes 10, unclear 50, no 90) | 2026-11-15 |
 | Scope | Backtest September and October 2026 first; other meetings are stretch goals (§2) | 2026-11-12 |
 
 ## 10. Known limitations

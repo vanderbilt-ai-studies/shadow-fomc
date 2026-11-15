@@ -162,12 +162,17 @@ command when that issue is done.
 7. **Collect economic data** on or after the as-of date (the day before the data cutoff):
    `python3 scripts/collect_econ_data.py <snapshot>` — needs your FRED key in `.env` (see
    [data/README.md](data/README.md)). If run earlier, the snapshot is marked provisional.
-8. **Record market pricing** by hand, with a source for each number *(added by #11)*.
+8. **Record market pricing** by hand in `data/market-pricing.csv` (one row per outcome: meeting,
+   as-of date, outcome, probability in percent, source type `WIRP` or `news_article`, source, source
+   date, URL for articles; Bloomberg WIRP the day before the meeting, D2). Probabilities only, no
+   screenshots or exports. Then check it: `python3 scripts/market_pricing.py validate`
 9. **Validate and freeze:** `python3 scripts/snapshot.py validate <snapshot>`, then
    `python3 scripts/snapshot.py freeze <snapshot>`.
-10. **Run the meeting** the agreed number of times (D26), following `.claude/skills/meeting-runner/SKILL.md`:
-    `scripts/runner.py prepare` → one member call each → `runner.py chair` → Chair call → `runner.py second`
+10. **Run the meeting** the agreed number of times (D34), following `.claude/skills/meeting-runner/SKILL.md`:
+    `scripts/runner.py prepare` → one member call each → `runner.py chair` (computed, D33) → `runner.py second`
     (second calls only for unclear rules, D29) → `runner.py decision` → statement call → `runner.py assemble`.
+    With repeated runs, the official prediction pools them (D35):
+    `python3 scripts/pool_runs.py <snapshot> results/<snapshot>/run-1/chair/runs.json results/<snapshot>/run-2/chair/runs.json … --md results/<snapshot>/pooled-d35.md --json results/<snapshot>/pooled-d35.json`
 11. **Publish before the decision:** commit and push the run outputs before 2 p.m. ET on
     decision day.
 12. **After the decision:** record the actual outcome, score it, and update the artifact
