@@ -154,6 +154,57 @@ class ArtifactDataTests(unittest.TestCase):
         Path(f.name).unlink()
         self.assertEqual(r.returncode, 0, r.stderr)
 
+    # ---- D40: the explainer
+
+    def test_explainer_is_data_only(self):
+        """No explainer figure, title, verdict or caption is written into the page code."""
+        E = self.data["explainer"]
+        page = PAGE.read_text()
+        code = page.split('<script src="data.js"></script>', 1)[1]
+        values = set()
+        for m in E["meetings"]:
+            values.update(c["title"] for c in m["cards"])
+            values.update(g["text"] for seg in m["segments"].values() for g in seg)
+            values.update(r["verdict"] for r in m["score_rows"] if r.get("verdict"))
+            values.update(s["surname"] for s in m["seats"])
+            values.add(m["snapshot"])
+        values.update(v for v in re.findall(r"\d+\.\d{2,}|\d{2,}\.\d+", json.dumps(E)) if (float(v) * 8) % 1)
+        self.assertEqual(sorted(v for v in values if v and v in code), [])
+        self.assertIn("D.explainer", code)
+
+    def test_explainer_labels_simulated_and_actual(self):
+        E = self.data["explainer"]
+        names = self.surnames()
+        fake = {"steps": [{"name": f"explainer {m['id']} {k}", "segments": seg} for m in E["meetings"] for k, seg in m["segments"].items()]}
+        self.assertEqual(self.label_problems(fake, names), [])
+        for m in E["meetings"]:
+            if m["actual_vote"]:
+                self.assertIn("Actual", [g["label"] for g in m["segments"]["vote"]], m["id"])
+                self.assertTrue(all(s["actual_vote"] in ("yes", "dissent") for s in m["seats"]))
+            else:
+                self.assertTrue(all(s["actual_vote"] is None for s in m["seats"]))
+        html = PAGE.read_text()
+        for s in ("view of the simulated", "Simulated vote", "Simulated committee", "Simulated edits", "Actual edits (Fed)", "Show actual vote"):
+            self.assertIn(s, html)
+
+    def test_explainer_controls_motion_and_no_network(self):
+        html = PAGE.read_text()
+        code = html.split('<script src="data.js"></script>', 1)[1]
+        for s in ('"ArrowRight"', '"ArrowLeft"', '"Escape"', "prefers-reduced-motion: reduce", "aria-live", "x-auto", "Back to summary",
+                  "Watch how a meeting is simulated"):
+            self.assertIn(s, html)
+        self.assertEqual(re.findall(r"\bfetch\(|XMLHttpRequest|WebSocket|import\(", code), [])
+        self.assertEqual(re.findall(r'<script src="(?!data\.js)', html), [])  # no external libraries
+
+    def test_explainer_meetings_and_headline_appear_automatically(self):
+        E = self.data["explainer"]
+        self.assertEqual([m["id"] for m in E["meetings"]], sorted(b["snapshot"] for b in self.data["backtests"]))
+        self.assertEqual([s["key"] for s in E["steps"]], ["inputs", "committee", "tally", "vote", "statement", "score"])
+        rec = dict(self.data["backtests"][0])
+        fake = bad.explainer(self.data["backtests"], {"runs_by_variant": {"final": dict(rec, variant="final")}})
+        self.assertEqual(fake["meetings"][-1]["kind"], "headline")
+        self.assertEqual(fake["default"], rec["snapshot"])
+
     def test_member_rows_on_page_are_labeled(self):
         html = PAGE.read_text()
         for s in ("simulated: dissent", "simulated: yes", "actual: dissent", "actual: yes", "Simulated dissenters", "Actual dissenters"):

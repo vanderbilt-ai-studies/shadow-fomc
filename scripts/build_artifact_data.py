@@ -455,6 +455,137 @@ def key_finding_segments(f: dict) -> List[dict]:
     return [{"label": "Simulated", "text": " and ".join(sim) + "."}, {"label": "Actual", "text": " and ".join(act) + "."}]
 
 
+# ---------------------------------------------------------------- interactive explainer (D40)
+
+LEAN = {"lower_50": 0, "lower_25": 1, "hold": 2, "raise_25": 3, "raise_50": 4}
+GROUPS = [("remarks", "Members' speeches and statements", ("speech", "testimony", "essay", "dissent_statement", "press_conference")),
+          ("fed", "Fed records", ("statement", "minutes", "sep", "vote_record", "implementation_note", "roster")),
+          ("data", "Economic data", ("economic_data",))]
+
+
+def policy_view(reasoning: str, limit: int = 2) -> str:
+    """The first sentences of a member's policy go-round (citations kept as [ids])."""
+    parts = re.split(r"\n#+\s*([^\n]*)\n", "\n" + reasoning)
+    chunks = {parts[i].lower(): parts[i + 1] for i in range(1, len(parts) - 1, 2)}
+    body = next((v for k, v in chunks.items() if "policy" in k), None) or next(iter(chunks.values()), reasoning)
+    para = next((x for x in body.strip().split("\n\n") if x.strip()), "")
+    sents = re.split(r"(?<=[.!?])(?:\s+\[[^\]]+\])*\s+(?=[A-Z])", para.strip())
+    out = " ".join(sents[:limit]).strip()
+    tail = re.match(r"((?:\s*\[[^\]]+\])*)", para.strip()[len(out):])
+    return (out + (tail.group(1) if tail else "")).strip()
+
+
+def explainer_meeting(rec: dict) -> dict:
+    r = rec["runs"][0]
+    sc_ = rec["scores"].get(r["run"]) or {}
+    act = sc_.get("actual") if not sc_.get("error") else None
+    actual_rec = sc.smr.actual(rec["meeting_end"]) if act else None
+    manifest = json.loads((snap.SNAPSHOTS_DIR / rec["snapshot"] / "manifest.json").read_text())["items"]
+    cites = manifest_index(rec["snapshot"])
+    last_day = lambda iso: (datetime.fromisoformat(iso) - __import__("datetime").timedelta(seconds=1)).date().isoformat()  # noqa: E731
+    groups, cards = [], []
+    for key, label, types in GROUPS:
+        items = sorted((i for i in manifest if i["type"] in types), key=lambda i: i.get("published_at") or "", reverse=True)
+        groups.append({"key": key, "label": label, "count": len(items)})
+        cards += [{"group": key, "title": i["title"], "date": (i.get("published_at") or "")[:10], "url": i.get("source_url")} for i in items[:3]]
+    fed_cut, data_cut = last_day(rec["cutoffs"]["fed_communication"]), last_day(rec["cutoffs"]["data"])
+    roster_chair = json.loads((snap.SNAPSHOTS_DIR / rec["snapshot"] / "items" / "fed_records" / "roster.json").read_text()).get("chair")
+    actual_d = set(act["dissenters"]) if act else set()
+    seats = []
+    for m in r["members"]:
+        view = policy_view(m["reasoning"])
+        ids = list(dict.fromkeys(CITE_RE.findall(view) + CITE_RE.findall(m["reasoning"])))[:3]
+        seats.append({"name": m["name"], "surname": surname(m["name"]), "chair": m["name"] == roster_chair,
+                      "preferred": m["preferred"], "lean": LEAN.get(m["preferred"], 2), "odds": m["dissent_likelihood"],
+                      "vote": "dissent" if m["vote"] == "no" else "yes", "second_call": m["name"] in r["second_calls"],
+                      "view": view, "sources": [{"id": i, **(cites.get(i) or {})} for i in ids],
+                      "actual_vote": None if not act else ("dissent" if m["name"] in actual_d else "yes")})
+    sim_d = [d["name"] for d in r["dissents"]]
+    matches = [s_["surname"] for s_ in seats if s_["actual_vote"] and s_["actual_vote"] == s_["vote"]]
+    misses = [s_["surname"] for s_ in seats if s_["actual_vote"] and s_["actual_vote"] != s_["vote"]]
+    counts = {k: v for k, v in (r["chair"]["counts"] or {}).items() if v}
+    st = sc_.get("statement") if sc_ and not sc_.get("error") else None
+    dec = sc_.get("decision") if act else None
+    votes = sc_.get("votes") if act else None
+    rows = []
+    rows.append({"key": "decision", "label": "Rate decision", "simulated": opt_text(r["chair"]["D33"]),
+                 "actual": opt_text(act["decision"]) if act else None,
+                 "baselines": ([{"name": "Market pricing", "value": opt_text(dec["market"]["most_likely"]), "right": dec["market"]["right"],
+                                 "note": f"{dec['market']['probability_on_actual']}% on the actual outcome"}] if dec and dec.get("market") else [])
+                 + ([{"name": "No change", "value": "a hold", "right": dec["baseline right"]}] if dec else []),
+                 "right": dec["D33 right"] if dec else None,
+                 "verdict": None if not dec else ("Simulated call matches the actual decision" + (", and so does market pricing." if dec.get("market") and dec["market"]["right"] else ".")
+                                                  if dec["D33 right"] else "Simulated call misses the actual decision.")})
+    if votes:
+        n = int(votes["members_right_on_actual_proposal"].split()[-1])
+        mv, b1, b2 = (int(votes[k].split()[0]) for k in ("members_right_on_actual_proposal", "baseline1_right", "baseline2_right"))
+        rows.append({"key": "votes", "label": f"Member votes right, out of {n}", "max": n, "simulated": mv,
+                     "baselines": [{"name": "Everyone with the majority", "value": b1}, {"name": "Last dissenters again", "value": b2}],
+                     "verdict": ("Simulated votes beat both baselines." if mv > max(b1, b2) else
+                                 "Simulated votes tie the best baseline." if mv == max(b1, b2) else "A simple baseline gets more votes right.")})
+        rows.append({"key": "brier", "label": "Dissent odds error (Brier, lower is better)", "max": 0.25, "simulated": votes["model_brier"],
+                     "baselines": [{"name": "Majority baseline", "value": votes["baseline1_brier"]}, {"name": "Repeat baseline", "value": votes["baseline2_brier"]}],
+                     "verdict": ("Simulated dissent odds are closer than both baselines." if votes["model_brier"] < min(votes["baseline1_brier"], votes["baseline2_brier"])
+                                 else "A baseline's dissent odds are as close or closer.")})
+    if st and "word_similarity" in st:
+        rows.append({"key": "statement", "label": "Statement similarity to the actual (higher is better)", "max": 1, "simulated": st["word_similarity"],
+                     "baselines": [{"name": "Copy last statement", "value": st["copy_last_baseline_similarity"]}],
+                     "verdict": ("Simulated statement is closer than copying the last one." if st["word_similarity"] > st["copy_last_baseline_similarity"]
+                                 else "Copying the last statement is as close or closer.")})
+    dd = sc_.get("dots") if act else None
+    if dd:
+        common = [h for h in dd["abs_error"] if h in dd["baseline_abs_error"]]
+        me = round(sum(dd["abs_error"][h] for h in common) / len(common), 3)
+        be = round(sum(dd["baseline_abs_error"][h] for h in common) / len(common), 3)
+        rows.append({"key": "dots", "label": "Dot-plot median error, percentage points (lower is better)", "max": max(me, be, 0.01) * 1.5,
+                     "simulated": me, "baselines": [{"name": "Repeat last projections", "value": be}], "note": dd["note"],
+                     "verdict": "Simulated dots are closer on average." if me < be else "Repeating the last projections is as close or closer on average."})
+    exp = {"cards": cards, "groups": groups, "total": len(manifest), "fed_cut": fed_cut, "data_cut": data_cut,
+           "snapshot": rec["snapshot"], "frozen": rec["frozen"], "seats": seats, "counts": counts,
+           "proposal": r["chair"]["D33"], "how": r["chair"]["D33_how"], "d32": r["chair"]["D32"], "chair": roster_chair,
+           "vote": {"for": r["vote"]["for"], "against": r["vote"]["against"], "dissenters": [surname(n) for n in sim_d],
+                    "second_calls": [surname(n) for n in r["second_calls"]]},
+           "actual_vote": {"decision": act["decision"], "for": int(act["vote"].split("-")[0]), "against": int(act["vote"].split("-")[1]),
+                           "dissenters": [surname(n) for n in act["dissenters"]]} if act else None,
+           "matches": matches, "misses": misses, "statement": {"diff_simulated": rec["statement"]["diff_simulated"],
+                                                               "diff_actual": rec["statement"]["diff_actual"]},
+           "score_rows": rows,
+           "citations": {i: cites[i] for st_ in seats for i in CITE_RE.findall(st_["view"]) if i in cites}}
+    tally_txt = ", ".join(f"{v} preferred {opt_text(k)}" for k, v in counts.items())
+    exp["segments"] = {
+        "inputs": [{"label": "Inputs", "text": f"{len(manifest)} public items, all published before the cutoffs: members' words through {long_date(fed_cut)}, "
+                    f"Fed records and data through {long_date(data_cut)}. The snapshot is then " + ("frozen and hash-checked." if rec["frozen"] else "checked against its cutoffs (not frozen yet).")}],
+        "committee": [{"label": "Simulated", "text": f"Each seat is a simulated member reading the same snapshot. {tally_txt}. Seat colors run from dovish (cuts) to hawkish (rises)."}],
+        "tally": [{"label": "Simulated", "text": f"{tally_txt}, so the majority rule (D33) proposes {opt_text(r['chair']['D33'])} ({r['chair']['D33_how']}). "
+                   f"The old broadest-support rule (D32) would have proposed {opt_text(r['chair']['D32'])}."}]
+        + ([{"label": "Actual", "text": f"The Committee decided on {opt_text(act['decision'])}."}] if act else []),
+        "vote": [{"label": "Simulated", "text": f"{r['vote']['for']}–{r['vote']['against']}, " + (f"{names(sim_d, True)} dissent." if sim_d else "no dissents.")
+                  + (f" Second calls went to {names(r['second_calls'], True)}." if r["second_calls"] else "")}]
+        + ([{"label": "Actual", "text": f"{act['vote'].replace('-', '–')}, " + (f"{names(act['dissenters'], False)} dissent." if act["dissenters"] else "no dissents.")
+             + f" {len(matches)} of {len(seats)} simulated votes match the actual votes."}] if act else []),
+        "statement": [{"label": "Simulated", "text": "The statement writer edited the previous statement for the simulated decision and dissents."}]
+        + ([{"label": "Actual", "text": "The Fed's own edits to the same previous statement are one click away."}] if rec["statement"].get("actual") else []),
+        "score": ([{"label": "Actual", "text": "Graded against the actual outcome and three simple baselines: market pricing, copying the last statement, "
+                    "and everyone voting with the majority."}] if act else [{"label": "Simulated", "text": "Committed before the decision; scores appear after it."}]),
+    }
+    return exp
+
+
+def explainer(backtests: List[dict], headline: dict) -> dict:
+    metas = []
+    for rec in sorted(backtests, key=lambda b: b["meeting_end"]):
+        metas.append({"id": rec["snapshot"], "meeting_end": rec["meeting_end"], "kind": "backtest", "variant": "", "mock": rec.get("mock", False),
+                      **explainer_meeting(rec)})
+    for v, rec in sorted((headline.get("runs_by_variant") or {}).items()):
+        metas.append({"id": rec["snapshot"], "meeting_end": rec["meeting_end"], "kind": "headline", "variant": rec.get("variant") or v,
+                      "mock": rec.get("mock", False), **explainer_meeting(rec)})
+    default = next((m["id"] for m in metas if m["kind"] == "headline"), None) or (
+        max(metas, key=lambda m: (len((m.get("actual_vote") or {}).get("dissenters", [])), m["meeting_end"]))["id"] if metas else None)
+    return {"meetings": metas, "default": default,
+            "steps": [{"key": "inputs", "name": "The inputs"}, {"key": "committee", "name": "The committee"}, {"key": "tally", "name": "The Chair's tally"},
+                      {"key": "vote", "name": "The vote"}, {"key": "statement", "name": "The statement"}, {"key": "score", "name": "The scorecard"}]}
+
+
 def summary(backtests: List[dict], headline: dict) -> dict:
     feat = sorted(backtests, key=lambda b: (len(((b["scores"].get(b["runs"][0]["run"]) or {}).get("actual") or {}).get("dissenters", [])),
                                              b["meeting_end"]), reverse=True)
@@ -490,6 +621,7 @@ def build(results_dir: Path) -> dict:
             "backtests": sorted(backtests, key=lambda r: r["meeting_end"], reverse=True),
             "limitations": limitations()}
     out["summary"] = summary(out["backtests"], out["headline"])
+    out["explainer"] = explainer(out["backtests"], out["headline"])
     return out
 
 

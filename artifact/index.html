@@ -176,6 +176,137 @@ tr:last-child td { border-bottom: 0; }
 .finding { font-size: 1.15rem; font-weight: 600; max-width: 44rem; border-left: 4px solid var(--accent); padding: 6px 0 6px 14px; display: grid; gap: 4px; }
 .finding small { font-size: 0.88rem; font-weight: 400; color: var(--muted); }
 .jump { font-weight: 600; }
+/* Explainer (D40): a full-screen walkthrough. Dove-to-hawk scale for simulated preferences. */
+:root { --lean-0: #2f68ad; --lean-1: #6f9fcf; --lean-2: #8b948f; --lean-3: #d39a3a; --lean-4: #b4502b; --x-table: #e3e8e3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --lean-0: #6ea4e6; --lean-1: #9cc0e6; --lean-2: #9aa49e; --lean-3: #e2b25a; --lean-4: #ea8a66; --x-table: #1d2622; } }
+:root[data-theme="dark"] { --lean-0: #6ea4e6; --lean-1: #9cc0e6; --lean-2: #9aa49e; --lean-3: #e2b25a; --lean-4: #ea8a66; --x-table: #1d2622; }
+.cta { justify-self: start; font: 700 1.02rem var(--font-body); color: var(--paper); background: var(--ink); border: 0; border-radius: 999px; padding: 12px 20px; cursor: pointer; }
+.cta:hover { background: var(--accent); }
+body.x-open { overflow: hidden; }
+.explainer { overflow-x: hidden; position: fixed; left: 0; right: 0; bottom: 0; top: var(--simbar-h, 44px); z-index: 8; background: var(--paper); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.x-wrap { max-width: 64rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px 40px; display: grid; gap: 16px; }
+.x-head { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.x-head h2 { font-size: 1.35rem; }
+.x-btn { white-space: nowrap; font: 600 0.92rem var(--font-body); color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.x-btn:hover:not(:disabled) { border-color: var(--ink); }
+.x-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.x-btn:disabled { opacity: 0.45; cursor: default; }
+.x-btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.x-meetings { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.x-progress { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.x-progress button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 6px; width: 100%; font: 500 0.72rem var(--font-mono); color: var(--muted); letter-spacing: 0.03em; }
+.x-progress button::before { content: ""; height: 5px; border-radius: 3px; background: var(--rule); }
+.x-progress button.done::before { background: var(--muted); }
+.x-progress button[aria-current="step"] { color: var(--ink); }
+.x-progress button[aria-current="step"]::before { background: var(--accent); }
+.x-progress button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.x-progress .lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.x-stage { display: grid; gap: 14px; min-height: 22rem; min-width: 0; }
+.x-visual { display: grid; gap: 14px; min-width: 0; }
+.x-stage h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.01em; }
+.x-caption { display: grid; gap: 8px; max-width: 46rem; font-size: 0.98rem; }
+.x-caption .seg { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; }
+.x-caption .seg + .seg { border-top: 1px solid var(--rule); padding-top: 10px; }
+.x-nav { display: flex; gap: 10px; align-items: center; justify-content: space-between; border-top: 1px solid var(--rule); padding-top: 12px; }
+.x-nav .count { font: 500 0.8rem var(--font-mono); color: var(--muted); text-align: center; flex: 1; min-width: 0; }
+.x-tag { font: 600 0.72rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; }
+.x-tag.sim { color: var(--accent); background: var(--accent-soft); } .x-tag.act { color: var(--paper); background: var(--ink); }
+
+/* 1. inputs */
+.x-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.x-card { background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--muted); border-radius: 4px; padding: 8px 10px; display: grid; gap: 2px; font-size: 0.82rem; min-width: 0; transition: transform .6s cubic-bezier(.5,0,.3,1), opacity .6s; }
+.x-card[data-g="remarks"] { border-left-color: var(--lean-0); } .x-card[data-g="fed"] { border-left-color: var(--ink); } .x-card[data-g="data"] { border-left-color: var(--lean-3); }
+.x-card .d { font: 500 0.72rem var(--font-mono); color: var(--muted); }
+.x-card a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; } .x-card a:hover { text-decoration: underline; }
+.x-card.filed { transform: translateY(70px) scale(.85); opacity: 0; }
+.x-box { position: relative; border: 2px solid var(--ink); border-radius: 8px; padding: 16px; display: grid; gap: 10px; background: var(--surface); }
+.x-box .row { display: grid; grid-template-columns: minmax(8rem, 14rem) 1fr 3rem; gap: 10px; align-items: center; font-size: 0.9rem; }
+.x-box .bar { height: 10px; border-radius: 5px; background: var(--rule); overflow: hidden; }
+.x-box .bar i { display: block; height: 100%; width: 0; transition: width .8s ease; }
+.x-box .row[data-g="remarks"] .bar i { background: var(--lean-0); } .x-box .row[data-g="fed"] .bar i { background: var(--ink); } .x-box .row[data-g="data"] .bar i { background: var(--lean-3); }
+.x-stamp { justify-self: start; font: 700 0.85rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--no); border: 2px solid var(--no); border-radius: 4px; padding: 6px 10px; max-width: 100%; transform-origin: left center; transform: rotate(-2deg) scale(1.08); opacity: 0; transition: transform .35s, opacity .35s; }
+.x-box.locked .x-stamp { transform: rotate(-2deg) scale(1); opacity: 1; }
+
+/* 2 + 4. committee table */
+.x-room { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .x-room { grid-template-columns: 1fr; } }
+.x-table { position: relative; width: 100%; aspect-ratio: 1.35; max-width: 100%; }
+.x-table .oval { position: absolute; inset: 22% 18%; border-radius: 50%; background: var(--x-table); border: 1px solid var(--rule); display: grid; place-items: center; text-align: center; padding: 8px; }
+.x-table .oval span { font: 500 0.72rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.seat { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 2px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); font: inherit; }
+.seat .dot { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font: 600 0.8rem var(--font-mono); color: var(--surface); background: var(--rule); border: 3px solid var(--paper); box-shadow: 0 0 0 1px var(--rule); transition: background .4s, box-shadow .3s, transform .3s; }
+.seat .nm { font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+.seat.lit .dot { background: var(--c); }
+.seat.speaking .dot { box-shadow: 0 0 0 4px var(--accent); transform: scale(1.12); }
+.seat[aria-pressed="true"] .dot { box-shadow: 0 0 0 4px var(--ink); }
+.seat:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+.seat .chair { font: 600 0.6rem var(--font-mono); color: var(--muted); text-transform: uppercase; }
+.seat .vb { font: 700 0.62rem var(--font-mono); text-transform: uppercase; padding: 1px 5px; border-radius: 3px; opacity: 0; transition: opacity .3s; }
+.seat.flipped .vb.sim { opacity: 1; }
+.seat .vb.sim.yes { color: var(--yes); border: 1px solid var(--yes); } .seat .vb.sim.dissent { color: var(--surface); background: var(--no); }
+.seat .vb.act { display: none; } .x-table.show-actual .seat .vb.act { display: inline-block; opacity: 1; }
+.seat .vb.act.yes { color: var(--ink); border: 1px dashed var(--ink); } .seat .vb.act.dissent { color: var(--paper); background: var(--ink); }
+.seat.pulse .dot { animation: xpulse 0.9s ease-in-out 2; }
+.x-table.vote { aspect-ratio: 1.1; margin-top: 8px; }
+.seat.match .dot { box-shadow: 0 0 0 4px var(--yes); } .seat.miss .dot { box-shadow: 0 0 0 4px var(--no); }
+.seat.miss .vb.act { outline: 2px solid var(--no); }
+.x-vt table { min-width: 0; font-size: 0.88rem; } .x-vt td, .x-vt th { padding: 6px 10px; }
+@keyframes xpulse { 50% { box-shadow: 0 0 0 9px var(--warn); } }
+.x-scale { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted); }
+.x-scale i { width: 22px; height: 12px; border-radius: 3px; display: inline-block; }
+.x-panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 14px; display: grid; gap: 8px; font-size: 0.92rem; min-width: 0; overflow-wrap: anywhere; }
+.x-panel .kv { font-size: 0.88rem; }
+.x-panel ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; }
+.x-votesum { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 0.95rem; }
+.x-mark { white-space: nowrap; }
+.x-mark.ok { color: var(--yes); font-weight: 700; } .x-mark.bad { color: var(--no); font-weight: 700; }
+
+/* 3. tally */
+.x-tally { display: grid; gap: 14px; max-width: 46rem; }
+.x-tally .split { height: 44px; position: relative; overflow: visible; margin-top: 14px; }
+.x-tally .split div { width: 0 !important; transition: width .9s cubic-bezier(.3,.7,.3,1); }
+.x-tally.go .split div { width: var(--w) !important; }
+.x-tally .half { position: absolute; left: 50%; top: -8px; bottom: -8px; width: 2px; background: var(--ink); }
+.x-tally .half::after { content: "majority"; position: absolute; top: -18px; left: 6px; font: 500 0.7rem var(--font-mono); color: var(--muted); white-space: nowrap; }
+.x-rule { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; padding: 12px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--surface); }
+.x-rule.old { opacity: 0.5; border-style: dashed; background: transparent; }
+.x-rule b { font-size: 1.05rem; }
+.x-split-lab { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); }
+.x-split-lab i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; vertical-align: -1px; margin-right: 4px; }
+
+/* 5. statement */
+.x-red .redline del, .x-red .redline ins { transition: background .3s, color .3s, opacity .3s; }
+.x-red.anim .redline del:not(.on) { text-decoration: none; background: transparent; color: inherit; }
+.x-red.anim .redline ins:not(.on) { opacity: 0; }
+
+/* 6. scorecard */
+.x-score { display: grid; gap: 12px; }
+.x-row { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; display: grid; gap: 8px; }
+.x-row h4 { margin: 0; font-size: 0.98rem; }
+.x-meter { display: grid; grid-template-columns: minmax(7rem, 13rem) minmax(0, 1fr) 4rem; gap: 8px; align-items: center; font-size: 0.86rem; }
+.x-meter .bar { height: 12px; border-radius: 6px; background: var(--rule); overflow: hidden; }
+.x-meter .bar i { display: block; height: 100%; width: 0; background: var(--muted); transition: width .8s ease; }
+.x-meter.sim .bar i { background: var(--accent); }
+.x-score.go .x-meter .bar i { width: var(--w); }
+.x-meter .v { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+.x-chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.x-chips .chip { white-space: normal; text-align: left; }
+.x-verdict { font-size: 0.9rem; border-top: 1px dashed var(--rule); padding-top: 6px; }
+@media (max-width: 560px) {
+  .x-cards { grid-template-columns: 1fr 1fr; }
+  .x-box .row { grid-template-columns: 1fr 2.5rem; } .x-box .row .bar { grid-column: 1 / -1; grid-row: 2; }
+  .x-meter { grid-template-columns: 1fr 3.4rem; } .x-meter .bar { grid-column: 1 / -1; grid-row: 2; }
+  .seat .dot { width: 36px; height: 36px; font-size: 0.7rem; border-width: 2px; }
+  .seat .nm { font-size: 0.64rem; }
+  .x-table { aspect-ratio: 1.05; } .x-table.vote { aspect-ratio: 0.85; }
+  .x-progress .lbl { display: none; }
+  .x-table.show-actual .seat .vb.act { display: none; }
+  .seat .vb { font-size: 0.56rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .x-card, .x-box .bar i, .x-stamp, .seat .dot, .seat .vb, .x-tally .split div, .x-meter .bar i, .x-red .redline del, .x-red .redline ins { transition: none !important; animation: none !important; }
+  .seat.pulse .dot { animation: none !important; }
+}
 footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size: 0.85rem; color: var(--muted); }
 
 @media (max-width: 640px) {
@@ -217,6 +348,20 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
   <section aria-labelledby="scoreboard" id="scoreboard-sec"></section>
   <section aria-labelledby="limits" id="limits-sec"></section>
 </main>
+<section class="explainer" id="explainer" hidden aria-labelledby="x-title">
+  <div class="x-wrap">
+    <div class="x-head">
+      <button type="button" class="x-btn" id="x-back">← Back to summary</button>
+      <h2 id="x-title" tabindex="-1">How a meeting is simulated</h2>
+      <button type="button" class="x-btn" id="x-auto" aria-pressed="false">Autoplay</button>
+    </div>
+    <div class="x-meetings" id="x-meetings" role="group" aria-label="Choose a meeting"></div>
+    <ol class="x-progress" id="x-progress" aria-label="Steps"></ol>
+    <div class="x-stage" id="x-stage" aria-live="polite"></div>
+    <div class="x-nav"><button type="button" class="x-btn" id="x-prev">← Back</button><span class="count" id="x-count"></span><button type="button" class="x-btn primary" id="x-next">Next →</button></div>
+    <p class="note">Use ← and → to move between steps, Esc to return. Every model output is labeled Simulated; every real outcome, Actual.</p>
+  </div>
+</section>
 <footer><div class="wrap" id="foot"></div></footer>
 
 <script src="data.js"></script>
@@ -270,7 +415,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
       "<p class='verdict'>" + esc(c.verdict) + (c.mock ? " <span class='chip warn'>TEST DATA</span>" : "") + "</p></div>").join("");
     el.innerHTML =
       "<div style='display:grid;gap:14px'><p class='eyebrow'>Executive summary</p><h1 id='summary-title'>Shadow FOMC</h1>" +
-      "<p class='what'>A simulated version of the Federal Reserve's rate-setting committee, the FOMC: " + R.member_skills + " AI members, each built from a real official's public speeches and votes. Before each meeting it predicts the interest-rate decision, the vote and the statement, then grades itself against what the real committee did and against simple baselines.</p></div>" +
+      "<p class='what' id='what'>A simulated version of the Federal Reserve's rate-setting committee, the FOMC: " + R.member_skills + " AI members, each built from a real official's public speeches and votes. Before each meeting it predicts the interest-rate decision, the vote and the statement, then grades itself against what the real committee did and against simple baselines.</p><button type='button' class='cta' id='open-explainer'>Watch how a meeting is simulated →</button></div>" +
       (steps.length ? "<div style='display:grid;gap:10px'><h2>How it works</h2><p class='note'>Click a step for what it does and a real example from the " + esc(meet) + " meeting run.</p>" +
         "<div class='flow-tools'><button type='button' id='open-all'>Open all steps</button><button type='button' id='close-all'>Close all</button></div>" +
         "<ol class='flow'>" + steps.map((s, i) => "<li id='step-" + i + "'><span class='num' aria-hidden='true'>" + (i + 1) + "</span>" +
@@ -293,6 +438,201 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
     const oa = $("open-all"), ca = $("close-all");
     if (oa) oa.addEventListener("click", () => el.querySelectorAll(".flow li").forEach((li) => setOpen(li, true)));
     if (ca) ca.addEventListener("click", () => el.querySelectorAll(".flow li").forEach((li) => setOpen(li, false)));
+  }
+
+  /* ---------- Explainer (D40): full-screen walkthrough, every value from data.js ---------- */
+  const X = D.explainer;
+  const RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const xs = { open: false, meeting: X && X.default, step: 0, timers: [], auto: null, showActual: false, stView: "simulated", seat: null };
+  const later = (fn, ms) => { if (RM) { fn(); return; } xs.timers.push(setTimeout(fn, ms)); };
+  const clearTimers = () => { xs.timers.forEach(clearTimeout); xs.timers = []; };
+  const xm = () => X.meetings.find((m) => m.id === xs.meeting) || X.meetings[0];
+  const tag = (lab) => "<span class='x-tag " + (lab === "Actual" ? "act" : "sim") + "'>" + esc(lab) + "</span>";
+  const segs = (list) => (list || []).map((g) => "<div class='seg seg-" + esc(g.label.toLowerCase()) + "'><p><strong class='lab'>" + esc(g.label) + ":</strong> " + esc(g.text) + "</p></div>").join("");
+  const mLabel = (m) => day(m.meeting_end) + (m.variant ? " · " + m.variant : "") + (m.kind === "headline" ? " (headline)" : "");
+  const leanColor = (l) => "var(--lean-" + l + ")";
+  const initials = (n) => n.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join("").slice(0, 3);
+
+  function seatsHtml(m, mode) {
+    const n = m.seats.length;
+    return "<div class='x-table" + (mode === "vote" ? " vote" : "") + "' id='x-table'><div class='oval'><span>" + (mode === "vote" ? "Simulated vote" : "Simulated committee") + "<br>" + esc(m.snapshot) + "</span></div>" +
+      m.seats.map((s, i) => {
+        const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
+        const x = 50 + 41 * Math.cos(a), y = 50 + (mode === "vote" ? 37 : 39) * Math.sin(a);
+        return "<button type='button' class='seat' data-i='" + i + "' style='left:" + x.toFixed(2) + "%;top:" + y.toFixed(2) + "%;--c:" + leanColor(s.lean) + "' aria-pressed='false' aria-label='" +
+          esc("the simulated " + s.surname + ": prefers " + opt(s.preferred) + (mode === "vote" ? ", simulated vote " + s.vote : "")) + "'>" +
+          "<span class='dot'>" + esc(initials(s.name)) + "</span><span class='nm'>" + esc(s.surname) + "</span>" + (s.chair ? "<span class='chair'>Chair</span>" : "") +
+          (mode === "vote" ? "<span class='vb sim " + s.vote + "'>" + (s.vote === "dissent" ? "✕ dissent" : "✓ yes") + "</span>" + (s.actual_vote ? "<span class='vb act " + s.actual_vote + "'>Actual " + (s.actual_vote === "dissent" ? "✕" : "✓") + "</span>" : "") : "") +
+          "</button>";
+      }).join("") + "</div>";
+  }
+  const scaleHtml = () => "<div class='x-scale' aria-label='Seat color scale'><span>Dovish</span>" + [0, 1, 2, 3, 4].map((l) => "<i style='background:" + leanColor(l) + "' title='" + esc(opt(Object.keys(OPT)[l])) + "'></i>").join("") + "<span>Hawkish</span><span>· color = simulated preferred policy</span></div>";
+
+  function seatPanel(m, i) {
+    if (i == null) return "<div class='x-panel'><p class='eyebrow'>Simulated view</p><p class='muted'>Select a seat to read that simulated member's view, preferred rate, dissent odds and sources.</p></div>";
+    const s = m.seats[i];
+    return "<div class='x-panel'><p class='eyebrow'>" + tag("Simulated") + " view of the simulated " + esc(s.surname) + (s.chair ? " (Chair)" : "") + "</p>" +
+      "<p>" + cited(s.view, m.citations || {}) + "</p>" +
+      "<dl class='kv'><dt>Simulated preference</dt><dd>" + esc(opt(s.preferred)) + "</dd><dt>Simulated dissent odds</dt><dd>" + esc(s.odds) + "% against " + esc(opt(m.proposal)) + "</dd></dl>" +
+      (s.sources.length ? "<p class='eyebrow'>Cited sources (inputs)</p><ul>" + s.sources.map((c) => "<li>" + (c.url ? "<a href='" + esc(c.url) + "' target='_blank' rel='noopener'>" + esc(c.title || c.id) + "</a>" : esc(c.title || c.id)) + (c.published_at ? " <span class='muted mono'>" + esc(c.published_at.slice(0, 10)) + "</span>" : "") + "</li>").join("") + "</ul>" : "") + "</div>";
+  }
+
+  const STEP = {
+    inputs(m) {
+      const max = Math.max(...m.groups.map((g) => g.count), 1);
+      const html = "<h3>The inputs</h3><div class='x-cards' id='x-cards'>" + m.cards.map((c) => "<div class='x-card' data-g='" + esc(c.group) + "'><span class='d'>" + esc(c.date) + "</span>" +
+          (c.url ? "<a href='" + esc(c.url) + "' target='_blank' rel='noopener'>" + esc(c.title) + "</a>" : esc(c.title)) + "</div>").join("") + "</div>" +
+        "<div class='x-box' id='x-box'><p class='eyebrow'>Snapshot " + esc(m.snapshot) + " · " + m.total + " items</p>" +
+        m.groups.map((g) => "<div class='row' data-g='" + esc(g.key) + "'><span>" + esc(g.label) + "</span><span class='bar'><i data-w='" + (100 * g.count / max).toFixed(1) + "%'></i></span><span class='num'>" + g.count + "</span></div>").join("") +
+        "<span class='x-stamp'>Locked · words through " + esc(day(m.fed_cut)) + " · data through " + esc(day(m.data_cut)) + "</span></div>";
+      return { html, run() {
+        const cards = [...document.querySelectorAll("#x-cards .x-card")];
+        const fill = () => document.querySelectorAll("#x-box .bar i").forEach((b) => { b.style.width = b.dataset.w; });
+        if (RM) { fill(); $("x-box").classList.add("locked"); return; }
+        cards.forEach((c, k) => later(() => c.classList.add("filed"), 400 + k * 160));
+        later(fill, 400 + cards.length * 160);
+        later(() => { $("x-box").classList.add("locked"); cards.forEach((c) => c.classList.remove("filed")); cards.forEach((c) => { c.style.opacity = "0.55"; }); }, 1400 + cards.length * 160);
+      } };
+    },
+    committee(m) {
+      const html = "<h3>The committee</h3>" + scaleHtml() + "<div class='x-room'>" + seatsHtml(m, "committee") + "<div id='x-panel'>" + seatPanel(m, xs.seat) + "</div></div>";
+      return { html, run() {
+        const seats = [...document.querySelectorAll("#x-table .seat")];
+        seats.forEach((el) => el.addEventListener("click", () => { xs.seat = +el.dataset.i; seats.forEach((o) => o.setAttribute("aria-pressed", String(o === el))); $("x-panel").innerHTML = seatPanel(m, xs.seat); stopAuto(); }));
+        if (xs.seat != null && seats[xs.seat]) seats[xs.seat].setAttribute("aria-pressed", "true");
+        if (RM) { seats.forEach((s) => s.classList.add("lit")); return; }
+        seats.forEach((s, k) => later(() => { seats.forEach((o) => o.classList.remove("speaking")); s.classList.add("lit", "speaking"); }, 300 + k * 260));
+        later(() => seats.forEach((o) => o.classList.remove("speaking")), 300 + seats.length * 260 + 200);
+      } };
+    },
+    tally(m) {
+      const total = Object.values(m.counts).reduce((a, b) => a + b, 0) || 1;
+      const html = "<h3>The Chair's tally</h3><div class='x-tally' id='x-tally'><p class='eyebrow'>" + tag("Simulated") + " preferred policies</p>" +
+        "<div class='split' role='img' aria-label='" + esc(Object.entries(m.counts).map(([k, c]) => c + " " + opt(k)).join(", ")) + "'>" +
+        Object.entries(m.counts).map(([k, c]) => "<div class='o-" + k + "' style='--w:" + (100 * c / total) + "%'>" + c + " " + esc(SHORT[k] || k) + "</div>").join("") + "<span class='half' aria-hidden='true'></span></div>" +
+        "<div class='x-split-lab'>" + Object.entries(m.counts).map(([k, c]) => "<span><i class='o-" + k + "' style='background:" + leanColor(LEANKEY[k]) + "'></i>" + c + " " + esc(opt(k)) + "</span>").join("") + "</div>" +
+        "<div class='x-rule'><span><span class='eyebrow'>Majority rule (D33, official)</span><br><b>" + tag("Simulated") + " proposal: " + esc(opt(m.proposal)) + "</b></span><span class='muted'>" + esc(m.how) + "</span></div>" +
+        "<div class='x-rule old'><span><span class='eyebrow'>Broadest-support rule (D32, old, for comparison)</span><br><b>Would have proposed: " + esc(opt(m.d32)) + "</b></span><span class='muted'>not used</span></div>" +
+        (m.actual_vote ? "<div class='x-rule'><span><span class='eyebrow'>Real decision</span><br><b>" + tag("Actual") + " " + esc(opt(m.actual_vote.decision)) + "</b></span><span class='" + (m.actual_vote.decision === m.proposal ? "x-mark ok'>✓ matches" : "x-mark bad'>✗ differs") + "</span></div>" : "") + "</div>";
+      return { html, run() { later(() => $("x-tally").classList.add("go"), 150); } };
+    },
+    vote(m) {
+      const A = m.actual_vote;
+      const html = "<h3>The vote</h3><div class='x-votesum'><span>" + tag("Simulated") + " " + m.vote.for + "–" + m.vote.against + (m.vote.dissenters.length ? ", dissent: " + esc(m.vote.dissenters.join(", ")) : ", no dissents") + "</span>" +
+        "<button type='button' class='x-btn' id='x-actual' aria-pressed='" + (xs.showActual && A ? "true" : "false") + "'" + (A ? "" : " disabled") + ">" + (A ? "Show actual vote" : "Actual vote: pending") + "</button>" +
+        "<span id='x-actual-sum'" + (xs.showActual && A ? "" : " hidden") + ">" + (A ? tag("Actual") + " " + A.for + "–" + A.against + (A.dissenters.length ? ", dissent: " + esc(A.dissenters.join(", ")) : ", no dissents") +
+          " · <span class='x-mark ok'>✓ " + m.matches.length + " match</span> · <span class='x-mark bad'>✗ " + m.misses.length + " miss" + (m.misses.length ? ": " + esc(m.misses.join(", ")) : "") + "</span>" : "") + "</span></div>" +
+        (m.vote.second_calls.length ? "<p class='note'>Pulsing seats got a second call because their simulated rule was unclear on the proposal.</p>" : "") +
+        "<div class='x-room'>" + seatsHtml(m, "vote") + "<div class='x-panel'><p class='eyebrow'>How to read it</p><p>The table is the <strong>simulated</strong> vote: each seat shows its simulated vote (✓ yes, ✕ dissent) on the simulated proposal, " + esc(opt(m.proposal)) + ". " +
+        (A ? "Turn on the actual vote to see each real vote under it; a green ring marks a match and a red ring a miss." : "The actual vote appears here after the meeting.") + "</p></div></div>" +
+        (A ? "<div class='table x-vt' id='x-vt'" + (xs.showActual ? "" : " hidden") + "><table><thead><tr><th>Member</th><th>Simulated vote</th><th>Actual vote</th><th></th></tr></thead><tbody>" +
+          m.seats.map((s) => "<tr><td>" + esc(s.surname) + "</td><td>" + esc(s.vote) + "</td><td>" + esc(s.actual_vote || "") + "</td><td>" + (s.actual_vote === s.vote ? "<span class='x-mark ok'>✓ match</span>" : "<span class='x-mark bad'>✗ miss</span>") + "</td></tr>").join("") + "</tbody></table></div>" : "");
+      return { html, run() {
+        const tbl = $("x-table"), seats = [...tbl.querySelectorAll(".seat")];
+        seats.forEach((s) => s.classList.add("lit"));
+        const btn = $("x-actual");
+        const apply = () => { tbl.classList.toggle("show-actual", xs.showActual && !!A); btn.setAttribute("aria-pressed", String(xs.showActual && !!A)); $("x-actual-sum").hidden = !(xs.showActual && A); if ($("x-vt")) $("x-vt").hidden = !(xs.showActual && A);
+          seats.forEach((el) => { const s = m.seats[+el.dataset.i], on = xs.showActual && !!s.actual_vote;
+            el.classList.toggle("match", on && s.actual_vote === s.vote); el.classList.toggle("miss", on && s.actual_vote !== s.vote); }); };
+        if (A) btn.addEventListener("click", () => { xs.showActual = !xs.showActual; apply(); stopAuto(); });
+        const second = seats.filter((el) => m.seats[+el.dataset.i].second_call), rest = seats.filter((el) => !m.seats[+el.dataset.i].second_call);
+        if (RM) { seats.forEach((s) => s.classList.add("flipped")); apply(); return; }
+        second.forEach((s) => s.classList.add("pulse"));
+        const t0 = second.length ? 1900 : 300;
+        later(() => second.forEach((s) => { s.classList.remove("pulse"); s.classList.add("flipped"); }), t0);
+        rest.forEach((s, k) => later(() => s.classList.add("flipped"), t0 + 200 + k * 120));
+        later(apply, t0 + 300 + rest.length * 120);
+      } };
+    },
+    statement(m) {
+      const diff = xs.stView === "actual" && m.statement.diff_actual ? m.statement.diff_actual : m.statement.diff_simulated;
+      const out = [[]];
+      (diff || []).forEach(([op, t]) => t.split("¶").forEach((part, k) => { if (k > 0) out.push([]); part = part.trim();
+        if (part) out[out.length - 1].push(op === "=" ? esc(part) : op === "-" ? "<del>" + esc(part) + "</del>" : "<ins>" + esc(part) + "</ins>"); }));
+      const html = "<h3>The statement</h3><div class='switch' role='group' aria-label='Choose edits'><button type='button' class='x-btn' data-v='simulated' aria-pressed='" + (xs.stView !== "actual") + "'>Simulated edits</button>" +
+        "<button type='button' class='x-btn' data-v='actual' aria-pressed='" + (xs.stView === "actual") + "'" + (m.statement.diff_actual ? "" : " disabled") + ">" + (m.statement.diff_actual ? "Actual edits (Fed)" : "Actual edits: pending") + "</button></div>" +
+        "<p class='eyebrow'>" + tag(xs.stView === "actual" ? "Actual" : "Simulated") + " " + (xs.stView === "actual" ? "the Fed's edits to the previous statement" : "the statement writer's edits to the previous statement") + "</p>" +
+        "<div class='legend'><span><del>removed</del></span><span><ins>added</ins></span></div>" +
+        "<div class='x-red anim' id='x-red'><div class='redline'>" + out.filter((p) => p.length).map((p) => "<p>" + p.join(" ") + "</p>").join("") + "</div></div>";
+      return { html, run() {
+        document.querySelectorAll("#x-stage .switch .x-btn").forEach((b) => b.addEventListener("click", () => { if (b.disabled) return; xs.stView = b.dataset.v; renderStep(); stopAuto(); }));
+        const marks = [...document.querySelectorAll("#x-red del, #x-red ins")];
+        if (RM) { $("x-red").classList.remove("anim"); return; }
+        marks.forEach((e, k) => later(() => e.classList.add("on"), 500 + k * 220));
+        later(() => $("x-red").classList.remove("anim"), 700 + marks.length * 220);
+      } };
+    },
+    score(m) {
+      const meter = (label, v, max, cls) => "<div class='x-meter " + (cls || "") + "'><span>" + label + "</span><span class='bar'><i style='--w:" + Math.max(0, Math.min(100, 100 * v / max)).toFixed(1) + "%'></i></span><span class='v'>" + esc(v) + "</span></div>";
+      const rows = m.score_rows.map((r) => {
+        if (r.key === "decision") {
+          return "<div class='x-row'><h4>" + esc(r.label) + "</h4><div class='x-chips'><span class='chip info'>Simulated: " + esc(r.simulated) + (r.right == null ? "" : r.right ? " ✓" : " ✗") + "</span>" +
+            (r.actual ? "<span class='chip'>Actual: " + esc(r.actual) + "</span>" : "<span class='chip'>Actual: pending</span>") +
+            r.baselines.map((b) => "<span class='chip'>" + esc(b.name) + ": " + esc(b.value) + (b.right ? " ✓" : " ✗") + (b.note ? " · " + esc(b.note) : "") + "</span>").join("") + "</div>" +
+            (r.verdict ? "<p class='x-verdict'>" + esc(r.verdict) + "</p>" : "") + "</div>";
+        }
+        return "<div class='x-row'><h4>" + esc(r.label) + "</h4>" + meter("Simulated", r.simulated, r.max, "sim") + r.baselines.map((b) => meter(esc(b.name), b.value, r.max)).join("") +
+          (r.note ? "<p class='note'>" + esc(r.note) + "</p>" : "") + "<p class='x-verdict'>" + esc(r.verdict) + "</p></div>";
+      }).join("");
+      const html = "<h3>The scorecard</h3>" + (m.score_rows.length && m.actual_vote ? "<div class='x-score' id='x-score'>" + rows + "</div>" : "<div class='x-row'><h4>Scores pending</h4><p>Simulated prediction committed; it is scored once the actual decision is published.</p></div>");
+      return { html, run() { later(() => { const s = $("x-score"); if (s) s.classList.add("go"); }, 150); } };
+    },
+  };
+  const LEANKEY = { lower_50: 0, lower_25: 1, hold: 2, raise_25: 3, raise_50: 4 };
+
+  function renderStep() {
+    clearTimers();
+    const m = xm(), st = X.steps[xs.step], out = STEP[st.key](m);
+    $("x-stage").innerHTML = "<div class='x-visual'>" + out.html + "</div><div class='x-caption'>" + segs(m.segments[st.key]) + "</div>";
+    $("x-progress").querySelectorAll("button").forEach((b, i) => { b.classList.toggle("done", i < xs.step); if (i === xs.step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    $("x-prev").disabled = xs.step === 0;
+    $("x-next").textContent = xs.step === X.steps.length - 1 ? "Back to summary" : "Next →";
+    $("x-count").textContent = "Step " + (xs.step + 1) + " of " + X.steps.length + " · " + mLabel(m);
+    $("x-meetings").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === m.id)));
+    out.run();
+  }
+  function go(i) { xs.step = Math.max(0, Math.min(X.steps.length - 1, i)); renderStep(); }
+  function next() { if (xs.step === X.steps.length - 1) closeX(); else go(xs.step + 1); }
+  function stopAuto() { if (xs.auto) { clearInterval(xs.auto); xs.auto = null; $("x-auto").setAttribute("aria-pressed", "false"); $("x-auto").textContent = "Autoplay"; } }
+  function toggleAuto() {
+    if (xs.auto) { stopAuto(); return; }
+    $("x-auto").setAttribute("aria-pressed", "true"); $("x-auto").textContent = "Pause";
+    xs.auto = setInterval(() => { if (xs.step >= X.steps.length - 1) { stopAuto(); return; } go(xs.step + 1); }, 7000);
+  }
+  function openX(fromHash) {
+    if (!X || !X.meetings.length) return;
+    const bar = document.querySelector(".simbar");
+    document.documentElement.style.setProperty("--simbar-h", (bar ? bar.offsetHeight : 0) + "px");
+    xs.open = true; $("explainer").hidden = false; document.body.classList.add("x-open");
+    if (!fromHash && location.hash !== "#explainer") history.replaceState(null, "", "#explainer");
+    renderStep(); $("x-title").focus();
+  }
+  function closeX() {
+    stopAuto(); clearTimers(); xs.open = false; $("explainer").hidden = true; document.body.classList.remove("x-open");
+    if (location.hash === "#explainer") history.replaceState(null, "", location.pathname + location.search);
+    const b = $("open-explainer"); if (b) b.focus();
+  }
+  function setupExplainer() {
+    if (!X || !X.meetings.length) { const b = $("open-explainer"); if (b) b.hidden = true; return; }
+    $("x-meetings").innerHTML = "<span class='eyebrow'>Meeting</span>" + X.meetings.map((m) => "<button type='button' class='x-btn' data-id='" + esc(m.id) + "'>" + esc(mLabel(m)) + (m.mock ? " · TEST DATA" : "") + "</button>").join("");
+    $("x-meetings").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { xs.meeting = b.dataset.id; xs.seat = null; xs.showActual = false; xs.stView = "simulated"; renderStep(); }));
+    $("x-progress").innerHTML = X.steps.map((s, i) => "<li><button type='button' data-i='" + i + "' aria-label='" + esc("Step " + (i + 1) + ": " + s.name) + "'><span class='lbl'>" + (i + 1) + ". " + esc(s.name) + "</span></button></li>").join("");
+    $("x-progress").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { stopAuto(); go(+b.dataset.i); }));
+    $("x-prev").addEventListener("click", () => { stopAuto(); go(xs.step - 1); });
+    $("x-next").addEventListener("click", () => { stopAuto(); next(); });
+    $("x-back").addEventListener("click", closeX);
+    const cta = $("open-explainer"); if (cta) cta.addEventListener("click", () => openX(false));
+    $("x-auto").addEventListener("click", toggleAuto);
+    document.addEventListener("keydown", (e) => {
+      if (!xs.open || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "")) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); stopAuto(); if (xs.step < X.steps.length - 1) go(xs.step + 1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); stopAuto(); go(xs.step - 1); }
+      else if (e.key === "Escape") { e.preventDefault(); closeX(); }
+    });
+    window.addEventListener("hashchange", () => { if (location.hash === "#explainer" && !xs.open) openX(true); else if (location.hash !== "#explainer" && xs.open) closeX(); });
+    window.addEventListener("resize", () => { if (xs.open) { const bar = document.querySelector(".simbar"); document.documentElement.style.setProperty("--simbar-h", (bar ? bar.offsetHeight : 0) + "px"); } });
+    if (location.hash === "#explainer") openX(true);
   }
 
   /* ---------- December headline ---------- */
@@ -434,6 +774,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
 
   function renderMeeting() { meeting(); statement(); dots(); }
   summaryRender();
+  setupExplainer();
   headline();
   if (B.length) renderMeeting(); else $("meeting-sec").innerHTML = "<p class='note'>No backtest results yet.</p>";
   scoreboard(); limits();
