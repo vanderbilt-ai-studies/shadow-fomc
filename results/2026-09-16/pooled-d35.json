@@ -13,7 +13,7 @@
  "pooled_split": "10 hold vs 14 raise_25",
  "decision": "raise_25",
  "how": "pooled absolute majority",
- "unresolved": false,
+ "D36": null,
  "chair": "Kevin Warsh",
  "chair_preferences": [
   "raise_25",
@@ -204,6 +204,15 @@
   "false_dissenters": [],
   "missed_dissenters": [],
   "brier_mean_likelihood": 0.012,
-  "note": "Brier here uses each member's mean likelihood on the pooled decision"
+  "note": "Brier here uses each member's mean likelihood on the pooled decision",
+  "market_baseline": {
+   "most_likely": "raise_25",
+   "right": true,
+   "probability_on_actual": 90.7,
+   "as_of_date": "2026-09-14",
+   "source": "CME FedWatch as reported by 247 Wall St",
+   "source_date": "2026-09-14",
+   "notes": ""
+  }
  }
 }

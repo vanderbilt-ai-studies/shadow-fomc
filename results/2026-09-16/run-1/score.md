@@ -4,7 +4,7 @@ Actual: **raise_25** to [3.75, 4.0], vote 12-0, dissenters: none.
 
 | Item | Model | Baselines |
 | --- | --- | --- |
-| Decision (D33, official) | raise_25 ✓ | no change: hold ✗ |
+| Decision (D33, official) | raise_25 ✓ | no change: hold ✗; market (D2): raise_25 ✓ (90.7% on actual) |
 | Decision (D32, comparison) | raise_25 ✓ | |
 | Vote count | 12-0 | |
 | Dissenters | none | |
@@ -14,6 +14,8 @@ Actual: **raise_25** to [3.75, 4.0], vote 12-0, dissenters: none.
 | Statement changed sentences (precision / recall) | 1.0 / 0.5 | copy last: changes none |
 | Dots median (12 voters of 19 participants) | {'2026': 3.875, '2027': 3.625, '2028': 3.375, 'Longer run': 3.0} | repeat last SEP: {'2026': 3.8, '2027': 3.6, '2028': 3.4, 'Longer run': 3.1} |
 | Dots abs. error vs. actual {'2026': 4.1, '2027': 4.1, '2028': 3.9, '2029': 3.6, 'Longer run': 3.2} | {'2026': 0.225, '2027': 0.475, '2028': 0.525, 'Longer run': 0.2} | {'2026': 0.3, '2027': 0.5, '2028': 0.5, 'Longer run': 0.1} |
+
+Market pricing (D2): {'raise_25': 90.7, 'hold': 9.3} as of 2026-09-14; source CME FedWatch as reported by 247 Wall St (2026-09-14).
 
 ### Run notes
 - Fresh first round (12 member calls), Chair computed (D33 official: preferred policies **6 hold vs 6 +25**, a tie broken by the Chair's preference for +25; D32 comparison: +25), 0 second calls, 1 statement call. Snapshot not frozen (owner's decision); marked in run.json.

@@ -13,7 +13,7 @@
  "pooled_split": "15 hold vs 9 raise_25",
  "decision": "hold",
  "how": "pooled absolute majority",
- "unresolved": false,
+ "D36": null,
  "chair": "Kevin Warsh",
  "chair_preferences": [
   "raise_25",
@@ -216,6 +216,15 @@
    "Lisa D. Cook"
   ],
   "brier_mean_likelihood": 0.147,
-  "note": "Brier here uses each member's mean likelihood on the pooled decision"
+  "note": "Brier here uses each member's mean likelihood on the pooled decision",
+  "market_baseline": {
+   "most_likely": "hold",
+   "right": true,
+   "probability_on_actual": 83.0,
+   "as_of_date": "2026-10-20",
+   "source": "CME FedWatch as reported by Norada Real Estate",
+   "source_date": "2026-10-20",
+   "notes": "STALE: as of 2026-10-20, 6 days before the data cutoff (last data day 2026-10-26). Kalshi 2026-10-26 close about 91.5% hold / 7.5% hike is a non-FedWatch cross-check only, not used for scoring"
+  }
  }
 }

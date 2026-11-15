@@ -5,7 +5,7 @@ Usage:
     python3 scripts/score_committee.py <snapshot> <run-dir> [--md <out.md>]
 
 Actual outcomes come from later snapshots only. Decision baselines: no change from the previous range
-(market pricing per D2 is reported when data/market-pricing.csv has the meeting). Vote baselines: D31.
+and market pricing's most likely outcome (D2; latest data/market-pricing.csv row before the decision day). Vote baselines: D31.
 Statement baseline: copy the last statement. Dots baseline: repeat the last SEP's medians.
 """
 
@@ -20,6 +20,7 @@ import check_member_output as cmo  # noqa: E402
 import score_member_runs as smr  # noqa: E402
 import snapshot as snap  # noqa: E402
 import statement as stmt  # noqa: E402
+import market_pricing as mp  # noqa: E402
 
 
 def actual_sep(meeting_end: str):
@@ -49,6 +50,11 @@ def score(snapshot: str, run: Path) -> dict:
     out["decision"] = {"D33 (official)": comp["D33"]["proposal_key"], "D32 (comparison)": comp["D32"]["proposal_key"],
                        "D33 right": comp["D33"]["proposal_key"] == act_key, "D32 right": comp["D32"]["proposal_key"] == act_key,
                        "baseline no change": "hold", "baseline right": act_key == "hold"}
+    m = mp.latest(meeting["meeting_end"])  # D2: latest pricing before the decision day
+    out["decision"]["market"] = None if not m else {
+        "most_likely": m["most_likely"], "right": m["most_likely"] == act_key,
+        "probability_on_actual": m["probabilities"].get(act_key, 0.0), "probabilities": m["probabilities"],
+        "as_of_date": m["as_of_date"], "source": m["source"], "source_date": m["source_date"], "notes": m["notes"]}
     # Votes on the official proposal; member-level baselines scored on the ACTUAL proposal (D28) for comparability.
     rows = []
     for name, m in pred["votes"].items():
@@ -96,7 +102,9 @@ def markdown(r: dict) -> str:
     L = [f"## Committee run score — {r['snapshot']}", "",
          f"Actual: **{a['decision']}** to {a['range']}, vote {a['vote']}, dissenters: {', '.join(a['dissenters']) or 'none'}.", "",
          "| Item | Model | Baselines |", "| --- | --- | --- |",
-         f"| Decision (D33, official) | {d['D33 (official)']} {'✓' if d['D33 right'] else '✗'} | no change: hold {'✓' if d['baseline right'] else '✗'} |",
+         f"| Decision (D33, official) | {d['D33 (official)']} {'✓' if d['D33 right'] else '✗'} | no change: hold {'✓' if d['baseline right'] else '✗'}; "
+         + (f"market (D2): {d['market']['most_likely']} {'✓' if d['market']['right'] else '✗'} ({d['market']['probability_on_actual']}% on actual) |"
+            if d.get("market") else "market (D2): no pricing recorded |"),
          f"| Decision (D32, comparison) | {d['D32 (comparison)']} {'✓' if d['D32 right'] else '✗'} | |",
          f"| Vote count | {v['predicted']} | |",
          f"| Dissenters | {', '.join(v['predicted_dissenters']) or 'none'} | |",
@@ -112,6 +120,10 @@ def markdown(r: dict) -> str:
         L.append(f"| Dots abs. error vs. actual {dd['actual_median']} | {dd['abs_error']} | {dd['baseline_abs_error']} |")
     if v["misses"]:
         L += ["", f"Member vote misses: {', '.join(v['misses'])}."]
+    if d.get("market"):
+        mk = d["market"]
+        L += ["", f"Market pricing (D2): {mk['probabilities']} as of {mk['as_of_date']}; source {mk['source']} ({mk['source_date']})."
+              + (f" Note: {mk['notes']}" if mk["notes"] else "")]
     return "\n".join(L) + "\n"
 
 

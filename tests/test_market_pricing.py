@@ -76,6 +76,16 @@ class MarketPricingTests(unittest.TestCase):
         (self.root / "wirp-oct.png").write_bytes(b"x")
         self.assertTrue(any("Bloomberg" in e for e in self.errors(GOOD)))
 
+    def test_as_of_cutoff_excludes_later_rows(self):
+        later = [r.replace("2026-10-27,", "2026-10-26,").replace(",80,", ",60,").replace(",20,", ",40,") for r in GOOD[:2]]
+        self.csv.write_text("\n".join([HEADER] + GOOD + later) + "\n")
+        self.assertEqual(mp.latest("2026-10-28", self.csv)["as_of_date"], "2026-10-27")
+        got = mp.latest("2026-10-28", self.csv, as_of_max=mp.last_data_day("2026-10-28"))  # last data day Oct 26
+        self.assertEqual(got["as_of_date"], "2026-10-26")
+        self.assertEqual(got["probabilities"]["hold"], 60.0)
+        self.assertEqual(got["stale_days"], 0)
+        self.assertIsNone(mp.latest("2026-10-28", self.csv, as_of_max=mp.last_data_day("2026-10-28").replace(day=1)))
+
     def test_latest_picks_most_likely(self):
         self.csv.write_text("\n".join([HEADER] + GOOD) + "\n")
         got = mp.latest("2026-10-28", self.csv)

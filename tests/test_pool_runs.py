@@ -14,7 +14,7 @@ import snapshot as snap  # noqa: E402
 
 CHAIR = "Chair A"
 PREF = {"hold": {"action": "hold", "change_bp": 0}, "raise_25": {"action": "raise", "change_bp": 25},
-        "lower_25": {"action": "lower", "change_bp": 25}}
+        "lower_25": {"action": "lower", "change_bp": 25}, "raise_50": {"action": "raise", "change_bp": 50}}
 
 
 def member(pref, lik_on=None, derived=False):
@@ -48,12 +48,36 @@ class PoolTests(unittest.TestCase):
         self.assertEqual(out["decision"], "raise_25")
         self.assertIn("Chair", out["how"])
 
-    def test_tie_with_split_chair_is_unresolved(self):
-        r1 = round_(["raise_25", "raise_25", "hold", "hold"])
-        r2 = round_(["hold", "raise_25", "hold", "raise_25"])
-        out = pool_runs.pool("x", [r1, r2], CHAIR)
-        self.assertIsNone(out["decision"])
-        self.assertTrue(out["unresolved"])
+    def split_chair_tie(self):
+        # 4 raise_25 vs 4 hold pooled; the Chair prefers raise_25 in run 1 and hold in run 2.
+        return [round_(["raise_25", "raise_25", "hold", "hold"]), round_(["hold", "raise_25", "hold", "raise_25"])]
+
+    def test_d36_split_chair_tie_goes_to_market(self):
+        market = {"as_of_date": "2026-01-01", "source": "test", "probabilities": {"raise_25": 70.0, "hold": 30.0}}
+        out = pool_runs.pool("x", self.split_chair_tie(), CHAIR, market)
+        self.assertEqual(out["decision"], "raise_25")
+        self.assertIn("D36", out["how"])
+        self.assertNotIn("unresolved", out)
+        market["probabilities"] = {"raise_25": 20.0, "hold": 80.0}
+        self.assertEqual(pool_runs.pool("x", self.split_chair_tie(), CHAIR, market)["decision"], "hold")
+
+    def test_d36_no_market_row_is_no_change(self):
+        out = pool_runs.pool("x", self.split_chair_tie(), CHAIR, None)
+        self.assertEqual(out["decision"], "hold")
+        self.assertIn("no market pricing row", out["how"])
+        # Even when hold is not one of the tied options, no pricing means no change.
+        r1 = round_(["raise_25", "raise_25", "raise_50", "raise_50"])
+        r2 = round_(["raise_50", "raise_25", "raise_50", "raise_25"])
+        self.assertEqual(pool_runs.pool("x", [r1, r2], CHAIR, None)["decision"], "hold")
+
+    def test_d36_only_when_chair_split(self):
+        # Chair consistently prefers hold: the exact tie goes to the Chair, market pricing is not used.
+        market = {"as_of_date": "2026-01-01", "source": "test", "probabilities": {"raise_25": 99.0, "hold": 1.0}}
+        r1 = round_(["hold", "raise_25", "raise_25", "hold"])
+        r2 = round_(["hold", "raise_25", "raise_25", "hold"])
+        out = pool_runs.pool("x", [r1, r2], CHAIR, market)
+        self.assertEqual(out["decision"], "hold")
+        self.assertIsNone(out["D36"])
 
     def test_plurality_without_majority(self):
         r1 = round_(["hold", "hold", "raise_25", "lower_25", "lower_25"])

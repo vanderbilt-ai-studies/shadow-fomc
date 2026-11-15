@@ -24,5 +24,6 @@ Runs pooled: 2 (24 first-round preferred policies). Sources: `results/chair/2026
 | Kevin Warsh | raise_25, raise_25 | 3, 3 | 3.0 |
 
 **Score vs. actual** (raise_25, vote 12-0, dissenters: none): decision ✓; dissenters right: none; false: none; missed: none; Brier (mean likelihoods) 0.012.
+Market baseline (D2): raise_25 ✓ (90.7% on the actual outcome; CME FedWatch as reported by 247 Wall St, as of 2026-09-14).
 
 *Simulation — not statements by Federal Reserve officials.*

@@ -25,7 +25,7 @@ from __future__ import annotations
 
 import csv
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -129,21 +129,37 @@ def forbidden_files(repo_root: Path) -> List[str]:
     return bad
 
 
-def latest(meeting: str, path: Path = CSV_PATH) -> Optional[dict]:
-    """The latest as-of pricing for a meeting (WIRP preferred over news articles on the same date)."""
+def last_data_day(snapshot_name: str) -> date:
+    """The last calendar day (ET) whose data a snapshot may contain: the day before its exclusive data cutoff."""
+    cut = snap.compute_cutoffs(snap.load_meetings()[snapshot_name]).data
+    return (cut - timedelta(seconds=1)).date()
+
+
+def latest(meeting: str, path: Path = CSV_PATH, as_of_max: Optional[date] = None) -> Optional[dict]:
+    """The latest as-of pricing for a meeting, optionally only rows as of `as_of_max` or earlier
+    (WIRP preferred over news articles on the same date). `stale_days` counts days before `as_of_max`."""
     if not path.exists():
         return None
     _, rows = read_rows(path)
-    rows = [r for r in rows if r.get("meeting") == meeting]
+    rows = [r for r in rows if r.get("meeting") == meeting
+            and (as_of_max is None or (parse_date(r.get("as_of_date", "")) or date.max) <= as_of_max)]
     if not rows:
         return None
     rank = lambda r: (r["as_of_date"], r["source_type"] == "WIRP")  # noqa: E731
     best = max(rows, key=rank)
     grp = [r for r in rows if rank(r) == rank(best) and r["source"] == best["source"]]
     probs = {r["outcome"]: float(r["probability"]) for r in grp}
+    asof = parse_date(best["as_of_date"])
     return {"meeting": meeting, "as_of_date": best["as_of_date"], "source_type": best["source_type"],
-            "source": best["source"], "source_date": best["source_date"], "probabilities": probs,
-            "most_likely": max(probs, key=probs.get)}
+            "source": best["source"], "source_date": best["source_date"], "source_url": best.get("source_url", ""),
+            "notes": best.get("notes", ""), "probabilities": probs, "most_likely": max(probs, key=probs.get),
+            "stale_days": (as_of_max - asof).days if (as_of_max and asof) else None}
+
+
+def for_snapshot(snapshot_name: str, path: Path = CSV_PATH) -> Optional[dict]:
+    """Pricing for a snapshot's meeting as of its data cutoff (D36)."""
+    meeting = snap.load_meetings()[snapshot_name]["meeting_end"]
+    return latest(meeting, path, as_of_max=last_data_day(snapshot_name))
 
 
 if __name__ == "__main__":

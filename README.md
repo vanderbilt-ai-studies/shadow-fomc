@@ -166,6 +166,8 @@ command when that issue is done.
    as-of date, outcome, probability in percent, source type `WIRP` or `news_article`, source, source
    date, URL for articles; Bloomberg WIRP the day before the meeting, D2). Probabilities only, no
    screenshots or exports. Then check it: `python3 scripts/market_pricing.py validate`
+   Record a row as of the snapshot's last data day too: a D35 tie with a split Chair is broken by
+   pricing as of the data cutoff (D36). `python3 scripts/market_pricing.py show <decision-day>` prints the latest.
 9. **Validate and freeze:** `python3 scripts/snapshot.py validate <snapshot>`, then
    `python3 scripts/snapshot.py freeze <snapshot>`.
 10. **Run the meeting** the agreed number of times (D34), following `.claude/skills/meeting-runner/SKILL.md`:

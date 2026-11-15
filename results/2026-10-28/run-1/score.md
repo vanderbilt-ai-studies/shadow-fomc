@@ -4,7 +4,7 @@ Actual: **hold** to [3.75, 4.0], vote 10-2, dissenters: Beth M. Hammack, Lisa D.
 
 | Item | Model | Baselines |
 | --- | --- | --- |
-| Decision (D33, official) | hold ✓ | no change: hold ✓ |
+| Decision (D33, official) | hold ✓ | no change: hold ✓; market (D2): hold ✓ (83.0% on actual) |
 | Decision (D32, comparison) | raise_25 ✗ | |
 | Vote count | 10-2 | |
 | Dissenters | Beth M. Hammack, Lorie K. Logan | |
@@ -14,6 +14,8 @@ Actual: **hold** to [3.75, 4.0], vote 10-2, dissenters: Beth M. Hammack, Lisa D.
 | Statement changed sentences (precision / recall) | 1.0 / 0.75 | copy last: changes none |
 
 Member vote misses: Lisa D. Cook, Lorie K. Logan.
+
+Market pricing (D2): {'hold': 83.0, 'raise_25': 17.0} as of 2026-10-20; source CME FedWatch as reported by Norada Real Estate (2026-10-20). Note: STALE: as of 2026-10-20, 6 days before the data cutoff (last data day 2026-10-26). Kalshi 2026-10-26 close about 91.5% hold / 7.5% hike is a non-FedWatch cross-check only, not used for scoring
 
 ### Run notes
 - Fresh first round (12 member calls), Chair computed (D33 official: preferred policies **8 hold vs 4 +25**, absolute majority; D32 comparison: +25 ✗), **2 second calls** (Hammack → no on hold, likelihood 60; Kashkari → yes, likelihood 42), 1 statement call. Snapshot not frozen (owner: wait for the October minutes on Nov 18); marked in run.json. Code version 1ff6b9b.

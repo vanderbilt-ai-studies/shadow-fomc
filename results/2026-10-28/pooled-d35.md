@@ -24,5 +24,6 @@ Runs pooled: 2 (24 first-round preferred policies). Sources: `results/chair/2026
 | Michelle W. Bowman | hold, hold | 10, 5 (1 derived) | 7.5 |
 
 **Score vs. actual** (hold, vote 10-2, dissenters: Beth M. Hammack, Lisa D. Cook): decision ✓; dissenters right: Beth M. Hammack; false: Lorie K. Logan; missed: Lisa D. Cook; Brier (mean likelihoods) 0.147.
+Market baseline (D2): hold ✓ (83.0% on the actual outcome; CME FedWatch as reported by Norada Real Estate, as of 2026-10-20). Note: STALE: as of 2026-10-20, 6 days before the data cutoff (last data day 2026-10-26). Kalshi 2026-10-26 close about 91.5% hold / 7.5% hike is a non-FedWatch cross-check only, not used for scoring
 
 *Simulation — not statements by Federal Reserve officials.*
