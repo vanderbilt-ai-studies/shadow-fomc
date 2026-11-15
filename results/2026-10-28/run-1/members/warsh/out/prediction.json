@@ -1,0 +1,49 @@
+{
+  "member": "Kevin Warsh",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Underlying inflation is not yet moving to 2 percent clearly or quickly enough: core PCE has held near 3 percent since March (3.01 percent in August), and core CPI rose about 0.3 percent in each of August and September. Headline inflation picked up again in September (CPI 3.72 percent from a year earlier), pushed by energy. The labor market is near full employment but cooling at the margin: unemployment was 4.2 percent in September, payroll gains were uneven (29k in September), and wage growth has slowed to about 3 percent, which he does not treat as a reliable guide to inflation. Real GDP grew at about 2.2 to 2.5 percent in the first half. The 10-year yield near 5 percent has tightened financial conditions without any Fed action, while longer-term inflation expectations remained stable. Inflation risks are tilted to the upside.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:CPILFESL", "econ:CPIAUCSL", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "econ:GDPC1", "econ:DGS10", "fed:minutes-2026-09-16", "speech:warsh:2026-08-28:warsh20260828a-htm"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "The September increase is only six weeks old. Since then, long-term yields have risen to about 5 percent, the labor data softened slightly, and wage growth eased. Underlying inflation has not improved, so the Committee still has work to do. But by his own approach he would weigh the full set of data and market prices by December rather than move on a schedule. He would hold now without committing to the next step, while making clear that a further increase remains likely if underlying inflation does not move down. Williams's view that there is 'no need for urgency', with one more increase perhaps late this year, fits this sequence. This is a close call; a 25 bp increase would be a reasonable alternative.",
+    "citations": ["fed:statement-2026-09-16", "fed:vote-record-2026-09-16", "fed:minutes-2026-09-16", "econ:DGS10", "econ:PCEPILFE", "econ:PAYEMS", "econ:UNRATE", "speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:williams:2026-09-29:wil260929"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "He is the Chair, so the expected proposal is his own preference: hold at 3-3/4 to 4 percent. The statement would keep the 'will deliver price stability' language, not give explicit forward guidance, and leave December open. He accepted three hawkish dissents in July to hold, so likely dissents from Hammack, Kashkari, or Logan would not stop him.",
+    "citations": ["fed:vote-record-2026-07-29", "fed:statement-2026-09-16", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun", "speech:kashkari:2026-07-31:statement-on-my-fomc-dissent"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "no",
+    "reasons": {
+      "lower_50": "Easing while core inflation is stuck near 3 percent and headline inflation is rising would contradict his commitment to deliver price stability.",
+      "lower_25": "Underlying inflation is not moving to 2 percent, so by his own standard there is still work to do; a cut is off the table.",
+      "hold": "His preferred proposal: it lets the September increase and higher long-term yields take effect, keeps December open, and avoids pre-commitment.",
+      "raise_25": "Fits his standard that 'we have work to do' and the minutes' view that another increase is likely by year end; only the timing differs from his preference, so he would support it.",
+      "raise_50": "A larger step than the data justify, with labor indicators softening slightly and long-term yields already near 5 percent."
+    },
+    "guidance_conditions": "Opposes explicit forward guidance; he would resist statement language that commits the Committee to a December increase or signals easing.",
+    "citations": ["speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "fed:minutes-2026-09-16", "econ:PCEPILFE", "econ:CPIAUCSL", "econ:DGS10"]
+  },
+  "dissent_likelihood": {"lower_50": 97, "lower_25": 92, "hold": 5, "raise_25": 20, "raise_50": 70},
+  "vote": {
+    "vote": "yes",
+    "citations": ["fed:vote-record-2026-07-29", "fed:roster"]
+  },
+  "dissent_statement": null,
+  "dots": null,
+  "evidence_note": "Stale evidence: the digest dates his newest own item to 2026-08-28, 50 days before the 2026-10-17 Fed-communication cutoff. His Sep 16 press conference covers the September decision, not this one. His current view is therefore inferred from his stated standard and the data, not from anything he said about this meeting. The profile notes he has few items as Chair. Hold versus a 25 bp increase is a close call. No SEP at this meeting, so no dots.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

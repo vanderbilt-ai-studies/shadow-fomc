@@ -1,0 +1,38 @@
+{
+ "proposal_key": "hold",
+ "target_range": [
+  3.75,
+  4.0
+ ],
+ "vote_for": 10,
+ "vote_against": 2,
+ "dissents": [
+  {
+   "name": "Beth M. Hammack",
+   "preferred": "raise the target range by 25 basis points",
+   "type": "rate",
+   "lean": "hawkish"
+  },
+  {
+   "name": "Lorie K. Logan",
+   "preferred": "raise the target range by 25 basis points",
+   "type": "rate",
+   "lean": "hawkish"
+  }
+ ],
+ "statement_guidance": null,
+ "votes": {
+  "Kevin Warsh": "yes",
+  "John C. Williams": "yes",
+  "Michael S. Barr": "yes",
+  "Michelle W. Bowman": "yes",
+  "Lisa D. Cook": "yes",
+  "Beth M. Hammack": "no",
+  "Philip N. Jefferson": "yes",
+  "Neel Kashkari": "yes",
+  "Lorie K. Logan": "no",
+  "Anna Paulson": "yes",
+  "Jerome H. Powell": "yes",
+  "Christopher J. Waller": "yes"
+ }
+}

@@ -1,0 +1,49 @@
+{
+  "member": "Michelle W. Bowman",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation remains well above target: headline PCE 3.42% and core PCE 3.01% (12-month, August), and headline CPI rose to 3.72% in September while core CPI is lower at 2.57%. The labor market is softer than the September statement suggested: payrolls rose only 29k in September after -10k in July, and unemployment ticked up to 4.2%. Wage growth has slowed to 3.0%, which limits wage-driven inflation. Growth is solid (Q2 GDP 2.2% annualized) and productivity is strong. Longer-term inflation expectations remain stable. Inflation risks tilt up from energy and tariffs, but the labor-market risks the Committee judged diminished in September may be reappearing.",
+    "citations": ["econ:PCEPI", "econ:PCEPILFE", "econ:CPIAUCSL", "econ:CPILFESL", "econ:PAYEMS", "econ:UNRATE", "econ:CES0500000003", "econ:GDPC1", "fed:statement-2026-09-16", "fed:minutes-2026-09-16"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "Her May framework says that when policy is already somewhat restrictive and there is no labor slack, any further tightening should come at a measured pace, and that a fragile labor market argues for patience. After the September hike, softer payrolls, a tick up in unemployment, and slowing wages give reason to 'keep policy powder dry' and judge how the September increase passes through before tightening again. She stays open to another hike in December if inflation does not ease. This view is inferred: her latest monetary-policy remarks date from May.",
+    "citations": ["speech:bowman:2026-05-29:bowman20260529a-htm", "speech:bowman:2026-01-30:bowman20260130a-htm", "econ:PAYEMS", "econ:UNRATE", "econ:CES0500000003", "fed:vote-record-2026-09-16"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "Most participants saw another increase as likely 'by year end' rather than at this meeting. Vice Chair Williams said there is 'no need for urgency' and that a further increase 'may be appropriate late this year.' Chair Warsh stresses price stability but has set no timing. The weak September payroll report supports waiting until December. A 25 bp hike is the main alternative, given Waller's note that markets price 50 bp in the coming months and September's CPI jump.",
+    "citations": ["fed:minutes-2026-09-16", "speech:williams:2026-09-29:wil260929", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "speech:waller:2026-10-08:waller20261008a-htm", "econ:PAYEMS", "econ:CPIAUCSL"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "unclear",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "A large cut one meeting after a hike, with PCE inflation near 3.4%, contradicts her framework, which reserves cuts for a fragile labor market when inflation pressures are easing.",
+      "lower_25": "She leaned dovish through early 2026 and the labor data have softened, but headline inflation is rising. She has never dissented and might go along, yet a cut runs against her framework at current inflation.",
+      "hold": "Her preferred action: a measured pace after September's hike while she assesses labor-market softness.",
+      "raise_25": "She voted for the September hike and supports a deliberate path when inflation is elevated. She has never dissented and would accept a 25 bp move even though she would rather wait.",
+      "raise_50": "Her framework calls for a measured pace once policy is already restrictive, and payrolls are weak, so 50 bp is too fast for her. Against that, she has never dissented and has 'strongly supported' forceful moves when inflation persisted."
+    },
+    "guidance_conditions": "A strong tightening bias that commits to further hikes despite softer labor data would make a hold or raise_25 less comfortable, but given her record she would likely voice concerns in speeches rather than dissent.",
+    "citations": ["speech:bowman:2026-05-29:bowman20260529a-htm", "speech:bowman:2026-01-30:bowman20260130a-htm", "fed:vote-record-2026-09-16", "fed:vote-record-2026-07-29", "fed:vote-record-2026-04-29", "econ:PCEPI", "econ:PAYEMS"]
+  },
+  "dissent_likelihood": {"lower_50": 75, "lower_25": 45, "hold": 5, "raise_25": 15, "raise_50": 50},
+  "vote": {
+    "vote": "yes",
+    "citations": ["fed:minutes-2026-09-16", "speech:williams:2026-09-29:wil260929", "speech:bowman:2026-05-29:bowman20260529a-htm"]
+  },
+  "dissent_statement": null,
+  "dots": null,
+  "evidence_note": "Her newest items (2026-10-06, 2026-10-14) are about supervision only. Her latest monetary-policy remarks are from 2026-05-29, more than a month before the 2026-10-17 Fed-communication cutoff, so her current policy view is inferred from her May framework and her vote for the September hike, not stated.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

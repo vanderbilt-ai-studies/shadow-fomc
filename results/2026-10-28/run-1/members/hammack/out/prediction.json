@@ -1,0 +1,103 @@
+{
+  "member": "Beth M. Hammack",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-12",
+  "economy_view": {
+    "summary": "Inflation remains well above 2 percent and broad-based: headline PCE 3.42% and core PCE 3.01% (12-month, August), with headline CPI moving back up to 3.72% in September. Inflation has been above target for more than five years and expectations risk becoming entrenched. The labor market is near maximum employment (unemployment 4.2% in September), though payroll gains have been uneven and soft (29k in September). Growth is solid (real GDP 2.2% annualized in Q2). Risks to inflation are to the upside; labor-market risks are roughly balanced.",
+    "citations": [
+      "econ:PCEPI",
+      "econ:PCEPILFE",
+      "econ:CPIAUCSL",
+      "econ:UNRATE",
+      "econ:PAYEMS",
+      "econ:GDPC1",
+      "fed:minutes-2026-09-16",
+      "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun",
+      "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote"
+    ]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "Her October speech says a restrictive stance will be needed to return inflation to 2 percent in a timely fashion, and that each month of elevated inflation raises the risk of an entrenched inflationary mindset. With the policy rate at 3.75-4 percent viewed by several participants as not restrictive or only mildly restrictive, and inflation not improving (headline CPI and PCE ticked up), she would prefer to continue tightening in a 25 bp step now rather than wait.",
+    "citations": [
+      "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun",
+      "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote",
+      "fed:minutes-2026-09-16",
+      "econ:CPIAUCSL",
+      "econ:PCEPI",
+      "fed:statement-2026-09-16"
+    ]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "The Committee raised in September and most participants saw another increase as likely appropriate 'by year end', not necessarily at this meeting. Vice Chair Williams said there is no need for urgency and that one further increase may be appropriate late this year. Soft payrolls and a slightly higher unemployment rate give the Chair room to hold and gather information before December.",
+    "citations": [
+      "fed:minutes-2026-09-16",
+      "speech:williams:2026-09-29:wil260929",
+      "speech:warsh:2026-09-16:fomcpresconf20260916-pdf",
+      "econ:PAYEMS",
+      "econ:UNRATE"
+    ]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "unclear",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "Easing with inflation above 3 percent runs directly against her view that a restrictive stance is needed; she dissented even against an easing bias in April.",
+      "lower_25": "Same reasoning; any cut while inflation is elevated and the labor market near full employment would draw a hawkish dissent.",
+      "hold": "She thinks a more restrictive stance is needed and dissented for a hike in July, but the Committee just tightened and signaled more by year end; whether she dissents depends on how urgent she judges the next step.",
+      "raise_25": "Her preferred action and her preferred step size.",
+      "raise_50": "Moves in her preferred direction; she prefers 25 bp steps but has not dissented when the Committee moves her way."
+    },
+    "guidance_conditions": "On a hold, she is more likely to support the decision if the statement keeps a clear tightening orientation (inflation 'remains elevated', commitment to deliver price stability) and more likely to dissent if the language implies the tightening is finished or adds any easing bias, as in April.",
+    "citations": [
+      "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun",
+      "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote",
+      "speech:hammack:2026-05-01:sp-20260501-statement-regarding-april-fomc-meeting-vote",
+      "fed:vote-record-2026-04-29",
+      "fed:vote-record-2026-07-29",
+      "fed:vote-record-2026-09-16",
+      "fed:minutes-2026-09-16"
+    ]
+  },
+  "dissent_likelihood": {
+    "lower_50": 98,
+    "lower_25": 95,
+    "hold": 55,
+    "raise_25": 5,
+    "raise_50": 20
+  },
+  "vote": {
+    "vote": "no",
+    "citations": [
+      "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun",
+      "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote",
+      "fed:vote-record-2026-07-29",
+      "fed:roster"
+    ]
+  },
+  "dissent_statement": {
+    "type": "rate",
+    "lean": "hawkish",
+    "text": "Simulated dissent: I preferred to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent. September's increase was a welcome step, but inflation has now been above 2 percent for more than five years, pressures remain broad based, and the latest readings show headline inflation moving up rather than down. With the unemployment rate near my estimate of maximum employment, high inflation remains the more pressing problem. I do not yet see the policy stance as restrictive enough to return inflation to our objective in a timely fashion, and each month of waiting raises the risk that an inflationary mindset becomes entrenched. Moving in measured steps now lowers the chance of needing larger, costlier adjustments later.",
+    "citations": [
+      "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun",
+      "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote",
+      "speech:hammack:2026-06-02:sp-20260602-it-takes-two-to-make-an-economy-go-right",
+      "econ:CPIAUCSL",
+      "econ:PCEPI",
+      "econ:UNRATE"
+    ]
+  },
+  "dots": null,
+  "evidence_note": "Evidence is current: newest own item is 2026-10-12, five days before the Fed-communication cutoff. Her October speech states a restrictive stance will be needed but, in the excerpts available, does not say explicitly whether she would dissent against a hold at this meeting; the hold vote is therefore a close call (dissent likelihood 55). No SEP at this meeting, so no dots.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

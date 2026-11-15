@@ -1,0 +1,46 @@
+{
+  "member": "Christopher J. Waller",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation remains well above target with no clear progress: 12-month core PCE was 3.01 percent in August, little changed from 3.11 in March, and core CPI firmed to 2.57 percent in September with a strong monthly gain (about 0.33 percent), while headline CPI jumped to 3.72 percent. The 3-month change in core PCE looks softer, but participants cautioned that this measure tends to understate inflation in the second half of the year. The labor market is near full employment but not tight: unemployment is 4.2 percent, payroll gains are modest (29 thousand in September, -10 thousand in July), and wage growth has slowed to about 3.0 percent, so labor costs are not driving inflation. Growth is solid (Q2 real GDP 2.2 percent annualized). Longer-term inflation expectations remain anchored per market and survey measures, but upside inflation risks from energy, tariffs, and AI-related demand persist.",
+    "citations": ["econ:PCEPILFE", "econ:CPILFESL", "econ:CPIAUCSL", "econ:PCEPI", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "econ:GDPC1", "fed:minutes-2026-09-16", "speech:waller:2026-10-08:waller20261008a-htm", "speech:waller:2026-07-13:waller20260713a-htm"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "Applying his stated rule (hold if progress continues, consider a hike if inflation comes in hot): the September hike was just delivered, core PCE is flat rather than reaccelerating, and expectations remain anchored, so the case for back-to-back hikes is not yet met. But inflation has not made progress and September core CPI was firm, so he keeps a further 25 bp hike live for December, consistent with his illustration of tightening every other meeting and with most participants seeing another increase as likely by year end. Softening payrolls and slowing wages argue against moving faster than needed. This is inferred; his newest speech discusses communication rather than stating an October preference.",
+    "citations": ["speech:waller:2026-09-03:waller20260903a-htm", "speech:waller:2026-10-08:waller20261008a-htm", "speech:waller:2026-07-13:waller20260713a-htm", "econ:PCEPILFE", "econ:CPILFESL", "econ:PAYEMS", "econ:CES0500000003", "fed:minutes-2026-09-16"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "After the September hike, Williams said there is no need for urgency and that one further increase may be appropriate late this year; most participants saw another increase as likely by year end, pointing to December rather than October. The Chair stresses data dependence and avoids forward guidance, and incoming data are mixed (firm CPI, weak payrolls, flat core PCE). A 25 bp hike is a meaningful alternative given markets price about 50 bp of tightening in coming months.",
+    "citations": ["speech:williams:2026-09-29:wil260929", "fed:minutes-2026-09-16", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:waller:2026-10-08:waller20261008a-htm", "econ:CPILFESL", "econ:PAYEMS"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "no",
+    "reasons": {
+      "lower_50": "Cutting with inflation well above target and the labor market near full employment contradicts his stated policy-rule logic.",
+      "lower_25": "Reversing the September hike with no inflation progress would undercut credibility; he has abandoned the easing view of January.",
+      "hold": "Matches his reaction function: no back-to-back hike needed while core PCE is flat and expectations are anchored, with December kept open.",
+      "raise_25": "Inflation has not made progress and core CPI was firm; he said he would consider a hike if inflation comes in hot and would not dissent against an incremental step the majority supports.",
+      "raise_50": "A 50 bp move is the kind of aggressive action he reserves for unanchored expectations; with expectations anchored and payrolls softening, he would likely oppose it."
+    },
+    "guidance_conditions": "On a hold he would want the statement to keep signaling that further tightening remains possible; an easing bias or language implying the tightening is finished would make a hawkish guidance objection more likely.",
+    "citations": ["speech:waller:2026-09-03:waller20260903a-htm", "speech:waller:2026-07-13:waller20260713a-htm", "speech:waller:2026-05-22:waller20260522a-htm", "speech:waller:2026-10-08:waller20261008a-htm", "fed:minutes-2026-09-16", "econ:PCEPILFE", "econ:CPILFESL"]
+  },
+  "dissent_likelihood": {"lower_50": 97, "lower_25": 90, "hold": 15, "raise_25": 22, "raise_50": 65},
+  "vote": {"vote": "yes", "citations": ["speech:waller:2026-09-03:waller20260903a-htm", "speech:williams:2026-09-29:wil260929", "fed:minutes-2026-09-16"]},
+  "dissent_statement": null,
+  "dots": null,
+  "evidence_note": "Planned hard case: his views shifted in 2026; the January dovish dissent is history and his newest items govern. His newest item (2026-10-08, 9 days before the cutoff) is not stale but addresses SEP communication rather than stating his October preference, so the preference is inferred from his September 3 reaction function applied to the data. Roster shown is the previous meeting's voters; he is a permanent Board voter.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

@@ -1,0 +1,46 @@
+{
+  "member": "Philip N. Jefferson",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Activity is solid (real GDP grew 2.5% and 2.2% annualized in Q1 and Q2 2026) and the labor market is near full employment, though hiring has slowed: payrolls rose only 29k in September and unemployment ticked up to 4.2%. He sees risks to activity and employment as roughly balanced. Inflation has been too high for too long: headline CPI rose to 3.7% y/y in September on energy, headline PCE is 3.4% and core PCE about 3.0% through August, while core CPI eased to 2.6% and wage growth slowed to 3.0%. Longer-term expectations remain anchored, but he sees inflation risks tilted to the upside from geopolitical developments and strong demand, and worries that persistent above-target inflation could eventually unanchor expectations.",
+    "citations": ["econ:GDPC1", "econ:PAYEMS", "econ:UNRATE", "econ:CPIAUCSL", "econ:CPILFESL", "econ:PCEPI", "econ:PCEPILFE", "econ:CES0500000003", "speech:jefferson:2026-10-01:jefferson20261001a-htm", "fed:minutes-2026-09-16"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "The September hike was 'an important step' to keep expectations anchored. Since then core inflation has edged down slightly (core CPI 2.45% to 2.57%, core PCE roughly flat near 3.0%, wage growth slowing) and the September headline jump is mostly energy. Hiring has softened. As a data-dependent centrist, he would hold at 3-3/4 to 4 percent, wait for more information, and keep a further increase in December clearly on the table if core inflation does not cool, in line with the Committee's view that another increase would likely be appropriate by year end.",
+    "citations": ["speech:jefferson:2026-10-01:jefferson20261001a-htm", "speech:jefferson:2026-07-16:jefferson20260716a-htm", "econ:CPILFESL", "econ:PCEPILFE", "econ:CES0500000003", "econ:PAYEMS", "fed:minutes-2026-09-16", "fed:statement-2026-09-16"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "Low-to-moderate confidence. Most participants expected one more increase by year end, and the September SEP median for end-2026 (4.125, 12 of 18 dots) implies one more 25 bp move over October and December. Williams said there is no need for urgency and pointed to a move late this year, which points to December rather than October. Against this, the Chair's messaging is firmly focused on delivering price stability, headline CPI accelerated in September, and Waller noted markets reading 50 bp in coming months, so a 25 bp raise this meeting is a real alternative.",
+    "citations": ["fed:minutes-2026-09-16", "fed:sep-2026-09-16", "speech:williams:2026-09-29:wil260929", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "speech:waller:2026-10-08:waller20261008a-htm", "econ:CPIAUCSL"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "no",
+    "reasons": {
+      "lower_50": "Cutting right after a hike, with inflation too high for too long and upside risks, contradicts his stated commitment to keep expectations anchored.",
+      "lower_25": "Same reasoning; employment risks are only roughly balanced, so there is no case to reverse course.",
+      "hold": "His preferred action: lets the September hike work while the data show whether core inflation is cooling.",
+      "raise_25": "Consistent with the Committee's expected further increase by year end and his upside inflation risks; he would support the Chair on timing.",
+      "raise_50": "Far from his reading given softening hiring and slightly cooler core inflation; a large step departs from the gradual path the Committee signaled."
+    },
+    "guidance_conditions": "He would accept either a neutral statement or a mild tightening bias; he would be uncomfortable with language signaling easing.",
+    "citations": ["speech:jefferson:2026-10-01:jefferson20261001a-htm", "speech:jefferson:2026-07-16:jefferson20260716a-htm", "fed:minutes-2026-09-16", "fed:vote-record-2026-09-16", "fed:vote-record-2026-07-29", "fed:vote-record-2026-06-17"]
+  },
+  "dissent_likelihood": {"lower_50": 90, "lower_25": 75, "hold": 8, "raise_25": 12, "raise_50": 60},
+  "vote": {"vote": "yes", "citations": ["speech:jefferson:2026-10-01:jefferson20261001a-htm", "fed:minutes-2026-09-16", "fed:vote-record-2026-09-16"]},
+  "dissent_statement": null,
+  "dots": null,
+  "evidence_note": "Newest own item is 2026-10-01, 16 days before the Fed-communication cutoff, so evidence is not stale. It updates the profile: he now sees employment risks as roughly balanced rather than skewed to the downside, and the newer view is followed here. His view on the October decision itself is inferred; he did not state a preference for this meeting. No SEP at this meeting, so no dots.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

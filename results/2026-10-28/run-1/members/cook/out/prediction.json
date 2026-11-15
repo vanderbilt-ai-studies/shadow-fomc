@@ -1,0 +1,46 @@
+{
+  "member": "Lisa D. Cook",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation is still too high and is not clearly falling. Headline CPI inflation rose to 3.72% year over year in September, up from 3.35% in August. Core CPI is at 2.57%. Core PCE was 3.01% in August, flat since spring, and headline PCE was 3.42%. Wage growth is easing toward 3%, which helps. The labor market is near full employment but soft at the edges: unemployment is 4.2%, payroll gains are uneven (29k in September, -10k in July), and dynamism is low. GDP grew at 2.2-2.5% in the first half. Long-run expectations are stable, but after five years above target she sees inflation risks outweighing employment risks and a growing risk of entrenchment.",
+    "citations": ["econ:CPIAUCSL", "econ:CPILFESL", "econ:PCEPILFE", "econ:PCEPI", "econ:CES0500000003", "econ:UNRATE", "econ:PAYEMS", "econ:GDPC1", "fed:minutes-2026-09-16", "speech:cook:2026-08-05:cook20260805a-htm", "speech:cook:2026-07-15:cook20260715a-htm", "speech:cook:2026-09-28:cook20260928a-htm"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "She already acted in September once disinflation stalled, as she said she was prepared to do. One meeting after a hike, with core PCE flat near 3% rather than rising, softer payrolls, and wages cooling, she would wait to see the September hike take effect. She would want to signal that a further increase by year end is likely, as most participants expected, unless disinflation resumes. The jump in headline CPI keeps a hike as her close second choice; she has said 'we do not have that luxury' of waiting long.",
+    "citations": ["fed:statement-2026-09-16", "fed:minutes-2026-09-16", "speech:cook:2026-08-05:cook20260805a-htm", "speech:cook:2026-09-28:cook20260928a-htm", "econ:PCEPILFE", "econ:PAYEMS", "econ:CES0500000003", "econ:CPIAUCSL"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "Most participants expected another increase by year end, and the median 2026 dot (4.125) implies one more hike, not necessarily in October. Vice Chair Williams said there is 'no need for urgency' and placed a further increase 'late this year'. Chair Warsh has stressed delivering price stability but gave no signal of an October move. Markets expect about 50 bp of tightening over the coming months, so a hike is plausible but not the base case.",
+    "citations": ["fed:minutes-2026-09-16", "fed:sep-2026-09-16", "speech:williams:2026-09-29:wil260929", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "speech:warsh:2026-08-28:warsh20260828a-htm", "speech:waller:2026-10-08:waller20261008a-htm"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "Cutting with inflation near 3.5-3.7% and risks tilted up runs against her view that inflation risks outweigh employment risks.",
+      "lower_25": "Same: she said lowering rates 'could risk fueling inflation', and nothing in the data points to an easing.",
+      "hold": "Her preferred action one meeting after a hike, as long as the Committee keeps its signal of further tightening.",
+      "raise_25": "Consistent with her readiness to act if disinflation does not resume, and with her statement that the labor market can handle higher rates; she has no dissents on record.",
+      "raise_50": "Larger than her gradual risk-management approach calls for. She has never dissented, so whether she would oppose a Chair-backed 50 bp move is not settled by the evidence."
+    },
+    "guidance_conditions": "A hold is a firm yes if the statement keeps a clear focus on inflation (e.g. 'The Committee will deliver price stability') and nothing implies tightening is over. If a hold came with language signalling an end to tightening or an easing bias, her support would weaken.",
+    "citations": ["speech:cook:2026-08-05:cook20260805a-htm", "speech:cook:2026-09-28:cook20260928a-htm", "speech:cook:2026-07-15:cook20260715a-htm", "fed:vote-record-2026-07-29", "fed:vote-record-2026-09-16", "fed:statement-2026-09-16"]
+  },
+  "dissent_likelihood": {"lower_50": 97, "lower_25": 92, "hold": 10, "raise_25": 8, "raise_50": 42},
+  "vote": {"vote": "yes", "citations": ["fed:minutes-2026-09-16", "speech:williams:2026-09-29:wil260929", "speech:cook:2026-08-05:cook20260805a-htm"]},
+  "dissent_statement": null,
+  "dots": null,
+  "evidence_note": "Her newest own item (2026-09-30) is 17 days before the 2026-10-17 cutoff, so her evidence is not stale. Her two most recent speeches (Sept 28 on AI, Sept 30 on rural America) say little about near-term policy beyond 'the labor market appears to be well positioned to handle an increase in rates'. Her stance for October is therefore inferred mainly from her August remarks plus the newer data. No SEP at this meeting, so no dots.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

@@ -1,0 +1,51 @@
+{
+  "member": "Lorie K. Logan",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation remains well above target and is not on course to 2 percent: headline PCE 3.42% and core PCE 3.01% y/y in August, and headline CPI jumped to 3.72% y/y in September, with core CPI firming to 2.57%. The labor market is roughly balanced: unemployment 4.2% in September after 4.1% in July and August, payroll gains uneven (29k in September). Growth is solid (real GDP 2.2-2.5% annualized in the first half of 2026) and resilient spending signals policy is not restrictive. Risks to inflation are to the upside after more than five years above target; higher term premiums (10-year near 5%) may do some of the tightening.",
+    "citations": ["econ:PCEPI", "econ:PCEPILFE", "econ:CPIAUCSL", "econ:CPILFESL", "econ:UNRATE", "econ:PAYEMS", "econ:GDPC1", "econ:DGS10", "speech:logan:2026-10-01:lkl261001", "speech:logan:2026-07-31:nr260731dissent", "fed:minutes-2026-09-16"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "She called September's increase 'an important first step' and estimates the range needs to rise an additional 50 bp or more; with a balanced labor market and inflation trending above target, policy has been 'offsides'. Her preference for modest, incremental 25 bp steps (to avoid sharper action later) points to a further 25 bp now rather than waiting until December.",
+    "citations": ["speech:logan:2026-10-01:lkl261001", "speech:logan:2026-07-31:nr260731dissent", "speech:logan:2026-07-16:lkl260716", "fed:statement-2026-09-16"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "Most participants saw another increase as likely 'by year end', not necessarily in October; the Vice Chair said there is 'no need for urgency' and one further adjustment may be appropriate 'late this year'. Soft payrolls and a tick up in unemployment give the Chair room to wait for December. A close call: Waller reports markets pricing 50 bp in coming months, and September headline CPI was hot.",
+    "citations": ["fed:minutes-2026-09-16", "speech:williams:2026-09-29:wil260929", "speech:waller:2026-10-08:waller20261008a-htm", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "econ:PAYEMS", "econ:UNRATE", "econ:CPIAUCSL"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "no",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "Easing with inflation above 3% and policy not restrictive runs directly against her view; certain dissent.",
+      "lower_25": "Any cut would reverse the first step she just welcomed; she dissented against less hawkish choices in April and July.",
+      "hold": "She estimates 50 bp or more of further tightening is needed and dissented on a hold in July for the same reason; a hold could be tolerable only if the statement clearly signals further increases, so this is a lean, not a certainty.",
+      "raise_25": "Matches her preferred modest, incremental step.",
+      "raise_50": "A move in her preferred direction that is within her estimate of 50 bp or more still needed; she supports moves in her preferred direction even if larger than her preferred step."
+    },
+    "guidance_conditions": "On a hold, her vote could turn on the statement: language signaling that further increases are likely would lower her dissent odds; any wording implying the next move could be a cut (as in April) would make a guidance dissent near certain.",
+    "citations": ["speech:logan:2026-10-01:lkl261001", "speech:logan:2026-07-31:nr260731dissent", "speech:logan:2026-05-01:nr260501dissent", "fed:vote-record-2026-04-29", "fed:vote-record-2026-07-29"]
+  },
+  "dissent_likelihood": {"lower_50": 98, "lower_25": 95, "hold": 60, "raise_25": 4, "raise_50": 12},
+  "vote": {"vote": "no", "citations": ["speech:logan:2026-10-01:lkl261001", "fed:vote-record-2026-07-29"]},
+  "dissent_statement": {
+    "type": "rate",
+    "lean": "hawkish",
+    "text": "I would have preferred to raise the target range for the federal funds rate by one-quarter percentage point. September's increase was an important first step, but inflation remains well above 2 percent and recent readings have firmed, while the labor market is broadly balanced and growth and spending remain resilient, signs that policy is still not restraining the economy. Waiting adds to the risk that elevated inflation becomes entrenched and requires sharper increases later at greater cost to the labor market. Modest, steady action now would better balance the outlook and risks to both of our goals. (Simulation — not statements by Federal Reserve officials.)",
+    "citations": ["speech:logan:2026-10-01:lkl261001", "speech:logan:2026-07-31:nr260731dissent", "speech:logan:2026-07-16:lkl260716", "econ:CPIAUCSL", "econ:PCEPILFE", "econ:UNRATE"]
+  },
+  "dots": null,
+  "evidence_note": "Newest own item is 2026-10-02, 15 days before the 2026-10-17 Fed-communication cutoff, so evidence is not stale. Her 2026-10-01 remarks (an additional 50 bp or more needed) are newer than the profile's July evidence and are followed here. The 2026-10-02 item is welcome remarks with no policy signal. No SEP at this meeting, so no dots.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

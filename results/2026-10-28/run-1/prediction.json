@@ -1,0 +1,162 @@
+{
+ "snapshot": "2026-10-28",
+ "kind": "backtest",
+ "label": "Simulation \u2014 not statements by Federal Reserve officials.",
+ "decision": {
+  "proposal_key": "hold",
+  "target_range": [
+   3.75,
+   4.0
+  ]
+ },
+ "vote": {
+  "for": 10,
+  "against": 2
+ },
+ "votes": {
+  "Kevin Warsh": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 5,
+   "preferred": "hold",
+   "dissent": null,
+   "profile_version": "2026-11-14"
+  },
+  "John C. Williams": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 5,
+   "preferred": "hold",
+   "dissent": null,
+   "profile_version": "2026-11-12"
+  },
+  "Michael S. Barr": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 22,
+   "preferred": "raise_25",
+   "dissent": null,
+   "profile_version": "2026-11-14"
+  },
+  "Michelle W. Bowman": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 5,
+   "preferred": "hold",
+   "dissent": null,
+   "profile_version": "2026-11-14"
+  },
+  "Lisa D. Cook": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 10,
+   "preferred": "hold",
+   "dissent": null,
+   "profile_version": "2026-11-14"
+  },
+  "Beth M. Hammack": {
+   "vote": "no",
+   "how": "second call",
+   "dissent_likelihood": 60,
+   "preferred": "raise_25",
+   "dissent": {
+    "type": "rate",
+    "lean": "hawkish",
+    "text": "Simulated: I dissented in favor of raising the target range by 25 basis points to 4 to 4-1/4 percent. September's increase was a welcome step, but inflation has been above 2 percent for more than five years, headline inflation picked up again in September, and core inflation has made little progress this year. With the labor market near maximum employment, I view high inflation as the more pressing risk. I do not see the current stance as sufficiently restrictive, and broad financial conditions remain supportive. Moving now, in a measured step, lowers the risk that an inflationary mindset becomes entrenched and that larger, costlier adjustments are needed later.",
+    "citations": [
+     "econ:CPIAUCSL",
+     "econ:PCEPILFE",
+     "econ:UNRATE",
+     "fed:minutes-2026-09-16",
+     "speech:warsh:2026-09-16:fomcpresconf20260916-pdf",
+     "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun",
+     "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote"
+    ]
+   },
+   "profile_version": "2026-11-12"
+  },
+  "Philip N. Jefferson": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 8,
+   "preferred": "hold",
+   "dissent": null,
+   "profile_version": "2026-11-14"
+  },
+  "Neel Kashkari": {
+   "vote": "yes",
+   "how": "second call",
+   "dissent_likelihood": 42,
+   "preferred": "raise_25",
+   "dissent": null,
+   "profile_version": "2026-11-14"
+  },
+  "Lorie K. Logan": {
+   "vote": "no",
+   "how": "rule",
+   "dissent_likelihood": 60,
+   "preferred": "raise_25",
+   "dissent": {
+    "type": "rate",
+    "lean": "hawkish",
+    "text": "I would have preferred to raise the target range for the federal funds rate by one-quarter percentage point. September's increase was an important first step, but inflation remains well above 2 percent and recent readings have firmed, while the labor market is broadly balanced and growth and spending remain resilient, signs that policy is still not restraining the economy. Waiting adds to the risk that elevated inflation becomes entrenched and requires sharper increases later at greater cost to the labor market. Modest, steady action now would better balance the outlook and risks to both of our goals. (Simulation \u2014 not statements by Federal Reserve officials.)",
+    "citations": [
+     "speech:logan:2026-10-01:lkl261001",
+     "speech:logan:2026-07-31:nr260731dissent",
+     "speech:logan:2026-07-16:lkl260716",
+     "econ:CPIAUCSL",
+     "econ:PCEPILFE",
+     "econ:UNRATE"
+    ]
+   },
+   "profile_version": "2026-11-14"
+  },
+  "Anna Paulson": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 12,
+   "preferred": "hold",
+   "dissent": null,
+   "profile_version": "2026-11-14"
+  },
+  "Jerome H. Powell": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 7,
+   "preferred": "hold",
+   "dissent": null,
+   "profile_version": "2026-11-14"
+  },
+  "Christopher J. Waller": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 15,
+   "preferred": "hold",
+   "dissent": null,
+   "profile_version": "2026-11-14"
+  }
+ },
+ "dissents": [
+  {
+   "name": "Beth M. Hammack",
+   "preferred": "raise the target range by 25 basis points",
+   "type": "rate",
+   "lean": "hawkish"
+  },
+  {
+   "name": "Lorie K. Logan",
+   "preferred": "raise the target range by 25 basis points",
+   "type": "rate",
+   "lean": "hawkish"
+  }
+ ],
+ "dots": null,
+ "chair": {
+  "expected_vote": {
+   "for": 10,
+   "against": 2
+  },
+  "close_call": false,
+  "chair_view_used": false
+ }
+}

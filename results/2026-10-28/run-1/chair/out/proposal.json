@@ -1,0 +1,41 @@
+{
+ "chair": "Kevin Warsh",
+ "snapshot": "2026-10-28",
+ "rule": "D33",
+ "proposal": {
+  "action": "hold",
+  "change_bp": 0,
+  "target_range": [
+   3.75,
+   4.0
+  ]
+ },
+ "proposal_key": "hold",
+ "expected_vote": {
+  "for": 10,
+  "against": 2
+ },
+ "expected_dissenters": [
+  {
+   "member": "Lorie K. Logan",
+   "likelihood": 60
+  },
+  {
+   "member": "Beth M. Hammack",
+   "likelihood": 55
+  }
+ ],
+ "close_call": false,
+ "chair_view_used": false,
+ "support_basis": "absolute majority; preferred-policy counts {'lower_50': 0, 'lower_25': 0, 'hold': 8, 'raise_25': 4, 'raise_50': 0}",
+ "comparison_D32": {
+  "proposal_key": "raise_25",
+  "expected_vote": {
+   "for": 12,
+   "against": 0
+  }
+ },
+ "statement_guidance": null,
+ "citations": [],
+ "label": "Simulation \u2014 not statements by Federal Reserve officials."
+}

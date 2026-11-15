@@ -1,0 +1,55 @@
+{
+  "member": "Neel Kashkari",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation remains well above 2 percent and is not clearly fading. Headline CPI inflation rose to 3.72 percent in September from 3.35 percent in August, core CPI edged up to 2.57 percent, and PCE and core PCE inflation were 3.42 and 3.01 percent in August. That extends more than five years of above-target inflation driven by successive supply shocks (energy, the Iran conflict) plus data-center demand, which raises the risk of entrenchment. The labor market is near full employment but cooling at the margin: unemployment 4.2 percent in September (up from 4.1), payroll gains of 29 thousand, and wage growth slowing to 3.0 percent. Growth is solid (Q2 real GDP 2.2 percent annualized). Longer-term inflation expectations remain anchored, and the Committee judged inflation risks tilted to the upside and labor-market risks broadly balanced.",
+    "citations": ["econ:CPIAUCSL", "econ:CPILFESL", "econ:PCEPI", "econ:PCEPILFE", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "econ:GDPC1", "fed:minutes-2026-09-16", "speech:kashkari:2026-07-31:statement-on-my-fomc-dissent"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "His stated strategy is a series of small tightening steps while inflation stays elevated, rather than waiting and later needing bolder action. September's 25 bp increase was the step he had sought in July; with headline inflation re-accelerating and core PCE still near 3 percent, the incremental approach points to a second consecutive 25 bp move now. The softer September payrolls and the uptick in unemployment are not yet signs that inflation is fading durably, and that is the condition he set for slowing or pausing. His view after July is inferred (stale, thin evidence).",
+    "citations": ["speech:kashkari:2026-07-31:statement-on-my-fomc-dissent", "fed:vote-record-2026-07-29", "fed:statement-2026-09-16", "econ:CPIAUCSL", "econ:PCEPILFE", "econ:PAYEMS", "econ:UNRATE"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "Most participants saw another increase as likely appropriate by year end, which leaves the timing open between October and December. Vice Chair Williams said there is no need for urgency after September and that one further increase may be appropriate late this year, which points to December. Chair Warsh has stressed price stability but avoids forward guidance, so his communications do not settle the timing. This is a close call: Paulson and Hammack lean toward further tightening, and Waller said markets read the Committee as likely to raise 50 bp in coming months, so a 25 bp increase now is a real possibility.",
+    "citations": ["fed:minutes-2026-09-16", "speech:williams:2026-09-29:wil260929", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "speech:warsh:2026-08-28:warsh20260828a-htm", "speech:paulson:2026-09-24:260924-10th-annual-fintech-conference-speech", "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun", "speech:waller:2026-10-08:waller20261008a-htm"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "unclear",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "Easing with inflation above 3 percent and re-accelerating runs directly against his 1970s lesson; he dissented in April against even an easing bias.",
+      "lower_25": "Same reason; any cut now would be a hawkish rate dissent.",
+      "hold": "He prefers another small step now, but having just secured a hike in September, with most of the Committee expecting another increase by year end, he could accept a one-meeting pause. He dissented for +25 on a hold in July, so a dissent is close to even odds.",
+      "raise_25": "This is his preferred incremental step.",
+      "raise_50": "He prefers small steps over bolder moves, but he warned against waiting until bolder action is needed, and he has not dissented against tightening. He would likely go along, with some risk of objecting as labor data soften."
+    },
+    "guidance_conditions": "On a hold, his vote turns partly on the statement. If it signals an easing bias or language implying the next move is a cut, he would dissent (guidance, hawkish), as in April. A hold with neutral language, or language leaving further tightening open, makes a yes vote more likely.",
+    "citations": ["speech:kashkari:2026-07-31:statement-on-my-fomc-dissent", "speech:kashkari:2026-05-01:why-i-dissented", "fed:vote-record-2026-04-29", "fed:vote-record-2026-07-29", "fed:minutes-2026-09-16", "econ:CPIAUCSL", "econ:PCEPILFE"]
+  },
+  "dissent_likelihood": {
+    "lower_50": 97,
+    "lower_25": 92,
+    "hold": 45,
+    "raise_25": 4,
+    "raise_50": 25
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": ["speech:kashkari:2026-07-31:statement-on-my-fomc-dissent", "fed:minutes-2026-09-16", "speech:williams:2026-09-29:wil260929"]
+  },
+  "dissent_statement": null,
+  "dots": null,
+  "evidence_note": "Thin and stale evidence (D22). His newest own item is the 2026-07-31 dissent statement, 78 days before the 2026-10-17 Fed-communication cutoff. His only written 2026 evidence is that statement and the 2026-05-01 dissent statement, and his other appearances are video-only. His current view is inferred by applying his stated incremental-tightening reaction function to the October data. The vote on a hold is a close call (45 percent dissent likelihood). No SEP at this meeting, so no dots.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

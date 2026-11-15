@@ -1,0 +1,55 @@
+{
+  "member": "John C. Williams",
+  "snapshot": "2026-10-28",
+  "mode": "standalone",
+  "profile_version": "2026-11-12",
+  "economy_view": {
+    "summary": "Inflation is unquestionably too high: headline CPI jumped to 3.7 percent in September and PCE inflation is about 3.4 percent, driven largely by energy and other supply shocks, while core measures are lower and steadier (core PCE about 3.0 percent, core CPI about 2.6 percent). There is no evidence yet that sector-specific shocks are spilling over into broader inflation, wage growth has slowed to about 3 percent, and longer-term inflation expectations remain well anchored. The labor market is near full employment but hiring is soft (payroll gains of 29 thousand in September, with unemployment edging up to 4.2 percent). Growth is solid at about 2-1/4 percent. Higher Treasury yields near 5 percent have tightened financial conditions since September. Inflation risks remain tilted to the upside; labor market risks are broadly balanced.",
+    "citations": ["econ:CPIAUCSL", "econ:CPILFESL", "econ:PCEPI", "econ:PCEPILFE", "econ:CES0500000003", "econ:PAYEMS", "econ:UNRATE", "econ:GDPC1", "econ:DGS10", "speech:williams:2026-09-29:wil260929", "fed:minutes-2026-09-16"]
+  },
+  "policy_preference": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "After the September increase he said there is no need for urgency and time to gather more information; his forecast calls for one further increase 'late this year', which fits December better than October given that the intervening data are mixed: headline inflation up on energy but core inflation and wage growth subdued, payrolls weak, and long-term yields higher. He would keep the option of a December increase clearly open.",
+    "citations": ["speech:williams:2026-09-29:wil260929", "econ:CPILFESL", "econ:PCEPILFE", "econ:CES0500000003", "econ:PAYEMS", "econ:DGS10"]
+  },
+  "expected_proposal": {
+    "action": "hold",
+    "change_bp": 0,
+    "target_range": [3.75, 4.0],
+    "reasons": "Most participants expected another increase by year end, not necessarily at this meeting, and the Vice Chair's own post-meeting message was 'no need for urgency'. The Chair is firmly focused on price stability and some signals (markets pricing about 50 basis points over coming months, per Waller; Hammack and Paulson favoring further tightening) make a 25 basis point increase a real possibility, but soft payrolls, subdued core inflation, and higher yields favor waiting until December. Close call; hold judged somewhat more likely.",
+    "citations": ["fed:minutes-2026-09-16", "speech:williams:2026-09-29:wil260929", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "speech:waller:2026-10-08:waller20261008a-htm", "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun", "speech:paulson:2026-09-24:260924-10th-annual-fintech-conference-speech"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "Easing with inflation at 3.7 percent and upside risks would contradict his and the Committee's stated direction.",
+      "lower_25": "Same: the Committee just tightened and expects to tighten further; a cut is far from his reading of the data.",
+      "hold": "His preferred action, consistent with 'no need for urgency' after September.",
+      "raise_25": "He forecasts one further increase this year; as Vice Chair he would support the Chair bringing it forward to October.",
+      "raise_50": "Well beyond his forecast of one more 25 basis point move and his 'no urgency' message, but he has never dissented against the Chair; genuinely uncertain."
+    },
+    "guidance_conditions": "On a hold, he would want the statement to keep a further increase clearly on the table (upside inflation risks); he would not object to tightening-bias language.",
+    "citations": ["speech:williams:2026-09-29:wil260929", "fed:vote-record-2026-09-16", "fed:minutes-2026-09-16", "econ:CPIAUCSL"]
+  },
+  "dissent_likelihood": {
+    "lower_50": 92,
+    "lower_25": 80,
+    "hold": 5,
+    "raise_25": 7,
+    "raise_50": 45
+  },
+  "vote": {
+    "vote": "yes",
+    "citations": ["speech:williams:2026-09-29:wil260929", "fed:vote-record-2026-09-16"]
+  },
+  "dissent_statement": null,
+  "dots": null,
+  "evidence_note": "Newest own item is 2026-09-29, 18 days before the Fed-communication cutoff, so evidence is current. The profile (evidence through July 2026) describes him as viewing policy as 'well positioned'; his newer September speech supersedes that, endorsing the September increase and forecasting one more increase late this year. Expected proposal is a close call between hold and a 25 basis point increase; he would vote yes on either.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

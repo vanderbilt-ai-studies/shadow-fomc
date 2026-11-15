@@ -1,0 +1,25 @@
+## Committee run score — 2026-10-28
+
+Actual: **hold** to [3.75, 4.0], vote 10-2, dissenters: Beth M. Hammack, Lisa D. Cook.
+
+| Item | Model | Baselines |
+| --- | --- | --- |
+| Decision (D33, official) | hold ✓ | no change: hold ✓ |
+| Decision (D32, comparison) | raise_25 ✗ | |
+| Vote count | 10-2 | |
+| Dissenters | Beth M. Hammack, Lorie K. Logan | |
+| Member votes on the actual proposal | 10 of 12 | majority: 10 of 12; repeat dissenters: 10 of 12 |
+| Dissent Brier | 0.134 | majority: 0.139; repeat: 0.141 |
+| Statement word similarity | 0.883 | copy last: 0.77 |
+| Statement changed sentences (precision / recall) | 1.0 / 0.75 | copy last: changes none |
+
+Member vote misses: Lisa D. Cook, Lorie K. Logan.
+
+### Run notes
+- Fresh first round (12 member calls), Chair computed (D33 official: preferred policies **8 hold vs 4 +25**, absolute majority; D32 comparison: +25 ✗), **2 second calls** (Hammack → no on hold, likelihood 60; Kashkari → yes, likelihood 42), 1 statement call. Snapshot not frozen (owner: wait for the October minutes on Nov 18); marked in run.json. Code version 1ff6b9b.
+- **Tokens: 1,206,311** (members 971,075, about 80,923 each; second calls 162,865; statement 72,371; Chair 0).
+- Same two misses as the stored batch round: **Logan** false dissent (prefers +25, rule "no" on hold at 60%) and **Cook** missed dissent (prefers hold, 10% on hold; she actually dissented for +25, rate/hawkish). Both are the known SPEC §10 limitation; profiles unchanged.
+- The model ties the D31 baselines on member votes (10 of 12 each) and edges them on Brier (0.134 vs 0.139 / 0.141).
+- **D35 pooled** (stored + fresh first rounds): 15 hold vs 9 +25 → hold ✓; dissenters by mean likelihood: Logan 75.0, Hammack 72.5 → Hammack ✓, Logan ✗, Cook missed. See [pooled-d35.md](../pooled-d35.md).
+
+*Simulation — not statements by Federal Reserve officials.*
