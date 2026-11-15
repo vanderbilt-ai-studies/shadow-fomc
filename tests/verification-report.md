@@ -1,8 +1,8 @@
 # Verification report
 
-Generated 2026-11-14 13:07 EST by `scripts/verify_snapshot.py`, which runs after every collector. **Skim the first two sections**; the table below is the detail.
+Generated 2026-11-15 13:07 EST by `scripts/verify_snapshot.py`, which runs after every collector. **Skim the first two sections**; the table below is the detail.
 
-**4 snapshots · 84 passed · 0 failed · 4 need you · 47 notes**
+**4 snapshots · 85 passed · 0 failed · 4 need you · 47 notes**
 
 ## Failed
 
@@ -22,6 +22,7 @@ None.
 | Check | Result | Detail |
 | --- | --- | --- |
 | Nothing past its cutoff; manifest valid | PASS | 120 items |
+| Frozen snapshot unchanged | PASS |  |
 | Manual spot-checks still open | INFO | 0 box(es) in tests/spot-checks.md not covered by automation or a cross-check |
 | Digests: every quote appears word for word in its cited item (D25) | PASS | 604 quotes in 13 files |
 | Digests: members whose newest item is more than a month before the cutoff | INFO | bowman (2026-07-14, 53 days), hammack (2026-07-31, 36 days), jefferson (2026-07-16, 51 days), kashkari (2026-07-31, 36 days), logan (2026-07-31, 36 days), paulson (2026-05-19, 109 days), powell (2026-05-31, 97 days), williams (2026-07-15, 52 days) |

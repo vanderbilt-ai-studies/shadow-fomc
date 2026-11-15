@@ -10,10 +10,14 @@ Actual: **hold** to [3.75, 4.0], vote 10-2, dissenters: Beth M. Hammack, Lisa D.
 | Dissenters | Beth M. Hammack, Lorie K. Logan | |
 | Member votes on the actual proposal | 10 of 12 | majority: 10 of 12; repeat dissenters: 10 of 12 |
 | Dissent Brier | 0.134 | majority: 0.139; repeat: 0.141 |
+| Rate dissents, voter + lean (precision / recall) | 0.5 / 0.5 (predicted: Beth M. Hammack (hawkish), Lorie K. Logan (hawkish)) | no dissents: — / 0.0; last meeting's: — / 0.0 |
+| Guidance dissents, voter + lean (precision / recall) | — / — (predicted: none) | no dissents: — / —; last meeting's: — / — |
 | Statement word similarity | 0.883 | copy last: 0.77 |
 | Statement changed sentences (precision / recall) | 1.0 / 0.75 | copy last: changes none |
 
 Member vote misses: Lisa D. Cook, Lorie K. Logan.
+
+Dissent precision is — when none were predicted; recall is — when none occurred.
 
 Market pricing (D2): {'hold': 83.0, 'raise_25': 17.0} as of 2026-10-20; source CME FedWatch as reported by Norada Real Estate (2026-10-20). Note: STALE: as of 2026-10-20, 6 days before the data cutoff (last data day 2026-10-26). Kalshi 2026-10-26 close about 91.5% hold / 7.5% hike is a non-FedWatch cross-check only, not used for scoring
 

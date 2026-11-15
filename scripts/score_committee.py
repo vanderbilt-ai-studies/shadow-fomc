@@ -3,6 +3,11 @@
 
 Usage:
     python3 scripts/score_committee.py <snapshot> <run-dir> [--md <out.md>]
+    python3 scripts/score_committee.py self-check <snapshot>     # the actual outcome scored as a prediction must be perfect
+
+Rehearsal runs are refused (D15, #13). Dissents are scored separately for rate and guidance dissents (D16): for each type,
+which voters dissented and with which lean (precision and recall); a dissent whose type or lean is unclassified is
+excluded and listed for the owner.
 
 Actual outcomes come from later snapshots only. Decision baselines: no change from the previous range
 and market pricing's most likely outcome (D2; latest data/market-pricing.csv row before the decision day). Vote baselines: D31.
@@ -12,7 +17,9 @@ Statement baseline: copy the last statement. Dots baseline: repeat the last SEP'
 from __future__ import annotations
 
 import json
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -36,7 +43,47 @@ def snapshot_sep(snapshot: str):
     return json.loads(fs[-1].read_text()) if fs else None
 
 
+TYPES = ("rate", "guidance")
+LEANS = ("hawkish", "dovish")
+
+
+def classified(d: dict) -> bool:
+    return d.get("type") in TYPES and d.get("lean") in LEANS
+
+
+def pr(pred: set, act: set) -> dict:
+    tp = pred & act
+    return {"predicted": sorted(pred), "actual": sorted(act), "right": sorted(tp),
+            "precision": round(len(tp) / len(pred), 3) if pred else None,
+            "recall": round(len(tp) / len(act), 3) if act else None}
+
+
+def dissent_types(pred_dissents: list, actual_dissents: list) -> dict:
+    """D16: per type, precision/recall on (voter, lean) and on voter alone; unclassified dissents excluded and listed."""
+    out = {"excluded": [{"side": side, "name": d.get("name"), "type": d.get("type"), "lean": d.get("lean")}
+                        for side, ds in (("predicted", pred_dissents), ("actual", actual_dissents)) for d in ds if not classified(d)]}
+    for t in TYPES:
+        P = {(d["name"], d["lean"]) for d in pred_dissents if classified(d) and d["type"] == t}
+        A = {(d["name"], d["lean"]) for d in actual_dissents if classified(d) and d["type"] == t}
+        out[t] = {"voter_and_lean": pr({f"{n} ({l})" for n, l in P}, {f"{n} ({l})" for n, l in A}),
+                  "voter_only": pr({n for n, _ in P}, {n for n, _ in A})}
+    return out
+
+
+def last_meeting_dissents(snapshot: str) -> list:
+    """D31/§6 baseline: the previous meeting's dissenters, by type (from the snapshot's own vote records)."""
+    recs = sorted((snap.SNAPSHOTS_DIR / snapshot / "items" / "fed_records").glob("vote-record-*.json"))
+    return json.loads(recs[-1].read_text())["dissents"] if recs else []
+
+
+def refuse_rehearsal(run: Path):
+    meta = run / "run.json"
+    if meta.exists() and json.loads(meta.read_text()).get("kind") == "rehearsal":
+        raise SystemExit(f"{run} is a rehearsal run; rehearsals are never scored (D15, #13)")
+
+
 def score(snapshot: str, run: Path) -> dict:
+    refuse_rehearsal(run)
     meeting = snap.load_meetings()[snapshot]
     rec = smr.actual(meeting["meeting_end"])
     pred = json.loads((run / "prediction.json").read_text())
@@ -79,6 +126,9 @@ def score(snapshot: str, run: Path) -> dict:
                     "baseline1_right": f"{sum(r['b1_ok'] for r in rows)} of {n}", "baseline1_brier": mean([r["b1_brier"] for r in rows]),
                     "baseline2_right": f"{sum(r['b2_ok'] for r in rows)} of {n}", "baseline2_brier": mean([r["b2_brier"] for r in rows]),
                     "misses": [r["member"] for r in rows if not r["ok"]]}
+    out["dissent_types"] = {"model": dissent_types(pred.get("dissents", []), rec["dissents"]),
+                            "baseline_no_dissents": dissent_types([], rec["dissents"]),
+                            "baseline_last_meeting": dissent_types(last_meeting_dissents(snapshot), rec["dissents"])}
     try:
         out["statement"] = stmt.score(snapshot, run / "statement" / "out")
     except SystemExit as e:
@@ -110,6 +160,14 @@ def markdown(r: dict) -> str:
          f"| Dissenters | {', '.join(v['predicted_dissenters']) or 'none'} | |",
          f"| Member votes on the actual proposal | {v['members_right_on_actual_proposal']} | majority: {v['baseline1_right']}; repeat dissenters: {v['baseline2_right']} |",
          f"| Dissent Brier | {v['model_brier']} | majority: {v['baseline1_brier']}; repeat: {v['baseline2_brier']} |"]
+    fmt = lambda x: "—" if x is None else x  # noqa: E731
+    dt = r.get("dissent_types")
+    if dt:
+        for t in TYPES:
+            m, b0, b1 = (dt[k][t]["voter_and_lean"] for k in ("model", "baseline_no_dissents", "baseline_last_meeting"))
+            L.append(f"| {t.capitalize()} dissents, voter + lean (precision / recall) | {fmt(m['precision'])} / {fmt(m['recall'])} "
+                     f"(predicted: {', '.join(m['predicted']) or 'none'}) | no dissents: {fmt(b0['precision'])} / {fmt(b0['recall'])}; "
+                     f"last meeting's: {fmt(b1['precision'])} / {fmt(b1['recall'])} |")
     s = r.get("statement", {})
     if "word_similarity" in s:
         L.append(f"| Statement word similarity | {s['word_similarity']} | copy last: {s['copy_last_baseline_similarity']} |")
@@ -120,6 +178,11 @@ def markdown(r: dict) -> str:
         L.append(f"| Dots abs. error vs. actual {dd['actual_median']} | {dd['abs_error']} | {dd['baseline_abs_error']} |")
     if v["misses"]:
         L += ["", f"Member vote misses: {', '.join(v['misses'])}."]
+    if dt and dt["model"]["excluded"]:
+        L += ["", "Excluded from dissent scoring (type or lean unclassified; NEEDS YOU): "
+              + "; ".join(f"{e['side']} {e['name']} ({e['type']}, {e['lean']})" for e in dt["model"]["excluded"]) + "."]
+    if dt:
+        L += ["", "Dissent precision is — when none were predicted; recall is — when none occurred."]
     if d.get("market"):
         mk = d["market"]
         L += ["", f"Market pricing (D2): {mk['probabilities']} as of {mk['as_of_date']}; source {mk['source']} ({mk['source_date']})."
@@ -127,7 +190,73 @@ def markdown(r: dict) -> str:
     return "\n".join(L) + "\n"
 
 
+def actual_as_prediction(snapshot: str, run: Path) -> Path:
+    """Build a run folder whose 'prediction' is the actual outcome (for the perfect-score self-check, #12)."""
+    meeting = snap.load_meetings()[snapshot]
+    rec = smr.actual(meeting["meeting_end"])
+    if rec is None:
+        raise SystemExit(f"actual outcome for {meeting['meeting_end']} not in any snapshot yet")
+    key = smr.key_for(rec["change"])
+    voters = json.loads((snap.SNAPSHOTS_DIR / snapshot / "items" / "fed_records" / "roster.json").read_text())["voters"]
+    dissenters = {d["name"] for d in rec["dissents"]}
+    votes = {}
+    for v in voters:
+        no = v in dissenters
+        rule = {k: ("yes" if (k == key) != no else "no") for k in cmo.PROPOSALS}
+        lik = {k: (0 if rule[k] == "yes" else 100) for k in cmo.PROPOSALS}
+        mdir = run / "members" / v.split()[-1].lower() / "out"
+        mdir.mkdir(parents=True, exist_ok=True)
+        (mdir / "prediction.json").write_text(json.dumps({"member": v, "voting_rule": rule, "dissent_likelihood": lik}))
+        votes[v] = {"vote": "no" if no else "yes"}
+    pred = {"snapshot": snapshot, "decision": {"proposal_key": key, "target_range": rec["target_range"]},
+            "vote": {"for": rec["vote_for"], "against": rec["vote_against"]}, "votes": votes, "dissents": rec["dissents"]}
+    sep = actual_sep(meeting["meeting_end"]) if meeting.get("sep") else None
+    if sep:
+        med = {h: float(v) for h, v in sep["variables"][sep["fed_funds_variable"]]["median"].items() if v}
+        pred["dots"] = {"median": med, "partial": "actual SEP medians (self-check)"}
+    (run / "prediction.json").write_text(json.dumps(pred))
+    (run / "chair" / "out").mkdir(parents=True, exist_ok=True)
+    (run / "chair" / "out" / "comparison.json").write_text(json.dumps({"D33": {"proposal_key": key}, "D32": {"proposal_key": key}}))
+    act_stmt = next(d / "items" / "fed_records" / f"statement-{meeting['meeting_end']}.md" for d in sorted(snap.SNAPSHOTS_DIR.iterdir())
+                    if (d / "items" / "fed_records" / f"statement-{meeting['meeting_end']}.md").exists())
+    (run / "statement" / "out").mkdir(parents=True, exist_ok=True)
+    shutil.copy(act_stmt, run / "statement" / "out" / "statement.md")
+    return run
+
+
+def self_check(snapshot: str) -> list:
+    """Problems found when the actual outcome is scored as a prediction (empty list = perfect)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        return imperfections(score(snapshot, actual_as_prediction(snapshot, Path(tmp))))
+
+
+def imperfections(r: dict) -> list:
+    """Every way a score result falls short of perfect (used by the self-check and its tests)."""
+    probs = []
+    d, v, st = r["decision"], r["votes"], r.get("statement", {})
+    if not (d["D33 right"] and d["D32 right"]):
+        probs.append("decision not right")
+    n = len(v["misses"])
+    if n or v["model_brier"] not in (0, 0.0):
+        probs.append(f"votes: misses {v['misses']}, Brier {v['model_brier']}")
+    for t in TYPES:
+        m = r["dissent_types"]["model"][t]["voter_and_lean"]
+        if m["actual"] and m["recall"] != 1.0 or m["predicted"] and m["precision"] != 1.0:
+            probs.append(f"{t} dissents not perfect: {m}")
+    if st.get("word_similarity") != 1.0:
+        probs.append(f"statement similarity {st.get('word_similarity')}")
+    if st.get("changed_recall") not in (1.0, None) or st.get("changed_precision") not in (1.0, None):
+        probs.append(f"changed sentences {st.get('changed_precision')} / {st.get('changed_recall')}")
+    if r.get("dots") and any(e != 0 for e in r["dots"]["abs_error"].values()):
+        probs.append(f"dots error {r['dots']['abs_error']}")
+    return probs
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "self-check":
+        problems = self_check(sys.argv[2])
+        print(f"self-check {sys.argv[2]}: " + ("PERFECT" if not problems else "FAILED\n  " + "\n  ".join(problems)))
+        sys.exit(1 if problems else 0)
     if len(sys.argv) < 3:
         print(__doc__)
         sys.exit(2)

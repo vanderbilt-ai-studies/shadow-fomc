@@ -184,6 +184,10 @@ command when that issue is done.
     gives the prompt for one fresh input-free call; then
     `python3 scripts/memorization_probe.py score <decision-day> results/memorization-probe/<decision-day>/answer.json`
     and `python3 scripts/memorization_probe.py summary results/memorization-probe --md results/memorization-probe/README.md`.
+    Headline meetings get the side-by-side report (early and final, kept apart from backtests; every score cell says
+    "pending" until the actual outcome is in a snapshot): `python3 scripts/december_report.py <decision-day> --md <out.md>`.
+    The scorer's own check (the actual outcome scored as a prediction must be perfect):
+    `python3 scripts/score_committee.py self-check <snapshot>`. Rehearsal runs are refused by the scorer.
 13. **Update the page:** `python3 scripts/build_artifact_data.py` regenerates `artifact/data.js` from `results/`
     (the page itself never changes). Preview locally with `python3 -m http.server 8765 --directory artifact`
     and open http://localhost:8765. Don't publish it without the owner's OK.

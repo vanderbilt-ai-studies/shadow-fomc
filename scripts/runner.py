@@ -190,7 +190,9 @@ def assemble(snapshot: str, run_dir: Path, kind: str, allow_unfrozen: bool):
     for f in ("statement.md", "statement.diff"):
         src = run_dir / "statement" / "out" / f
         if src.exists():
-            (run_dir / f).write_text(src.read_text())
+            head = ("REHEARSAL — not a prediction; never scored (D15).\n\n" if f.endswith(".md") else
+                    "# REHEARSAL — not a prediction; never scored (D15).\n") if kind == "rehearsal" else ""
+            (run_dir / f).write_text(head + src.read_text())
     sc = json.loads((run_dir / "second-calls.json").read_text()) if (run_dir / "second-calls.json").exists() else {}
     run = {"snapshot": snapshot, "snapshot_hash": h, "kind": kind, "code_version": git_commit(),
            "assembled_at": datetime.now(snap.ET).replace(microsecond=0).isoformat(),
