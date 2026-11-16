@@ -51,7 +51,7 @@ class ArtifactDataTests(unittest.TestCase):
         """Every figure, name and verdict in the executive summary comes from data.js; none is written into the page."""
         S = self.data["summary"]
         page = PAGE.read_text()
-        self.assertIn("summaryRender()", page)
+        self.assertIn("overviewHtml()", page)
         html = page.split('<script src="data.js"></script>', 1)[1]  # the page's own code
         self.assertIn("D.summary", html)
         self.assertNotIn("of 24", page)
@@ -184,14 +184,14 @@ class ArtifactDataTests(unittest.TestCase):
             else:
                 self.assertTrue(all(s["actual_vote"] is None for s in m["seats"]))
         html = PAGE.read_text()
-        for s in ("view of the simulated", "Simulated vote", "Simulated committee", "Simulated edits", "Actual edits (Fed)", "Show actual vote"):
+        for s in ("'s view (AI-written)", "Simulated vote", "Simulated committee", "Simulated edits", "Actual edits (Fed)", "Show actual vote",
+                  "model output", "what really happened"):
             self.assertIn(s, html)
 
     def test_explainer_controls_motion_and_no_network(self):
         html = PAGE.read_text()
         code = html.split('<script src="data.js"></script>', 1)[1]
-        for s in ('"ArrowRight"', '"ArrowLeft"', '"Escape"', "prefers-reduced-motion: reduce", "aria-live", "x-auto", "Back to summary",
-                  "Watch how a meeting is simulated"):
+        for s in ('"ArrowRight"', '"ArrowLeft"', "prefers-reduced-motion: reduce", "aria-live", "Skip to overview", "w-start", "w-prev", "w-next"):
             self.assertIn(s, html)
         self.assertEqual(re.findall(r"\bfetch\(|XMLHttpRequest|WebSocket|import\(", code), [])
         self.assertEqual(re.findall(r'<script src="(?!data\.js)', html), [])  # no external libraries
@@ -207,8 +207,51 @@ class ArtifactDataTests(unittest.TestCase):
 
     def test_member_rows_on_page_are_labeled(self):
         html = PAGE.read_text()
-        for s in ("simulated: dissent", "simulated: yes", "actual: dissent", "actual: yes", "Simulated dissenters", "Actual dissenters"):
+        for s in ("simulated: prefers", "'>simulated: \" + ", "actual: \" + ", "Simulated go-round of the simulated", "the simulated \" + "):
             self.assertIn(s, html)
+
+    # ---- D41: one linear walkthrough
+
+    def test_walkthrough_has_eight_steps_and_no_separate_views(self):
+        html = PAGE.read_text()
+        self.assertIn('const ORDER = ["intro", "question", "inputs", "committee", "tally", "vote", "statement", "score", "overview"];', html)
+        for gone in ('id="explainer"', "open-explainer", "summaryRender", "x-auto", "Watch how a meeting is simulated"):
+            self.assertNotIn(gone, html)
+        for keep in ("Explore further", "Start over", "Step ", "Skip to the overview"):
+            self.assertIn(keep, html)
+
+    def test_animation_only_on_next(self):
+        """Nothing animates unless the reader clicks Next (or Start / the right arrow, which act as Next)."""
+        code = PAGE.read_text().split('<script src="data.js"></script>', 1)[1]
+        self.assertIn("if (RM || !xs.animate) { fn(); return; }", code)
+        self.assertEqual(sorted(set(re.findall(r"go\([^)]*, (true|false)\)", code))), ["false", "true"])
+        animated = re.findall(r"go\(([^,]+), true\)", code)
+        self.assertTrue(all(a.strip() in ("1", "xs.step + 1", "+b.dataset.go") for a in animated), animated)
+
+    def test_every_step_has_a_data_headline_and_page_caption(self):
+        E = self.data["explainer"]
+        html = PAGE.read_text()
+        for m in E["meetings"]:
+            for k in ("question", "inputs", "committee", "tally", "vote", "statement", "score"):
+                self.assertTrue(m["headlines"].get(k), (m["id"], k))
+                self.assertNotIn(m["headlines"][k], html)       # generated from data, not written into the page
+                self.assertIn(f"    {k}: \"What you're looking at:", html)
+
+    def test_glossary_defines_required_terms(self):
+        html = PAGE.read_text()
+        for term in ("FOMC", "basis point", "dissent", "dot plot", "hawkish", "dovish", "baseline", "Brier score"):
+            self.assertRegex(html, r'\w+: \["' + re.escape(term) + '", "', term)
+
+    def test_default_meeting_has_real_dissents(self):
+        E = self.data["explainer"]
+        dflt = next(m for m in E["meetings"] if m["id"] == E["default"])
+        if any(m.get("actual_vote") and m["actual_vote"]["dissenters"] for m in E["meetings"]):
+            self.assertTrue(dflt["actual_vote"]["dissenters"])
+
+    def test_question_step_is_labeled_real_data(self):
+        for m in self.data["explainer"]["meetings"]:
+            labels = {g["label"] for g in m["segments"]["question"]}
+            self.assertTrue(labels <= {"Actual", "Market data"}, labels)
 
     def test_label_stripped_from_member_text(self):
         self.assertEqual(bad.strip_label("Text.\n\n*Simulation — not statements by Federal Reserve officials.*"), "Text.")

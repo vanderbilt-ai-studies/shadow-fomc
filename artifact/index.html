@@ -256,6 +256,7 @@ body.x-open { overflow: hidden; }
 .x-scale i { width: 22px; height: 12px; border-radius: 3px; display: inline-block; }
 .x-panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 14px; display: grid; gap: 8px; font-size: 0.92rem; min-width: 0; overflow-wrap: anywhere; }
 .x-panel .kv { font-size: 0.88rem; }
+@media (max-width: 560px) { .x-panel .kv { grid-template-columns: 1fr; } .x-panel .kv dd { margin-bottom: 4px; font-weight: 600; } }
 .x-panel ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; }
 .x-votesum { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 0.95rem; }
 .x-mark { white-space: nowrap; }
@@ -307,6 +308,79 @@ body.x-open { overflow: hidden; }
   .x-card, .x-box .bar i, .x-stamp, .seat .dot, .seat .vb, .x-tally .split div, .x-meter .bar i, .x-red .redline del, .x-red .redline ins { transition: none !important; animation: none !important; }
   .seat.pulse .dot { animation: none !important; }
 }
+/* D41: one linear walkthrough */
+.w-main { padding-block: 20px 120px; display: grid; gap: 18px; }
+.w-top { display: grid; gap: 10px; }
+#w-progress { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.x-stamp { margin-top: 6px; }
+.w-top-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+.w-link { font-size: 0.9rem; font-weight: 600; }
+.w-meet { flex: 1 1 auto; justify-content: center; }
+@media (max-width: 560px) {
+  .w-top-row { display: grid; grid-template-columns: auto auto; grid-template-areas: "restart skip" "meet meet"; gap: 6px; }
+  #w-restart { grid-area: restart; } #w-skip { grid-area: skip; justify-self: end; } .w-meet { grid-area: meet; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; }
+  .w-meet .eyebrow { display: none; } .w-meet .x-btn { font-size: 0.8rem; padding: 4px 10px; }
+  .w-main { padding-block: 12px 110px; gap: 12px; }
+}
+.w-stage { min-height: 0; gap: 16px; }
+.w-takeaway { font-size: clamp(1.45rem, 3.6vw, 2.1rem); font-weight: 800; letter-spacing: -0.015em; max-width: 44rem; }
+.w-takeaway:focus, #w-h:focus { outline: none; }
+.w-caption { font-size: 0.95rem; color: var(--muted); max-width: 46rem; border-left: 3px solid var(--rule); padding-left: 12px; }
+.w-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: 0.8rem; color: var(--muted); }
+.x-tag.mkt { color: var(--ink); background: transparent; border: 1px solid var(--muted); }
+.tw { position: relative; display: inline; }
+.def { position: absolute; left: 0; top: calc(100% + 6px); width: min(20rem, 80vw); z-index: 6; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.def[hidden] { display: none; }
+sup.fn { font: 600 0.7rem var(--font-mono); color: var(--accent); margin-left: 1px; }
+.w-legend .sw { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; }
+.x-table.show-actual .seat .vb.act { display: none !important; }
+.w-gloss { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 0.9rem; margin: 0; }
+.w-gloss dd { margin: 0; }
+@media (max-width: 560px) { .w-gloss { grid-template-columns: 1fr; } .w-gloss dd { margin-bottom: 6px; } }
+.term { all: unset; cursor: help; border-bottom: 1px dotted currentColor; font-weight: 600; color: inherit; }
+.term:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.term[aria-expanded="true"] { color: var(--accent); }
+.def { display: block; margin: 0; padding: 8px 10px; background: var(--accent-soft); color: var(--ink); border-radius: 6px; font-size: 0.9rem; font-weight: 400; }
+.w-question { display: grid; gap: 14px; max-width: 46rem; }
+.w-range { display: grid; gap: 2px; } .w-range b { font-size: 1.6rem; font-weight: 800; }
+.w-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.w-opt { border: 1px solid var(--rule); background: var(--surface); border-radius: 8px; padding: 12px; display: grid; gap: 6px; align-content: start; }
+.w-opt.top { border: 2px solid var(--ink); }
+.w-opt-name { font-weight: 700; } .w-opt-to { font-size: 0.85rem; color: var(--muted); }
+.w-opt .bar { height: 10px; border-radius: 5px; background: var(--rule); overflow: hidden; } .w-opt .bar i { display: block; height: 100%; background: var(--ink); }
+.w-opt .num { font-size: 0.85rem; }
+.w-intro { display: grid; gap: 18px; max-width: 44rem; padding-top: 6vh; }
+.w-intro h1 { font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 800; letter-spacing: -0.025em; }
+.w-lead { font-size: 1.15rem; }
+.w-start { font-size: 1.15rem; padding: 16px 26px; }
+.w-switch { justify-content: flex-start; }
+.w-over { display: grid; gap: 16px; }
+.w-over h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 800; }
+.w-over h2 { font-size: 1.2rem; margin-top: 8px; }
+.w-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; }
+.w-flow li { position: relative; display: grid; }
+.w-flow li + li::before { content: "→"; position: absolute; left: -9px; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 700; }
+.w-node { all: unset; box-sizing: border-box; cursor: pointer; margin: 0 8px; padding: 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); display: grid; gap: 4px; text-align: left; }
+.w-node:hover { border-color: var(--ink); } .w-node:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.w-node b { font-size: 0.95rem; } .w-node span { font-size: 0.8rem; color: var(--muted); }
+.w-explore { display: grid; gap: 8px; }
+.w-explore > details { border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); padding: 10px 14px; }
+.w-explore > details > summary { cursor: pointer; font-weight: 600; }
+.w-explore > details[open] > summary { margin-bottom: 10px; }
+.w-sub { display: grid; gap: 12px; min-width: 0; }
+.w-sources { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; font-size: 0.9rem; overflow-wrap: anywhere; }
+.w-st { display: grid; gap: 6px; margin-bottom: 10px; }
+.w-explore .member summary { grid-template-columns: minmax(8rem, 1fr) auto auto auto 1.2rem; }
+.w-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; background: var(--paper); border-top: 1px solid var(--rule); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.w-nav .wrap { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding-block: 10px; }
+.w-nav .count { font: 500 0.85rem var(--font-mono); color: var(--muted); text-align: center; flex: 1; }
+@media (max-width: 760px) {
+  .w-flow { grid-template-columns: 1fr 1fr; gap: 10px 0; }
+  .w-flow li + li::before { display: none; }
+  .w-options { grid-template-columns: 1fr; }
+  .w-explore .member summary { grid-template-columns: 1fr; gap: 4px; }
+  .w-explore .member summary::after { display: none; }
+}
 footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size: 0.85rem; color: var(--muted); }
 
 @media (max-width: 640px) {
@@ -319,66 +393,29 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
 </head>
 <body>
 <div class="simbar"><div class="wrap"><strong>SHADOW FOMC</strong><span id="label">Simulation — not statements by Federal Reserve officials.</span></div></div>
-
-<main class="wrap" id="app">
-  <section class="exec" id="summary" aria-labelledby="summary-title"></section>
-
-  <section class="lede" id="details">
-    <p class="eyebrow">Details · a simulated Federal Open Market Committee</p>
-    <h2 style="font-size:1.9rem">About the simulation</h2>
-    <p>Twelve agents, one per voting member of the FOMC, read only what was public before each meeting's cutoff and then meet: each gives a read of the economy, a preferred policy and a voting rule; a Chair rule picks the proposal; members vote; a statement writer edits the last statement. The prediction is committed before the real decision is announced, then scored against what the Committee actually did.</p>
-  </section>
-
-  <section aria-labelledby="how">
-    <h2 id="how">How a meeting is simulated</h2>
-    <ol class="steps">
-      <li><b>Freeze the inputs</b><span>Speeches stop at the blackout; Fed records and economic data stop the night before the meeting. Every item keeps its source and publication time.</span></li>
-      <li><b>Member go-round</b><span>One call per voter: economy view, preferred policy, a voting rule for every option, and a dissent likelihood for each.</span></li>
-      <li><b>Chair proposal</b><span>The majority of preferred policies, with ties to the Chair's preference (D33). Repeated runs are pooled (D35).</span></li>
-      <li><b>Vote</b><span>Votes follow each member's rule; members whose rule is unclear on the proposal get a second call.</span></li>
-      <li><b>Statement</b><span>The statement writer edits the previous statement for the decision and dissents, the way the Fed does.</span></li>
-      <li><b>Score</b><span>Rate, dissents, statement and dots against the actual outcome and simple baselines, including market pricing.</span></li>
-    </ol>
-  </section>
-
-  <section aria-labelledby="headline" id="headline-sec"></section>
-  <section aria-labelledby="backtests" id="meeting-sec"></section>
-  <section aria-labelledby="statement" id="statement-sec"></section>
-  <section aria-labelledby="dots" id="dots-sec"></section>
-  <section aria-labelledby="scoreboard" id="scoreboard-sec"></section>
-  <section aria-labelledby="limits" id="limits-sec"></section>
-</main>
-<section class="explainer" id="explainer" hidden aria-labelledby="x-title">
-  <div class="x-wrap">
-    <div class="x-head">
-      <button type="button" class="x-btn" id="x-back">← Back to summary</button>
-      <h2 id="x-title" tabindex="-1">How a meeting is simulated</h2>
-      <button type="button" class="x-btn" id="x-auto" aria-pressed="false">Autoplay</button>
-    </div>
-    <div class="x-meetings" id="x-meetings" role="group" aria-label="Choose a meeting"></div>
-    <ol class="x-progress" id="x-progress" aria-label="Steps"></ol>
-    <div class="x-stage" id="x-stage" aria-live="polite"></div>
-    <div class="x-nav"><button type="button" class="x-btn" id="x-prev">← Back</button><span class="count" id="x-count"></span><button type="button" class="x-btn primary" id="x-next">Next →</button></div>
-    <p class="note">Use ← and → to move between steps, Esc to return. Every model output is labeled Simulated; every real outcome, Actual.</p>
+<main class="wrap w-main" id="app">
+  <div class="w-top" id="w-top" hidden>
+    <div class="w-top-row"><a href="#" id="w-restart" class="w-link">← Start over</a><span class="x-meetings w-meet" id="w-meet" role="group" aria-label="Choose a meeting"></span><a href="#" id="w-skip" class="w-link">Skip to overview →</a></div>
+    <ol class="x-progress" id="w-progress" aria-label="Steps"></ol>
   </div>
-</section>
+  <div class="x-stage w-stage" id="x-stage" aria-live="polite"></div>
+</main>
+<nav class="w-nav" id="w-nav" aria-label="Step navigation" hidden><div class="wrap"><button type="button" class="x-btn" id="w-prev">← Back</button><span class="count" id="w-count"></span><button type="button" class="x-btn primary" id="w-next">Next →</button></div></nav>
 <footer><div class="wrap" id="foot"></div></footer>
-
 <script src="data.js"></script>
 <script>
 (function () {
   "use strict";
   const D = window.SHADOW_FOMC;
   const $ = (id) => document.getElementById(id);
-  if (!D) { $("headline-sec").innerHTML = "<p class='flag'>data.js is missing. Run <code>python3 scripts/build_artifact_data.py</code>.</p>"; return; }
-
+  if (!D) { document.getElementById('x-stage').innerHTML = "<p class='flag'>data.js is missing. Run <code>python3 scripts/build_artifact_data.py</code>.</p>"; return; }
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const FRAC = { 0: "", 0.125: "1/8", 0.25: "1/4", 0.375: "3/8", 0.5: "1/2", 0.625: "5/8", 0.75: "3/4", 0.875: "7/8" };
   const fedRate = (x) => { const w = Math.floor(x + 1e-9), f = Math.round((x - w) * 1000) / 1000; return FRAC[f] === undefined ? x.toFixed(2) : (FRAC[f] ? (w ? w + "-" + FRAC[f] : FRAC[f]) : String(w)); };
   const range = (r) => r ? fedRate(r[0]) + " to " + fedRate(r[1]) + " percent" : "";
   const OPT = { lower_50: "Cut 1/2 point", lower_25: "Cut 1/4 point", hold: "Hold", raise_25: "Raise 1/4 point", raise_50: "Raise 1/2 point" };
   const opt = (k) => OPT[k] || (k == null ? "—" : k);
-  const SHORT = { lower_50: "−50", lower_25: "−25", hold: "Hold", raise_25: "+25", raise_50: "+50" };
+  const SHORT = { lower_50: "−1/2", lower_25: "−1/4", hold: "Hold", raise_25: "+1/4", raise_50: "+1/2" };
   const splitText = (P) => P && P.pooled_counts ? Object.entries(P.pooled_counts).filter(([, c]) => c).map(([k, c]) => c + " " + (SHORT[k] || k)).join(" vs ") : "—";
   const day = (iso) => { if (!iso) return ""; const d = new Date(iso.length === 10 ? iso + "T12:00:00" : iso); return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }); };
   const mark = (b) => b == null ? "<span class='muted'>pending</span>" : (b ? "<span class='ok'>✓</span>" : "<span class='bad'>✗</span>");
@@ -399,58 +436,24 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
       Object.entries(counts).filter(([, c]) => c).map(([k, c]) => "<div class='o-" + k + "' style='width:" + (100 * c / total) + "%' title='" + c + " " + esc(opt(k)) + "'>" + c + " " + esc(SHORT[k] || k) + "</div>").join("") + "</div>";
   }
 
-  /* ---------- Executive summary (every number from data.js) ---------- */
-  const minusDay = (iso) => { const d = new Date(iso); d.setTime(d.getTime() - 1000); return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }); };
-  const words = (arr) => arr.length <= 1 ? arr.join("") : arr.slice(0, -1).join(", ") + " and " + arr[arr.length - 1];
-  function summaryRender() {
-    const S = D.summary, el = $("summary");
-    if (!S) { el.hidden = true; return; }
-    const R = S.repo, F = S.featured;
-    const meet = F ? day(F.meeting_end) : "";
-    const steps = S.steps || [];
-    const cardsHtml = S.cards.map((c) => "<div class='card" + (c.key === "december" ? " head" : "") + "'><p class='eyebrow'>" + esc(c.title) + (c.meeting_end ? " · " + esc(day(c.meeting_end)) + " meeting" : "") + "</p>" +
-      "<span class='chip tone " + esc(c.tone || "") + "'>" + esc({ ahead: "ahead of baselines", tie: "ties best baseline", behind: "behind a baseline", mixed: "mixed", pending: "pending" }[c.tone] || "") + "</span>" +
-      (c.status === "pending" ? "<p class='big'>Pending until the " + esc(day(c.meeting_end)) + " decision</p>" : "<div class='row'><span>Model</span><span>" + esc(c.model) + "</span></div><div class='row'><span>Baseline</span><span>" + esc(c.baseline) + "</span></div>") +
-      (c.partial ? "<div class='row'><span>Note</span><span>" + esc(c.partial) + "</span></div>" : "") +
-      "<p class='verdict'>" + esc(c.verdict) + (c.mock ? " <span class='chip warn'>TEST DATA</span>" : "") + "</p></div>").join("");
-    el.innerHTML =
-      "<div style='display:grid;gap:14px'><p class='eyebrow'>Executive summary</p><h1 id='summary-title'>Shadow FOMC</h1>" +
-      "<p class='what' id='what'>A simulated version of the Federal Reserve's rate-setting committee, the FOMC: " + R.member_skills + " AI members, each built from a real official's public speeches and votes. Before each meeting it predicts the interest-rate decision, the vote and the statement, then grades itself against what the real committee did and against simple baselines.</p><button type='button' class='cta' id='open-explainer'>Watch how a meeting is simulated →</button></div>" +
-      (steps.length ? "<div style='display:grid;gap:10px'><h2>How it works</h2><p class='note'>Click a step for what it does and a real example from the " + esc(meet) + " meeting run.</p>" +
-        "<div class='flow-tools'><button type='button' id='open-all'>Open all steps</button><button type='button' id='close-all'>Close all</button></div>" +
-        "<ol class='flow'>" + steps.map((s, i) => "<li id='step-" + i + "'><span class='num' aria-hidden='true'>" + (i + 1) + "</span>" +
-          "<button type='button' class='step' aria-expanded='false' aria-controls='panel-" + i + "'><b>" + esc(s.name) + "</b><span>" + esc(s.tag) + "</span></button>" +
-          "<div class='panel' id='panel-" + i + "' hidden><p>" + esc(s.text) + "</p><div class='ex'><span class='eyebrow'>" + esc(meet) + " example</span>" +
-          s.segments.map((g) => "<div class='seg seg-" + esc(g.label.toLowerCase()) + "'><p><strong class='lab'>" + esc(g.label) + ":</strong> " + esc(g.text) + "</p>" +
-            (g.edits ? g.edits.map((e) => "<div class='edit'>" + (e.from ? "<del>" + esc(e.from) + "</del>" : "") + (e.to ? "<ins>" + esc(e.to) + "</ins>" : "") + "</div>").join("") : "") + "</div>").join("") +
-          "</div></div></li>").join("") + "</ol></div>" : "") +
-      "<div style='display:grid;gap:10px'><h2>What's built</h2><div class='built'>" +
-        "<div><span class='v'>" + R.skills_total + "</span><span class='l'>Claude skills: " + R.member_skills + " members, plus " + esc(words(R.other_skills.map((x) => x.replace(/-/g, " ")))) + "</span></div>" +
-        "<div><span class='v'>" + R.pipeline.length + "</span><span class='l'>data pipeline scripts (collect Fed records, speeches, economic data; build digests; verify; freeze)</span></div>" +
-        "<div><span class='v'>" + (R.tests == null ? "—" : R.tests) + "</span><span class='l'>automated tests</span></div>" +
-        "<div><span class='v'>" + R.decisions + "</span><span class='l'>recorded design decisions</span></div></div></div>" +
-      "<div style='display:grid;gap:10px'><h2>Results at a glance</h2><p class='note'>Backtests on past meetings, plus the headline prediction. Each card compares the model with the best simple baseline.</p><div class='glance'>" + cardsHtml + "</div></div>" +
-      "<p class='finding'><span>Key finding: " + esc(S.key_finding) + "</span>" + ((S.key_finding_segments || []).length ? "<small>" + esc(day(S.key_finding_meeting)) + " meeting. " +
-        S.key_finding_segments.map((g) => "<strong class='lab'>" + esc(g.label) + ":</strong> " + esc(g.text)).join(" ") + "</small>" : "") + "</p>" +
-      "<p><a class='jump' href='#details'>Jump to details ↓</a></p>";
-    const setOpen = (li, open) => { li.classList.toggle("open", open); li.querySelector(".step").setAttribute("aria-expanded", String(open)); li.querySelector(".panel").hidden = !open; };
-    el.querySelectorAll(".flow li").forEach((li) => li.querySelector(".step").addEventListener("click", () => setOpen(li, !li.classList.contains("open"))));
-    const oa = $("open-all"), ca = $("close-all");
-    if (oa) oa.addEventListener("click", () => el.querySelectorAll(".flow li").forEach((li) => setOpen(li, true)));
-    if (ca) ca.addEventListener("click", () => el.querySelectorAll(".flow li").forEach((li) => setOpen(li, false)));
-  }
-
-  /* ---------- Explainer (D40): full-screen walkthrough, every value from data.js ---------- */
   const X = D.explainer;
   const RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const xs = { open: false, meeting: X && X.default, step: 0, timers: [], auto: null, showActual: false, stView: "simulated", seat: null };
-  const later = (fn, ms) => { if (RM) { fn(); return; } xs.timers.push(setTimeout(fn, ms)); };
+  const xs = { animate: false, open: false, meeting: X && X.default, step: 0, timers: [], auto: null, showActual: false, stView: "simulated", seat: null };
+  const later = (fn, ms) => { if (RM || !xs.animate) { fn(); return; } xs.timers.push(setTimeout(fn, ms)); };
   const clearTimers = () => { xs.timers.forEach(clearTimeout); xs.timers = []; };
   const xm = () => X.meetings.find((m) => m.id === xs.meeting) || X.meetings[0];
-  const tag = (lab) => "<span class='x-tag " + (lab === "Actual" ? "act" : "sim") + "'>" + esc(lab) + "</span>";
-  const segs = (list) => (list || []).map((g) => "<div class='seg seg-" + esc(g.label.toLowerCase()) + "'><p><strong class='lab'>" + esc(g.label) + ":</strong> " + esc(g.text) + "</p></div>").join("");
+  const tag = (lab) => "<span class='x-tag " + (lab === "Actual" ? "act" : lab === "Market data" ? "mkt" : "sim") + "'>" + esc(lab) + "</span>";
+  const segs = (list) => (list || []).map((g) => "<div class='seg seg-" + esc(g.label.toLowerCase().replace(/\s+/g, "-")) + "'><p><strong class='lab'>" + esc(g.label) + ":</strong> " + termify(g.text) + "</p></div>").join("");
   const mLabel = (m) => day(m.meeting_end) + (m.variant ? " · " + m.variant : "") + (m.kind === "headline" ? " (headline)" : "");
   const leanColor = (l) => "var(--lean-" + l + ")";
+  const cleanTitle = (t) => String(t).replace(/\s*\([A-Z0-9]{4,}\)/g, "").replace(/ as of (\d{4}-\d{2}-\d{2})$/, ", figures as known on $1");
+  const speaker = (id) => { const p = String(id).split(":"); return /^(speech|testimony|essay|dissent_statement|press_conference)$/.test(p[0]) && p[1] ? p[1][0].toUpperCase() + p[1].slice(1) + ": " : ""; };
+  function citeNum(text, cites) {
+    const order = [];
+    const html = esc(text).replace(/\s*\[([a-z_]+:[^\]\s]+)\]/g, (m0, id) => { let k = order.indexOf(id); if (k < 0) { order.push(id); k = order.length - 1; } return "<sup class='fn'>" + (k + 1) + "</sup>"; });
+    const list = order.map((id, k) => { const c = cites[id] || {}; return "<li value='" + (k + 1) + "'>" + esc(speaker(id)) + (c.url ? "<a href='" + esc(c.url) + "' target='_blank' rel='noopener'>" + esc(cleanTitle(c.title || id)) + "</a>" : esc(id)) + (c.published_at ? " <span class='muted mono'>" + esc(c.published_at.slice(0, 10)) + "</span>" : "") + "</li>"; });
+    return { html, list };
+  }
   const initials = (n) => n.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join("").slice(0, 3);
 
   function seatsHtml(m, mode) {
@@ -461,7 +464,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
         const x = 50 + 41 * Math.cos(a), y = 50 + (mode === "vote" ? 37 : 39) * Math.sin(a);
         return "<button type='button' class='seat' data-i='" + i + "' style='left:" + x.toFixed(2) + "%;top:" + y.toFixed(2) + "%;--c:" + leanColor(s.lean) + "' aria-pressed='false' aria-label='" +
           esc("the simulated " + s.surname + ": prefers " + opt(s.preferred) + (mode === "vote" ? ", simulated vote " + s.vote : "")) + "'>" +
-          "<span class='dot'>" + esc(initials(s.name)) + "</span><span class='nm'>" + esc(s.surname) + "</span>" + (s.chair ? "<span class='chair'>Chair</span>" : "") +
+          "<span class='dot'>" + esc(initials(s.name)) + "</span><span class='nm'>" + esc(s.surname) + "</span>" + (s.chair ? "<span class='chair'>Chair</span>" : "") + (mode === "vote" && s.second_call ? "<span class='chair'>2nd call</span>" : "") +
           (mode === "vote" ? "<span class='vb sim " + s.vote + "'>" + (s.vote === "dissent" ? "✕ dissent" : "✓ yes") + "</span>" + (s.actual_vote ? "<span class='vb act " + s.actual_vote + "'>Actual " + (s.actual_vote === "dissent" ? "✕" : "✓") + "</span>" : "") : "") +
           "</button>";
       }).join("") + "</div>";
@@ -469,22 +472,22 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
   const scaleHtml = () => "<div class='x-scale' aria-label='Seat color scale'><span>Dovish</span>" + [0, 1, 2, 3, 4].map((l) => "<i style='background:" + leanColor(l) + "' title='" + esc(opt(Object.keys(OPT)[l])) + "'></i>").join("") + "<span>Hawkish</span><span>· color = simulated preferred policy</span></div>";
 
   function seatPanel(m, i) {
-    if (i == null) return "<div class='x-panel'><p class='eyebrow'>Simulated view</p><p class='muted'>Select a seat to read that simulated member's view, preferred rate, dissent odds and sources.</p></div>";
-    const s = m.seats[i];
-    return "<div class='x-panel'><p class='eyebrow'>" + tag("Simulated") + " view of the simulated " + esc(s.surname) + (s.chair ? " (Chair)" : "") + "</p>" +
-      "<p>" + cited(s.view, m.citations || {}) + "</p>" +
-      "<dl class='kv'><dt>Simulated preference</dt><dd>" + esc(opt(s.preferred)) + "</dd><dt>Simulated dissent odds</dt><dd>" + esc(s.odds) + "% against " + esc(opt(m.proposal)) + "</dd></dl>" +
-      (s.sources.length ? "<p class='eyebrow'>Cited sources (inputs)</p><ul>" + s.sources.map((c) => "<li>" + (c.url ? "<a href='" + esc(c.url) + "' target='_blank' rel='noopener'>" + esc(c.title || c.id) + "</a>" : esc(c.title || c.id)) + (c.published_at ? " <span class='muted mono'>" + esc(c.published_at.slice(0, 10)) + "</span>" : "") + "</li>").join("") + "</ul>" : "") + "</div>";
+    if (i == null) return "<div class='x-panel'><p class='eyebrow'>Simulated view</p><p class='muted'>Select a seat to read that simulated member's view, preferred move, chance of voting no, and sources.</p></div>";
+    const s = m.seats[i], c = citeNum(s.view, m.citations || {});
+    return "<div class='x-panel'><p class='eyebrow'>" + tag("Simulated") + " " + esc(s.surname) + "'s view (AI-written)" + (s.chair ? " · Chair" : "") + "</p>" +
+      "<p>" + c.html + "</p>" +
+      "<dl class='kv'><dt>Simulated preferred move</dt><dd>" + esc(opt(s.preferred)) + "</dd><dt>Simulated chance of voting no on " + esc(opt(m.proposal)) + "</dt><dd>" + esc(s.odds) + "%</dd></dl>" +
+      (c.list.length ? "<p class='eyebrow'>Sources this simulated member cited</p><ol class='w-sources'>" + c.list.join("") + "</ol><p class='note'>The simulation chooses its own citations; a citation is not a check that the source supports the point.</p>" : "") + "</div>";
   }
 
   const STEP = {
     inputs(m) {
       const max = Math.max(...m.groups.map((g) => g.count), 1);
-      const html = "<h3>The inputs</h3><div class='x-cards' id='x-cards'>" + m.cards.map((c) => "<div class='x-card' data-g='" + esc(c.group) + "'><span class='d'>" + esc(c.date) + "</span>" +
-          (c.url ? "<a href='" + esc(c.url) + "' target='_blank' rel='noopener'>" + esc(c.title) + "</a>" : esc(c.title)) + "</div>").join("") + "</div>" +
+      const html = "<div class='x-cards' id='x-cards'>" + m.cards.map((c) => "<div class='x-card' data-g='" + esc(c.group) + "'><span class='d'>Published " + esc(c.date) + "</span>" +
+          (c.url ? "<a href='" + esc(c.url) + "' target='_blank' rel='noopener'>" + esc(cleanTitle(c.title)) + "</a>" : esc(cleanTitle(c.title))) + "</div>").join("") + "</div>" +
         "<div class='x-box' id='x-box'><p class='eyebrow'>Snapshot " + esc(m.snapshot) + " · " + m.total + " items</p>" +
         m.groups.map((g) => "<div class='row' data-g='" + esc(g.key) + "'><span>" + esc(g.label) + "</span><span class='bar'><i data-w='" + (100 * g.count / max).toFixed(1) + "%'></i></span><span class='num'>" + g.count + "</span></div>").join("") +
-        "<span class='x-stamp'>Locked · words through " + esc(day(m.fed_cut)) + " · data through " + esc(day(m.data_cut)) + "</span></div>";
+        "<span class='x-stamp'>Cutoffs applied · members' words through " + esc(day(m.fed_cut)) + " · data through " + esc(day(m.data_cut)) + "</span></div>";
       return { html, run() {
         const cards = [...document.querySelectorAll("#x-cards .x-card")];
         const fill = () => document.querySelectorAll("#x-box .bar i").forEach((b) => { b.style.width = b.dataset.w; });
@@ -495,7 +498,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
       } };
     },
     committee(m) {
-      const html = "<h3>The committee</h3>" + scaleHtml() + "<div class='x-room'>" + seatsHtml(m, "committee") + "<div id='x-panel'>" + seatPanel(m, xs.seat) + "</div></div>";
+      const html = "<div class='x-room'>" + seatsHtml(m, "committee") + "<div id='x-panel'>" + seatPanel(m, xs.seat) + "</div></div>";
       return { html, run() {
         const seats = [...document.querySelectorAll("#x-table .seat")];
         seats.forEach((el) => el.addEventListener("click", () => { xs.seat = +el.dataset.i; seats.forEach((o) => o.setAttribute("aria-pressed", String(o === el))); $("x-panel").innerHTML = seatPanel(m, xs.seat); stopAuto(); }));
@@ -507,31 +510,31 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
     },
     tally(m) {
       const total = Object.values(m.counts).reduce((a, b) => a + b, 0) || 1;
-      const html = "<h3>The Chair's tally</h3><div class='x-tally' id='x-tally'><p class='eyebrow'>" + tag("Simulated") + " preferred policies</p>" +
+      const html = "<div class='x-tally' id='x-tally'><p class='eyebrow'>" + tag("Simulated") + " preferred policies</p>" +
         "<div class='split' role='img' aria-label='" + esc(Object.entries(m.counts).map(([k, c]) => c + " " + opt(k)).join(", ")) + "'>" +
         Object.entries(m.counts).map(([k, c]) => "<div class='o-" + k + "' style='--w:" + (100 * c / total) + "%'>" + c + " " + esc(SHORT[k] || k) + "</div>").join("") + "<span class='half' aria-hidden='true'></span></div>" +
         "<div class='x-split-lab'>" + Object.entries(m.counts).map(([k, c]) => "<span><i class='o-" + k + "' style='background:" + leanColor(LEANKEY[k]) + "'></i>" + c + " " + esc(opt(k)) + "</span>").join("") + "</div>" +
-        "<div class='x-rule'><span><span class='eyebrow'>Majority rule (D33, official)</span><br><b>" + tag("Simulated") + " proposal: " + esc(opt(m.proposal)) + "</b></span><span class='muted'>" + esc(m.how) + "</span></div>" +
-        "<div class='x-rule old'><span><span class='eyebrow'>Broadest-support rule (D32, old, for comparison)</span><br><b>Would have proposed: " + esc(opt(m.d32)) + "</b></span><span class='muted'>not used</span></div>" +
-        (m.actual_vote ? "<div class='x-rule'><span><span class='eyebrow'>Real decision</span><br><b>" + tag("Actual") + " " + esc(opt(m.actual_vote.decision)) + "</b></span><span class='" + (m.actual_vote.decision === m.proposal ? "x-mark ok'>✓ matches" : "x-mark bad'>✗ differs") + "</span></div>" : "") + "</div>";
+        "<div class='x-rule'><span><span class='eyebrow'>Majority rule (the rule used)</span><br><b>" + tag("Simulated") + " proposal: " + esc(opt(m.proposal)) + "</b></span><span class='muted'>" + esc(m.how) + "</span></div>" +
+        "<div class='x-rule old'><span><span class='eyebrow'>Older rule we dropped: pick the move the fewest would vote against</span><br><b>Would have proposed: " + esc(opt(m.d32)) + "</b></span><span class='muted'>not used</span></div>" +
+        (m.actual_vote ? "<div class='x-rule'><span><span class='eyebrow'>Actual decision</span><br><b>" + tag("Actual") + " " + esc(opt(m.actual_vote.decision)) + "</b></span><span class='" + (m.actual_vote.decision === m.proposal ? "x-mark ok'>✓ matches" : "x-mark bad'>✗ differs") + "</span></div>" : "") + "</div>";
       return { html, run() { later(() => $("x-tally").classList.add("go"), 150); } };
     },
     vote(m) {
       const A = m.actual_vote;
-      const html = "<h3>The vote</h3><div class='x-votesum'><span>" + tag("Simulated") + " " + m.vote.for + "–" + m.vote.against + (m.vote.dissenters.length ? ", dissent: " + esc(m.vote.dissenters.join(", ")) : ", no dissents") + "</span>" +
-        "<button type='button' class='x-btn' id='x-actual' aria-pressed='" + (xs.showActual && A ? "true" : "false") + "'" + (A ? "" : " disabled") + ">" + (A ? "Show actual vote" : "Actual vote: pending") + "</button>" +
+      const html = "<div class='x-votesum'><span>" + tag("Simulated") + " " + m.vote.for + "–" + m.vote.against + (m.vote.dissenters.length ? ", dissent: " + esc(m.vote.dissenters.join(", ")) : ", no dissents") + "</span>" +
+        "<button type='button' class='x-btn' id='x-actual' aria-pressed='" + (xs.showActual && A ? "true" : "false") + "'" + (A ? "" : " disabled") + ">" + (A ? (xs.showActual ? "Hide actual vote" : "Show actual vote") : "Actual vote: pending") + "</button>" +
         "<span id='x-actual-sum'" + (xs.showActual && A ? "" : " hidden") + ">" + (A ? tag("Actual") + " " + A.for + "–" + A.against + (A.dissenters.length ? ", dissent: " + esc(A.dissenters.join(", ")) : ", no dissents") +
           " · <span class='x-mark ok'>✓ " + m.matches.length + " match</span> · <span class='x-mark bad'>✗ " + m.misses.length + " miss" + (m.misses.length ? ": " + esc(m.misses.join(", ")) : "") + "</span>" : "") + "</span></div>" +
-        (m.vote.second_calls.length ? "<p class='note'>Pulsing seats got a second call because their simulated rule was unclear on the proposal.</p>" : "") +
+        (m.vote.second_calls.length ? "<p class='note'>" + termify("Seats tagged \"2nd call\" got a [[secondcall|second call]] because their simulated [[vrule|voting rule]] was unclear on this proposal.") + "</p>" : "") +
         "<div class='x-room'>" + seatsHtml(m, "vote") + "<div class='x-panel'><p class='eyebrow'>How to read it</p><p>The table is the <strong>simulated</strong> vote: each seat shows its simulated vote (✓ yes, ✕ dissent) on the simulated proposal, " + esc(opt(m.proposal)) + ". " +
-        (A ? "Turn on the actual vote to see each real vote under it; a green ring marks a match and a red ring a miss." : "The actual vote appears here after the meeting.") + "</p></div></div>" +
+        (A ? "Turn on the actual vote to compare: a green ring marks a seat whose simulated vote matched the real one, a red ring a miss, and the table below lists both." : "The actual vote appears here after the meeting.") + "</p></div></div>" +
         (A ? "<div class='table x-vt' id='x-vt'" + (xs.showActual ? "" : " hidden") + "><table><thead><tr><th>Member</th><th>Simulated vote</th><th>Actual vote</th><th></th></tr></thead><tbody>" +
-          m.seats.map((s) => "<tr><td>" + esc(s.surname) + "</td><td>" + esc(s.vote) + "</td><td>" + esc(s.actual_vote || "") + "</td><td>" + (s.actual_vote === s.vote ? "<span class='x-mark ok'>✓ match</span>" : "<span class='x-mark bad'>✗ miss</span>") + "</td></tr>").join("") + "</tbody></table></div>" : "");
+          m.seats.map((s) => "<tr><td>" + esc(s.surname) + "</td><td>" + esc(s.vote) + "</td><td>" + esc(s.actual_vote || "") + (s.actual_dissent_wanted ? " (wanted " + esc(s.actual_dissent_wanted) + ")" : "") + "</td><td>" + (s.actual_vote === s.vote ? "<span class='x-mark ok'>✓ match</span>" : "<span class='x-mark bad'>✗ miss</span>") + "</td></tr>").join("") + "</tbody></table></div>" : "");
       return { html, run() {
         const tbl = $("x-table"), seats = [...tbl.querySelectorAll(".seat")];
         seats.forEach((s) => s.classList.add("lit"));
         const btn = $("x-actual");
-        const apply = () => { tbl.classList.toggle("show-actual", xs.showActual && !!A); btn.setAttribute("aria-pressed", String(xs.showActual && !!A)); $("x-actual-sum").hidden = !(xs.showActual && A); if ($("x-vt")) $("x-vt").hidden = !(xs.showActual && A);
+        const apply = () => { tbl.classList.toggle("show-actual", xs.showActual && !!A); btn.setAttribute("aria-pressed", String(xs.showActual && !!A)); if (A) btn.textContent = xs.showActual ? "Hide actual vote" : "Show actual vote"; $("x-actual-sum").hidden = !(xs.showActual && A); if ($("x-vt")) $("x-vt").hidden = !(xs.showActual && A);
           seats.forEach((el) => { const s = m.seats[+el.dataset.i], on = xs.showActual && !!s.actual_vote;
             el.classList.toggle("match", on && s.actual_vote === s.vote); el.classList.toggle("miss", on && s.actual_vote !== s.vote); }); };
         if (A) btn.addEventListener("click", () => { xs.showActual = !xs.showActual; apply(); stopAuto(); });
@@ -549,7 +552,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
       const out = [[]];
       (diff || []).forEach(([op, t]) => t.split("¶").forEach((part, k) => { if (k > 0) out.push([]); part = part.trim();
         if (part) out[out.length - 1].push(op === "=" ? esc(part) : op === "-" ? "<del>" + esc(part) + "</del>" : "<ins>" + esc(part) + "</ins>"); }));
-      const html = "<h3>The statement</h3><div class='switch' role='group' aria-label='Choose edits'><button type='button' class='x-btn' data-v='simulated' aria-pressed='" + (xs.stView !== "actual") + "'>Simulated edits</button>" +
+      const html = "<div class='switch' role='group' aria-label='Choose edits'><button type='button' class='x-btn' data-v='simulated' aria-pressed='" + (xs.stView !== "actual") + "'>Simulated edits</button>" +
         "<button type='button' class='x-btn' data-v='actual' aria-pressed='" + (xs.stView === "actual") + "'" + (m.statement.diff_actual ? "" : " disabled") + ">" + (m.statement.diff_actual ? "Actual edits (Fed)" : "Actual edits: pending") + "</button></div>" +
         "<p class='eyebrow'>" + tag(xs.stView === "actual" ? "Actual" : "Simulated") + " " + (xs.stView === "actual" ? "the Fed's edits to the previous statement" : "the statement writer's edits to the previous statement") + "</p>" +
         "<div class='legend'><span><del>removed</del></span><span><ins>added</ins></span></div>" +
@@ -574,153 +577,17 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
         return "<div class='x-row'><h4>" + esc(r.label) + "</h4>" + meter("Simulated", r.simulated, r.max, "sim") + r.baselines.map((b) => meter(esc(b.name), b.value, r.max)).join("") +
           (r.note ? "<p class='note'>" + esc(r.note) + "</p>" : "") + "<p class='x-verdict'>" + esc(r.verdict) + "</p></div>";
       }).join("");
-      const html = "<h3>The scorecard</h3>" + (m.score_rows.length && m.actual_vote ? "<div class='x-score' id='x-score'>" + rows + "</div>" : "<div class='x-row'><h4>Scores pending</h4><p>Simulated prediction committed; it is scored once the actual decision is published.</p></div>");
+      const html = (m.score_rows.length && m.actual_vote ? "<div class='x-score' id='x-score'>" + rows + "</div>" : "<div class='x-row'><h4>Scores pending</h4><p>Simulated prediction committed; it is scored once the actual decision is published.</p></div>");
       return { html, run() { later(() => { const s = $("x-score"); if (s) s.classList.add("go"); }, 150); } };
     },
   };
   const LEANKEY = { lower_50: 0, lower_25: 1, hold: 2, raise_25: 3, raise_50: 4 };
 
-  function renderStep() {
-    clearTimers();
-    const m = xm(), st = X.steps[xs.step], out = STEP[st.key](m);
-    $("x-stage").innerHTML = "<div class='x-visual'>" + out.html + "</div><div class='x-caption'>" + segs(m.segments[st.key]) + "</div>";
-    $("x-progress").querySelectorAll("button").forEach((b, i) => { b.classList.toggle("done", i < xs.step); if (i === xs.step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
-    $("x-prev").disabled = xs.step === 0;
-    $("x-next").textContent = xs.step === X.steps.length - 1 ? "Back to summary" : "Next →";
-    $("x-count").textContent = "Step " + (xs.step + 1) + " of " + X.steps.length + " · " + mLabel(m);
-    $("x-meetings").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === m.id)));
-    out.run();
-  }
-  function go(i) { xs.step = Math.max(0, Math.min(X.steps.length - 1, i)); renderStep(); }
-  function next() { if (xs.step === X.steps.length - 1) closeX(); else go(xs.step + 1); }
-  function stopAuto() { if (xs.auto) { clearInterval(xs.auto); xs.auto = null; $("x-auto").setAttribute("aria-pressed", "false"); $("x-auto").textContent = "Autoplay"; } }
-  function toggleAuto() {
-    if (xs.auto) { stopAuto(); return; }
-    $("x-auto").setAttribute("aria-pressed", "true"); $("x-auto").textContent = "Pause";
-    xs.auto = setInterval(() => { if (xs.step >= X.steps.length - 1) { stopAuto(); return; } go(xs.step + 1); }, 7000);
-  }
-  function openX(fromHash) {
-    if (!X || !X.meetings.length) return;
-    const bar = document.querySelector(".simbar");
-    document.documentElement.style.setProperty("--simbar-h", (bar ? bar.offsetHeight : 0) + "px");
-    xs.open = true; $("explainer").hidden = false; document.body.classList.add("x-open");
-    if (!fromHash && location.hash !== "#explainer") history.replaceState(null, "", "#explainer");
-    renderStep(); $("x-title").focus();
-  }
-  function closeX() {
-    stopAuto(); clearTimers(); xs.open = false; $("explainer").hidden = true; document.body.classList.remove("x-open");
-    if (location.hash === "#explainer") history.replaceState(null, "", location.pathname + location.search);
-    const b = $("open-explainer"); if (b) b.focus();
-  }
-  function setupExplainer() {
-    if (!X || !X.meetings.length) { const b = $("open-explainer"); if (b) b.hidden = true; return; }
-    $("x-meetings").innerHTML = "<span class='eyebrow'>Meeting</span>" + X.meetings.map((m) => "<button type='button' class='x-btn' data-id='" + esc(m.id) + "'>" + esc(mLabel(m)) + (m.mock ? " · TEST DATA" : "") + "</button>").join("");
-    $("x-meetings").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { xs.meeting = b.dataset.id; xs.seat = null; xs.showActual = false; xs.stView = "simulated"; renderStep(); }));
-    $("x-progress").innerHTML = X.steps.map((s, i) => "<li><button type='button' data-i='" + i + "' aria-label='" + esc("Step " + (i + 1) + ": " + s.name) + "'><span class='lbl'>" + (i + 1) + ". " + esc(s.name) + "</span></button></li>").join("");
-    $("x-progress").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { stopAuto(); go(+b.dataset.i); }));
-    $("x-prev").addEventListener("click", () => { stopAuto(); go(xs.step - 1); });
-    $("x-next").addEventListener("click", () => { stopAuto(); next(); });
-    $("x-back").addEventListener("click", closeX);
-    const cta = $("open-explainer"); if (cta) cta.addEventListener("click", () => openX(false));
-    $("x-auto").addEventListener("click", toggleAuto);
-    document.addEventListener("keydown", (e) => {
-      if (!xs.open || e.altKey || e.ctrlKey || e.metaKey) return;
-      if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "")) return;
-      if (e.key === "ArrowRight") { e.preventDefault(); stopAuto(); if (xs.step < X.steps.length - 1) go(xs.step + 1); }
-      else if (e.key === "ArrowLeft") { e.preventDefault(); stopAuto(); go(xs.step - 1); }
-      else if (e.key === "Escape") { e.preventDefault(); closeX(); }
-    });
-    window.addEventListener("hashchange", () => { if (location.hash === "#explainer" && !xs.open) openX(true); else if (location.hash !== "#explainer" && xs.open) closeX(); });
-    window.addEventListener("resize", () => { if (xs.open) { const bar = document.querySelector(".simbar"); document.documentElement.style.setProperty("--simbar-h", (bar ? bar.offsetHeight : 0) + "px"); } });
-    if (location.hash === "#explainer") openX(true);
-  }
-
-  /* ---------- December headline ---------- */
-  function headline() {
-    const H = D.headline, el = $("headline-sec");
-    const when = H.meeting_end ? day(H.meeting_end) : "the next meeting";
-    let html = "<div><p class='eyebrow'>Headline result</p><h2 id='headline'>" + esc(when) + " meeting</h2></div>";
-    html += "<p class='note'>The headline is the prediction committed before the decision: an early run on data frozen at the blackout and a final run on data through the night before the meeting, side by side. Backtests below are supporting evidence only.</p><div class='cols'>";
-    H.variants.forEach((v) => {
-      const r = H.runs_by_variant[v], info = (H.variant_info || {})[v] || {};
-      if (!r) {
-        html += "<div class='card pending'><p class='eyebrow'>" + esc(v) + " run</p><p class='big'>Pending " + esc(when) + "</p>" +
-          "<dl class='kv'><dt>Data through</dt><dd>" + esc(day(info.last_data_day)) + "</dd><dt>Snapshot</dt><dd class='mono'>" + esc(info.snapshot || "") + (info.frozen ? " · frozen" : " · not frozen yet") + "</dd>" +
-          "<dt>Published</dt><dd>Committed and pushed before 2 p.m. ET on decision day</dd><dt>Score</dt><dd class='muted'>Placeholder until the decision</dd></dl></div>";
-        return;
-      }
-      const P = r.pooled || {}, S = (P.score && P.score.available) ? P.score : null;
-      const dec = P.decision || r.runs[0].chair.D33, rng = r.runs[0].decision.target_range;
-      html += "<div class='card'><p class='eyebrow'>" + esc(v) + " run · " + r.runs.length + " run" + (r.runs.length > 1 ? "s" : "") + (r.mock ? " · <span class='chip warn'>TEST DATA</span>" : "") + "</p>" +
-        "<p class='big'>" + esc(opt(dec)) + "</p><p class='muted'>" + esc(range(rng)) + "</p>" + (P.pooled_counts ? splitBar(P.pooled_counts) : "") +
-        "<dl class='kv'><dt>Pooled split</dt><dd class='mono'>" + esc(splitText(P)) + "</dd><dt>Rule</dt><dd>" + esc(P.how || r.runs[0].chair.D33_how || "") + "</dd>" +
-        "<dt>Simulated dissenters</dt><dd>" + esc((P.predicted_dissenters || []).join(", ") || "none predicted") + "</dd>" +
-        "<dt>Score</dt><dd>" + (S ? "decision " + mark(S.decision_right) + " · actual " + esc(opt(S.actual_decision)) + ", " + esc(S.actual_vote) : "<span class='muted'>Placeholder until the decision</span>") + "</dd></dl></div>";
-    });
-    el.innerHTML = html + "</div>";
-  }
-
-  /* ---------- per-meeting sections ---------- */
-  const B = D.backtests;
-  let cur = 0;
-
-  function meeting() {
-    const M = B[cur], r = M.runs[0], sc = M.scores[r.run], P = M.pooled || {};
-    const act = sc && !sc.error ? sc.actual : null;
-    const actualDissenters = new Set(act ? act.dissenters : []);
-    let html = "<div><p class='eyebrow'>Backtests · supporting evidence</p><h2 id='backtests'>The simulated meeting</h2></div>";
-    html += "<div class='switch' role='group' aria-label='Choose a meeting'>" + B.map((m, i) => "<button type='button' data-i='" + i + "' aria-pressed='" + (i === cur) + "'>" + esc(day(m.meeting_end)) + "</button>").join("") + "</div>";
-    if (M.probe) html += "<p class='flag'><strong>Backtest, flagged for memorization (D5).</strong> Probe with no inputs: <strong>" + esc(M.probe.verdict) + "</strong>. Asked only the date, the model guessed " + esc(opt(M.probe.answer.decision)) + " with confidence " + esc(M.probe.answer.confidence) + " and called it a guess.</p>";
-    html += "<div class='cols'>" +
-      "<div class='card'><p class='eyebrow'>Simulated decision</p><p class='big'>" + esc(opt(r.chair.D33)) + "</p><p class='muted'>" + esc(range(r.decision.target_range)) + " · vote <span class='num'>" + r.vote.for + "–" + r.vote.against + "</span></p>" +
-      "<dl class='kv'><dt>Chair rule</dt><dd>" + esc(r.chair.D33_how) + " (D33)</dd><dt>Comparison</dt><dd>" + esc(opt(r.chair.D32)) + " under broadest support (D32)</dd>" +
-      "<dt>Simulated dissenters</dt><dd>" + esc(r.dissents.map((d) => d.name).join(", ") || "none") + "</dd><dt>Second calls</dt><dd>" + esc(r.second_calls.join(", ") || "none") + "</dd></dl></div>" +
-      "<div class='card'><p class='eyebrow'>Actual decision</p>" + (act ? "<p class='big'>" + esc(opt(act.decision)) + "</p><p class='muted'>" + esc(range(act.range)) + " · vote <span class='num'>" + esc(act.vote) + "</span></p><dl class='kv'><dt>Actual dissenters</dt><dd>" + esc(act.dissenters.join(", ") || "none") + "</dd><dt>Decision</dt><dd>" + mark(sc.decision["D33 right"]) + " simulation · " + (sc.decision.market ? mark(sc.decision.market.right) + " market (" + sc.decision.market.probability_on_actual + "% on actual)" : "no market pricing") + "</dd></dl>" : "<p class='big muted'>Pending</p>") + "</div>" +
-      "<div class='card'><p class='eyebrow'>Pooled across runs (D35)</p>" + (P.pooled_counts ? splitBar(P.pooled_counts) : "") + "<dl class='kv'><dt>Split</dt><dd class='mono'>" + esc(splitText(P)) + "</dd><dt>Runs</dt><dd>" + esc(P.runs) + " (stored batch round + fresh run)</dd><dt>Official</dt><dd>" + esc(opt(P.decision)) + " · " + esc(P.how) + "</dd><dt>Simulated dissenters</dt><dd>" + esc((P.predicted_dissenters || []).join(", ") || "none") + "</dd></dl></div>" +
-      "</div>";
-    html += "<div><h3>Simulated members, fresh run</h3><p class='note'>Each row is a simulated member: its preferred policy, its vote on the simulated proposal, and its dissent likelihood (the line marks 50%). Where the real vote is known it is shown with an 'actual' tag. Open a member for their simulated go-round; every bracketed id links to its source.</p></div>";
-    html += "<div class='members'><div class='head-row eyebrow'><span>Simulated member</span><span class='pref'>Simulated preference</span><span>Simulated vote</span><span class='lik'>Simulated dissent odds</span><span></span></div>" +
-      r.members.map((m) => {
-        const lk = m.dissent_likelihood == null ? null : m.dissent_likelihood;
-        const actualMark = act ? (actualDissenters.has(m.name) ? " <span class='chip solid-no' title='Dissented at the actual meeting'>actual: dissent</span>" : " <span class='chip' title='Voted with the majority at the actual meeting'>actual: yes</span>") : "";
-        return "<details class='member'><summary><span class='name'>" + esc(m.name) + actualMark + "</span><span class='pref'><span class='chip info'>" + esc(opt(m.preferred)) + "</span></span>" +
-          "<span><span class='chip " + (m.vote === "no" ? "no" : "yes") + "'>" + (m.vote === "no" ? "simulated: dissent" : "simulated: yes") + "</span></span>" +
-          "<span class='lik'>" + (lk == null ? "<span class='num'>—</span>" : "<span class='bar'><i class='" + (lk > 50 ? "hi" : "") + "' style='width:" + lk + "%'></i></span><span class='num'>" + lk + "%</span>") + "</span></summary>" +
-          "<div class='body'><p class='eyebrow'>Simulated go-round of the simulated " + esc(m.name) + "</p><p class='mobile-meta' style='display:none;gap:8px;flex-wrap:wrap'><span class='chip info'>simulated: prefers " + esc(opt(m.preferred)) + "</span><span class='chip'>simulated dissent odds " + esc(lk) + "%</span></p>" + paras(m.reasoning, M.citations) + "<p class='note'>" + esc(D.label) + "</p></div></details>";
-      }).join("") + "</div>";
-    $("meeting-sec").innerHTML = html;
-    $("meeting-sec").querySelectorAll(".switch button").forEach((b) => b.addEventListener("click", () => { cur = +b.dataset.i; renderMeeting(); }));
-  }
-
-  let stView = "simulated";
-  function statement() {
-    const M = B[cur], S = M.statement, sc = M.scores[M.runs[0].run], ss = sc && sc.statement && !sc.statement.error ? sc.statement : null;
-    const diff = stView === "simulated" ? S.diff_simulated : S.diff_actual;
-    let html = "<div><p class='eyebrow'>Statement · " + esc(day(M.meeting_end)) + "</p><h2 id='statement'>What changed in the statement</h2></div>";
-    html += "<div class='switch' role='group' aria-label='Choose a redline'><button type='button' data-v='simulated' aria-pressed='" + (stView === "simulated") + "'>Simulated vs. previous</button>" +
-      "<button type='button' data-v='actual' aria-pressed='" + (stView === "actual") + "'" + (S.actual ? "" : " disabled") + ">Fed's actual vs. previous</button></div>";
-    html += "<div class='legend'><span><del>removed</del> from the previous statement</span><span><ins>added</ins></span></div>";
-    if (diff) {
-      const out = [[]];
-      diff.forEach(([op, t]) => t.split("¶").forEach((part, k) => {
-        if (k > 0) out.push([]);
-        part = part.trim();
-        if (part) out[out.length - 1].push(op === "=" ? esc(part) : op === "-" ? "<del>" + esc(part) + "</del>" : "<ins>" + esc(part) + "</ins>");
-      }));
-      html += "<div class='redline'>" + out.filter((p) => p.length).map((p) => "<p>" + p.join(" ") + "</p>").join("") + "</div>";
-    } else html += "<p class='flag'>The actual statement is not in a snapshot yet.</p>";
-    html += stView === "simulated" ? "<p class='note'>" + esc(D.label) + " The simulated text is written by the statement writer agent from the previous statement.</p>" : "<p class='note'>Source: the Fed's statement for this meeting, taken from a later snapshot.</p>";
-    html += "<div class='metrics'>" +
-      "<div class='metric'><span class='eyebrow'>Same sentences changed</span><span class='v'>" + (ss ? esc(ss.changed_precision) + " / " + esc(ss.changed_recall) : "—") + "</span><span class='b'>precision / recall vs. the Fed's edits (D3)</span></div>" +
-      "<div class='metric'><span class='eyebrow'>Word similarity</span><span class='v'>" + (ss ? esc(ss.word_similarity) : "—") + "</span><span class='b'>copy-last baseline " + (ss ? esc(ss.copy_last_baseline_similarity) : "—") + "</span></div></div>";
-    $("statement-sec").innerHTML = html;
-    $("statement-sec").querySelectorAll(".switch button").forEach((b) => b.addEventListener("click", () => { stView = b.dataset.v; statement(); }));
-  }
-
-  function dots() {
-    const M = B[cur], r = M.runs[0], sc = M.scores[r.run], dd = sc && sc.dots;
+  const stopAuto = () => {};
+  function dotsHtml(M) {
+    const r = M.runs[0], sc = M.scores[r.run], dd = sc && sc.dots;
     let html = "<div><p class='eyebrow'>Dot plot · " + esc(day(M.meeting_end)) + "</p><h2 id='dots'>Rate projections</h2></div>";
-    if (!M.sep || !r.dots) { $("dots-sec").innerHTML = html + "<p class='note'>No Summary of Economic Projections at this meeting, so there are no dots to compare.</p>"; return; }
+    if (!M.sep || !r.dots) { return html + "<p class='note'>" + termify("No [[sep|Summary of Economic Projections]] at this meeting (they come out four times a year), so there is no [[dotplot|dot plot]] to compare.") + "</p>"; }
     const hz = Object.keys(r.dots.median), by = r.dots.by_member;
     const actual = dd ? dd.actual_median : {}, prior = dd ? dd.baseline_repeat_last_sep : {};
     const vals = [].concat(...hz.map((h) => Object.values(by).map((m) => m[h]))).concat(Object.values(actual), Object.values(prior)).filter((v) => v != null);
@@ -742,43 +609,242 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
     html += "<div class='legend'><span><svg width='22' height='10' aria-hidden='true'><circle cx='5' cy='5' r='3.6' fill='var(--dot)'/></svg>simulated voter dot</span><span><svg width='22' height='10' aria-hidden='true'><line x1='0' x2='22' y1='5' y2='5' stroke='var(--dot)' stroke-width='2.5'/></svg>simulated median</span><span><svg width='22' height='10' aria-hidden='true'><line x1='0' x2='22' y1='5' y2='5' stroke='var(--dot-actual)' stroke-width='2.5'/></svg>actual median</span><span><svg width='22' height='10' aria-hidden='true'><line x1='0' x2='22' y1='5' y2='5' stroke='var(--muted)' stroke-width='2.5' stroke-dasharray='5 4'/></svg>previous SEP median (baseline)</span></div>";
     html += "<div class='chart'>" + svg + "</div>";
     if (dd) html += "<p class='note'>Absolute error of the simulated median: " + esc(Object.entries(dd.abs_error).map(([h, v]) => h + " " + v).join(" · ")) + ". Repeat-last-SEP baseline: " + esc(Object.entries(dd.baseline_abs_error).map(([h, v]) => h + " " + v).join(" · ")) + ".</p>";
-    $("dots-sec").innerHTML = html;
+    return html;
   }
 
-  function scoreboard() {
+  function scoreboardHtml() {
+    const B = D.backtests;
     let html = "<div><p class='eyebrow'>Backtests vs. baselines</p><h2 id='scoreboard'>Scoreboard</h2></div>";
-    html += "<p class='note'>Backtests are reported apart from the headline and flagged for memorization. A baseline that matches or beats the simulation is shown as is.</p>";
-    html += "<div class='table'><table><thead><tr><th>Meeting</th><th>Decision</th><th>Market (D2)</th><th>No change</th><th>Pooled (D35)</th><th>Member votes on actual</th><th>Dissent Brier</th><th>Statement similarity</th><th>Memorization probe</th></tr></thead><tbody>";
+    html += "<p class='note'>Past meetings (backtests), reported apart from the headline. Each was simulated twice: an earlier batch and one fresh full run. \"Both runs combined\" counts every simulated member's preferred move in both runs (12 members × 2 runs = 24). A baseline that matches or beats the simulation is shown as is.</p>";
+    html += "<div class='table'><table><thead><tr><th>Meeting</th><th>Decision</th><th>Market pricing</th><th>No change</th><th>Both runs combined</th><th>Member votes right</th><th>Dissent odds error (Brier)</th><th>Statement word match</th><th>Did the AI already know?</th></tr></thead><tbody>";
     B.forEach((M) => {
       const sc = M.scores[M.runs[0].run], P = M.pooled || {};
       if (!sc || sc.error) { html += "<tr><td>" + esc(day(M.meeting_end)) + "</td><td colspan='8' class='muted'>Score pending</td></tr>"; return; }
       const d = sc.decision, v = sc.votes, s = sc.statement || {}, mk = d.market;
       html += "<tr><td>" + esc(day(M.meeting_end)) + "</td>" +
         "<td>" + esc(opt(d["D33 (official)"])) + " " + mark(d["D33 right"]) + "</td>" +
-        "<td>" + (mk ? esc(opt(mk.most_likely)) + " " + mark(mk.right) + "<br><span class='muted'>" + mk.probability_on_actual + "% on actual" + (mk.notes && /STALE/.test(mk.notes) ? " · stale" : "") + "</span>" : "<span class='muted'>no pricing</span>") + "</td>" +
+        "<td>" + (mk ? esc(opt(mk.most_likely)) + " " + mark(mk.right) + "<br><span class='muted'>" + mk.probability_on_actual + "% on actual" + (mk.notes && /STALE/.test(mk.notes) ? " · a few days old" : "") + "</span>" : "<span class='muted'>no pricing</span>") + "</td>" +
         "<td>Hold " + mark(d["baseline right"]) + "</td>" +
         "<td>" + esc(opt(P.decision)) + " " + mark(P.score ? P.score.decision_right : null) + "<br><span class='muted mono'>" + esc(splitText(P)) + "</span></td>" +
         "<td class='num'>" + esc(v.members_right_on_actual_proposal) + "<br><span class='muted'>majority " + esc(v.baseline1_right) + " · repeat " + esc(v.baseline2_right) + "</span></td>" +
         "<td class='num'>" + esc(v.model_brier) + "<br><span class='muted'>" + esc(v.baseline1_brier) + " · " + esc(v.baseline2_brier) + "</span></td>" +
         "<td class='num'>" + esc(s.word_similarity) + "<br><span class='muted'>copy last " + esc(s.copy_last_baseline_similarity) + "</span></td>" +
-        "<td>" + (M.probe ? "<span class='chip " + (M.probe.verdict === "appears to know" ? "no" : "yes") + "'>" + esc(M.probe.verdict) + "</span>" : "<span class='muted'>not run</span>") + "</td></tr>";
+        "<td>" + (M.probe ? "<span class='chip " + (M.probe.verdict === "appears to know" ? "no" : "yes") + "'>" + (M.probe.verdict === "appears to know" ? "it seems to recall it" : "no sign it did") + "</span><br><span class='muted'>asked with no inputs</span>" : "<span class='muted'>not run</span>") + "</td></tr>";
     });
     html += "</tbody></table></div>";
-    $("scoreboard-sec").innerHTML = html;
+    return html;
   }
 
-  function limits() {
-    $("limits-sec").innerHTML = "<div><p class='eyebrow'>Read with care</p><h2 id='limits'>Limits</h2></div><ul class='limits'>" + D.limitations.map((l) => "<li>" + bold(l) + "</li>").join("") +
-      "<li>Backtest meetings were built and checked after they happened; December is the clean test.</li></ul>";
+
+  /* ---------- D41: one linear walkthrough ---------- */
+  const S = D.summary, R = S.repo;
+  const GLOSS = {
+    fomc: ["FOMC", "The Federal Open Market Committee: the Federal Reserve's rate-setting committee. Twelve of its members vote at each meeting."],
+    bp: ["basis point", "One hundredth of a percentage point. A 25 basis point move is a quarter of a percentage point (1/4)."],
+    range: ["target range", "The band the Fed sets for the overnight interest rate banks charge each other, for example 3-3/4 to 4 percent."],
+    dissent: ["dissent", "A vote against the committee's decision. Dissents are published with the voter's name and what they preferred."],
+    dotplot: ["dot plot", "A chart the Fed publishes four times a year: each participant's anonymous guess (a dot) for where rates should be at the end of each year."],
+    hawk: ["hawkish", "Favoring higher rates to fight inflation. The opposite is dovish."],
+    dove: ["dovish", "Favoring lower rates to support jobs and growth. The opposite is hawkish."],
+    baseline: ["baseline", "A simple prediction anyone could make without the simulation, such as 'everyone votes with the majority'. The simulation is only useful if it beats these."],
+    brier: ["Brier score", "A grade for probability guesses: 0 is perfect and 0.25 is what you get by always saying 50%. Lower is better."],
+    market: ["market pricing", "What traders' bets in interest-rate futures implied about the decision before the meeting, as published by CME FedWatch."],
+    cutoff: ["cutoff", "The last moment from which the simulation may use information. Members' own words stop at the start of the Fed's pre-meeting quiet period; records and data stop the night before."],
+    snapshot: ["snapshot", "The frozen bundle of public documents and data the simulation reads for one meeting."],
+    statement: ["statement", "The short official text the committee releases after each meeting, announcing the decision and the vote."],
+    futures: ["futures", "Contracts whose price depends on where interest rates end up. Their prices imply how likely traders think each decision is."],
+    quiet: ["quiet period", "Fed officials stop speaking publicly about policy from the second Saturday before a meeting until the day after it."],
+    ffr: ["federal funds rate", "The overnight interest rate banks charge each other. The FOMC sets a target range for it."],
+    mandate: ["dual mandate", "The Fed's two goals set by Congress: maximum employment and stable prices (2% inflation)."],
+    reserves: ["ample reserves", "The Fed keeps plenty of money in banks' accounts at the Fed so the overnight rate stays inside its target range."],
+    pce: ["PCE inflation", "Inflation measured by the Personal Consumption Expenditures price index, the Fed's preferred gauge. 'Core' leaves out food and energy."],
+    cpi: ["CPI inflation", "Inflation measured by the Consumer Price Index, the best-known price gauge. 'Core' leaves out food and energy."],
+    sep: ["Summary of Economic Projections", "Forecasts every participant submits four times a year (March, June, September, December); it includes the dot plot."],
+    restrictive: ["restrictive", "Rates high enough to slow the economy and push inflation down."],
+    goround: ["go-round", "One pass around the table in which each member speaks: first on the economy, then on policy."],
+    vrule: ["voting rule", "Each simulated member's own if-then rule: which proposals it would vote for, and which it would vote against."],
+    secondcall: ["second call", "If a simulated member's voting rule doesn't clearly cover the actual proposal, it is asked once more how it would vote."],
+    participants: ["participants vs. voters", "All Fed governors and all 12 regional bank presidents take part (about 18-19 people), but only 12 vote at a given meeting."],
+  };
+  let termSeq = 0;
+  function termify(text) {
+    return esc(text).replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (m0, k, label) => {
+      const g = GLOSS[k];
+      if (!g) return label;
+      const id = "def-" + (++termSeq);
+      return "<span class='tw'><button type='button' class='term' aria-expanded='false' aria-controls='" + id + "'>" + label + "</button><span class='def' id='" + id + "' role='note' hidden><strong>" + esc(g[0]) + ":</strong> " + esc(g[1]) + "</span></span>";
+    });
+  }
+  function closeTerms() { document.querySelectorAll(".term[aria-expanded='true']").forEach((t) => { t.setAttribute("aria-expanded", "false"); $(t.getAttribute("aria-controls")).hidden = true; }); }
+  document.addEventListener("click", closeTerms);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeTerms(); });
+  function wireTerms(root) {
+    root.querySelectorAll(".term").forEach((b) => b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const d = $(b.getAttribute("aria-controls")), open = b.getAttribute("aria-expanded") !== "true";
+      closeTerms();
+      b.setAttribute("aria-expanded", String(open)); d.hidden = !open;
+      if (open) { d.style.left = "0px"; const r = d.getBoundingClientRect(), lim = document.documentElement.clientWidth - 12; if (r.right > lim) d.style.left = Math.round(lim - r.right) + "px"; if (d.getBoundingClientRect().left < 12) d.style.left = Math.round(12 - b.getBoundingClientRect().left) + "px"; }
+    }));
+  }
+  const CAPTION = {
+    question: "What you're looking at: the [[fomc|FOMC]] sets a [[range|target range]] a quarter point wide, not a single rate. The three cards are the likely choices and what [[market|market pricing]] implied for each. Moves come in steps of 1/4 percentage point (25 [[bp|basis points]]).",
+    inputs: "What you're looking at: a sample of the documents in the [[snapshot|snapshot]] and how many of each kind it held. Nothing published after the [[cutoff|cutoff]] dates could get in. Members' own words stop earlier because officials stop speaking before a meeting (the [[quiet|quiet period]]).",
+    committee: "What you're looking at: one seat per voting member. Each color is the move that simulated member preferred, from [[dove|dovish]] (cut) to [[hawk|hawkish]] (raise). Preferring a different move is not the same as voting no: members usually vote with the proposal, and the dissent odds are the simulated chance of voting no. Tap a seat to read its reasoning.",
+    tally: "What you're looking at: the simulated members' preferred moves, counted. The proposal is whatever a majority prefers; a tie goes to the Chair. A rule we tried earlier and dropped is shown faded for comparison.",
+    vote: "What you're looking at: each simulated member's vote on the proposal; a no vote is a [[dissent|dissent]]. Members usually vote yes even when they'd have preferred a different move, so only a dissent shows disagreement. Use \"Show actual vote\" to compare with the real votes.",
+    statement: "What you're looking at: the committee's [[statement|statement]], edited by an AI statement writer from the previous one. Struck-through text was removed; highlighted text was added. Terms in it: [[ffr|federal funds rate]], [[mandate|dual mandate]], [[reserves|ample reserves]].",
+    score: "What you're looking at: the simulation next to what really happened and next to simple [[baseline|baselines]]. Dissent odds are graded with a [[brier|Brier score]].",
+  };
+  const ORDER = ["intro", "question", "inputs", "committee", "tally", "vote", "statement", "score", "overview"];
+  const NSTEPS = ORDER.length - 1;
+  const recFor = (id) => D.backtests.find((b) => b.snapshot === id) || Object.values(D.headline.runs_by_variant || {}).find((r) => r.snapshot === id);
+  const LEGEND_LAB = ["cut 1/2", "cut 1/4", "hold", "raise 1/4", "raise 1/2"];
+  const legendHtml = () => "<div class='w-legend' aria-label='Legend'><span class='x-scale'><span>" + termify("[[dove|Dovish]]") + "</span>" + [0, 1, 2, 3, 4].map((l) => "<span class='sw'><i style='background:" + leanColor(l) + "'></i>" + LEGEND_LAB[l] + "</span>").join("") + "<span>" + termify("[[hawk|Hawkish]]") + "</span></span>" +
+    "<span>" + tag("Simulated") + " model output</span><span>" + tag("Actual") + " what really happened</span></div>";
+
+  function questionHtml(m) {
+    const q = m.question, mk = q.market, probs = (mk && mk.probabilities) || {};
+    return "<div class='w-question'><div class='w-range'><span class='eyebrow'>Target range going in</span><b>" + esc(q.range_text) + "</b></div>" +
+      "<div class='w-options'>" + q.options.map((k) => {
+        const p = probs[k] || 0, top = mk && mk.most_likely === k;
+        return "<div class='w-opt" + (top ? " top" : "") + "'><span class='w-opt-name'>" + esc(opt(k)) + "</span><span class='w-opt-to'>" + esc(range(m.question.range_before ? applyMove(m.question.range_before, k) : null)) + "</span>" +
+          (mk ? "<span class='bar'><i style='width:" + p + "%'></i></span><span class='num'>" + p + "% " + (top ? "most likely" : "") + "</span>" : "") + "</div>";
+      }).join("") + "</div>" + (mk ? "" : "<p class='note'>Market pricing not recorded yet.</p>") + "</div>";
+  }
+  function applyMove(r, k) { const bp = k === "hold" ? 0 : (k.startsWith("raise") ? 1 : -1) * (+k.split("_")[1]) / 100; return [r[0] + bp, r[1] + bp]; }
+
+  function introHtml() {
+    const m = xm();
+    return "<div class='w-intro'><p class='eyebrow'>Shadow FOMC</p>" +
+      "<h1 id='w-h' tabindex='-1'>Can AI agents predict a Federal Reserve rate decision?</h1>" +
+      "<p class='w-lead'>" + termify("The Federal Reserve's rate committee, the [[fomc|FOMC]], meets eight times a year to set a quarter-point-wide [[range|target range]] for the interest rate banks charge each other overnight.") + "</p>" +
+      "<p class='w-lead'>This project simulates that meeting before it happens with " + R.member_skills + " AI members, each built only from a real member's public speeches and votes, then grades the result against what the real committee did.</p>" +
+      "<button type='button' class='cta w-start' id='w-start'>Start: walk through one meeting →</button>" +
+      "<div class='x-meetings w-switch' role='group' aria-label='Choose a meeting'><span class='eyebrow'>Meeting</span>" + meetingButtons() + "</div>" +
+      "<p class='note'>" + esc(mLabel(m)) + " is selected" + (m.actual_vote && m.actual_vote.dissenters.length ? " because members really dissented at it." : ".") + " " +
+      "<a href='#' id='w-skip0'>Skip to the overview</a></p></div>";
+  }
+  const meetingButtons = () => X.meetings.map((m) => "<button type='button' class='x-btn' data-id='" + esc(m.id) + "' aria-pressed='" + (m.id === xs.meeting) + "'>" + esc(mLabel(m)) + (m.mock ? " · TEST DATA" : "") + "</button>").join("");
+
+  function overviewHtml() {
+    const m = xm(), rec = recFor(m.id);
+    const flow = [["Collect", "public inputs, cut off before the meeting", 2], ["Members", R.member_skills + " simulated members give views", 3], ["Chair", "majority of preferences", 4],
+      ["Vote", "simulated votes, second calls", 5], ["Statement", "edits the last statement", 6], ["Score", "vs. reality and baselines", 7]];
+    const cards = S.cards.map((c) => "<div class='card" + (c.key === "december" ? " head" : "") + "'><p class='eyebrow'>" + esc(c.title) + (c.meeting_end ? " · " + esc(day(c.meeting_end)) + " meeting" : "") + "</p>" +
+      "<span class='chip tone " + esc(c.tone || "") + "'>" + esc({ ahead: "ahead of baselines", tie: "ties best baseline", behind: "behind a baseline", mixed: "mixed", pending: "pending" }[c.tone] || "") + "</span>" +
+      (c.status === "pending" ? "<p class='big'>" + esc(c.model) + "</p>" : "<div class='row'><span>Simulated</span><span>" + esc(c.model) + "</span></div><div class='row'><span>Baseline</span><span>" + esc(c.baseline) + "</span></div>") +
+      (c.partial ? "<div class='row'><span>Note</span><span>" + esc(c.partial) + "</span></div>" : "") + "<p class='verdict'>" + esc(c.verdict) + (c.mock ? " <span class='chip warn'>TEST DATA</span>" : "") + "</p></div>").join("");
+    return "<div class='w-over'><p class='eyebrow'>Overview</p><h1 id='w-h' tabindex='-1'>Shadow FOMC in one screen</h1>" +
+      "<p class='what'>" + termify("A simulated version of the Federal Reserve's rate committee, the [[fomc|FOMC]]: ") + R.member_skills + " AI members, each built from a real official's public speeches and votes, predict the decision, the vote and the statement before each meeting, then get graded against what really happened and against simple " + termify("[[baseline|baselines]].") + "</p>" +
+      "<h2>How it works</h2><ol class='w-flow'>" + flow.map((f) => "<li><button type='button' class='w-node' data-go='" + f[2] + "'><b>" + f[0] + "</b><span>" + esc(f[1]) + "</span></button></li>").join("") + "</ol>" +
+      "<h2>Results at a glance</h2><p class='note'>Each card compares the simulation with the best simple baseline. The headline prediction comes first. Each past meeting was simulated twice (an earlier batch and one fresh full run).</p><div class='glance'>" + cards + "</div>" +
+      "<p class='finding'><span>Key finding: " + esc(S.key_finding) + "</span>" + ((S.key_finding_segments || []).length ? "<small>" + esc(day(S.key_finding_meeting)) + " meeting. " +
+        S.key_finding_segments.map((g) => "<strong class='lab'>" + esc(g.label) + ":</strong> " + esc(g.text)).join(" ") + "</small>" : "") + "</p>" +
+      "<h2>What's built</h2><p class='note'>The project's machinery, for readers curious how it was made. Claude skills are reusable instruction sets for AI agents.</p><div class='built'><div><span class='v'>" + R.skills_total + "</span><span class='l'>Claude skills: " + R.member_skills + " members, plus " + esc(words(R.other_skills.map((x) => x.replace(/-/g, " ")))) + "</span></div>" +
+        "<div><span class='v'>" + R.pipeline.length + "</span><span class='l'>data pipeline scripts</span></div><div><span class='v'>" + (R.tests == null ? "—" : R.tests) + "</span><span class='l'>automated tests</span></div>" +
+        "<div><span class='v'>" + R.decisions + "</span><span class='l'>recorded design decisions</span></div></div>" +
+      "<h2>Explore further</h2><p class='note'>Details for the " + esc(mLabel(m)) + " run. Switch meetings from any step of the walkthrough.</p><div class='w-explore'>" +
+        "<details><summary>Simulated members' full reasoning (each member's go-round: the economy, then policy)</summary>" + exploreMembers(rec) + "</details>" +
+        "<details><summary>Full statements: previous, simulated, actual</summary>" + exploreStatements(rec) + "</details>" +
+        "<details><summary>Sources the simulated members cited</summary>" + exploreSources(rec) + "</details>" +
+        "<details><summary>Dot plot</summary><div id='dots-sec' class='w-sub'></div></details>" +
+        "<details><summary>All backtests vs. baselines</summary><div id='scoreboard-sec' class='w-sub'></div></details>" +
+        "<details><summary>Glossary</summary><dl class='w-gloss'>" + Object.values(GLOSS).sort((a, b) => a[0].localeCompare(b[0])).map((g) => "<dt>" + esc(g[0]) + "</dt><dd>" + esc(g[1]) + "</dd>").join("") + "</dl></details>" +
+        "<details id='limits-d'><summary>Limits</summary><p class='note'>In plain words: the AI never saw the outcomes as inputs, since every document is dated before the meeting. But the member profiles were written in November, after these meetings, so some hindsight could have crept in. That is why the December meeting is the real test.</p><ul class='limits'>" + D.limitations.map((l) => "<li>" + bold(l) + "</li>").join("") + "<li>Backtest meetings were built and checked after they happened; the headline meeting is the clean test.</li></ul></details>" +
+        "<details><summary>About this page</summary><p class='note'>" + esc(D.label) + " Generated " + esc(D.generated_at) + " from <span class='mono'>" + esc(D.results_dir) + "</span> at code version <span class='mono'>" + esc(D.code_version) + "</span>.</p></details>" +
+      "</div></div>";
+  }
+  function exploreMembers(rec) {
+    if (!rec) return "<p class='note'>No run yet.</p>";
+    const r = rec.runs[0], sc = rec.scores[r.run], act = sc && !sc.error ? sc.actual : null, ad = new Set(act ? act.dissenters : []);
+    return "<div class='members'>" + r.members.map((mm) => "<details class='member'><summary><span class='name'>the simulated " + esc(mm.name.split(" ").pop()) + "</span>" +
+      "<span class='chip info'>simulated: prefers " + esc(opt(mm.preferred)) + "</span><span class='chip " + (mm.vote === "no" ? "no" : "yes") + "'>simulated: " + (mm.vote === "no" ? "dissent" : "yes") + "</span>" +
+      (act ? "<span class='chip'>actual: " + (ad.has(mm.name) ? "dissent" : "yes") + "</span>" : "") + "</summary><div class='body'><p class='eyebrow'>Simulated go-round of the simulated " + esc(mm.name) + " (AI-written)</p>" + goround(mm.reasoning, rec.citations) +
+      (act && ((mm.vote === "no") !== ad.has(mm.name)) ? "<p class='note'>The simulated vote differs from the actual vote. <a href='#limits-d' class='to-limits'>Why can this happen? See Limits.</a></p>" : "") + "</div></details>").join("") + "</div>";
+  }
+  function goround(text, cites) {
+    const c = citeNum(text, cites);
+    return c.html.split(/\n\s*\n/).map((p) => p.replace(/^#+\s*/, "")).filter(Boolean).map((p) => "<p>" + p + "</p>").join("") + (c.list.length ? "<p class='eyebrow'>Sources cited</p><ol class='w-sources'>" + c.list.join("") + "</ol>" : "");
+  }
+  function exploreStatements(rec) {
+    if (!rec) return "";
+    const S2 = rec.statement, block = (lab, t, txt) => "<div class='w-st'><p class='eyebrow'>" + (lab ? tag(lab) + " " : "") + esc(t) + "</p><div class='redline'>" + esc(txt || "").split(/\n\s*\n/).map((p) => "<p>" + p + "</p>").join("") + "</div></div>";
+    return block("", "Previous statement (the starting point)", S2.previous) + block("Simulated", "statement", S2.simulated) + (S2.actual ? block("Actual", "statement (the Fed's)", S2.actual) : "<p class='note'>Actual statement pending.</p>");
+  }
+  function exploreSources(rec) {
+    if (!rec) return "";
+    const items = Object.entries(rec.citations).sort((a, b) => ((b[1].published_at || "") > (a[1].published_at || "") ? 1 : -1));
+    return "<ul class='w-sources'>" + items.map(([id, c]) => "<li>" + esc(speaker(id)) + (c.url ? "<a href='" + esc(c.url) + "' target='_blank' rel='noopener'>" + esc(c.title || id) + "</a>" : esc(c.title || id)) + " <span class='muted mono'>" + esc((c.published_at || "").slice(0, 10)) + "</span></li>").join("") + "</ul>";
   }
 
-  function renderMeeting() { meeting(); statement(); dots(); }
-  summaryRender();
-  setupExplainer();
-  headline();
-  if (B.length) renderMeeting(); else $("meeting-sec").innerHTML = "<p class='note'>No backtest results yet.</p>";
-  scoreboard(); limits();
-  $("foot").innerHTML = esc(D.label) + " Generated " + esc(D.generated_at) + " from <span class='mono'>" + esc(D.results_dir) + "</span> at code version <span class='mono'>" + esc(D.code_version) + "</span>.";
+  function renderStep() { render(xs.step, false); }
+  function render(i, animate) {
+    clearTimers();
+    xs.step = Math.max(0, Math.min(NSTEPS, i));
+    xs.animate = !!animate && !RM;
+    const key = ORDER[xs.step], m = xm();
+    let html;
+    if (key === "intro") html = introHtml();
+    else if (key === "overview") html = overviewHtml();
+    else {
+      const out = key === "question" ? { html: questionHtml(m), run() {} } : STEP[key === "score" ? "score" : key](m);
+      xs._run = out.run;
+      html = "<p class='eyebrow'>Step " + xs.step + " of " + NSTEPS + " · " + esc(mLabel(m)) + "</p><h1 id='w-h' class='w-takeaway' tabindex='-1'>" + esc(m.headlines[key]) + "</h1>" +
+        (["committee", "tally", "vote", "statement", "score"].includes(key) ? legendHtml() : "") +
+        "<div class='x-visual'>" + out.html + "</div><p class='w-caption'>" + termify(CAPTION[key] + (key === "score" && m.score_rows.some((r) => r.key === "dots") ? " The last row checks the [[dotplot|dot plot]]." : "")) + "</p>" +
+        ((m.segments[key] || []).length ? "<div class='x-caption'>" + segs(m.segments[key]) + "</div>" : "");
+    }
+    const stage = $("x-stage");
+    stage.innerHTML = html;
+    wireTerms(stage);
+    if (key !== "intro" && key !== "overview") xs._run();
+    if (key === "overview") { stage.querySelectorAll(".to-limits").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); const d = $("limits-d"); d.open = true; d.scrollIntoView(); }));
+      renderDots(xm()); renderScoreboard(); stage.querySelectorAll(".w-node").forEach((b) => b.addEventListener("click", () => go(+b.dataset.go, true))); }
+    stage.querySelectorAll(".x-meetings .x-btn").forEach((b) => b.addEventListener("click", () => { xs.meeting = b.dataset.id; xs.seat = null; xs.showActual = false; xs.stView = "simulated"; render(xs.step, false); }));
+    const st = $("w-start"); if (st) st.addEventListener("click", () => go(1, true));
+    const sk = $("w-skip0"); if (sk) sk.addEventListener("click", (e) => { e.preventDefault(); go(NSTEPS, false); });
+    // chrome
+    $("w-top").hidden = key === "intro";
+    $("w-nav").hidden = key === "intro";
+    $("w-count").textContent = "Step " + xs.step + " of " + NSTEPS;
+    $("w-progress").querySelectorAll("button").forEach((b, j) => { b.classList.toggle("done", j + 1 < xs.step); if (j + 1 === xs.step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    $("w-meet").innerHTML = "<span class='eyebrow'>Meeting</span>" + meetingButtons();
+    $("w-meet").querySelectorAll(".x-btn").forEach((b) => b.addEventListener("click", () => { xs.meeting = b.dataset.id; xs.seat = null; xs.showActual = false; xs.stView = "simulated"; render(xs.step, false); }));
+    $("w-skip").hidden = key === "overview";
+    $("w-meet").hidden = key === "overview";
+    $("w-prev").disabled = xs.step === 0;
+    $("w-next").hidden = key === "overview";
+    $("w-next").textContent = xs.step === NSTEPS - 1 ? "Overview →" : "Next →";
+  }
+  function go(i, animate) { render(i, animate); window.scrollTo(0, 0); const h = $("w-h"); if (h) h.focus({ preventScroll: true }); }
+  function renderDots(M) {
+    const rec = recFor(M.id); if (!rec) return;
+    $("dots-sec").innerHTML = dotsHtml(rec);
+  }
+  function renderScoreboard() { $("scoreboard-sec").innerHTML = scoreboardHtml(); }
+
+  function setup() {
+    $("label").textContent = D.label;
+    $("w-progress").innerHTML = ORDER.slice(1).map((k, j) => "<li><button type='button' data-i='" + (j + 1) + "' aria-label='" + esc("Step " + (j + 1) + " of " + NSTEPS + ": " + STEPNAME[k]) + "'><span class='lbl'>" + (j + 1) + ". " + esc(STEPNAME[k]) + "</span></button></li>").join("");
+    $("w-progress").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => go(+b.dataset.i, false)));
+    $("w-prev").addEventListener("click", () => go(xs.step - 1, false));
+    $("w-next").addEventListener("click", () => go(xs.step + 1, true));
+    $("w-skip").addEventListener("click", (e) => { e.preventDefault(); go(NSTEPS, false); });
+    $("w-restart").addEventListener("click", (e) => { e.preventDefault(); go(0, false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "")) return;
+      if (e.key === "ArrowRight" && xs.step < NSTEPS) { e.preventDefault(); go(xs.step + 1, true); }
+      else if (e.key === "ArrowLeft" && xs.step > 0) { e.preventDefault(); go(xs.step - 1, false); }
+    });
+    $("foot").textContent = D.label;
+    render(0, false);
+  }
+  const STEPNAME = { question: "The question", inputs: "The inputs", committee: "The committee", tally: "The Chair's proposal", vote: "The vote", statement: "The statement", score: "How it scored", overview: "Overview" };
+  const words = (arr) => arr.length <= 1 ? arr.join("") : arr.slice(0, -1).join(", ") + " and " + arr[arr.length - 1];
+  if (!X || !X.meetings.length) { $("x-stage").innerHTML = "<p class='flag'>No meeting runs in data.js yet.</p>"; return; }
+  setup();
 })();
 </script>
 </body>
