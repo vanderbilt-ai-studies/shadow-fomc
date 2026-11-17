@@ -381,6 +381,27 @@ sup.fn { font: 600 0.7rem var(--font-mono); color: var(--accent); margin-left: 1
   .w-explore .member summary { grid-template-columns: 1fr; gap: 4px; }
   .w-explore .member summary::after { display: none; }
 }
+/* D42: dot plot, simulated next to actual (or the most recent official plot) */
+.dp { display: grid; gap: 10px; min-width: 0; }
+.dp h3 { font-size: 1.15rem; }
+.dp-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; font-size: 0.85rem; }
+.dp-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.dp-legend svg, .dp-legend .x-tag { flex: none; }
+.dp-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 640px) { .dp-grid { grid-template-columns: repeat(2, minmax(0, 26rem)); } }
+.dp-panel { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 4px 2px; min-width: 0; }
+.dp-panel svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dp-panel text { fill: var(--muted); font: 11px var(--font-mono); }
+.dp-panel text.h { fill: var(--ink); font: 700 13px var(--font-body); }
+.dp-panel text.sub-sim { fill: var(--accent); font-weight: 600; } .dp-panel text.sub-off { fill: var(--ink); font-weight: 600; }
+.dp-panel text.med-sim { fill: var(--accent); } .dp-panel text.med-off { fill: var(--ink); }
+.dp-sim { cursor: pointer; outline: none; }
+.dp-sim .dot { fill: var(--dot); }
+.dp-sim:hover .dot { stroke: var(--ink); stroke-width: 1; }
+.dp-sim:focus-visible .ring, .dp-sim.on .ring { stroke: var(--ink); stroke-width: 2; fill: none; }
+.dp-sim:focus-visible .ring { stroke: var(--accent); stroke-dasharray: 2 2; }
+.dp-info { font-size: 0.92rem; min-height: 1.6em; }
+.dp-info.picked { background: var(--accent-soft); border-radius: 6px; padding: 6px 10px; }
 footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size: 0.85rem; color: var(--muted); }
 
 @media (max-width: 640px) {
@@ -577,39 +598,83 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
         return "<div class='x-row'><h4>" + esc(r.label) + "</h4>" + meter("Simulated", r.simulated, r.max, "sim") + r.baselines.map((b) => meter(esc(b.name), b.value, r.max)).join("") +
           (r.note ? "<p class='note'>" + esc(r.note) + "</p>" : "") + "<p class='x-verdict'>" + esc(r.verdict) + "</p></div>";
       }).join("");
-      const html = (m.score_rows.length && m.actual_vote ? "<div class='x-score' id='x-score'>" + rows + "</div>" : "<div class='x-row'><h4>Scores pending</h4><p>Simulated prediction committed; it is scored once the actual decision is published.</p></div>");
-      return { html, run() { later(() => { const s = $("x-score"); if (s) s.classList.add("go"); }, 150); } };
+      const html = (m.score_rows.length && m.actual_vote ? "<div class='x-score' id='x-score'>" + rows + "</div>" : "<div class='x-row'><h4>Scores pending</h4><p>Simulated prediction committed; it is scored once the actual decision is published.</p></div>") + dotChart(m);
+      return { html, run() { wireDots($("x-stage"), m); later(() => { const s = $("x-score"); if (s) s.classList.add("go"); }, 150); } };
     },
   };
   const LEANKEY = { lower_50: 0, lower_25: 1, hold: 2, raise_25: 3, raise_50: 4 };
 
   const stopAuto = () => {};
-  function dotsHtml(M) {
-    const r = M.runs[0], sc = M.scores[r.run], dd = sc && sc.dots;
-    let html = "<div><p class='eyebrow'>Dot plot · " + esc(day(M.meeting_end)) + "</p><h2 id='dots'>Rate projections</h2></div>";
-    if (!M.sep || !r.dots) { return html + "<p class='note'>" + termify("No [[sep|Summary of Economic Projections]] at this meeting (they come out four times a year), so there is no [[dotplot|dot plot]] to compare.") + "</p>"; }
-    const hz = Object.keys(r.dots.median), by = r.dots.by_member;
-    const actual = dd ? dd.actual_median : {}, prior = dd ? dd.baseline_repeat_last_sep : {};
-    const vals = [].concat(...hz.map((h) => Object.values(by).map((m) => m[h]))).concat(Object.values(actual), Object.values(prior)).filter((v) => v != null);
-    const lo = Math.floor(Math.min(...vals) * 4) / 4 - 0.25, hi = Math.ceil(Math.max(...vals) * 4) / 4 + 0.25;
-    const W = 640, Hh = 300, L = 56, R = 16, T = 16, Bm = 40, cw = (W - L - R) / hz.length;
-    const y = (v) => T + (hi - v) / (hi - lo) * (Hh - T - Bm);
-    let svg = "<svg viewBox='0 0 " + W + " " + Hh + "' role='img' aria-label='Simulated dots by horizon with medians'>";
-    for (let v = lo; v <= hi + 1e-9; v += 0.25) svg += "<line x1='" + L + "' x2='" + (W - R) + "' y1='" + y(v) + "' y2='" + y(v) + "' stroke='var(--rule)' stroke-width='1'/>" + (Math.abs(v * 2 - Math.round(v * 2)) < 1e-9 ? "<text x='" + (L - 8) + "' y='" + (y(v) + 4) + "' text-anchor='end'>" + v.toFixed(2) + "</text>" : "");
-    hz.forEach((h, i) => {
-      const cx = L + cw * i + cw / 2, groups = {};
-      Object.values(by).forEach((m) => { if (m[h] != null) (groups[m[h]] = groups[m[h]] || []).push(1); });
-      Object.entries(groups).forEach(([v, arr]) => arr.forEach((_, j) => { svg += "<circle cx='" + (cx + (j - (arr.length - 1) / 2) * 9) + "' cy='" + y(+v) + "' r='3.6' fill='var(--dot)'/>"; }));
-      const seg = (v, color, dash) => v == null ? "" : "<line x1='" + (cx - cw * 0.38) + "' x2='" + (cx + cw * 0.38) + "' y1='" + y(v) + "' y2='" + y(v) + "' stroke='" + color + "' stroke-width='2.5'" + (dash ? " stroke-dasharray='5 4'" : "") + "/>";
-      svg += seg(r.dots.median[h], "var(--dot)") + seg(actual[h], "var(--dot-actual)") + seg(prior[h], "var(--muted)", true);
-      svg += "<text x='" + cx + "' y='" + (Hh - 14) + "' text-anchor='middle'>" + esc(h) + "</text>";
+  /* D42: one dot plot chart, used in the scoring step and the overview. Simulated dots can be tapped to see
+     which simulated member they belong to; the Fed's dots are anonymous and never labeled. */
+  const DP_HINT = "Tap a blue dot to see which simulated member it belongs to. The Fed's dots are anonymous, as published.";
+  function dotChart(m) {
+    const P = m.dot_plot;
+    if (!P) return "";
+    const hz = P.horizons, S = P.simulated, O = P.official, ref = P.official_kind === "reference";
+    const vals = [];
+    hz.forEach((h) => { if (S) { S.members.forEach((x) => { if (x.dots[h] != null) vals.push(x.dots[h]); }); if (S.median[h] != null) vals.push(S.median[h]); }
+      if (O) { (O.dots[h] || []).forEach((d) => vals.push(d[0])); if (O.median[h] != null) vals.push(O.median[h]); } });
+    const lo = Math.floor(Math.min(...vals) * 4) / 4 - 0.125, hi = Math.ceil(Math.max(...vals) * 4) / 4 + 0.125;
+    const W = 340, L = 40, GAP = 10, CW = (W - L - GAP - 6) / 2, T = 44, Q = 22, PH = (hi - lo) / 0.25 * Q, H = T + PH + 30, R = 4.6;
+    const y = (v) => T + (hi - v) / (hi - lo) * PH;
+    const x0 = [L, L + CW + GAP];
+    const row = (n, k, col) => { const sp = Math.min(10.5, (CW - 10) / Math.max(n, 1)); return x0[col] + CW / 2 + (k - (n - 1) / 2) * sp; };
+    const num = (v) => String(+v.toFixed(3));
+    const panels = hz.map((h) => {
+      let g = "";
+      for (let v = Math.ceil(lo * 4) / 4; v <= hi + 1e-9; v += 0.25) {
+        g += "<line x1='" + L + "' x2='" + (W - 6) + "' y1='" + y(v) + "' y2='" + y(v) + "' stroke='var(--rule)' stroke-width='1'/>";
+        if (Math.abs(v * 2 - Math.round(v * 2)) < 1e-9) g += "<text x='" + (L - 6) + "' y='" + (y(v) + 4) + "' text-anchor='end'>" + v.toFixed(2) + "</text>";
+      }
+      g += "<rect x='" + x0[0] + "' y='" + (T - 4) + "' width='" + CW + "' height='" + (PH + 8) + "' fill='var(--accent-soft)' opacity='0.45' rx='4'/>";
+      g += "<text class='h' x='" + (L + CW + GAP / 2) + "' y='14' text-anchor='middle'>" + esc(h) + "</text>";
+      const nS = S ? S.members.filter((x) => x.dots[h] != null).length : 0, nO = O ? (O.count[h] || (O.dots[h] || []).reduce((a, d) => a + d[1], 0)) : 0;
+      g += "<text class='sub-sim' x='" + (x0[0] + CW / 2) + "' y='32' text-anchor='middle'>Simulated · " + nS + "</text>";
+      g += "<text class='sub-off' x='" + (x0[1] + CW / 2) + "' y='32' text-anchor='middle'>" + (ref ? "Official · " : "Actual · ") + nO + "</text>";
+      if (S) {
+        const byV = {};
+        S.members.forEach((x) => { if (x.dots[h] != null) (byV[x.dots[h]] = byV[x.dots[h]] || []).push(x); });
+        Object.entries(byV).forEach(([v, xs_]) => xs_.forEach((x, k) => { const cx = row(xs_.length, k, 0), cy = y(+v);
+          g += "<g class='dp-sim' tabindex='0' role='button' data-m='" + esc(x.surname) + "' aria-label='" + esc("Simulated " + x.surname + ": " + num(+v) + " percent for " + h) + "'>" +
+            "<rect x='" + (cx - 5.5) + "' y='" + (cy - 8) + "' width='11' height='16' fill='transparent'/><circle class='ring' cx='" + cx + "' cy='" + cy + "' r='7.2' fill='none'/><circle class='dot' cx='" + cx + "' cy='" + cy + "' r='" + R + "'/></g>"; }));
+      } else {
+        g += "<text x='" + (x0[0] + CW / 2) + "' y='" + (T + PH / 2 - 6) + "' text-anchor='middle'>no simulated</text><text x='" + (x0[0] + CW / 2) + "' y='" + (T + PH / 2 + 8) + "' text-anchor='middle'>dots</text>";
+      }
+      if (O) (O.dots[h] || []).forEach(([v, c]) => { for (let k = 0; k < c; k++) g += "<circle cx='" + row(c, k, 1) + "' cy='" + y(v) + "' r='" + R + "'" + (ref ? " fill='none' stroke='var(--ink)' stroke-width='1.4'" : " fill='var(--ink)'") + "/>"; });
+      const med = (v, col, cls) => v == null ? "" : "<line x1='" + (x0[col] + 3) + "' x2='" + (x0[col] + CW - 3) + "' y1='" + y(v) + "' y2='" + y(v) + "' stroke='" + (col ? "var(--ink)" : "var(--accent)") + "' stroke-width='2'" + (col && ref ? " stroke-dasharray='5 3'" : "") + " pointer-events='none'/>" +
+        "<text class='" + cls + "' x='" + (x0[col] + CW / 2) + "' y='" + (T + PH + 20) + "' text-anchor='middle'>median " + num(v) + "</text>";
+      g += med(S && S.median[h], 0, "med-sim") + med(O && O.median[h], 1, "med-off");
+      const offTxt = O ? (O.dots[h] || []).map(([v, c]) => c + " at " + num(v)).join(", ") : "none";
+      return "<figure class='dp-panel'><svg viewBox='0 0 " + W + " " + H + "' role='group' aria-label='" + esc(h + ". Simulated dots: " + nS + (S && S.median[h] != null ? ", median " + num(S.median[h]) : "") +
+        ". " + (ref ? "Official" : "Actual") + " dots, anonymous: " + offTxt + (O && O.median[h] != null ? ", median " + num(O.median[h]) : "") + ".") + "'>" + g + "</svg></figure>";
+    }).join("");
+    const sw = (fill) => "<svg width='12' height='12' aria-hidden='true'><circle cx='6' cy='6' r='4.6' " + fill + "/></svg>";
+    return "<div class='dp'><p class='eyebrow'>" + termify("[[dotplot|Dot plot]]") + " · " + esc(mLabel(m)) + "</p>" +
+      "<h3>Where each one projects the policy rate at the end of each year</h3>" +
+      "<div class='dp-legend'><span>" + sw("fill='var(--dot)'") + tag("Simulated") + " " + esc(P.sim_label) + "</span>" +
+      "<span>" + sw(ref ? "fill='none' stroke='var(--ink)' stroke-width='1.4'" : "fill='var(--ink)'") + (ref ? "" : tag("Actual") + " ") + esc(P.official_label) + "</span>" +
+      "<span><svg width='22' height='10' aria-hidden='true'><line x1='0' x2='22' y1='5' y2='5' stroke='var(--muted)' stroke-width='2'/></svg>median (middle dot)</span></div>" +
+      "<div class='dp-grid'>" + panels + "</div>" +
+      (S ? "<p class='dp-info' aria-live='polite'>" + esc(DP_HINT) + "</p>" : "") +
+      "<p class='note'>" + esc(P.caption) + "</p></div>";
+  }
+  function wireDots(root, m) {
+    const P = m.dot_plot, info = root.querySelector(".dp-info");
+    if (!P || !P.simulated || !info) return;
+    const dots = [...root.querySelectorAll(".dp-sim")];
+    let picked = null;
+    const pick = (name) => {
+      picked = picked === name ? null : name;
+      dots.forEach((d) => d.classList.toggle("on", d.dataset.m === picked));
+      const x = P.simulated.members.find((mm) => mm.surname === picked);
+      info.classList.toggle("picked", !!x);
+      info.innerHTML = x ? tag("Simulated") + " " + esc(x.surname) + "'s dots (AI-written): " + esc(P.horizons.filter((h) => x.dots[h] != null).map((h) => h + " " + String(+x.dots[h].toFixed(3))).join(" · ")) : esc(DP_HINT);
+    };
+    dots.forEach((d) => {
+      d.addEventListener("click", (e) => { e.stopPropagation(); pick(d.dataset.m); });
+      d.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(d.dataset.m); } });
     });
-    svg += "</svg>";
-    html += "<p class='flag'><strong>Partial comparison.</strong> " + esc(r.dots.partial) + ": the simulation has dots only for the 12 voters, while the real plot has every participant. Medians are not like for like.</p>";
-    html += "<div class='legend'><span><svg width='22' height='10' aria-hidden='true'><circle cx='5' cy='5' r='3.6' fill='var(--dot)'/></svg>simulated voter dot</span><span><svg width='22' height='10' aria-hidden='true'><line x1='0' x2='22' y1='5' y2='5' stroke='var(--dot)' stroke-width='2.5'/></svg>simulated median</span><span><svg width='22' height='10' aria-hidden='true'><line x1='0' x2='22' y1='5' y2='5' stroke='var(--dot-actual)' stroke-width='2.5'/></svg>actual median</span><span><svg width='22' height='10' aria-hidden='true'><line x1='0' x2='22' y1='5' y2='5' stroke='var(--muted)' stroke-width='2.5' stroke-dasharray='5 4'/></svg>previous SEP median (baseline)</span></div>";
-    html += "<div class='chart'>" + svg + "</div>";
-    if (dd) html += "<p class='note'>Absolute error of the simulated median: " + esc(Object.entries(dd.abs_error).map(([h, v]) => h + " " + v).join(" · ")) + ". Repeat-last-SEP baseline: " + esc(Object.entries(dd.baseline_abs_error).map(([h, v]) => h + " " + v).join(" · ")) + ".</p>";
-    return html;
   }
 
   function scoreboardHtml() {
@@ -643,7 +708,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
     bp: ["basis point", "One hundredth of a percentage point. A 25 basis point move is a quarter of a percentage point (1/4)."],
     range: ["target range", "The band the Fed sets for the overnight interest rate banks charge each other, for example 3-3/4 to 4 percent."],
     dissent: ["dissent", "A vote against the committee's decision. Dissents are published with the voter's name and what they preferred."],
-    dotplot: ["dot plot", "A chart the Fed publishes four times a year: each participant's anonymous guess (a dot) for where rates should be at the end of each year."],
+    dotplot: ["dot plot", "A chart of each Fed participant's anonymous projection (one dot each) for the policy rate at the end of each year; the Fed publishes one four times a year."],
     hawk: ["hawkish", "Favoring higher rates to fight inflation. The opposite is dovish."],
     dove: ["dovish", "Favoring lower rates to support jobs and growth. The opposite is hawkish."],
     baseline: ["baseline", "A simple prediction anyone could make without the simulation, such as 'everyone votes with the majority'. The simulation is only useful if it beats these."],
@@ -792,7 +857,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
       xs._run = out.run;
       html = "<p class='eyebrow'>Step " + xs.step + " of " + NSTEPS + " · " + esc(mLabel(m)) + "</p><h1 id='w-h' class='w-takeaway' tabindex='-1'>" + esc(m.headlines[key]) + "</h1>" +
         (["committee", "tally", "vote", "statement", "score"].includes(key) ? legendHtml() : "") +
-        "<div class='x-visual'>" + out.html + "</div><p class='w-caption'>" + termify(CAPTION[key] + (key === "score" && m.score_rows.some((r) => r.key === "dots") ? " The last row checks the [[dotplot|dot plot]]." : "")) + "</p>" +
+        "<div class='x-visual'>" + out.html + "</div><p class='w-caption'>" + termify(CAPTION[key] + (key === "score" && m.dot_plot ? (m.dot_plot.scored ? " The last score row grades the [[dotplot|dot plot]] shown above." : " The [[dotplot|dot plot]] above is for comparison only and is not scored.") : "")) + "</p>" +
         ((m.segments[key] || []).length ? "<div class='x-caption'>" + segs(m.segments[key]) + "</div>" : "");
     }
     const stage = $("x-stage");
@@ -819,8 +884,8 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
   }
   function go(i, animate) { render(i, animate); window.scrollTo(0, 0); const h = $("w-h"); if (h) h.focus({ preventScroll: true }); }
   function renderDots(M) {
-    const rec = recFor(M.id); if (!rec) return;
-    $("dots-sec").innerHTML = dotsHtml(rec);
+    const sec = $("dots-sec"); if (!sec) return;
+    sec.innerHTML = dotChart(M); wireTerms(sec); wireDots(sec, M);
   }
   function renderScoreboard() { $("scoreboard-sec").innerHTML = scoreboardHtml(); }
 

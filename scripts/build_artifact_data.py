@@ -475,6 +475,57 @@ def policy_view(reasoning: str, limit: int = 2) -> str:
     return (out + (tail.group(1) if tail else "")).strip()
 
 
+def short_date(iso: str) -> str:
+    d = datetime.fromisoformat(iso[:10])
+    return f"{d.strftime('%b')} {d.day}, {d.year}"
+
+
+def dot_plot_block(rec: dict, scored: bool) -> dict:
+    """D42 (display only; no numbers or scoring change): the simulated voters' dots next to the Fed's actual
+    dots for this meeting, or, when the Fed publishes none at this meeting (or hasn't yet), next to the most
+    recent official dot plot from before it, marked not scored. Actual dots are anonymous counts only."""
+    r = rec["runs"][0]
+    sim = (r.get("dots") or {}).get("by_member") or {}
+    actual = sc.actual_sep(rec["meeting_end"]) if rec["sep"] else None
+    ref = actual or sc.snapshot_sep(rec["snapshot"])
+    year = int(rec["meeting_end"][:4])
+    keep = lambda h: h == "Longer run" or (h.isdigit() and year <= int(h) <= year + 2)  # noqa: E731
+    horizons = [h for h in (ref or {}).get("horizons", []) if keep(h)] or sorted({h for d in sim.values() for h in d if keep(h)})
+    order = json.loads((snap.SNAPSHOTS_DIR / rec["snapshot"] / "items" / "fed_records" / "roster.json").read_text()).get("voters", [])
+    rank = {n: i for i, n in enumerate(order)}
+    members = [{"surname": surname(n), "dots": {h: d[h] for h in horizons if isinstance(d.get(h), (int, float))}}
+               for n, d in sorted(sim.items(), key=lambda x: rank.get(x[0], 99))]
+    official = None
+    if ref:
+        med = ref["variables"][ref["fed_funds_variable"]]["median"]
+        official = {"meeting": ref["meeting"], "n": sc.sep_participants(ref),
+                    "dots": {h: sorted(([float(v), c] for v, c in ref["dots"].get(h, {}).items()), reverse=True) for h in horizons},
+                    "count": {h: (ref.get("participants_per_horizon") or {}).get(h) for h in horizons},
+                    "median": {h: float(med[h]) for h in horizons if med.get(h)}}
+    n_sim = len(members)
+    if actual:
+        off_label, off_kind = f"Actual ({official['n']} participants)", "actual"
+    elif official:
+        off_label = (f"Most recent official dot plot ({short_date(official['meeting'])}); "
+                     + ("the Fed doesn't publish one at this meeting." if not rec["sep"] else "this meeting's plot is published with the decision."))
+        off_kind = "reference"
+    else:
+        off_label, off_kind = "No official dot plot available before this meeting.", "none"
+    if scored:
+        caption = (f"Partial comparison: {r['dots']['partial']}. Medians are not like for like. "
+                   "The scoring step grades the simulated median against the actual one.")
+    elif off_kind == "reference" and not rec["sep"]:
+        caption = (f"Not scored: the Fed published no dot plot at this meeting, so the {short_date(official['meeting'])} plot is shown for reference only."
+                   + ("" if n_sim else " The simulated members submit dots only at meetings with a dot plot, so this run has none."))
+    else:
+        caption = "Not scored yet: the actual dot plot for this meeting is not out yet."
+    return {"horizons": horizons, "scored": scored, "official_kind": off_kind,
+            "sim_label": f"Simulated ({n_sim} voters)" if n_sim else "Simulated (no dots at this meeting)",
+            "official_label": off_label, "caption": caption,
+            "simulated": {"members": members, "median": {h: v for h, v in ((r.get("dots") or {}).get("median") or {}).items() if h in horizons}} if n_sim else None,
+            "official": official}
+
+
 def explainer_meeting(rec: dict) -> dict:
     r = rec["runs"][0]
     sc_ = rec["scores"].get(r["run"]) or {}
@@ -555,6 +606,7 @@ def explainer_meeting(rec: dict) -> dict:
            "matches": matches, "misses": misses, "statement": {"diff_simulated": rec["statement"]["diff_simulated"],
                                                                "diff_actual": rec["statement"]["diff_actual"]},
            "score_rows": rows,
+           "dot_plot": dot_plot_block(rec, scored=bool(dd)),
            "citations": {i: cites[i] for st_ in seats for i in CITE_RE.findall(st_["view"]) if i in cites}}
     tally_txt = ", ".join(f"{v} preferred {opt_text(k)}" for k, v in counts.items())
     exp["segments"] = {

@@ -253,6 +253,70 @@ class ArtifactDataTests(unittest.TestCase):
             labels = {g["label"] for g in m["segments"]["question"]}
             self.assertTrue(labels <= {"Actual", "Market data"}, labels)
 
+    # ---- D42: a dot plot chart at every meeting
+
+    def test_every_meeting_has_a_dot_plot(self):
+        for m in self.data["explainer"]["meetings"]:
+            P = m["dot_plot"]
+            year = int(m["meeting_end"][:4])
+            self.assertEqual(P["horizons"], [str(year), str(year + 1), str(year + 2), "Longer run"], m["id"])
+            self.assertTrue(P["official"] and P["official"]["dots"], m["id"])     # something real to plot
+            if P["simulated"]:
+                self.assertEqual(P["sim_label"], f"Simulated ({len(P['simulated']['members'])} voters)")
+            if P["official_kind"] == "actual":
+                self.assertEqual(P["official"]["meeting"], m["meeting_end"])
+                self.assertEqual(P["official_label"], f"Actual ({P['official']['n']} participants)")
+            else:
+                self.assertFalse(P["scored"], m["id"])
+                self.assertLess(P["official"]["meeting"], m["meeting_end"])
+                self.assertTrue(P["caption"].startswith("Not scored"), P["caption"])
+            self.assertEqual(P["scored"], any(r["key"] == "dots" for r in m["score_rows"]), m["id"])
+
+    def test_dot_plot_labels_for_sep_and_non_sep_meetings(self):
+        by = {m["id"]: m["dot_plot"] for m in self.data["explainer"]["meetings"]}
+        if "2026-09-16" in by:
+            P = by["2026-09-16"]
+            self.assertEqual((P["sim_label"], P["official_label"], P["scored"]), ("Simulated (12 voters)", "Actual (18 participants)", True))
+            self.assertEqual(P["official"]["dots"]["2026"], [[4.375, 4], [4.125, 12], [3.875, 2]])
+            self.assertEqual(P["official"]["median"]["2026"], 4.1)
+            self.assertEqual(P["simulated"]["median"]["2026"], 3.875)            # same numbers the scorer uses (no change)
+        if "2026-10-28" in by:
+            P = by["2026-10-28"]
+            self.assertEqual(P["official_label"], "Most recent official dot plot (Sep 16, 2026); the Fed doesn't publish one at this meeting.")
+            self.assertEqual(P["official"]["meeting"], "2026-09-16")
+            self.assertFalse(P["scored"])
+
+    def test_actual_dots_are_anonymous(self):
+        """Only simulated dots carry a member name; the Fed's dots are value/count pairs and never labeled."""
+        for m in self.data["explainer"]["meetings"]:
+            O = m["dot_plot"]["official"]
+            for h, rows in O["dots"].items():
+                self.assertTrue(all(len(r) == 2 and all(isinstance(x, (int, float)) for x in r) for r in rows), (m["id"], h))
+        code = PAGE.read_text().split('<script src="data.js"></script>', 1)[1]
+        chart = code.split("function dotChart(m) {", 1)[1].split("function wireDots", 1)[0]
+        self.assertEqual(chart.count("data-m="), 1)                      # one place adds names: the simulated dots
+        self.assertIn("S.members.forEach", chart.split("data-m=")[0])
+        self.assertIn("anonymous", chart)
+
+    def test_dot_chart_used_in_scoring_and_overview(self):
+        code = PAGE.read_text().split('<script src="data.js"></script>', 1)[1]
+        score = code.split("    score(m) {", 1)[1].split("\n    },", 1)[0]
+        self.assertIn("dotChart(m)", score)
+        self.assertIn("wireDots(", score)
+        self.assertIn("sec.innerHTML = dotChart(M)", code)
+        for gone in ("dotsHtml", "so there is no [[dotplot|dot plot]] to compare"):
+            self.assertNotIn(gone, code)
+        for keep in ("tabindex='0' role='button'", '"Enter"', "aria-live='polite'", "[[dotplot|Dot plot]]"):
+            self.assertIn(keep, code)
+        self.assertRegex(code, r'dotplot: \["dot plot", "[^"]*four times a year[^"]*"\]')
+
+    def test_dot_plot_text_comes_from_data(self):
+        page = PAGE.read_text()
+        for m in self.data["explainer"]["meetings"]:
+            P = m["dot_plot"]
+            for s in (P["sim_label"], P["official_label"], P["caption"]):
+                self.assertNotIn(s, page)
+
     def test_label_stripped_from_member_text(self):
         self.assertEqual(bad.strip_label("Text.\n\n*Simulation — not statements by Federal Reserve officials.*"), "Text.")
 
