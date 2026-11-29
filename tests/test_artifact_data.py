@@ -198,12 +198,21 @@ class ArtifactDataTests(unittest.TestCase):
 
     def test_explainer_meetings_and_headline_appear_automatically(self):
         E = self.data["explainer"]
-        self.assertEqual([m["id"] for m in E["meetings"]], sorted(b["snapshot"] for b in self.data["backtests"]))
+        heads = sorted(r["snapshot"] for r in (self.data["headline"].get("runs_by_variant") or {}).values())
+        self.assertEqual([m["id"] for m in E["meetings"]], sorted(b["snapshot"] for b in self.data["backtests"]) + heads)
         self.assertEqual([s["key"] for s in E["steps"]], ["inputs", "committee", "tally", "vote", "statement", "score"])
         rec = dict(self.data["backtests"][0])
         fake = bad.explainer(self.data["backtests"], {"runs_by_variant": {"final": dict(rec, variant="final")}})
         self.assertEqual(fake["meetings"][-1]["kind"], "headline")
-        self.assertEqual(fake["default"], rec["snapshot"])
+        self.assertEqual(fake["default"], rec["snapshot"])          # a headline with an actual result opens first
+
+    def test_unscored_headline_is_not_the_default(self):
+        """D41: before the headline has an actual result, the page opens on the meeting with real dissents."""
+        E = self.data["explainer"]
+        pending = [m["id"] for m in E["meetings"] if m["kind"] == "headline" and not m.get("actual_vote")]
+        if not pending:
+            self.skipTest("no unscored headline run in results/")
+        self.assertNotIn(E["default"], pending)
 
     def test_member_rows_on_page_are_labeled(self):
         html = PAGE.read_text()
@@ -245,6 +254,8 @@ class ArtifactDataTests(unittest.TestCase):
     def test_default_meeting_has_real_dissents(self):
         E = self.data["explainer"]
         dflt = next(m for m in E["meetings"] if m["id"] == E["default"])
+        if dflt["kind"] == "headline" and dflt.get("actual_vote"):
+            return                                                    # after the decision the headline opens first
         if any(m.get("actual_vote") and m["actual_vote"]["dissenters"] for m in E["meetings"]):
             self.assertTrue(dflt["actual_vote"]["dissenters"])
 

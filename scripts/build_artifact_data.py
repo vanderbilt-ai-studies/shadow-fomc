@@ -713,7 +713,8 @@ def explainer(backtests: List[dict], headline: dict) -> dict:
         metas.append(full(rec, "backtest", ""))
     for v, rec in sorted((headline.get("runs_by_variant") or {}).items()):
         metas.append(full(rec, "headline", rec.get("variant") or v))
-    default = next((m["id"] for m in metas if m["kind"] == "headline"), None) or (
+    # D41: open on the meeting with real dissents; the headline becomes the default once it has an actual result.
+    default = next((m["id"] for m in metas if m["kind"] == "headline" and m.get("actual_vote")), None) or (
         max(metas, key=lambda m: (len((m.get("actual_vote") or {}).get("dissenters", [])), m["meeting_end"]))["id"] if metas else None)
     return {"meetings": metas, "default": default,
             "steps": [{"key": "inputs", "name": "The inputs"}, {"key": "committee", "name": "The committee"}, {"key": "tally", "name": "The Chair's tally"},

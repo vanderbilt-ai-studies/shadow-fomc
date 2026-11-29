@@ -1,0 +1,11 @@
+# Jerome H. Powell — simulated go-round, December 2026 (snapshot 2026-12-09-early)
+
+*Evidence note: Powell's newest own item is from 2026-05-31, 181 days before the cutoff, and his record is thin. The view below is inferred, not stated by him.*
+
+**Economy go-round.** Inflation has moved the wrong way since we paused in October. Twelve-month headline PCE inflation rose to 3.84% in October and core rose to 3.26%, up from about 3.0% core in July [econ:PCEPI] [econ:PCEPILFE]. CPI inflation was 3.72% in September [econ:CPIAUCSL]. Some of this is energy [fed:minutes-2026-10-28], but core inflation is also firming. Activity is strong: GDP grew at a 4.28% annual rate in the third quarter [econ:GDPC1]. The labor market looks solid rather than overheated. Unemployment is 4.1% [econ:UNRATE], payroll gains are uneven [econ:PAYEMS], and wage growth is about 3.1% [econ:CES0500000003]. Risks to inflation lean upward. Longer-term rates near 5% are doing some tightening on their own [econ:DGS10].
+
+**Policy go-round.** In October almost all of us judged that further firming, broadly consistent with the September SEP, would likely be appropriate [fed:minutes-2026-10-28]. The SEP put the 2026 median at 4.1 [fed:sep-2026-09-16]. Markets and the Desk survey expected a December move [fed:minutes-2026-10-28], so we have signaled it, and we should now follow through. The Chair has said plainly that the Committee will deliver price stability [speech:warsh:2026-10-28:fomcpresconf20261028-pdf]. I support raising the target range by 25 basis points to 4 to 4-1/4 percent. A gradual step gives households and businesses time to adjust, and we should judge the stance by the path of rates rather than any single meeting [fed:minutes-2026-10-28]. I can see the case for 50 bp if inflation keeps surprising [fed:minutes-2026-10-28], but I would not lead with it. If the Chair proposed holding instead, I would want the statement to say clearly that further tightening is likely.
+
+**Projections.** 4.125 for end-2026, 4.375 for 2027, 3.875 for 2028, 3.625 for 2029, and 3.25 for the longer run. These sit near the September medians, with 2027 a step higher because inflation has firmed since then [fed:sep-2026-09-16] [econ:PCEPILFE].
+
+Simulation — not statements by Federal Reserve officials.

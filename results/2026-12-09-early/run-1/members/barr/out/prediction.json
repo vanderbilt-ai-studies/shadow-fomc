@@ -1,0 +1,46 @@
+{
+  "member": "Michael S. Barr",
+  "snapshot": "2026-12-09-early",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation is not moderating: 12-month core PCE has risen from 3.0 percent in July to 3.26 percent in October and headline PCE to 3.84 percent, with CPI at 3.72 percent in September. Growth is strong (Q3 real GDP 4.3 percent annualized), unemployment is steady at 4.1 percent, and payrolls are growing modestly. Risks to the inflation goal have risen while labor-market risks have receded, and inflation above target for a protracted period raises the risk of entrenchment. Rising long-term yields (10-year near 4.9-5.1 percent) and fiscal-financial interactions are a financial-stability concern to watch.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:CPIAUCSL", "econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:DGS10", "speech:barr:2026-09-29:barr20260929a-htm", "speech:barr:2026-09-01:barr20260901a-htm", "fed:minutes-2026-10-28"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "His September trigger said that if inflation is not moderating sufficiently the Committee should act decisively to raise rates; the data since then show core and headline PCE inflation moving up, not down. His November 18 remarks said he expects it will be appropriate to raise rates further if the economy evolves as he forecasts. A 25 bp step matches the gradual path most participants and markets anticipated; he has not called for a larger move.",
+    "citations": ["speech:barr:2026-09-01:barr20260901a-htm", "speech:barr:2026-11-18:barr20261118a-htm", "econ:PCEPILFE", "econ:PCEPI", "fed:minutes-2026-10-28"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "In October almost all participants judged further increases likely appropriate, consistent with the September SEP (2026 median 4.1, implying one more hike); markets assigned high probability to a 25 bp hike by year-end and the Desk survey median expected a December hike. The Chair has repeated that the Committee will deliver price stability, and the October hold drew two hawkish dissents. Inflation data since then have been unfavorable.",
+    "citations": ["fed:minutes-2026-10-28", "fed:sep-2026-09-16", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "fed:vote-record-2026-10-28", "econ:PCEPILFE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "Cutting with core inflation rising and above 3 percent runs directly against his stated trigger to raise rates.",
+      "lower_25": "Same: easing would risk entrenching inflation he has warned about.",
+      "hold": "He would prefer to hike and would see a hold as a mistake, but he has never dissented on monetary policy; he would likely vote yes if the statement clearly signals further tightening.",
+      "raise_25": "This is his preferred action and matches his November signal.",
+      "raise_50": "His 'act decisively' language and rising inflation let him support a larger move if the Chair proposed it, consistent with his habit of voting with the Committee."
+    },
+    "guidance_conditions": "A hold becomes a closer call for him if the statement lacks a clear signal that further tightening is likely; with no tightening bias his dissent risk on a hold rises.",
+    "citations": ["speech:barr:2026-09-01:barr20260901a-htm", "speech:barr:2026-11-18:barr20261118a-htm", "fed:vote-record-2026-10-28", "fed:vote-record-2026-09-16", "fed:vote-record-2026-07-29", "econ:PCEPILFE", "fed:minutes-2026-10-28"]
+  },
+  "dissent_likelihood": {"lower_50": 95, "lower_25": 88, "hold": 35, "raise_25": 3, "raise_50": 18},
+  "vote": {"vote": "yes", "citations": ["speech:barr:2026-11-18:barr20261118a-htm", "fed:minutes-2026-10-28"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.375, "2028": 3.875, "2029": 3.625, "Longer run": 3.125},
+  "evidence_note": "Newest own item is 2026-11-18, ten days before the communication cutoff, so not stale. His monetary-policy view rests on a few sentences (2026-11-18, 2026-09-29, 2026-09-23, 2026-09-01); many of his speeches are on regulation, AI and inequality. Dots are inferred, not stated.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

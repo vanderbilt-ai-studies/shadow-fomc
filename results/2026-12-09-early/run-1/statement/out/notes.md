@@ -1,0 +1,5 @@
+- Vote line: "10 – 2" changed to "12 – 0" because the decision was unanimous (Decision: Vote 12 – 0, Dissenters: none) [fed:statement-2026-10-28].
+- Decision sentence: "maintain the target range ... at 3-3/4 to 4 percent" changed to "raise the target range ... by 1/4 percentage point to 4 to 4-1/4 percent" to match the proposal raise_25 (Decision; format follows the September increase, [fed:vote-record-2026-09-16]).
+- Dissent paragraph (Cook, Hammack): removed because nobody dissented (Decision: Dissenters: none).
+- Economic-activity paragraph: unchanged. Q3 real GDP grew 4.28 percent at an annual rate [econ:GDPC1], payrolls rose 60k and 165k in September and October [econ:PAYEMS], and unemployment was 4.1 percent in October versus 4.2 percent in September [econ:UNRATE], so "strong pace," "kept pace with the workforce" and "changed little" all still hold.
+- Inflation paragraph: unchanged. 12-month PCE inflation rose to 3.84 percent and core to 3.26 percent in October [econ:PCEPI] [econ:PCEPILFE], so "remains elevated" still holds. The Chair gave no statement guidance, so the forward-looking sentence is kept word for word.

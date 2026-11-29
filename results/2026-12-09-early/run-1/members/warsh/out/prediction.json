@@ -1,0 +1,46 @@
+{
+  "member": "Kevin Warsh",
+  "snapshot": "2026-12-09-early",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Activity is strong: real GDP grew at a 4.3 percent annual rate in Q3, led by consumer spending and very strong business investment, and broad financial conditions are hard to call restrictive. The labor market is steady, with unemployment at 4.1 percent and payroll gains of 165,000 in October. Inflation is moving the wrong way. Core PCE inflation rose from 3.0 percent in July to 3.26 percent in October, and headline PCE rose to 3.84 percent with energy feeding in. Core CPI is lower, at 2.6 percent, but the PCE trend does not show underlying inflation moving to 2 percent clearly and at sufficient speed. Risks to inflation are tilted to the upside, from oil, geopolitics and AI-driven investment demand.",
+    "citations": ["econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:PCEPILFE", "econ:PCEPI", "econ:CPILFESL", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "speech:williams:2026-11-23:wil261123", "fed:minutes-2026-10-28"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "His test is whether underlying inflation is moving to 2 percent clearly and at sufficient speed; otherwise there is work to do. Core PCE inflation has risen for three straight months while growth is strong and the labor market is at full employment, so the test is not met. In October the Committee held in order to gather more information, and almost all participants saw further firming as likely appropriate. The information that has come in since is unfavorable. A 25 bp step keeps the gradual, path-focused approach the minutes describe and matches market pricing, so it creates no market surprise. That fits his preference not to distort market signals. With growth at 2.2 percent and 4.3 percent in Q2 and Q3, the case for 50 bp is not compelling yet.",
+    "citations": ["econ:PCEPILFE", "econ:GDPC1", "econ:UNRATE", "fed:minutes-2026-10-28", "fed:statement-2026-10-28", "speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "As Chair, Warsh makes the proposal. The October hold was framed as a pause to gather information. In the minutes, almost all participants expected further increases, and some said market pricing of a December hike reduced the risk of holding. Futures and the Desk survey median both expect a December hike, and two members dissented in favor of a hike in October. Recent signals from Barr, Williams, Logan and Paulson point to more firming.",
+    "citations": ["fed:statement-2026-10-28", "fed:vote-record-2026-10-28", "fed:minutes-2026-10-28", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "speech:barr:2026-11-18:barr20261118a-htm", "speech:williams:2026-11-23:wil261123", "speech:logan:2026-11-13:lkl261113", "speech:paulson:2026-11-19:261119-money-marketeers-speech"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "unclear",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "Cutting while core PCE inflation is rising and above 3 percent would fail his own standard and his 'no ifs, ands, or buts' commitment to price stability.",
+      "lower_25": "Same reason: easing is the wrong direction when underlying inflation is not moving toward 2 percent.",
+      "hold": "A Chair does not dissent, and he supported a hold in October. But a second hold, after unfavorable inflation data and with markets pricing a hike, would go against his 'we have work to do' test. Whether he could accept a hold would depend on the statement making clear that further firming is coming.",
+      "raise_25": "This is his preferred action and his expected proposal.",
+      "raise_50": "This is only 25 bp beyond his preference, and the minutes noted that a larger move could be considered if inflation data were unfavorable, which they were. A Chair would not dissent against a firmer move toward price stability, but he favors gradualism and avoiding market surprises."
+    },
+    "guidance_conditions": "A hold becomes more acceptable to him only if the statement signals clearly that further firming is likely. He is generally wary of explicit forward guidance, which pulls the other way.",
+    "citations": ["econ:PCEPILFE", "fed:minutes-2026-10-28", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf"]
+  },
+  "dissent_likelihood": {"lower_50": 97, "lower_25": 92, "hold": 35, "raise_25": 2, "raise_50": 30},
+  "vote": {"vote": "yes", "citations": ["fed:minutes-2026-10-28", "econ:PCEPILFE", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.375, "2028": 3.875, "2029": 3.625, "Longer run": 3.25},
+  "evidence_note": "His newest item, the 2026-11-16 speech, is within a month of the cutoff, so the evidence is not stale. But the packet's excerpts from that speech carry no policy signal, only references on AI and growth. His current view is therefore inferred from the 2026-10-28 press conference, the October minutes and the incoming data. The profile's evidence runs only through 2026-08-28, and he has a short record as Chair.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

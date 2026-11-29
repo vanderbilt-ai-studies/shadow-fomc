@@ -1,0 +1,46 @@
+{
+  "member": "Jerome H. Powell",
+  "snapshot": "2026-12-09-early",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation is too high and moving the wrong way: headline PCE rose to 3.84% and core PCE to 3.26% over 12 months in October, up from about 3.0% core in July, and CPI inflation was 3.72% in September. Activity is strong: real GDP grew 4.28% annualized in Q3. The labor market is solid but not overheating: unemployment is 4.1%, payroll gains are uneven, and wage growth is about 3.1%. Risks to inflation lean upward (energy, geopolitics, AI-driven investment demand). The 10-year yield near 5% shows that longer-term financial conditions are already tight.",
+    "citations": ["econ:PCEPI", "econ:PCEPILFE", "econ:CPIAUCSL", "econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "econ:DGS10", "fed:minutes-2026-10-28", "fed:statement-2026-10-28"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "Inflation has risen further since the October hold, and in October almost all participants expected further increases broadly consistent with the September SEP, which has a 2026 median of 4.1. Markets and the Desk survey priced a December hike, so the move is already signaled. That fits the profile's emphasis on signaling moves before making them ('If we need to hike, we will certainly signal that... and we will certainly do it'). A gradual 25 bp step balances both sides of the mandate. This preference is inferred: his own record since leaving the chair is stale and thin.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "fed:minutes-2026-10-28", "fed:sep-2026-09-16", "fed:statement-2026-10-28"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "At the October press conference, Chair Warsh said the Committee would 'deliver price stability—no ifs, ands, or buts' and framed October as a pause to gather more information. The October minutes record that almost all participants expected further tightening and that markets assigned high probabilities to a hike by year-end. Inflation data since then have been unfavorable. Barr expects further rate increases to be appropriate, and Paulson said the October pause relied on markets expecting further tightening.",
+    "citations": ["speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "fed:minutes-2026-10-28", "speech:barr:2026-11-18:barr20261118a-htm", "speech:paulson:2026-11-19:261119-money-marketeers-speech", "econ:PCEPILFE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "A cut while core PCE inflation is rising and above 3% would go against the whole Committee's outlook.",
+      "lower_25": "Easing contradicts the near-unanimous view in October that further firming is likely to be needed.",
+      "hold": "As a former Chair with no recorded dissents, he would likely back a Chair's hold if it carried strong tightening guidance. He would be uneasy about it given the inflation data.",
+      "raise_25": "This is his preferred move: already signaled, gradual, and consistent with the September SEP median.",
+      "raise_50": "A couple of participants raised 50 bp if inflation data were unfavorable, which they were. He leans toward gradual moves but defers to the Chair, so his vote is not settled."
+    },
+    "guidance_conditions": "His support for a hold would depend on statement language clearly signaling that further tightening is likely. A hold with neutral guidance would raise his dissent risk.",
+    "citations": ["fed:vote-record-2026-10-28", "fed:vote-record-2026-09-16", "fed:minutes-2026-10-28", "econ:PCEPILFE"]
+  },
+  "dissent_likelihood": {"lower_50": 96, "lower_25": 88, "hold": 25, "raise_25": 4, "raise_50": 40},
+  "vote": {"vote": "yes", "citations": ["fed:minutes-2026-10-28", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "econ:PCEPILFE"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.375, "2028": 3.875, "2029": 3.625, "Longer run": 3.25},
+  "evidence_note": "Evidence is thin and stale. Powell's newest own item (2026-05-31) is 181 days before the 2026-11-28 cutoff. His only recent economy item (speech:powell:2026-03-21:powell20260321a-htm) is a tribute remark, and his other items concern Fed independence. His current policy view is therefore inferred from his profile (support for the Committee center and the Chair, advance signaling, no dissents) applied to the snapshot data. It is not stated by him.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

@@ -1,0 +1,46 @@
+{
+  "member": "Lorie K. Logan",
+  "snapshot": "2026-12-09-early",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation is moving away from target, not toward it: headline PCE rose to 3.84% and core PCE to 3.26% in October, both up since mid-year, and core CPI turned back up. Activity is strong (Q3 GDP 4.28% annualized), payrolls rebounded (+165k in October) and unemployment is low at 4.1%, so the labor market is not a reason for restraint. Strong growth and resilient spending signal policy is not restrictive; higher long-term yields mainly reflect investors' view that policy has more work to do rather than an independent headwind. Long-run inflation expectations remain near 2%, but the risk of entrenchment rises with each month of above-target inflation. Risks to inflation are to the upside.",
+    "citations": ["econ:PCEPI", "econ:PCEPILFE", "econ:CPILFESL", "econ:GDPC1", "econ:PAYEMS", "econ:UNRATE", "econ:DGS10", "speech:logan:2026-11-10:lkl261110", "speech:logan:2026-10-01:lkl261001", "speech:logan:2026-10-30:lkl261030", "speech:logan:2026-07-31:nr260731dissent"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "She said in November that tighter policy is necessary and that policy must become more restrictive, not less, and in October estimated the range needs to rise 50 bp or more beyond the September level. Inflation data since then have been unfavorable. Consistent with her stated preference for modest near-term action and 25 bp steps, she prefers a 25 bp increase now, paired with communication that further firming is likely.",
+    "citations": ["speech:logan:2026-11-10:lkl261110", "speech:logan:2026-11-13:lkl261113", "speech:logan:2026-10-01:lkl261001", "speech:logan:2026-07-31:nr260731dissent", "econ:PCEPILFE", "econ:PCEPI"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "October minutes show almost all participants saw further increases as likely appropriate, with market pricing and the Desk survey median expecting a December hike; the Chair repeatedly pledged to deliver price stability; Barr and Paulson signaled further tightening; and the October inflation data were unfavorable. Two members already dissented for a hike in October.",
+    "citations": ["fed:minutes-2026-10-28", "fed:statement-2026-10-28", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "speech:barr:2026-11-18:barr20261118a-htm", "speech:paulson:2026-11-19:261119-money-marketeers-speech", "fed:vote-record-2026-10-28", "econ:PCEPILFE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "no",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "Easing with inflation rising and policy not restrictive runs directly against her stated view that policy must be more restrictive, not less.",
+      "lower_25": "Same: any cut moves policy in the wrong direction while core PCE is rising.",
+      "hold": "She dissented for a hike in July when inflation was lower; after an unfavorable inflation turn and her November call for tighter policy, a second consecutive hold would likely draw a hawkish rate dissent.",
+      "raise_25": "Her preferred action and step size; she supports moves in her preferred direction.",
+      "raise_50": "She estimates 50 bp or more is needed and supports moves in her direction, though she prefers gradual 25 bp steps; she would likely vote yes."
+    },
+    "guidance_conditions": "On raise_25 she would vote yes unless the statement signaled that tightening is complete or introduced an easing bias, in which case a hawkish guidance dissent (as in April 2026) becomes possible. On hold, clear guidance that further tightening is imminent would lower but not eliminate her dissent risk.",
+    "citations": ["speech:logan:2026-11-13:lkl261113", "speech:logan:2026-11-10:lkl261110", "speech:logan:2026-10-01:lkl261001", "speech:logan:2026-07-31:nr260731dissent", "fed:vote-record-2026-07-29", "fed:vote-record-2026-04-29", "fed:vote-record-2026-10-28", "econ:PCEPILFE"]
+  },
+  "dissent_likelihood": {"lower_50": 98, "lower_25": 96, "hold": 72, "raise_25": 6, "raise_50": 18},
+  "vote": {"vote": "yes", "citations": ["speech:logan:2026-11-10:lkl261110", "speech:logan:2026-10-01:lkl261001", "fed:minutes-2026-10-28"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.625, "2028": 4.125, "2029": 3.625, "Longer run": 3.5},
+  "evidence_note": "Newest own item is 2026-11-13, 15 days before the Fed-communication cutoff, so her view is stated, not inferred. The profile is built from evidence through July 2026; newer items (Oct-Nov 2026) are consistent with it and strengthen it (50 bp or more of further tightening needed). Dots are inferred from those statements; the longer-run dot draws on her remarks on higher neutral rates and the Desk survey's 3.4% estimate.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

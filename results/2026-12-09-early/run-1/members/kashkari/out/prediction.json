@@ -1,0 +1,49 @@
+{
+  "member": "Neel Kashkari",
+  "snapshot": "2026-12-09-early",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation is elevated and re-accelerating: headline PCE rose to 3.84% and core PCE to 3.26% y/y in October, up from 3.0% in July, and headline CPI was 3.72% in September. Activity is strong: real GDP grew at a 4.3% annual rate in Q3, and the Chair described double-digit business investment growth. The labor market is stable, with unemployment at 4.1% and payroll gains of 165k in October; wage growth is moderate at about 3.1%, so the pressure is not mainly from wages. Consistent with his July statement, he would see successive supply shocks (energy, the Iran conflict) plus AI/data-center demand risking entrenched inflation, not a transitory blip. Risks to inflation are tilted to the upside; downside risks to employment look limited.",
+    "citations": ["econ:PCEPI", "econ:PCEPILFE", "econ:CPIAUCSL", "econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "speech:kashkari:2026-07-31:statement-on-my-fomc-dissent", "fed:minutes-2026-10-28"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "His stated reaction function is to tighten incrementally while inflation stays elevated, preferring a series of small moves to waiting and later needing bolder action. Core and headline PCE have risen since his July dissent for +25 bp and since the September hike. He accepted the October hold (he was not among the dissenters), which suggests he was content to pause one meeting on the understanding that further tightening was likely. With unfavorable inflation data since then, another 25 bp step follows. He would favor 25 bp over 50 bp because his framework stresses small steps that can be slowed or paused if inflation fades.",
+    "citations": ["speech:kashkari:2026-07-31:statement-on-my-fomc-dissent", "fed:vote-record-2026-07-29", "fed:vote-record-2026-09-16", "fed:vote-record-2026-10-28", "econ:PCEPILFE", "econ:PCEPI", "fed:minutes-2026-10-28"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "Almost all participants in October judged further increases likely appropriate. Markets assigned high probability to a 25 bp hike by year-end, and the Desk survey median expected a December hike. The Chair repeatedly pledged to 'deliver price stability'. Inflation data since October have been unfavorable. A pure hold would go against market pricing that some participants had said made the October pause acceptable.",
+    "citations": ["fed:minutes-2026-10-28", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "fed:statement-2026-10-28", "econ:PCEPILFE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "no",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "Easing with core PCE rising above 3% contradicts his whole reaction function; he dissented in April even against an easing bias.",
+      "lower_25": "Same reasoning; any cut while inflation is elevated and rising would draw a hawkish dissent.",
+      "hold": "He dissented for +25 bp against a hold in July. He accepted the October hold, but a second pause with inflation re-accelerating and a hike priced in would fail his test for 'small policy moves' while inflation remains elevated.",
+      "raise_25": "Matches his preferred incremental step.",
+      "raise_50": "He prefers small steps that can be slowed or paused, but he also warns against waiting until bolder action is needed. A dovish dissent against firmer tightening seems unlikely but is not ruled out."
+    },
+    "guidance_conditions": "On a hold, his vote could turn on wording: if the statement clearly signals that further tightening is likely, the October precedent suggests he might accept it. Under any action, he objects to forward guidance implying cuts (April 2026 guidance dissent) and prefers guidance consistent with further firming.",
+    "citations": ["fed:vote-record-2026-04-29", "fed:vote-record-2026-07-29", "fed:vote-record-2026-10-28", "speech:kashkari:2026-07-31:statement-on-my-fomc-dissent", "speech:kashkari:2026-05-01:why-i-dissented", "fed:minutes-2026-10-28", "econ:PCEPILFE"]
+  },
+  "dissent_likelihood": {"lower_50": 97, "lower_25": 93, "hold": 65, "raise_25": 4, "raise_50": 35},
+  "vote": {
+    "vote": "yes",
+    "citations": ["speech:kashkari:2026-07-31:statement-on-my-fomc-dissent", "fed:minutes-2026-10-28"]
+  },
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.375, "2028": 3.875, "2029": 3.375, "Longer run": 3.125},
+  "evidence_note": "Thin and stale evidence. His newest own item is the 2026-07-31 dissent statement, 120 days before the 2026-11-28 Fed-communication cutoff; his 2026 views come from only two dissent statements, and his other appearances are video-only. His current view is inferred by applying his July reaction function to later data. His October non-dissent is taken from the vote record only, with no statement from him explaining it. The longer-run dot is inferred from his May remark that 3.5-3.75% was 'mildly restrictive'; the packet has no direct statement on neutral.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}
