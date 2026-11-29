@@ -2,15 +2,20 @@
 
 Snapshot `2026-12-09-early`. Verbatim sentences selected mechanically (D25); each cites its item id.
 
-Newest own item: 2026-11-05 (23 days before the Fed-communication cutoff 2026-11-28).
+Newest own item: 2026-11-17 (11 days before the Fed-communication cutoff 2026-11-28).
 
 ### Key stance statements (strongest, newest first)
+- 2026-10-12: "Based on current conditions, forecasts, and risks to the inflation side of our mandate, I believe a restrictive policy stance will be needed for us to reach our destination in a timely fashion." [speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun]
 - 2026-07-31: "At this week’s meeting of the Federal Open Market Committee (FOMC), I dissented in favor of raising the federal funds rate." [speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote]
 - 2026-06-02: "While higher inflation usually calls for more restrictive monetary policy, a softer labor market usually calls for more accommodative monetary policy." [speech:hammack:2026-06-02:sp-20260602-it-takes-two-to-make-an-economy-go-right]
 - 2026-06-02: "If inflation persists at an elevated rate, then more restrictive monetary policy could well be needed to bring inflation back to 2 percent in a timely fashion." [speech:hammack:2026-06-02:sp-20260602-it-takes-two-to-make-an-economy-go-right]
 - 2026-06-02: "In this case, policy could remain on hold for some time to balance weaker prospects for the labor market with elevated inflation." [speech:hammack:2026-06-02:sp-20260602-it-takes-two-to-make-an-economy-go-right]
-- 2026-03-06: "Under my base case, I think policy should be on hold for quite some time as we see evidence that inflation is coming down and the labor market stabilizes further." [speech:hammack:2026-03-06:sp-20260306-on-the-safe-haven-status-of-the-dollar]
 - 2026-02-10: "At this point, I believe monetary policy is in a good place to stay on hold as we assess the incoming data and weigh if, and how, policy may need to adjust further." [speech:hammack:2026-02-10:sp-20260210-recipe-for-a-thriving-us-economy]
+
+### 2026-11-17 · speech · Lessons from a Burning River
+- "When we set our policy rate, we influence overnight money market rates and the expected future path of short-term rates." [speech:hammack:2026-11-17:sp-20261117-lessons-from-a-burning-river]
+- "The first role, plumbing, is implementing day-to-day monetary policy to maintain the fed funds rate within the target range set by the FOMC." [speech:hammack:2026-11-17:sp-20261117-lessons-from-a-burning-river]
+- "However, asset purchases can provide additional monetary stimulus when the policy rate is constrained by the effective lower bound." [speech:hammack:2026-11-17:sp-20261117-lessons-from-a-burning-river]
 
 ### 2026-11-05 · speech · Reserve Currencies and Stablecoins
 - "Headline PCE inflation was 3.6 percent in September, and core PCE inflation was 3.1 percent." [speech:hammack:2026-11-05:sp-20261105-reserve-currencies-and-stablecoins]
@@ -23,7 +28,6 @@ Newest own item: 2026-11-05 (23 days before the Fed-communication cutoff 2026-11
 - "The original Taylor rule provides one reaction function that relates the federal funds rate to the equilibrium real rate, inflation, and the state of the real economy." [speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun]
 - "Forward guidance is a specific tool: an explicit commitment about the future path of policy, typically deployed when the federal funds rate is at the effective lower bound, like it was following the financial crisis." [speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun]
 - "The Center also produces alternative inflation measures—median CPI, trimmed-mean CPI, and median PCE inflation among them—in an attempt to remove some of the volatility from inflation measures and extract the medium-term inflation trend." [speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun]
-- "Because of the breadth of inflationary pressures, my baseline forecast is that it will take some time for inflation to return to 2 percent, even with appropriate monetary policy." [speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun]
 - "They are likely to be more persistent and usually require a more restrictive policy to reign them in." [speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun]
 
 ### 2026-07-31 · dissent statement · Statement from Federal Reserve Bank of Cleveland president Beth Hammack regarding her vote
@@ -41,7 +45,6 @@ Newest own item: 2026-11-05 (23 days before the Fed-communication cutoff 2026-11
 - "I look forward to continuing to work with my fellow FOMC colleagues to deliver on our mandate of maximum employment and price stability." [speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote]
 
 ### 2026-06-02 · speech · It Takes Two to Make an Economy Go Right
-- "New Zealand was the pioneer, establishing the world’s first formal inflation targeting framework in 1989.2 The logic was straightforward: if the public knows where inflation is supposed to go, they can plan accordingly, hold the central bank accountable, and help keep inflation anchored through their own expectations." [speech:hammack:2026-06-02:sp-20260602-it-takes-two-to-make-an-economy-go-right]
 - "While higher inflation usually calls for more restrictive monetary policy, a softer labor market usually calls for more accommodative monetary policy." [speech:hammack:2026-06-02:sp-20260602-it-takes-two-to-make-an-economy-go-right]
 - "In this case, policy could remain on hold for some time to balance weaker prospects for the labor market with elevated inflation." [speech:hammack:2026-06-02:sp-20260602-it-takes-two-to-make-an-economy-go-right]
 - "Alternatively, a sharper downturn in spending and the labor market could warrant a more accommodative stance of policy, although I see this as less likely." [speech:hammack:2026-06-02:sp-20260602-it-takes-two-to-make-an-economy-go-right]
@@ -69,7 +72,6 @@ Newest own item: 2026-11-05 (23 days before the Fed-communication cutoff 2026-11
 - "Under my base case, I think policy should be on hold for quite some time as we see evidence that inflation is coming down and the labor market stabilizes further." [speech:hammack:2026-03-06:sp-20260306-on-the-safe-haven-status-of-the-dollar]
 - "The Congressional Budget Office warns that continued growth in US debt likely will slow economic growth, raise interest payments to foreigners, and pose risks to the economic and fiscal outlook." [speech:hammack:2026-03-06:sp-20260306-on-the-safe-haven-status-of-the-dollar]
 - "If this scenario should unfold, foreigners, who hold about a third of all privately held US public debt, may choose to diversify out of dollar assets, or they could demand higher interest rates to compensate for additional perceived risk." [speech:hammack:2026-03-06:sp-20260306-on-the-safe-haven-status-of-the-dollar]
-- "To date, I hear from market participants that while investors may be reducing the proportion of dollar assets in their portfolios, they are still at a neutral or overweight level." [speech:hammack:2026-03-06:sp-20260306-on-the-safe-haven-status-of-the-dollar]
 
 ### 2026-02-10 · speech · Recipe for a Thriving US Economy: Strong Banks, Patient Policy, and an Independent yet Acc
 - "It’s appropriate to ease rules that have unnecessarily curtailed de novo entry." [speech:hammack:2026-02-10:sp-20260210-recipe-for-a-thriving-us-economy]

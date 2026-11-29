@@ -115,7 +115,9 @@ def check_vintage_in_effect(ctx: Context) -> List[Result]:
         if FREQ.get(sid) == "d":
             continue  # daily market yields aren't revised, and ALFRED refuses full-history queries for them
         latest = r["latest"]
-        versions = econ.fred("series/observations", series_id=sid, realtime_start="1776-07-04",
+        # Always refetch: the open-ended history (realtime_end 9999) grows with each release, so a cached
+        # copy from before a revision would wrongly call the later, correct vintage a mismatch.
+        versions = econ.fred("series/observations", True, series_id=sid, realtime_start="1776-07-04",
                              realtime_end="9999-12-31", observation_start=latest["date"],
                              observation_end=latest["date"])["observations"]
         versions = [v for v in versions if v["value"] not in (".", "")]

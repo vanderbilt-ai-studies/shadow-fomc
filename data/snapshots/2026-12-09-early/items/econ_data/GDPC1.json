@@ -1,13 +1,13 @@
 {
  "series_id": "GDPC1",
  "name": "Real GDP",
- "as_of": "2026-11-12",
- "vintage_date": "2026-10-29",
- "provisional": true,
+ "as_of": "2026-11-27",
+ "vintage_date": "2026-11-25",
+ "provisional": false,
  "target_as_of": "2026-11-27",
  "latest": {
   "date": "2026-07-01",
-  "value": "24611.077"
+  "value": "24665.201"
  },
  "observations": [
   {
@@ -68,7 +68,7 @@
   },
   {
    "date": "2026-07-01",
-   "value": "24611.077"
+   "value": "24665.201"
   }
  ],
  "derived": {
@@ -128,7 +128,7 @@
    },
    {
     "date": "2026-07-01",
-    "value": 3.37
+    "value": 4.28
    }
   ]
  },

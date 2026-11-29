@@ -36,8 +36,8 @@ Logan Oct (false dissent) and Cook Oct (missed dissent): speeches show preferenc
 
 ## Next steps, in order
 Follow **[#14 December runs](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues/14)**, which lists every step with its command. In short:
-1. **Nov 18** (October minutes): `collect_fed_records.py 2026-12-09-early --refresh` and `-final`; owner ticks December roster boxes in [spot-checks.md](../tests/spot-checks.md); owner freezes October.
-2. **After Nov 28:** `collect_speeches.py … --refresh`, `collect_econ_data.py 2026-12-09-early`, `build_digests.py`; owner adds the **Nov 27** market row and freezes early; **2 early runs** (ask before the second), `pool_runs.py`.
+1. **Nov 18** (October minutes): ~~`collect_fed_records.py … --refresh` for early and final~~ done Nov 29 (roster from the October minutes: the same 12 voters, Warsh Chair); **still open:** owner ticks December roster boxes in [spot-checks.md](../tests/spot-checks.md); owner freezes October.
+2. **After Nov 28:** ~~speeches refresh (early and final), early econ data, early digests~~ done Nov 29; early snapshot verifies clean (21/0/0). The final snapshot's digest failures and provisional-data flag are expected until Dec 7. **Still open:** owner adds the **Nov 27** market row and freezes early; **2 early runs** (ask before the second), `pool_runs.py`.
 3. **Dec 7–8:** econ final, digests, compare early vs final (closes #4), owner freezes final and adds the **Dec 8** market row; **3 final runs** (2 acceptable, D35); D35/D36 official prediction via `pool_runs.py`; `build_artifact_data.py`; **commit and push before 2 p.m. ET Dec 9**.
 4. **Dec 9:** score every run, rerun `pool_runs.py`, `december_report.py 2026-12-09`.
 5. **Dec 10–11:** `build_artifact_data.py`, republish the artifact to the same URL (sharing only with the owner's OK), final write-up (#10), submit by Dec 11.

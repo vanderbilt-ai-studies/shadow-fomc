@@ -143,7 +143,8 @@ def build_member_digest(d: Path, member: str, notes: dict) -> str:
         if i["type"] == "press_conference":
             text = chair_answers(text, member.split()[-1])
         key += [(s, i) for s in stance.strongest(sentences(body_of(text)), 3)]
-    key = sorted(key, key=lambda x: (-stance.score(x[0]), x[1]["published_at"]))[:KEY_STANCE]
+    # Equal scores go to the newer item (the same order the D27 check uses); it used to prefer the older one.
+    key = sorted(sorted(key, key=lambda x: x[1]["published_at"], reverse=True), key=lambda x: -stance.score(x[0]))[:KEY_STANCE]
     key = sorted(key, key=lambda x: x[1]["published_at"], reverse=True)
     if key:
         block = ["### Key stance statements (strongest, newest first)"] + \

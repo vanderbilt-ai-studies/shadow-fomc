@@ -1,13 +1,13 @@
 {
  "series_id": "DGS10",
  "name": "10-year Treasury yield",
- "as_of": "2026-11-12",
- "vintage_date": "2026-11-12",
- "provisional": true,
+ "as_of": "2026-11-27",
+ "vintage_date": "2026-11-27",
+ "provisional": false,
  "target_as_of": "2026-11-27",
  "latest": {
-  "date": "2026-11-10",
-  "value": "4.98"
+  "date": "2026-11-25",
+  "value": "4.85"
  },
  "observations": [
   {
@@ -3869,6 +3869,46 @@
   {
    "date": "2026-11-10",
    "value": "4.98"
+  },
+  {
+   "date": "2026-11-12",
+   "value": "5.1"
+  },
+  {
+   "date": "2026-11-13",
+   "value": "5.15"
+  },
+  {
+   "date": "2026-11-16",
+   "value": "5.12"
+  },
+  {
+   "date": "2026-11-17",
+   "value": "5.1"
+  },
+  {
+   "date": "2026-11-18",
+   "value": "5.07"
+  },
+  {
+   "date": "2026-11-19",
+   "value": "5.04"
+  },
+  {
+   "date": "2026-11-20",
+   "value": "4.92"
+  },
+  {
+   "date": "2026-11-23",
+   "value": "4.92"
+  },
+  {
+   "date": "2026-11-24",
+   "value": "4.91"
+  },
+  {
+   "date": "2026-11-25",
+   "value": "4.85"
   }
  ],
  "derived": null,

@@ -2,22 +2,29 @@
 
 Snapshot `2026-12-09-early`. Verbatim sentences selected mechanically (D25); each cites its item id.
 
-Newest own item: 2026-11-10 (18 days before the Fed-communication cutoff 2026-11-28).
+Newest own item: 2026-11-13 (15 days before the Fed-communication cutoff 2026-11-28).
 
 ### Key stance statements (strongest, newest first)
+- 2026-11-13: "As I discussed in a speech earlier this week, it is necessary to make policy more restrictive, not less.[5] If Treasury market dysfunction emerged now, the FOMC would not have the luxury of using the same asset purchases to accomplish two goals." [speech:logan:2026-11-13:lkl261113]
 - 2026-11-10: "Tighter policy will be necessary to appropriately balance the outlook and risks for inflation and employment." [speech:logan:2026-11-10:lkl261110]
 - 2026-11-10: "Market- and survey-based measures of long-run inflation expectations are near 2 percent, indicating the public trusts the FOMC to deliver price stability." [speech:logan:2026-11-10:lkl261110]
 - 2026-10-01: "The FOMC took an important first step at our September meeting by raising the target range for the federal funds rate 25 basis points." [speech:logan:2026-10-01:lkl261001]
 - 2026-02-10: "If so, this would tell me that our current policy stance is appropriate and no further rate cuts are needed to achieve our dual mandate goals." [speech:logan:2026-02-10:lkl260210]
 - 2026-02-10: "One challenge in judging whether reserves are ample is that the Committee hasn’t precisely defined “ample,” just that it means we don’t need to actively manage reserve supply to control the federal funds rate and other short-term interest rates." [speech:logan:2026-02-10:lkl260210]
-- 2026-02-10: "And greater balance in the labor market should ease pressures on core non-housing services inflation." [speech:logan:2026-02-10:lkl260210]
+
+### 2026-11-13 · speech · Operational readiness and bank funding: Considerations for depository institutions and the
+- "Extended Fedwire operations may further increase banks’ potential liquidity needs on days when the discount window is currently closed." [speech:logan:2026-11-13:lkl261113]
+- "But precisely because the Treasury market is so liquid, market participants often sell Treasuries when they need to raise cash." [speech:logan:2026-11-13:lkl261113]
+- "If too many traders do so simultaneously, they can overwhelm dealers’ capacity to intermediate, as happened in the dash for cash at the onset of the pandemic in 2020." [speech:logan:2026-11-13:lkl261113]
+- "As I discussed in a speech earlier this week, it is necessary to make policy more restrictive, not less.[5] If Treasury market dysfunction emerged now, the FOMC would not have the luxury of using the same asset purchases to accomplish two goals." [speech:logan:2026-11-13:lkl261113]
+- "The Fed can set whatever interest rate target will achieve our monetary policy goals, while supporting financial stability by lending freely at a rate consistent with that target." [speech:logan:2026-11-13:lkl261113]
+- "For example, in March 2023, the Fed simultaneously tightened monetary policy by raising interest rates in response to excessive inflation and offered the Bank Term Funding Program to address liquidity stresses at banks." [speech:logan:2026-11-13:lkl261113]
 
 ### 2026-11-10 · speech · Economic and monetary policy outlook
 - "In my remarks today, I’ll describe my outlook for economic activity, employment and inflation, then discuss how I believe monetary policy should adjust to sustainably achieve both of the FOMC’s mandated goals." [speech:logan:2026-11-10:lkl261110]
 - "Turning to price stability, the FOMC targets an annual inflation rate of 2 percent as measured by the PCE price index." [speech:logan:2026-11-10:lkl261110]
 - "When shoppers, workers, business leaders and investors expect inflation to be on target, those expectations establish an anchor that helps keep inflation on target." [speech:logan:2026-11-10:lkl261110]
 - "But because monetary policy takes time to affect the economy, what matters for policy decisions today is where inflation is going, not where it’s been." [speech:logan:2026-11-10:lkl261110]
-- "Although the FOMC targets the overall inflation rate, headline inflation includes some volatile prices that aren’t good guides to what will happen in the future." [speech:logan:2026-11-10:lkl261110]
 - "Tighter policy will be necessary to appropriately balance the outlook and risks for inflation and employment." [speech:logan:2026-11-10:lkl261110]
 - "So, the higher market rates are more a message that investors believe monetary policy has work to do than an independent headwind for activity." [speech:logan:2026-11-10:lkl261110]
 - "Market- and survey-based measures of long-run inflation expectations are near 2 percent, indicating the public trusts the FOMC to deliver price stability." [speech:logan:2026-11-10:lkl261110]
@@ -29,13 +36,11 @@ Newest own item: 2026-11-10 (18 days before the Fed-communication cutoff 2026-11
 - "For example, core PCE inflation excludes food and energy prices, which have relatively little predictive power for future overall inflation." [speech:logan:2026-10-30:lkl261030]
 - "Rates rose mainly because investors expect stronger nominal growth and higher neutral interest rates." [speech:logan:2026-10-30:lkl261030]
 - "So, the higher market rates are more a message that investors believe monetary policy has work to do than an independent headwind for activity." [speech:logan:2026-10-30:lkl261030]
-- "In such an environment, adjusting policy more gradually can help households, businesses and market participants adapt to higher rates and reduce the risk that economic activity deteriorates more sharply than necessary." [speech:logan:2026-10-30:lkl261030]
 
 ### 2026-10-02 · speech · Welcome remarks for the Fifth Annual Workshop on the Macroeconomic Implications of Migrati
 - "This includes how both the postpandemic migration boom and the subsequent immigration restrictions influenced price stability and labor market dynamics directly relating to our monetary policy responsibilities." [speech:logan:2026-10-02:lkl261002]
 
 ### 2026-10-01 · speech · Opening remarks for moderated conversation at Voices of the Eleventh District
-- "In combination, a balanced labor market and inflation trending above target mean the stance of policy has been offsides." [speech:logan:2026-10-01:lkl261001]
 - "The FOMC took an important first step at our September meeting by raising the target range for the federal funds rate 25 basis points." [speech:logan:2026-10-01:lkl261001]
 - "Still, I currently estimate the target range needs to rise an additional 50 basis points or more to appropriately balance the outlook and risks for our dual mandate goals." [speech:logan:2026-10-01:lkl261001]
 - "But higher term premiums can slow the economy, reducing the need to tighten monetary policy." [speech:logan:2026-10-01:lkl261001]
@@ -56,7 +61,6 @@ Newest own item: 2026-11-10 (18 days before the Fed-communication cutoff 2026-11
 
 ### 2026-07-16 · speech · Remarks on inflation, employment and monetary policy
 - "Today, I’d like to tell you why I currently believe modestly higher interest rates would better balance the outlook and risks for the FOMC’s dual mandate goals." [speech:logan:2026-07-16:lkl260716]
-- "The FOMC targets a 2 percent inflation rate as measured by the price index for personal consumption expenditures, or PCE." [speech:logan:2026-07-16:lkl260716]
 - "History shows that when central banks try to hold down unemployment by accepting persistent inflation, they often end up with more inflation and more unemployment." [speech:logan:2026-07-16:lkl260716]
 - "If higher inflation becomes entrenched, we’d need sharper rate increases to bring it back to target, with a larger cost for the labor market." [speech:logan:2026-07-16:lkl260716]
 - "So, I currently believe modestly higher interest rates would better balance the outlook and risks for the FOMC’s maximum employment and price stability goals." [speech:logan:2026-07-16:lkl260716]
@@ -69,18 +73,4 @@ Newest own item: 2026-11-10 (18 days before the Fed-communication cutoff 2026-11
 ### 2026-05-27 · speech · Opening remarks for ‘Monetary policy and imbalances’ panel
 - "So lower fertility might reduce not just the growth rate of aggregate output, but also the growth rate of output per capita." [speech:logan:2026-05-27:lkl260527]
 - "Shifts in growth rates and fiscal positions could also affect the neutral interest rate." [speech:logan:2026-05-27:lkl260527]
-
-### 2026-05-01 · dissent statement · Statement on FOMC dissent
-- "At this week’s Federal Open Market Committee (FOMC) meeting, I supported the decision not to change the target range for the federal funds rate." [speech:logan:2026-05-01:nr260501dissent]
-- "However, I dissented from language in the post-meeting statement that suggests the next adjustment to the target range will most likely be a cut." [speech:logan:2026-05-01:nr260501dissent]
-- "The statement says: “In considering the extent and timing of additional adjustments to the target range for the federal funds rate, the Committee will carefully assess incoming data, the evolving outlook, and the balance of risks.”" [speech:logan:2026-05-01:nr260501dissent]
-- "This language evolved out of the series of three rate cuts the FOMC made last fall." [speech:logan:2026-05-01:nr260501dissent]
-- "In that context, “additional adjustments” implies the next rate change, whenever it occurs, will most likely (though not certainly) reduce the target range again." [speech:logan:2026-05-01:nr260501dissent]
-- "I disagree with that assessment of the policy outlook." [speech:logan:2026-05-01:nr260501dissent]
-- "I am increasingly concerned about how long it will take inflation to return all the way to the FOMC’s 2 percent target." [speech:logan:2026-05-01:nr260501dissent]
-- "Congress charges the FOMC with setting monetary policy to achieve maximum employment and price stability." [speech:logan:2026-05-01:nr260501dissent]
-- "The FOMC has repeatedly reaffirmed that personal consumption expenditures (PCE) price inflation of 2 percent is most consistent with those mandates." [speech:logan:2026-05-01:nr260501dissent]
-- "Yet PCE price inflation has exceeded 2 percent for more than five years." [speech:logan:2026-05-01:nr260501dissent]
-- "To forecast where headline inflation is headed, I look to measures of inflation that strip out extreme price changes or categories where prices are more volatile." [speech:logan:2026-05-01:nr260501dissent]
-- "Even before recent increases in the prices of energy and other commodities, those measures had been running meaningfully above 2 percent, leaving doubts about how long it will take inflation to return to target." [speech:logan:2026-05-01:nr260501dissent]
 

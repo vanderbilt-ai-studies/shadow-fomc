@@ -117,6 +117,24 @@ class BrokenEconSnapshotTests(unittest.TestCase):
             self.skipTest(f"ALFRED not reachable: {e}")
         self.assertEqual(result.status, vs.FAIL)
 
+    def test_vintage_check_never_uses_cached_history(self):
+        """The full revision history changes with every release, so the check must refetch it
+        (a Nov 12 cached copy once flagged the correct Nov 25 GDP estimate as a mismatch)."""
+        calls = []
+        real = econ.fred
+
+        def spy(path, refresh=False, **params):
+            calls.append((params.get("realtime_end"), refresh))
+            raise econ.EconError("stop after recording the call")
+        econ.fred = spy
+        try:
+            with self.assertRaises(econ.EconError):
+                ec.check_vintage_in_effect(self.ctx())
+        finally:
+            econ.fred = real
+        self.assertTrue(calls)
+        self.assertTrue(all(refresh for end, refresh in calls if end == "9999-12-31"), calls)
+
 
 class KeySafetyTests(unittest.TestCase):
     def setUp(self):
