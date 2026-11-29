@@ -1,0 +1,46 @@
+{
+  "member": "John C. Williams",
+  "snapshot": "2026-12-09-early",
+  "mode": "standalone",
+  "profile_version": "2026-11-12",
+  "economy_view": {
+    "summary": "Inflation is running about 3-1/2 percent and has continued to run too high since the October meeting: headline PCE rose to 3.84 percent and core PCE to 3.26 percent over the 12 months to October, with core CPI also edging up. Growth is strong (real GDP 4.3 percent annualized in Q3, AI-related investment robust), unemployment is steady at 4.1 percent, and payroll gains of 165 thousand in October show a stable labor market. Wage growth near 3.1 percent and the HPW tightness index show the labor market is not a source of inflation pressure, and medium- and longer-term inflation expectations remain well anchored. Risks: AI demand risks two-sided, but supply-side risks to inflation (Middle East conflict, supply bottlenecks) skewed to the upside.",
+    "citations": ["speech:williams:2026-11-23:wil261123", "econ:PCEPI", "econ:PCEPILFE", "econ:CPILFESL", "econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "fed:statement-2026-10-28"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "In September he said one further upward adjustment may be appropriate late this year if the economy evolved in line with his forecast; it has (strong growth, inflation still too high, 'still work to do'). A 25 bp step guards against supply shocks spilling into broader, persistent inflation while expectations remain anchored and the labor market is not adding to inflation, so a larger move is not needed. It also matches the path most participants and markets expected in October.",
+    "citations": ["speech:williams:2026-09-29:wil260929", "speech:williams:2026-11-23:wil261123", "fed:minutes-2026-10-28", "econ:PCEPI", "econ:PCEPILFE"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "October's hold was framed as accumulating more information; almost all participants judged further tightening likely appropriate, consistent with the September SEP median of 4.1 for end-2026; futures and the Desk survey priced a December hike; the Chair repeatedly pledged to 'deliver price stability'; and incoming inflation data were unfavorable.",
+    "citations": ["fed:minutes-2026-10-28", "fed:sep-2026-09-16", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "fed:statement-2026-10-28", "econ:PCEPI"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "Easing with inflation near 3-1/2 percent and rising contradicts his view that there is still work to do.",
+      "lower_25": "Same: no basis for easing while inflation runs too high and growth is strong.",
+      "hold": "He prefers a hike, but as Vice Chair he has never dissented; he would back a Chair-led hold if paired with a clear tightening signal.",
+      "raise_25": "His preferred action, consistent with his September guidance.",
+      "raise_50": "Larger than he needs given anchored expectations, but not far from his reading of the data; as consensus anchor he would support the Chair."
+    },
+    "guidance_conditions": "Support for a hold would rest on the statement keeping a clear bias toward further firming; support for 50 bp would be eased by language signaling a gradual path thereafter.",
+    "citations": ["speech:williams:2026-09-29:wil260929", "speech:williams:2026-11-23:wil261123", "fed:vote-record-2026-10-28", "fed:vote-record-2026-09-16", "fed:minutes-2026-10-28"]
+  },
+  "dissent_likelihood": {"lower_50": 92, "lower_25": 82, "hold": 18, "raise_25": 2, "raise_50": 22},
+  "vote": {"vote": "yes", "citations": ["speech:williams:2026-09-29:wil260929", "speech:williams:2026-11-23:wil261123", "fed:minutes-2026-10-28"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.375, "2028": 3.875, "2029": 3.625, "Longer run": 3.25},
+  "evidence_note": "Newest own item is 2026-11-23, five days before the Fed-communication cutoff; evidence is current. His late-2026 speeches signal a hike, consistent with the profile's consensus-anchor reading; the profile's earlier 'well positioned' language is superseded by the newer evidence.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

@@ -1,0 +1,46 @@
+{
+  "member": "Michelle W. Bowman",
+  "snapshot": "2026-12-09-early",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Growth is strong (Q3 real GDP about 4.3 percent annualized) and the labor market has stabilized and improved since last year (unemployment 4.1 percent in October, payrolls +165k), which she credits partly to last year's cuts. Inflation is still well above target and moved the wrong way into the December meeting: headline PCE 3.84 percent and core PCE 3.26 percent over 12 months in October, up from about 3.0 percent core in July. Her baseline is still that core PCE moves toward 2 percent next year as special factors (energy, tariffs, geopolitical supply shocks) wane, and wage growth near 3.1 percent shows no labor-market inflation pressure. With the labor market no longer fragile, she is more attentive to the inflation side and sees upside inflation risk as the main concern.",
+    "citations": ["econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:PCEPI", "econ:PCEPILFE", "econ:CES0500000003", "speech:bowman:2026-11-10:bowman20261110a-htm", "fed:minutes-2026-10-28"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "Under her May 2026 framework, when inflation is above target, there is no labor-market slack and policy is restrictive but not restrictive enough, the right step is more restraint at a measured pace, as in 2023. She held in October to see the October PCE and November jobs reports. The October PCE report was unfavorable (core 3.26 percent, still rising) and the labor market is stable, so the case for waiting has weakened. With 3-3/4 to 4 percent only modestly above market estimates of neutral (about 3.4 percent), a 25 bp step fits. Her expectation that inflation will slow next year argues against a larger move. This is a close call against holding.",
+    "citations": ["speech:bowman:2026-05-29:bowman20260529a-htm", "speech:bowman:2026-11-10:bowman20261110a-htm", "econ:PCEPILFE", "econ:UNRATE", "fed:minutes-2026-10-28"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "In the October minutes almost all participants saw further increases as likely appropriate, in line with the September SEP (2026 median 4.1). Markets and the Desk survey expected a December hike, and the Chair has repeatedly said the Committee 'will deliver price stability'. Inflation data since then have been unfavorable and Cook and Hammack dissented for a hike in October.",
+    "citations": ["fed:minutes-2026-10-28", "fed:sep-2026-09-16", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "fed:vote-record-2026-10-28", "econ:PCEPILFE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "Cutting with core PCE rising and the labor market improving contradicts her own framework, which allows cuts only when the labor market is fragile.",
+      "lower_25": "The same reasoning applies, though her no-dissent record makes this somewhat less certain.",
+      "hold": "She supported a hold in October and expects inflation to slow next year. She would accept another pause, especially with guidance that more tightening is likely, and she explains close calls rather than dissenting.",
+      "raise_25": "This is her preferred measured step to add restraint when inflation is above target and there is no slack.",
+      "raise_50": "She prefers measured increments once policy is already restrictive, but she has no dissent record and backed forceful hikes when inflation persisted, so she would likely go along."
+    },
+    "guidance_conditions": "On a hold she would want the statement to signal that further firming is likely. On a 50 bp hike she would prefer wording that does not commit to more large steps.",
+    "citations": ["speech:bowman:2026-05-29:bowman20260529a-htm", "speech:bowman:2026-11-10:bowman20261110a-htm", "fed:vote-record-2026-10-28", "fed:vote-record-2026-09-16", "econ:PCEPILFE"]
+  },
+  "dissent_likelihood": {"lower_50": 85, "lower_25": 70, "hold": 12, "raise_25": 4, "raise_50": 30},
+  "vote": {"vote": "yes", "citations": ["speech:bowman:2026-05-29:bowman20260529a-htm", "speech:bowman:2026-11-10:bowman20261110a-htm", "fed:minutes-2026-10-28"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 3.875, "2028": 3.625, "2029": 3.375, "Longer run": 3.25},
+  "evidence_note": "Her newest own item is 2026-11-25, a supervision speech; her newest monetary-policy item is 2026-11-10. Both fall within a month of the 2026-11-28 cutoff, so her evidence is not stale. The November speech moves her toward the inflation side, away from the dovish lean in the profile, and the simulation follows the newer evidence. Her December preference is inferred, because she said she was waiting for the October PCE and November jobs reports. The November jobs report is not in the snapshot.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

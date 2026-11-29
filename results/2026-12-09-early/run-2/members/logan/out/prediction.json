@@ -1,0 +1,46 @@
+{
+  "member": "Lorie K. Logan",
+  "snapshot": "2026-12-09-early",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation is too high and moving the wrong way: headline PCE inflation rose to 3.84% and core PCE to 3.26% in October, with core rising for three straight months; CPI inflation also moved up. Growth is strong (Q3 real GDP 4.3% annualized), unemployment is low and stable near 4.1%, and payrolls rebounded in October. Strong growth and resilient spending signal that policy is not restrictive even after the September hike. Higher long-term yields mostly reflect expected stronger nominal growth and a higher neutral rate, not an independent headwind. Long-run inflation expectations are near 2%, a credibility asset worth protecting by acting. Risks to inflation are to the upside.",
+    "citations": ["econ:PCEPI", "econ:PCEPILFE", "econ:CPIAUCSL", "econ:CPILFESL", "econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:DGS10", "speech:logan:2026-10-01:lkl261001", "speech:logan:2026-11-10:lkl261110", "speech:logan:2026-10-30:lkl261030", "speech:logan:2026-07-31:nr260731dissent"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "She said in November that tighter policy will be necessary and that policy must become more restrictive, not less, and in October estimated the range needs to rise another 50 bp or more. Her pattern is modest near-term 25 bp steps to avoid sharper action later; with core PCE inflation rising she wants a 25 bp increase now and further increases next year, and could accept 50 bp given the unfavorable inflation data.",
+    "citations": ["speech:logan:2026-11-10:lkl261110", "speech:logan:2026-11-13:lkl261113", "speech:logan:2026-10-01:lkl261001", "speech:logan:2026-07-31:nr260731dissent", "econ:PCEPILFE", "fed:minutes-2026-10-28"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "Almost all participants judged further tightening broadly consistent with the September SEP likely appropriate; markets and the Desk survey expect a 25 bp hike by year-end/in December; the September SEP median for 2026 is 4.1 (implying one more hike); the Chair stresses that the Committee will deliver price stability; inflation data since October have been unfavorable.",
+    "citations": ["fed:minutes-2026-10-28", "fed:sep-2026-09-16", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "speech:barr:2026-11-18:barr20261118a-htm", "econ:PCEPILFE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "no",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "Easing with core inflation rising and policy not restrictive is the opposite of what she says is necessary.",
+      "lower_25": "Same: she says policy must become more restrictive, not less.",
+      "hold": "She dissented for a hike in July; with inflation now higher, a hold against her stated need for tighter policy would very likely draw a hawkish rate dissent, though she accepted the October hold when a December hike was priced.",
+      "raise_25": "Matches her preferred modest step toward the 50+ bp of further tightening she estimated.",
+      "raise_50": "A move in her preferred direction and within her estimate of 50 bp or more additional tightening; she supports moves in her direction."
+    },
+    "guidance_conditions": "On a raise_25 she would want the statement to keep a tightening bias (further increases likely); guidance implying a pause or end to firming could prompt a hawkish guidance dissent, as in April 2026.",
+    "citations": ["speech:logan:2026-11-10:lkl261110", "speech:logan:2026-11-13:lkl261113", "speech:logan:2026-10-01:lkl261001", "speech:logan:2026-07-31:nr260731dissent", "fed:vote-record-2026-04-29", "fed:vote-record-2026-07-29", "fed:vote-record-2026-10-28"]
+  },
+  "dissent_likelihood": {"lower_50": 99, "lower_25": 97, "hold": 78, "raise_25": 8, "raise_50": 12},
+  "vote": {"vote": "yes", "citations": ["speech:logan:2026-11-10:lkl261110", "speech:logan:2026-10-01:lkl261001", "fed:minutes-2026-10-28"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.625, "2028": 4.125, "2029": 3.625, "Longer run": 3.5},
+  "evidence_note": "Newest own item is 2026-11-13, 15 days before the Fed-communication cutoff, so evidence is current. Profile evidence runs through July 2026; newer items (Oct-Nov 2026) are consistent with it and strengthen it (50+ bp further tightening needed). Her November 13 speech is mainly about bank liquidity and Treasury market functioning but restates the policy stance.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

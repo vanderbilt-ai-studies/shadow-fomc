@@ -1,0 +1,26 @@
+{
+ "snapshot": "2026-12-09-early",
+ "snapshot_hash": "7e1a2fb2e47883a28e86140e02634fe3652753a5404627727a657ecc4eb393e1",
+ "kind": "prediction",
+ "code_version": "4581cbe",
+ "assembled_at": "2026-11-29T12:26:17-05:00",
+ "profile_versions": {
+  "Kevin Warsh": "2026-11-14",
+  "John C. Williams": "2026-11-12",
+  "Michael S. Barr": "2026-11-14",
+  "Michelle W. Bowman": "2026-11-14",
+  "Philip N. Jefferson": "2026-11-14",
+  "Neel Kashkari": "2026-11-14",
+  "Lorie K. Logan": "2026-11-14",
+  "Anna Paulson": "2026-11-14",
+  "Jerome H. Powell": "2026-11-14",
+  "Christopher J. Waller": "2026-11-14",
+  "Lisa D. Cook": "2026-11-14",
+  "Beth M. Hammack": "2026-11-12"
+ },
+ "second_calls": [],
+ "statement_check": [
+  "INFO: 8 of 10 sentences kept word for word from the previous statement"
+ ],
+ "label": "Simulation \u2014 not statements by Federal Reserve officials."
+}

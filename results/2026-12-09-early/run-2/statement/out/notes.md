@@ -1,0 +1,4 @@
+- Vote line: "10 – 2" changed to "12 – 0" to match the decision's unanimous vote (decision; format from [fed:statement-2026-10-28]).
+- Decision sentence: "maintain the target range ... at 3-3/4 to 4 percent" changed to "raise the target range ... by 1/4 percentage point to 4 to 4-1/4 percent" to reflect the raise_25 proposal (decision; wording pattern from [speech:warsh:2026-09-16:fomcpresconf20260916-pdf]).
+- Dissent paragraph (Cook, Hammack): removed because there were no dissenters (decision; [fed:statement-2026-10-28]).
+- All other sentences kept word for word: activity/jobs still accurate (Q3 real GDP 4.28% annualized [econ:GDPC1]; payrolls +165k in Oct, unemployment 4.1% [econ:PAYEMS], [econ:UNRATE]); inflation still elevated (PCE 3.84%, core PCE 3.26% in Oct [econ:PCEPI], [econ:PCEPILFE]); no Chair statement guidance, so the forward-looking sentence is unchanged.
