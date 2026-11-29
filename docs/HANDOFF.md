@@ -41,7 +41,7 @@ Follow **[#14 December runs](https://github.com/vanderbilt-ai-studies/shadow-fom
 3. **Dec 7–8:** econ final, digests, compare early vs final (closes #4), owner freezes final and adds the **Dec 8** market row; **3 final runs** (2 acceptable, D35); D35/D36 official prediction via `pool_runs.py`; `build_artifact_data.py`; **commit and push before 2 p.m. ET Dec 9**.
 4. **Dec 9:** score every run, rerun `pool_runs.py`, `december_report.py 2026-12-09`.
 5. **Dec 10–11:** `build_artifact_data.py`, republish the artifact to the same URL (sharing only with the owner's OK), final write-up (#10), submit by Dec 11.
-**#15** (evaluation standards, SPEC §6a / D43: drafted Nov 29, awaiting owner approval; must be approved before the Dec 7–8 final runs). **#16** (README, data notice, credits, AI use note, SPEC currency, source table, diagnosis-cycle record). Also open: #8 and #9 (built and tested; close when the owner is satisfied), #4 (last criterion in step 3), #10 (write-up).
+**#15** (evaluation standards, SPEC §6a / D43: approved by the owner Nov 29 ("Approve D43"); December is judged against them). **#16** (README, data notice, credits, AI use note, SPEC currency, source table, diagnosis-cycle record). Also open: #8 and #9 (built and tested; close when the owner is satisfied), #4 (last criterion in step 3), #10 (write-up).
 
 ## What a new session would get wrong
 - **Leakage:** never use a meeting's outcome in its own run, profile, or digest. Actual outcomes come only from *later* snapshots (`score_*` scripts do this). Profiles must cite evidence before Sep 5 (`build_member_skills.py` enforces it).
