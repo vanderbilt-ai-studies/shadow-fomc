@@ -1,8 +1,8 @@
 # Verification report
 
-Generated 2026-11-29 11:52 EST by `scripts/verify_snapshot.py`, which runs after every collector. **Skim the first two sections**; the table below is the detail.
+Generated 2026-11-29 12:15 EST by `scripts/verify_snapshot.py`, which runs after every collector. **Skim the first two sections**; the table below is the detail.
 
-**4 snapshots · 83 passed · 2 failed · 1 need you · 49 notes**
+**4 snapshots · 85 passed · 2 failed · 1 need you · 49 notes**
 
 ## Failed
 
@@ -59,6 +59,7 @@ Generated 2026-11-29 11:52 EST by `scripts/verify_snapshot.py`, which runs after
 | Check | Result | Detail |
 | --- | --- | --- |
 | Nothing past its cutoff; manifest valid | PASS | 117 items |
+| Frozen snapshot unchanged | PASS |  |
 | Manual spot-checks still open | INFO | 2 box(es) in tests/spot-checks.md not covered by automation or a cross-check |
 | Digests: every quote appears word for word in its cited item (D25) | PASS | 561 quotes in 13 files |
 | Digests: members whose newest item is more than a month before the cutoff | INFO | kashkari (2026-07-31, 78 days), powell (2026-05-31, 139 days), warsh (2026-08-28, 50 days) |
@@ -98,7 +99,8 @@ Generated 2026-11-29 11:52 EST by `scripts/verify_snapshot.py`, which runs after
 | Check | Result | Detail |
 | --- | --- | --- |
 | Nothing past its cutoff; manifest valid | PASS | 118 items |
-| Manual spot-checks still open | INFO | 2 box(es) in tests/spot-checks.md not covered by automation or a cross-check |
+| Frozen snapshot unchanged | PASS |  |
+| Manual spot-checks still open | INFO | 0 box(es) in tests/spot-checks.md not covered by automation or a cross-check |
 | Digests: every quote appears word for word in its cited item (D25) | PASS | 534 quotes in 13 files |
 | Digests: members whose newest item is more than a month before the cutoff | INFO | kashkari (2026-07-31, 120 days), powell (2026-05-31, 181 days) |
 | Digests: strongest stance sentences, Chair conclusions, minutes policy discussion, market expectations included (D27, D28) | PASS | 12 members covered |
