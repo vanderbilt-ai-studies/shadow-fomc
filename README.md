@@ -1,16 +1,118 @@
 # Shadow FOMC
 
-*AI 1010 final project · Status: **Set up → Build** (consult held, plan approved)*
+*AI 1010 final project (solo) · **Status (2026-11-29): backtests scored; December early prediction
+committed; December final runs Dec 7–8; scoring Dec 9.** Latest tested code: [6d79e26](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/6d79e26)
+(all tests pass; later commits change documentation only). Every run records the commit it ran against in its `run.json`.*
 
-A reusable multi-agent simulation of the Federal Reserve's Federal Open Market Committee.
-Each participant is an agent built from that person's public record, starting with the 12
-voting members and growing to all 19.
-Given only the information available before each meeting, the committee holds a mock
-meeting and produces a vote, dissents, a new statement, and a dot plot — with the reasoning
-behind each.
+A simulation of the Federal Reserve's rate committee (FOMC). Each of the 12 voting members is an
+AI agent built from that person's public record. Given only information published before each
+meeting's cutoffs, the committee predicts the decision, each vote and any dissent, the edits to the
+statement, and the dot plot, shows its reasoning with sources, and is scored against what happened
+and against simple baselines. **Every output is a simulation, not statements by Federal Reserve
+officials.**
 
-**Specification:** [SPEC.md](SPEC.md) (draft) — inputs and cutoffs, the meeting run, scoring,
-and acceptance criteria.
+**Read first:** [SPEC.md](SPEC.md) (the working specification; §6a evaluation and standards; §9 all
+decisions D1–D43) · [docs/WRITEUP.md](docs/WRITEUP.md) (what testing changed, results, limits) ·
+[issues](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues) (#1–#16, each with goal, criteria, boundary and stop rule) ·
+[docs/HANDOFF.md](docs/HANDOFF.md) (current state).
+
+## The decisions that mattered most
+
+1. **Replaced the Chair rule after it failed October (D32 → D33), and kept December as the clean
+   test.** The first rule proposed whatever the fewest members would vote against; it proposed a
+   hike in October when the committee held. D33 takes the majority of preferred policies. Because it
+   was chosen after seeing October, October is in-sample for it. Records: [SPEC §9 D33](SPEC.md#9-decisions),
+   [0513475](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/0513475), [October score](results/2026-10-28/run-1/score.md).
+2. **Rebuilt the evidence digests when cheap packets dropped the decisive sentences (D25 → D27).**
+   Both September runs expected a hold under D25; D27 ranks stance and conclusion sentences first.
+   Records: [pilot results](tests/member-pilot.md#digest-version-after-the-d27-fix-digest-run-2), [3ea343c](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/3ea343c).
+3. **Refused to refit profiles to October's surprises.** Logan signaled tightening and didn't
+   dissent; Cook did. Editing their profiles after seeing October would void the test, so both
+   stay as written and the miss is a stated limit. Records: [SPEC §10](SPEC.md#10-known-limitations),
+   [write-up](docs/WRITEUP.md#what-testing-changed).
+4. **Pre-registered how repeat runs become one prediction (D35, D36) before any December data.**
+   Records: [SPEC §9 D35–D36](SPEC.md#9-decisions), [1ff6b9b](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/1ff6b9b),
+   [early pooled prediction](results/2026-12-09-early/pooled-d35.md).
+5. **Spent the token budget on real runs, not a rehearsal (D37).** The September and October fresh
+   runs already exercised the full pipeline, so the rehearsal's committee stage was skipped and
+   recorded as skipped. Records: [SPEC §9 D37](SPEC.md#9-decisions), [rehearsal stage 1](tests/rehearsal-20261115.md),
+   [b514d85](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/b514d85).
+
+## What exists and how to try it
+
+- **The page:** an interactive walkthrough of one meeting with the simulated committee beside the
+  real outcome ([artifact/index.html](artifact/index.html); a private claude.ai copy is shared on
+  request). To run it locally: `python3 scripts/build_artifact_data.py`, then
+  `python3 -m http.server 8765 --directory artifact` and open http://127.0.0.1:8765/ (opening the
+  file directly doesn't load `data.js`).
+- **The results:** each run is in `results/<meeting>/run-<n>/` with its inputs (`snapshot-hash.txt`,
+  the frozen snapshot), the commit it ran against and its token use (`run.json`, `tokens.json`),
+  the raw member outputs (`members/*/out/`), and its score (`score.md`).
+- **Run a meeting:** the steps are in [Run the next meeting](#run-the-next-meeting) below and in
+  `.claude/skills/meeting-runner/SKILL.md`; tests: `python3 -m unittest discover -s tests`.
+
+## Findings so far
+
+- **Rate decision:** right at both backtest meetings, but so was market pricing (90.7% and 83% on
+  the actual outcome), so no added value over the market is shown ([write-up](docs/WRITEUP.md#backtest-results)).
+- **Dissents and votes:** the model ties the best simple baseline on member votes and edges it on
+  Brier score at both meetings, by a small margin; in October it named Hammack but also a false
+  dissent (Logan) and missed Cook.
+- **Statement:** closer to the Fed's real edits than copying the last statement at both meetings.
+- **Dots:** September's 12-voter median was slightly *worse* on average than repeating the last
+  projections (0.356 vs 0.350 points), a partial comparison (12 voters vs 18 participants).
+- **December (the clean test):** early prediction committed Nov 29: a 1/4-point hike, 12–0, no
+  dissents. Final prediction and score pending; judged against the standards in [SPEC §6a](SPEC.md#6a-evaluation-d43-15).
+
+**Limits:** two backtest meetings is a small sample; profiles were written in November with
+hindsight; non-dissenters' preferences can't be observed; market numbers come from news reports of
+FedWatch, some stale ([SPEC §10](SPEC.md#10-known-limitations)).
+
+## Data notice
+
+Shadow FOMC collects only public information and stores nothing about the people who use it. The
+page has no forms and keeps nothing in the browser.
+
+- **Anthropic (Claude Code, Claude Opus 5.5):** every prompt, evidence packet, and repository file
+  an agent reads is sent to Anthropic for processing under my course Teams seat. I don't know the
+  exact retention terms that apply to that seat beyond Anthropic's published policies.
+- **St. Louis Fed FRED/ALFRED API** (`api.stlouisfed.org`): the collector sends series IDs, dates,
+  and my API key (kept in `FRED_API_KEY` or an untracked `.env`, never committed).
+- **Federal Reserve sites** (federalreserve.gov and the New York, Philadelphia, Cleveland,
+  Minneapolis, and Dallas Fed sites): the collectors request public pages; they send nothing else.
+- **News sites** with FedWatch figures were read by an agent's web fetch (through Anthropic); the
+  numbers were entered by hand with their URLs.
+- **GitHub** hosts this repository; **claude.ai** hosts the private copy of the page.
+- **Google Fonts:** viewing the page makes your browser request fonts from Google, which receives
+  your IP address and browser details.
+
+## Credits
+
+Public records and speeches: the Board of Governors of the Federal Reserve System and the Federal
+Reserve Banks of New York, Philadelphia, Cleveland, Minneapolis, and Dallas. Economic data:
+FRED® and ALFRED®, Federal Reserve Bank of St. Louis (this product uses the FRED® API but is not
+endorsed or certified by the Federal Reserve Bank of St. Louis). Market probabilities: CME Group's
+FedWatch tool as reported by 247 Wall St, Norada Real Estate, and StockTwits (via Yahoo Finance),
+each linked in `data/market-pricing.csv`. Fonts: IBM Plex Mono and Public Sans (SIL Open Font
+License). PDF text extraction uses Apple's PDFKit.
+
+## AI use
+
+- **Tools and model:** Claude Code (desktop app) with Claude Opus 5.5 for all development (every
+  commit is co-authored), for the simulated members and statement writer (one subagent per call,
+  each reading only its own packet), and for web research (Fed pages, market reports).
+- **What I asked it to do:** draft and implement the issues, write the collection scripts,
+  checks, scorer and page, run the committee, and draft documentation including this README.
+- **What I kept, changed, or rejected:** I approved every issue, decision, freeze, and committee
+  run; I corrected the agent's choices where the evidence said so (the five decisions above, the
+  topic calls in `data/topic-calls.json`, the hand checks in `tests/spot-checks.md`, and the AC4
+  judgment in `tests/member-pilot.md`), and rejected refitting profiles after October.
+- **Validation:** the agent's work counts only where a test or result shows it: `tests/` (unit tests,
+  `verification-report.md`, hand checks) and `results/` (scored runs against baselines).
+
+---
+
+# Original proposal (Nov 12; kept as written, so its status and timeline are out of date)
 
 ## The ambition
 

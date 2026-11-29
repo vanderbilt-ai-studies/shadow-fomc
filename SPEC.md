@@ -1,7 +1,9 @@
 # Shadow FOMC — Specification
 
-*Status: **decisions D1–D6 recorded** (§9). Items marked **CHECK** are facts to verify, not
-assumptions to build on.*
+*Status (2026-11-29): **decisions D1–D42 recorded** (§9); evaluation standards proposed in §6a (D43,
+pending owner approval). September and October backtests scored; December early prediction committed
+(raise_25); final runs Dec 7–8. Every revision cites its issue, result, or decision. Former **CHECK**
+items are now marked **Checked** with their evidence.*
 
 ## 1. User need
 
@@ -81,14 +83,27 @@ Every meeting gets a snapshot in `data/snapshots/<meeting-date>[-<variant>]/` wi
 - **Economic data series (D8):** unemployment rate, payrolls, CPI and core CPI, PCE and core PCE
   inflation, real GDP, average hourly earnings, and the 10-year Treasury yield.
 - **Data as it was known then.** Backtests use economic data **as first released** (vintage
-  data, e.g. ALFRED), not today's revised numbers. **CHECK** that the needed series have
-  vintages available and how to access them.
+  data, e.g. ALFRED), not today's revised numbers. **Checked:** all nine series have ALFRED
+  vintages (#4, `scripts/collect_econ_data.py`); an independent check re-derives each value from
+  ALFRED's full revision history (`scripts/checks/econ_data.py`), and it found a real bug once (a
+  cached history flagged the correct Nov 25 GDP estimate, fixed in 93f781c).
 - **Previous statement and SEP:** the most recent ones before the meeting.
 - **Roster:** the collection script records which members vote at that meeting from Fed
   sources. Membership changed during 2026, so the roster is per meeting, not fixed. A vacant
-  seat or an alternate voting is recorded as such. **CHECK** each roster by hand.
+  seat or an alternate voting is recorded as such. **Checked:** rosters are re-derived
+  automatically (D17) and ticked by hand in `tests/spot-checks.md`; the December roster was also
+  checked against the Fed's FOMC page (updated Nov 18) and press releases (94547b8).
 - **Frozen snapshots are immutable.** After freezing, the script writes a hash of the snapshot;
   a run refuses to start if the hash doesn't match.
+
+### Sources: why each was chosen, what was checked, known gaps (#16)
+
+| Source | Why this one | One thing checked | Known gaps or conflicts |
+| --- | --- | --- | --- |
+| federalreserve.gov (statements, minutes, SEPs, vote records, rosters, speeches, testimony, press conferences) | The primary record; every claim about what the Fed said or did comes from it | Vote counts re-derived against dissenter names and rosters for 8 meetings; dissent lists cross-checked against outside reporting (`tests/spot-checks.md`, `tests/verification-report.md`) | Press conferences are PDF only (extracted with macOS PDFKit); video-only remarks excluded (D18); Kashkari and Powell have thin recent evidence (D22) |
+| ALFRED / FRED (St. Louis Fed) | The only free source of economic data *as first released*, which the cutoffs require (D8) | Each latest value matches the vintage in effect on the as-of date, from a separate full-history query; CPI 12-month changes re-derived by calendar date after the October 2025 shutdown gap | Series missing observations before Nov 2025 for some windows (reported as INFO); the GDP vintage check was itself wrong once (cache), found and fixed |
+| CME FedWatch probabilities, as reported in dated news articles (D2 fallback) | Bloomberg WIRP isn't available to me; FedWatch is the standard public read of futures pricing | Every row carries its article, date and URL and passes `market_pricing.py validate` (AC10) | No article gives a dated outcome split on the exact day needed: October's row is 6 days stale; the early December row (Nov 25) is undated within the article and conflicts slightly with other reports (98.1% vs 99.4% vs 100%); all marked STALE |
+| The model's own knowledge | Used only for reasoning style, never as evidence | Memorization probe with a January 2026 control (D5, #12) | Profiles were written in November with hindsight (§4, §10) — an assumption risk, not a source |
 
 ### Member skills and evidence (D1)
 
@@ -178,26 +193,103 @@ The official prediction for any snapshot with repeated runs pools all runs' firs
   memorization.
 - **Memorization probe:** for each backtest meeting, a fresh session with no inputs is asked to
   recall the outcome. Probe results are reported beside backtest results.
-- **CHECK** the training cutoff of the model actually used. If it is before September 2026
-  (the model in use reports June 2026), both backtest meetings fall after it, which lowers the
-  memorization risk — but there is then no pre-cutoff meeting in scope to compare against.
+- **Checked:** the model in use reports a June 2026 training cutoff, so both backtest meetings
+  fall after it; the memorization probe found no recall of September or October and exact recall
+  of a January 2026 control ([probe](results/memorization-probe/README.md)). There is no
+  pre-cutoff meeting in scope to compare against.
+
+## 6a. Evaluation (D43, #15)
+
+Written 2026-11-29, after the two early December runs (which reveal no outcome) and **before the
+final runs (Dec 7–8) and the decision (Dec 9)**. September and October were already scored when
+these standards were written, so their rows below are labeled *after the fact*; December is the
+test these standards are set for.
+
+### The seven questions
+
+1. **Who it's for.** People who follow Fed policy (students, analysts, journalists) and already see
+   market pricing for the rate decision, but have no reasoned, checkable view of the rest of the
+   meeting. Secondarily, me as the builder, deciding whether a member-by-member simulation is worth
+   running every meeting.
+2. **What it should do.** Before each meeting, from public information dated before the cutoffs,
+   predict the decision, each voter's vote and any dissent (with type and lean), the edits to the
+   statement, and (at SEP meetings) the voters' dots; show the reasoning with sources; then score
+   itself against what happened and against simple baselines.
+3. **A good result.** The rate call matches the decision; the dissenters named are the ones who
+   dissent, with the right lean; the statement changes the sentences the Fed changed; all of it
+   published before 2 p.m. ET on the decision day from a frozen snapshot, at a cost my seat can carry.
+4. **Good enough.** The standards in the table below: the integrity gates pass, the rate call is
+   right, and at least one of the outputs the market doesn't price (dissents/votes, statement)
+   meets its standard *against its baseline*.
+5. **What I look at and compare with.** `results/<meeting>/run-<n>/score.md`, the pooled
+   `pooled-d35.md`, and `scripts/december_report.py` output, each against the baselines in §6:
+   market pricing and no change (rate), everyone-with-the-majority and last meeting's dissenters
+   (votes, dissents), copy the last statement (statement), repeat the last SEP's medians (dots).
+6. **A result that looks good but isn't.** A correct rate call when futures put 90%+ on that outcome:
+   it shows parity with the market, not added value. A 12–0 vote that matches the actual 12–0: the
+   majority baseline gets it right too. A high statement word similarity: copying the last statement
+   already scores 0.64–0.88.
+7. **A score that could mislead.** Member-vote accuracy and Brier are low-variance when nobody is
+   near a dissent (everyone at 2–8% and nobody dissenting scores almost perfectly). The backtest
+   scores may be flattered by hindsight (profiles written in November; D33 chosen after October).
+   The dots median compares 12 voters with ~18 participants (D38). Two backtest meetings and one
+   live meeting are a very small sample.
+
+### Criteria and standards
+
+Grader "code" = `scripts/score_committee.py` / `scripts/pool_runs.py` / `scripts/verify_snapshot.py`
+as committed before Dec 7; "person" = me (or a named reader), recorded in `tests/`. The December
+standard applies to the **official final prediction** (D35 pooled final runs; D36 tie-break); the
+early prediction is reported beside it, not scored against the standards.
+
+| ID | Criterion (source) | Grader | Baseline | Standard (pass if…) |
+| --- | --- | --- | --- | --- |
+| E1 | **Gate: no hindsight in the inputs** (the thing itself: a forecast must not see the future) | code (`verify_snapshot.py`, freeze hash) + person (`tests/spot-checks.md`) | — | Both December snapshots frozen; every run's `run.json` hash matches its frozen snapshot; verification 0 failed, 0 need-you; no item dated after its cutoff (AC1, AC2) |
+| E2 | **Gate: published before the decision** (users: a prediction made after the fact is worthless) | code (git: commit pushed to GitHub) | — | Every December run and the official prediction pushed before 2 p.m. ET Dec 9 (AC8) |
+| E3 | **Rate decision right** (users: the decision is what people act on) | code | market's most likely outcome (Dec 8 row); no change | Official prediction names the actual target range. Read as parity, not added value, when the market had ≥90% on the same outcome |
+| E4 | **Dissents and votes right** (users and expert Fed-watchers: who dissents, which way, is the part markets don't price) | code | everyone votes with the majority; last meeting's dissenters dissent again (D31) | Rate dissents (voter + lean): if any occur, recall ≥ 0.5 with at most 1 false dissenter; if none occur, at most 1 predicted. **And** member votes right on the actual proposal ≥ the best baseline, **and** dissent Brier < the best baseline's (mean over final runs) |
+| E5 | **Statement edits right** (expert: Fed-watchers read the changed sentences) | code (D3) | copy the last statement | Changed-sentence precision ≥ 0.67 **and** recall ≥ 0.5, **and** word similarity > copy-last's |
+| E6 | **Dots close** (the thing itself: an SEP meeting's output) | code | repeat the last SEP's medians | Mean absolute error of the 12-voter median over the current year, the next two and the longer run ≤ the baseline's, **and** current-year median within 0.25 of actual. Always reported as partial (D38) |
+| E7 | **Cost and timing** (user: runs use my seat's limits; prediction must be ready in the blackout week) | code (`tokens.json`) | — | Each committee run ≤ 1.3M tokens; at least 2 final runs (3 planned, D35) completed by Dec 8 |
+| E8 | **Reasoning grounded** (expert: a view is only checkable if its sources are real) | code (AC3) + person | — | 100% of citations resolve to snapshot items; in each final run I read 3 randomly chosen members and each states a policy view consistent with the quotes it cites (recorded in `tests/`) |
+| E9 | **A reader can understand the result** (users) | person (peer trial, AC9) | — | One reader who doesn't follow the Fed, unaided, states within 5 minutes the December prediction, the actual decision, and whether it beat the market and no-change baselines; recorded in `tests/peer-trial.md` |
+
+**Weighing for the verdict.** E1 and E2 are gates: if either fails, December is not reported as a
+clean prediction. E4 and E5 carry the project's claim, because the market already prices the rate:
+the verdict is "adds value over the baselines" only if E3 passes and E4 or E5 passes; "matches the
+market, no added value shown" if E3 passes and neither does. E6 is reported but weighs least (partial
+comparison, one meeting). E7 is pass/fail on practicality. Repeat runs (D34, D35) show spread; if the
+final runs disagree, the verdict says so and cites the pooled split.
+
+### Backtests against these standards (after the fact)
+
+| | September (fresh run) | October (fresh run) |
+| --- | --- | --- |
+| E3 rate | pass (+25; market 90.7% on it, so parity) | pass (hold; market 83%) |
+| E4 dissents and votes | pass: none predicted, none occurred; votes 12/12 = best baseline 12/12; Brier 0.012 < 0.028 | pass (narrowly): recall 0.5 (Hammack), 1 false (Logan), Cook missed; votes 10/12 = best 10/12; Brier 0.134 < 0.139 |
+| E5 statement | pass: precision 1.0, recall 0.5; similarity 0.768 > 0.644 | pass: precision 1.0, recall 0.75; similarity 0.883 > 0.77 |
+| E6 dots | **fail**: mean error 0.356 vs baseline 0.350; 2026 within 0.225 | no SEP |
+| E7 cost | pass: 987,184 tokens | pass: 1,206,311 tokens |
+
+These pass marks are weak evidence: the standards were written after these results and the votes
+standard is met by ties on member votes. They are recorded so December can be read against them.
 
 ## 7. Acceptance criteria and tests
 
-| ID | Criterion | How it's tested |
-| --- | --- | --- |
-| AC1 | No snapshot item is dated after its cutoff | Script check on every manifest; **check the check** by adding a deliberately late item and confirming it's rejected |
-| AC2 | Roster, previous statement, and dissent history are correct | `scripts/verify_snapshot.py` runs after every collector and writes `tests/verification-report.md` (D17); I skim it. Anything automation can't cover stays as a box in `tests/spot-checks.md` |
-| AC3 | Each member's statements cite snapshot items that exist | Script check that every citation resolves to a manifest entry |
-| AC4 | Members differ in sensible ways | One past meeting, same inputs: members with a known hawkish/dovish record lean that way; I judge and record the result |
-| AC5 | One past meeting runs end to end and writes every file in §5 | Run it; check file presence and that `prediction.json` validates against its schema |
-| AC6 | The statement is an edit of the previous one, not a rewrite | Diff is produced; unchanged sentences stay word-for-word |
-| AC7 | The scorer is correct | Scoring the actual outcome as a prediction gives a perfect score; scoring the copy-last baseline matches a hand calculation for one meeting |
-| AC8 | Both December runs are published before the decision | Commits pushed to GitHub before 2 p.m. ET on December 9, each from a snapshot whose hash matches its frozen one |
-| AC9 | The final artifact shows the December result, the backtests vs. baselines, and the limits | I review it against this list and have one other person try it |
-| AC10 | Every market-pricing number has a recorded source | Validation script rejects a row with a missing source or date |
-| AC11 | The pipeline works for a meeting other than the one it was built on (D14) | The October backtest runs with the code and skills built and checked on September, changing only the snapshot name; `run.json` for both shows the same code version (or any change between them is explained) |
-| AC12 | A December rehearsal finds problems before the real runs | A rehearsal snapshot frozen as of the rehearsal day runs through the pipeline; outputs are labeled *rehearsal* and are never scored or reported as a prediction |
+| ID | Criterion | How it's tested | Status and evidence |
+| --- | --- | --- | --- |
+| AC1 | No snapshot item is dated after its cutoff | Script check on every manifest; **check the check** by adding a deliberately late item and confirming it's rejected | Met: `tests/test_snapshot.py` (`test_deliberately_late_speech_is_rejected_and_named`, `test_exact_cutoff_boundary`); every snapshot in `tests/verification-report.md` |
+| AC2 | Roster, previous statement, and dissent history are correct | `scripts/verify_snapshot.py` runs after every collector and writes `tests/verification-report.md` (D17); I skim it. Anything automation can't cover stays as a box in `tests/spot-checks.md` | Met: `tests/verification-report.md` (frozen snapshots 0 failed); boxes in `tests/spot-checks.md` |
+| AC3 | Each member's statements cite snapshot items that exist | Script check that every citation resolves to a manifest entry | Met: `tests/test_member_skills.py`, `tests/test_artifact_data.py::test_every_citation_resolves_to_a_source_url`; digest quote check in the verification report |
+| AC4 | Members differ in sensible ways | One past meeting, same inputs: members with a known hawkish/dovish record lean that way; I judge and record the result | Met (owner judgment): [`tests/member-pilot.md#ac4-judgment-owner`](tests/member-pilot.md#ac4-judgment-owner) |
+| AC5 | One past meeting runs end to end and writes every file in §5 | Run it; check file presence and that `prediction.json` validates against its schema | Met: `results/2026-09-16/run-1/`, `results/2026-10-28/run-1/`; `tests/test_runner.py` |
+| AC6 | The statement is an edit of the previous one, not a rewrite | Diff is produced; unchanged sentences stay word-for-word | Met: each run's `statement.diff` and "statement check: pass"; `tests/chair-and-statement-results.md` |
+| AC7 | The scorer is correct | Scoring the actual outcome as a prediction gives a perfect score; scoring the copy-last baseline matches a hand calculation for one meeting | Met: `tests/test_score_committee.py` (actual-as-prediction scores perfectly); `tests/copy-last-hand-check.md` |
+| AC8 | Both December runs are published before the decision | Commits pushed to GitHub before 2 p.m. ET on December 9, each from a snapshot whose hash matches its frozen one | Early runs pushed Nov 29 (4581cbe, 6d79e26); final runs pending (Dec 7–9) |
+| AC9 | The final artifact shows the December result, the backtests vs. baselines, and the limits | I review it against this list and have one other person try it | Pending: fresh-reader check `tests/readability-check.md` done; peer trial (E9) pending |
+| AC10 | Every market-pricing number has a recorded source | Validation script rejects a row with a missing source or date | Met: `tests/test_market_pricing.py`; `scripts/market_pricing.py validate` |
+| AC11 | The pipeline works for a meeting other than the one it was built on (D14) | The October backtest runs with the code and skills built and checked on September, changing only the snapshot name; `run.json` for both shows the same code version (or any change between them is explained) | Met: October ran with Sept-built skills, snapshot name only changed; code bcafe40 (Sep) → 1ff6b9b (Oct) added only `market_pricing.py` and `pool_runs.py`, not the run path |
+| AC12 | A December rehearsal finds problems before the real runs | A rehearsal snapshot frozen as of the rehearsal day runs through the pipeline; outputs are labeled *rehearsal* and are never scored or reported as a prediction | **Partly done, stage 2 skipped (D37):** stage 1 in `tests/rehearsal-20261115.md`; the Sep/Oct fresh runs exercised the full pipeline instead |
 
 ## 8. Boundaries
 
@@ -255,6 +347,7 @@ The official prediction for any snapshot with repeated runs pools all runs' firs
 | D40 | **Interactive explainer (display only; no numbers change, no new model runs):** the page gets a full-screen walkthrough of one real meeting, opened from the executive summary and closed with "Back to summary": inputs locked into a snapshot, the committee table, the Chair's tally (D33 with D32 faded), the vote with the actual vote beside it, the statement redline with the Fed's actual edits, and a scorecard against baselines. A meeting switcher lists every meeting with runs (December appears once its runs exist). Every model output is labeled Simulated and every real outcome Actual (D39); the simulation banner stays visible; reduced motion gives instant transitions; keyboard and 375px phone width supported; no libraries or network calls; all content from `data.js` | 2026-11-15 |
 | D41 | **One linear walkthrough (display only; no numbers change, no new committee runs):** the #10 page becomes a single walkthrough that replaces the separate executive summary and explainer and reuses their pieces: intro (defaults to the meeting with real dissents; switcher for the others; December appears once runs exist) → the question and market expectations → inputs → committee → the Chair's proposal → vote → statement → how it scored → overview (what it is, one-diagram how it works, what's built, results at a glance with December first, key finding) with an "Explore further" section collapsed by default. Each step: one idea, a plain-language takeaway headline generated from the data, the visual, a one-line "what you're looking at" caption; tap-to-define terms; one legend (dove-to-hawk; Simulated vs Actual); "Step n of 8", Next/Back, arrow keys, "Skip to overview"; nothing animates unless the reader clicks Next. D39 labels, pinned banner, data-only, reduced motion, 375px, keyboard, no libraries or network calls all still apply. A fresh-reader readability check is kept in `tests/readability-check.md` | 2026-11-16 |
 | D42 | **Dot plot at every meeting (display only; no numbers or scoring change, no new model runs):** the walkthrough's scoring step and the overview show the same dot plot chart for every meeting in place of a "no dot plot" message. One panel per horizon (the meeting's year, the next two years, the longer run): simulated voters' dots next to the Fed's dots, both medians marked. At an SEP meeting the Fed side is that meeting's plot, labeled "Simulated (n voters)" and "Actual (n participants)" (counts from data, D38). At a meeting without an SEP (or before its SEP is out) the Fed side is the most recent official plot from before the meeting, labeled "Most recent official dot plot (date); the Fed doesn't publish one at this meeting.", drawn hollow, with a "Not scored" caption. Tapping (or Enter on) a simulated dot shows which simulated member it belongs to and rings that member's dots in every panel; the Fed's dots are anonymous and never labeled. The dot plot glossary tooltip says what a dot plot is and that the Fed publishes one four times a year. Simulated members submit dots only at SEP meetings (run template), so the October run has none; its chart says so rather than borrowing another run's dots. D39 labels, data-only, reduced motion, 375px, keyboard, no libraries or network calls still apply | 2026-11-16 |
+| D43 | **Evaluation criteria and standards (#15), PROPOSED, owner approval pending:** §6a answers the seven evaluation questions and sets nine criteria with sources, graders, baselines and pass/fail standards (E1–E2 integrity gates; E3 rate; E4 dissents and votes; E5 statement; E6 dots; E7 cost and timing; E8 grounded reasoning; E9 reader understanding) and how they are weighed. Written after the early December runs and before the final runs and the decision; September and October rows are labeled after the fact. Scorer and metrics unchanged | 2026-11-29 |
 | Scope | Backtest September and October 2026 first; other meetings are stretch goals (§2) | 2026-11-12 |
 
 ## 10. Known limitations
