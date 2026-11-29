@@ -336,6 +336,7 @@ sup.fn { font: 600 0.7rem var(--font-mono); color: var(--accent); margin-left: 1
 .x-table.show-actual .seat .vb.act { display: none !important; }
 .w-gloss { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 0.9rem; margin: 0; }
 .w-gloss dd { margin: 0; }
+.w-gloss dt { font-weight: 600; }
 @media (max-width: 560px) { .w-gloss { grid-template-columns: 1fr; } .w-gloss dd { margin-bottom: 6px; } }
 .term { all: unset; cursor: help; border-bottom: 1px dotted currentColor; font-weight: 600; color: inherit; }
 .term:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
@@ -355,6 +356,19 @@ sup.fn { font: 600 0.7rem var(--font-mono); color: var(--accent); margin-left: 1
 .w-lead { font-size: 1.15rem; }
 .w-start { font-size: 1.15rem; padding: 16px 26px; }
 .w-switch { justify-content: flex-start; }
+.w-dec { display: grid; gap: 10px; }
+.w-dec .big { font-size: 1.3rem; font-weight: 700; }
+.w-parity { border-left: 4px solid var(--warn); padding: 4px 0 4px 12px; font-size: 0.95rem; }
+.w-tl { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 0; }
+.w-tl li { display: grid; grid-template-columns: 9.5rem 1fr auto; gap: 10px; align-items: start; padding: 8px 0; border-top: 1px solid var(--rule); font-size: 0.92rem; }
+.w-tl .w-tl-when { font: 500 0.82rem/1.4 var(--font-mono); color: var(--muted); }
+.w-tl li.done .w-tl-when { color: var(--ink); }
+.w-judge { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.w-judge li { border-top: 1px solid var(--rule); padding: 10px 0; display: grid; gap: 4px; }
+.w-judge-h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.w-judge-h .mono { font: 500 0.82rem var(--font-mono); color: var(--muted); }
+.w-judge li > p { margin: 0; font-size: 0.92rem; }
+@media (max-width: 560px) { .w-tl li { grid-template-columns: 1fr auto; } .w-tl .w-tl-when { grid-column: 1 / -1; } }
 .w-over { display: grid; gap: 16px; }
 .w-over h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 800; }
 .w-over h2 { font-size: 1.2rem; margin-top: 8px; }
@@ -794,6 +808,29 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
   }
   const meetingButtons = () => X.meetings.map((m) => "<button type='button' class='x-btn' data-id='" + esc(m.id) + "' aria-pressed='" + (m.id === xs.meeting) + "'>" + esc(mLabel(m)) + (m.mock ? " · TEST DATA" : "") + "</button>").join("");
 
+  // D46 (#22): the whole project, rendered from D.project only
+  const STATE = { met: ["met", "yes"], ontrack: ["on track so far", "info"], pending: ["pending", ""], notmet: ["not met", "no"] };
+  function projectDecHtml() {
+    const P = D.project; if (!P) return "";
+    const d = P.december;
+    return "<h2>" + esc(d.title) + "</h2><div class='card w-dec'><p class='big'>" + tag("Simulated") + " " + esc(d.prediction) + "</p>" +
+      "<p class='note'>" + esc(d.basis) + " " + esc(d.official) + "</p>" +
+      (d.market ? "<p class='note'>" + tag("Market data") + " " + esc(d.market) + "</p>" : "") +
+      (d.parity ? "<p class='w-parity'>" + esc(d.parity) + "</p>" : "") +
+      "<ol class='w-tl' aria-label='Timeline'>" + d.timeline.map((t) => "<li class='" + (t.done ? "done" : "") + "'><span class='w-tl-when'>" + esc(t.when) + "</span><span>" + esc(t.what) + "</span>" +
+        "<span class='chip " + (t.done ? "yes" : "") + "'>" + (t.done ? "done" : "to come") + "</span></li>").join("") + "</ol></div>";
+  }
+  function projectJudgedHtml() {
+    const P = D.project; if (!P) return "";
+    const j = P.judged;
+    return "<h2>" + esc(j.title) + "</h2><p class='note'>" + esc(j.intro) + "</p><ul class='w-judge'>" + j.rows.map((r) => {
+      const st = STATE[r.state] || [r.state, ""];
+      return "<li><div class='w-judge-h'><span class='mono'>" + esc(r.id) + "</span><b>" + esc(r.name) + "</b><span class='chip " + st[1] + "'>" + esc(st[0]) + "</span></div>" +
+        "<p class='note'>Standard: " + esc(r.standard) + "</p><p>" + esc(r.status) + "</p></li>";
+    }).join("") + "</ul>";
+  }
+  const projectList = (items) => "<dl class='w-gloss'>" + items.map((x) => "<dt>" + esc(x.title) + "</dt><dd>" + esc(x.text) + "</dd>").join("") + "</dl>";
+
   function overviewHtml() {
     const m = xm(), rec = recFor(m.id);
     const flow = [["Collect", "public inputs, cut off before the meeting", 2], ["Members", R.member_skills + " simulated members give views", 3], ["Chair", "majority of preferences", 4],
@@ -805,9 +842,11 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
     return "<div class='w-over'><p class='eyebrow'>Overview</p><h1 id='w-h' tabindex='-1'>Shadow FOMC in one screen</h1>" +
       "<p class='what'>" + termify("A simulated version of the Federal Reserve's rate committee, the [[fomc|FOMC]]: ") + R.member_skills + " AI members, each built from a real official's public speeches and votes, predict the decision, the vote and the statement before each meeting, then get graded against what really happened and against simple " + termify("[[baseline|baselines]].") + "</p>" +
       "<h2>How it works</h2><ol class='w-flow'>" + flow.map((f) => "<li><button type='button' class='w-node' data-go='" + f[2] + "'><b>" + f[0] + "</b><span>" + esc(f[1]) + "</span></button></li>").join("") + "</ol>" +
+      projectDecHtml() +
       "<h2>Results at a glance</h2><p class='note'>Each card compares the simulation with the best simple baseline. The headline prediction comes first. Each past meeting was simulated twice (an earlier batch and one fresh full run).</p><div class='glance'>" + cards + "</div>" +
       "<p class='finding'><span>Key finding: " + esc(S.key_finding) + "</span>" + ((S.key_finding_segments || []).length ? "<small>" + esc(day(S.key_finding_meeting)) + " meeting. " +
         S.key_finding_segments.map((g) => "<strong class='lab'>" + esc(g.label) + ":</strong> " + esc(g.text)).join(" ") + "</small>" : "") + "</p>" +
+      projectJudgedHtml() +
       "<h2>What's built</h2><p class='note'>The project's machinery, for readers curious how it was made. Claude skills are reusable instruction sets for AI agents.</p><div class='built'><div><span class='v'>" + R.skills_total + "</span><span class='l'>Claude skills: " + R.member_skills + " members, plus " + esc(words(R.other_skills.map((x) => x.replace(/-/g, " ")))) + "</span></div>" +
         "<div><span class='v'>" + R.pipeline.length + "</span><span class='l'>data pipeline scripts</span></div><div><span class='v'>" + (R.tests == null ? "—" : R.tests) + "</span><span class='l'>automated tests</span></div>" +
         "<div><span class='v'>" + R.decisions + "</span><span class='l'>recorded design decisions</span></div></div>" +
@@ -817,6 +856,9 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
         "<details><summary>Sources the simulated members cited</summary>" + exploreSources(rec) + "</details>" +
         "<details><summary>Dot plot</summary><div id='dots-sec' class='w-sub'></div></details>" +
         "<details><summary>All backtests vs. baselines</summary><div id='scoreboard-sec' class='w-sub'></div></details>" +
+        (D.project ? "<details><summary>How the results are kept honest</summary>" + projectList(D.project.honest) + "</details>" +
+          "<details><summary>Decisions that shaped it</summary>" + projectList(D.project.decisions) + "</details>" +
+          "<details><summary>Credits and AI use</summary>" + projectList(D.project.credits) + "</details>" : "") +
         "<details><summary>Glossary</summary><dl class='w-gloss'>" + Object.values(GLOSS).sort((a, b) => a[0].localeCompare(b[0])).map((g) => "<dt>" + esc(g[0]) + "</dt><dd>" + esc(g[1]) + "</dd>").join("") + "</dl></details>" +
         "<details id='limits-d'><summary>Limits</summary><p class='note'>In plain words: the AI never saw the outcomes as inputs, since every document is dated before the meeting. But the member profiles were written in November, after these meetings, so some hindsight could have crept in. That is why the December meeting is the real test.</p><ul class='limits'>" + D.limitations.map((l) => "<li>" + bold(l) + "</li>").join("") + "<li>Backtest meetings were built and checked after they happened; the headline meeting is the clean test.</li></ul></details>" +
         "<details><summary>About this page</summary><p class='note'>" + esc(D.label) + " Generated " + esc(D.generated_at) + " from <span class='mono'>" + esc(D.results_dir) + "</span> at code version <span class='mono'>" + esc(D.code_version) + "</span>.</p></details>" +

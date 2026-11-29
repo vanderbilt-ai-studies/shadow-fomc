@@ -332,6 +332,43 @@ class ArtifactDataTests(unittest.TestCase):
         self.assertIn("D.notice.text", intro)
         self.assertNotIn("not investment advice", page)
 
+    # ---- D46 (#22): the whole project on the page
+
+    def test_project_sections_present_and_rendered_from_data(self):
+        P = self.data["project"]
+        self.assertEqual([r["id"] for r in P["judged"]["rows"]], [f"E{i}" for i in range(1, 10)])
+        self.assertTrue(all(r["state"] in ("met", "ontrack", "pending", "notmet") for r in P["judged"]["rows"]))
+        self.assertGreaterEqual(len(P["decisions"]), 5)
+        self.assertTrue(P["honest"] and P["credits"] and P["december"]["timeline"])
+        page = PAGE.read_text()
+        code = page.split('<script src="data.js"></script>', 1)[1]
+        for fn in ("projectDecHtml()", "projectJudgedHtml()", "projectList(D.project.honest)",
+                   "projectList(D.project.decisions)", "projectList(D.project.credits)"):
+            self.assertIn(fn, code)
+        leaked = [x for x in [P["december"]["prediction"], P["december"]["basis"], P["judged"]["intro"]]
+                  + [r["status"] for r in P["judged"]["rows"]] + [d["text"] for d in P["decisions"]] if x and x in code]
+        self.assertEqual(leaked, [], "project text hardcoded in the page")
+
+    def test_project_statuses_follow_the_repo(self):
+        rows = {r["id"]: r for r in self.data["project"]["judged"]["rows"]}
+        trial = (snap.REPO_ROOT / "tests" / "peer-trial.md").read_text()
+        self.assertEqual(rows["E9"]["state"] == "met", bool(re.search(r"^\| Pass [^|]*\|[ \t]*[^|\s]", trial, re.M)))
+        self.assertIn(bad.scorer_lock.status_line().replace("**", ""), " ".join(h["text"] for h in self.data["project"]["honest"]))
+        early = self.data["headline"]["runs_by_variant"].get("early")
+        if early:
+            sha = json.loads((snap.SNAPSHOTS_DIR / early["snapshot"] / snap.FROZEN).read_text())["sha256"]
+            self.assertIn(sha[:8], rows["E1"]["status"])
+            for r in early["runs"]:
+                self.assertIn(f"{r['tokens'] if isinstance(r['tokens'], int) else r['tokens']['total']:,}", rows["E7"]["status"])
+            if not self.data["headline"]["runs_by_variant"].get("final"):
+                self.assertNotEqual(rows["E1"]["state"], "met")  # the final snapshot isn't run yet
+
+    def test_december_card_uses_plain_words(self):
+        card = self.data["summary"]["cards"][0]
+        for key in ("raise_25", "raise_50", "lower_25", "lower_50"):
+            self.assertNotIn(key, card["model"])
+        self.assertNotIn("raise_", self.data["project"]["december"]["prediction"] + self.data["project"]["december"]["basis"])
+
     def test_dot_plot_text_comes_from_data(self):
         page = PAGE.read_text()
         for m in self.data["explainer"]["meetings"]:

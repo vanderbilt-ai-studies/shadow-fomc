@@ -30,8 +30,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import chair as chair_mod  # noqa: E402
 import check_member_output as cmo  # noqa: E402
 import market_pricing as mp  # noqa: E402
+import grade_reasoning as gr  # noqa: E402
 import pool_runs  # noqa: E402
 import score_committee as sc  # noqa: E402
+import scorer_lock  # noqa: E402
 import snapshot as snap  # noqa: E402
 import statement as stmt  # noqa: E402
 
@@ -358,7 +360,7 @@ def summary_cards(backtests: List[dict], headline: dict) -> List[dict]:
         ps = P.get("score") or {}
         cards.insert(0, {"key": "december", "title": "Headline prediction", "meeting_end": headline["meeting_end"], "status": "ready",
                       "tone": "pending" if not ps.get("available") else ("ahead" if ps["decision_right"] else "behind"),
-                      "model": f"{P.get('decision')} ({v} runs, {P.get('pooled_split')})",
+                      "model": f"{opt_text(P.get('decision')).capitalize()} ({v} runs: {P.get('pooled_counts', {}).get(P.get('decision'), '?')} of {P.get('preferences_pooled', '?')} simulated member preferences)",
                       "baseline": "scored after the decision" if not ps.get("available") else f"actual {ps['actual_decision']}",
                       "verdict": ("Prediction committed; score pending." if not ps.get("available") else
                                   ("Right." if ps["decision_right"] else "Wrong.")), "mock": bool(runs[v].get("mock"))})
@@ -731,6 +733,259 @@ def explainer(backtests: List[dict], headline: dict) -> dict:
                       {"key": "vote", "name": "The vote"}, {"key": "statement", "name": "The statement"}, {"key": "score", "name": "The scorecard"}]}
 
 
+# ---- D46 (#22): the whole project on the page (display only; every status is computed from the repo)
+
+TOKEN_LIMIT = 1_300_000  # E7 (SPEC §6a)
+PARITY = 90.0            # E3: a right call is parity, not an edge, when the market had this much on it
+
+DECISIONS = [
+    ("Replaced the Chair rule after it failed October, and kept December as the clean test",
+     "The first rule proposed whatever the fewest members would vote against; it proposed a hike in October when the "
+     "committee held. The new rule (D33) takes the majority of preferred policies. Because it was chosen after seeing "
+     "October, October no longer counts as a clean test for it; December does."),
+    ("Rebuilt the evidence summaries when the cheap version dropped the decisive sentences",
+     "Both September runs expected a hold because the shortened evidence lost members' strongest policy sentences. "
+     "The fix (D27) puts stance and conclusion sentences first."),
+    ("Refused to refit members to October's surprises",
+     "The simulated Logan signaled tightening and the real Logan didn't dissent; the real Cook did. Editing their profiles "
+     "after seeing October would void the test, so both stay as written and the miss is a stated limit."),
+    ("Fixed in advance how repeat runs become one prediction",
+     "Before any December data, the rule for pooling repeated runs (D35) and breaking a tie (D36, by market pricing) was "
+     "written down, so the official prediction can't be picked after seeing which run looks best."),
+    ("Spent the usage budget on real runs, not a rehearsal",
+     "The September and October runs already exercised the whole pipeline, so the rehearsal's committee stage was "
+     "skipped (D37) and recorded as skipped, leaving the budget for December."),
+]
+
+CREDITS = [
+    ("Sources", "Federal Reserve Board and Reserve Bank statements, minutes, projections and speeches; FRED and ALFRED "
+                "economic data (Federal Reserve Bank of St. Louis; uses the FRED API but is not endorsed by it); CME "
+                "FedWatch probabilities as reported in news articles, each linked in the repository."),
+    ("AI use", "Built with Claude Code (Claude Opus) under a course seat: the agent drafted and implemented each issue, "
+               "wrote the collection scripts, checks, scorer and this page, and ran the committee (one AI call per "
+               "member, each reading only its own packet). A different model (Claude Sonnet) grades the members' "
+               "reasoning. The owner approved every issue, decision, snapshot freeze and committee run."),
+    ("Validation", "The agent's work counts only where a test or a scored result shows it: automated tests, a "
+                   "verification report for every snapshot, hand checks, and every run scored against simple baselines."),
+]
+
+
+def frozen_hash(snapshot: str) -> Optional[str]:
+    f = snap.SNAPSHOTS_DIR / snapshot / snap.FROZEN
+    return json.loads(f.read_text())["sha256"] if f.exists() else None
+
+
+def git_out(*args) -> str:
+    try:
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    except OSError:
+        return ""
+
+
+def run_commit(run_dir: Path) -> Optional[dict]:
+    """The commit that added this run, and whether a remote branch has it (pushed)."""
+    line = git_out("log", "--diff-filter=A", "--format=%h|%cI", "-1", "--", str((run_dir / "run.json").relative_to(ROOT)))
+    if not line:
+        return None
+    h, when = line.split("|")
+    return {"commit": h, "at": when, "pushed": bool(git_out("branch", "-r", "--contains", h))}
+
+
+def latest_grades(run_dir: Path) -> Optional[dict]:
+    a = gr.attempts(run_dir)
+    f = a[-1] / "grades.json" if a else None
+    return json.loads(f.read_text()) if f and f.exists() else None
+
+
+def owner_sheet_rows(path: Path, pattern: str) -> tuple:
+    """(filled, total) rows of an owner sheet: a row counts as filled when its owner column isn't blank."""
+    if not path.exists():
+        return 0, 0
+    rows = [r for r in path.read_text().splitlines() if re.match(pattern, r)]
+    filled = [r for r in rows if [c.strip() for c in r.strip("|").split("|")][2:3] != [""]]
+    return len(filled), len(rows)
+
+
+def peer_trial_done() -> bool:
+    f = ROOT / "tests" / "peer-trial.md"
+    if not f.exists():
+        return False
+    m = re.search(r"^\| Pass \(all three right within 5 minutes\)\? \|\s*([^|]*)\|", f.read_text(), re.M)
+    return bool(m and m.group(1).strip())
+
+
+def date_span(a: str, b: str) -> str:
+    """'Dec 7–8, 2026' for two days in the same month, else both dates."""
+    da, db = datetime.fromisoformat(a[:10]), datetime.fromisoformat(b[:10])
+    if (da.year, da.month) == (db.year, db.month):
+        return f"{da.strftime('%b')} {da.day}–{db.day}, {db.year}"
+    return f"{short_date(a)} to {short_date(b)}"
+
+
+def pct(x: float) -> str:
+    return f"{x:g}%"
+
+
+def project(out: dict, results_dir: Path) -> dict:
+    meetings = snap.load_meetings()
+    h = out["headline"]
+    day = h.get("meeting_end")
+    info = h.get("variant_info") or {}
+    runs = h.get("runs_by_variant") or {}
+    early, final = runs.get("early"), runs.get("final")
+    official = final or early
+    P = (official or {}).get("pooled") or {}
+    ps = P.get("score") or {}
+    scored = bool(ps.get("available"))
+    market = (official or {}).get("market")
+    pred_key = P.get("decision")
+    first = (official or {}).get("runs", [{}])[0] if official else {}
+
+    # December: the live test
+    dec = {"title": "December: the live test", "meeting_end": day}
+    if official:
+        rng = (first.get("decision") or {}).get("target_range")
+        votes = sorted({f"{r['vote']['for']}–{r['vote']['against']}" for r in official["runs"]})
+        dissenters = sorted({d["name"] for r in official["runs"] for d in r.get("dissents", [])})
+        others = {k: v for k, v in (P.get("pooled_counts") or {}).items() if v and k != pred_key}
+        who = {k: sorted(surname(n) for n, prefs in (P.get("preferences_by_member") or {}).items() if k in prefs) for k in others}
+        which = "final" if final else "early"
+        dec["prediction"] = (f"{opt_text(pred_key).capitalize()}" + (f", to {rate_range(rng)}" if rng else "") + f"; vote {' or '.join(votes)}"
+                             + (f", with {names(dissenters, True)} dissenting." if dissenters else ", no dissents."))
+        dec["basis"] = (f"Pooled across {P.get('runs')} {which} runs: {P.get('pooled_counts', {}).get(pred_key, 0)} of "
+                        f"{P.get('preferences_pooled')} simulated member preferences"
+                        + "".join(f"; {v} for {opt_text(k)} ({names(who[k], True)})" for k, v in others.items()) + ".")
+        dec["official"] = ("This is the official prediction (final runs)." if final else
+                           "Early runs only: the official prediction comes from the final runs, just before the meeting, "
+                           "with the latest data.")
+    else:
+        dec["prediction"], dec["basis"], dec["official"] = "Not made yet.", "", ""
+    if market:
+        top = market["probabilities"].get(pred_key) if pred_key else None
+        dec["market"] = (f"Market odds as of {short_date(market['as_of_date'])}: "
+                         + ", ".join(f"{pct(v)} on {opt_text(k)}" for k, v in sorted(market["probabilities"].items(), key=lambda x: -x[1]))
+                         + f". Source: {market['source']}" + ("; a news-report reading, not an exact daily figure." if (market.get("notes") or "").startswith("STALE") else "."))
+        dec["parity"] = (f"With {pct(top)} already on the same outcome, a right rate call would match the market, not beat it; "
+                         "the test is in what markets don't price: who dissents, how the statement changes, where the dots land."
+                         if top is not None and top >= PARITY else "")
+    fin = info.get("final") or {}
+    tl = []
+    if early:
+        tl.append({"when": short_date(early["runs"][0]["assembled_at"][:10]), "what": f"Early snapshot frozen; {len(early['runs'])} early runs committed", "done": True})
+    else:
+        tl.append({"when": "Before the blackout", "what": "Early snapshot frozen; early runs committed", "done": False})
+    if fin:
+        tl.append({"when": date_span(fin["last_data_day"], fin["meeting_start"]),
+                   "what": f"Final snapshot frozen with the last data; final runs; official prediction pushed before 2 p.m. ET on {short_date(day)}",
+                   "done": bool(final)})
+    tl.append({"when": f"{short_date(day)}, 2 p.m. ET" if day else "Decision day", "what": "The Fed announces; every run is scored against reality and the baselines", "done": scored})
+    tl.append({"when": "After the decision", "what": "Page updated with the result; verdict against the standards below", "done": scored and peer_trial_done()})
+    dec["timeline"] = tl
+
+    # How it's judged (E1–E9, SPEC §6a); the standards apply to the official final prediction
+    def st(variant_rec, fn):
+        return fn(variant_rec) if variant_rec else None
+    E = []
+    def row(i, name, standard, state, status):
+        E.append({"id": i, "name": name, "standard": standard, "state": state, "status": status})
+
+    def hash_ok(rec):
+        sha = frozen_hash(rec["snapshot"])
+        return bool(sha) and all(r.get("snapshot_hash") == sha for r in rec["runs"])
+    e1 = [(v, st(runs.get(v), hash_ok)) for v in ("early", "final")]
+    row("E1", "No hindsight in the inputs", "Both December snapshots frozen; every run read the frozen copy", 
+        "notmet" if any(ok is False for _, ok in e1) else ("met" if all(ok for _, ok in e1) else "ontrack" if any(ok for _, ok in e1) else "pending"),
+        " ".join(f"{v.capitalize()}: " + ("met (frozen; every run read the frozen copy, hash " + frozen_hash(runs[v]['snapshot'])[:8] + "…)." if ok else
+                                         "not met." if ok is False else "pending.") for v, ok in e1))
+
+    def pushed_runs(rec):
+        cs = [run_commit(results_dir / rec["snapshot"] / r["run"]) for r in rec["runs"]]
+        return cs
+    def e2_text(v):
+        rec = runs.get(v)
+        if not rec:
+            return f"{v.capitalize()}: pending.", None
+        cs = pushed_runs(rec)
+        ok = all(c and c["pushed"] and c["at"][:10] < day for c in cs) if day else False
+        return (f"{v.capitalize()}: {len(cs)} runs pushed before the decision ({', '.join(c['commit'] for c in cs if c)})." if ok
+                else f"{v.capitalize()}: not all runs pushed yet."), ok
+    e2 = [e2_text(v) for v in ("early", "final")]
+    row("E2", "Published before the decision", "Every December run and the official prediction pushed before 2 p.m. ET on decision day",
+        "met" if all(ok for _, ok in e2) else ("ontrack" if any(ok for _, ok in e2) else "pending"), " ".join(t for t, _ in e2))
+
+    if scored:
+        right = ps["decision_right"]
+        row("E3", "Rate decision right", "The official prediction names the actual target range", "met" if right else "notmet",
+            ("Right" if right else "Wrong") + f": predicted {opt_text(pred_key)}, actual {ps.get('actual_decision')}." + (" Parity with the market, not an edge." if dec.get("parity") and right else ""))
+    else:
+        row("E3", "Rate decision right", "The official prediction names the actual target range (parity, not an edge, if the market had 90%+ on it)",
+            "pending", f"Scored after the decision. Early prediction: {opt_text(pred_key) if pred_key else 'none yet'}." + (" " + dec["parity"].split(";")[0] + "." if dec.get("parity") else ""))
+    row("E4", "Dissents and votes right", "Named dissenters match (recall 0.5+, at most 1 false); votes and dissent odds beat the simple baselines",
+        "pending", "Scored after the decision. " + (f"Early runs: {dec['prediction'].split('; ', 1)[-1]}" if official else ""))
+    row("E5", "Statement edits right", "Changed sentences match the Fed's (precision 0.67+, recall 0.5+) and closer than copying the last statement",
+        "pending", "Scored after the decision against the Fed's actual statement.")
+    row("E6", "Dots close", "Closer than repeating the last projections, and this year's middle forecast within 0.25 point",
+        "pending", "Scored after the decision (December has new projections); a partial comparison, since only the 12 voters are simulated.")
+
+    def tokens_of(rec):
+        return [r["tokens"] if isinstance(r.get("tokens"), int) else (r.get("tokens") or {}).get("total") for r in rec["runs"]]
+    e7 = []
+    for v in ("early", "final"):
+        rec = runs.get(v)
+        if rec:
+            ts = [t for t in tokens_of(rec) if t]
+            e7.append((f"{v.capitalize()}: " + ", ".join(f"{t:,}" for t in ts) + f" tokens per run (limit {TOKEN_LIMIT:,}).", all(t <= TOKEN_LIMIT for t in ts) and bool(ts)))
+        else:
+            e7.append((f"{v.capitalize()}: pending (at least 2 runs, 3 planned).", None))
+    row("E7", "Cost and timing", f"Each committee run at most {TOKEN_LIMIT:,} tokens; at least 2 final runs done before the meeting",
+        "notmet" if any(ok is False for _, ok in e7) else ("met" if all(ok for _, ok in e7) else "ontrack"), " ".join(t for t, _ in e7))
+
+    cites = (official or {}).get("citations") or []
+    unresolved = (official or {}).get("unresolved_citations") or []
+    graded = []
+    for v in ("early", "final"):
+        rec = runs.get(v)
+        for r in (rec or {}).get("runs", []):
+            g = latest_grades(results_dir / rec["snapshot"] / r["run"])
+            if g:
+                dc = sum(b["decoys_caught"] for b in g["batches"]); dn = sum(b["decoys"] for b in g["batches"])
+                graded.append(f"{v} {r['run']}: {g['members_consistent']} of {g['members_total']} consistent (planted mismatches caught {dc} of {dn})")
+    marked, total = owner_sheet_rows(ROOT / "tests" / "reasoning-grader-calibration.md", r"^\| results/")
+    row("E8", "Reasoning grounded", "Every citation resolves (code); each member's view follows from its sources (model grader, D44); the owner reads 3 members per final run",
+        "ontrack" if cites and not unresolved else ("notmet" if unresolved else "pending"),
+        (f"All {len(cites)} cited sources resolve." if cites and not unresolved else f"{len(unresolved)} citations don't resolve." if unresolved else "")
+        + (" Model grader: " + "; ".join(graded) + "." if graded else "")
+        + f" Owner's reads: {marked} of {total} marked. Final runs: pending.")
+    row("E9", "A reader can understand the result", "Someone who doesn't follow the Fed states the prediction, the decision and whether it beat the baselines, in 5 minutes",
+        "met" if peer_trial_done() else "pending", "Recorded." if peer_trial_done() else "Pending: run with the December result on the page.")
+    judged = {"title": "How it's judged",
+              "intro": "Standards set before the final runs (D43) and kept fixed. They apply to the official prediction from the final "
+                       "runs; the early runs show progress and aren't scored against them. The verdict says the project adds value "
+                       "only if the rate call is right and the dissents or the statement beat their baselines, since the market "
+                       "already prices the rate.",
+              "rows": E}
+
+    # How the results are kept honest
+    frozen = [n for n in meetings if frozen_hash(n)]
+    n_runs = sum(len(b["runs"]) for b in out["backtests"]) + sum(len(r["runs"]) for r in runs.values())
+    honest = [
+        ("Inputs frozen before the runs", f"{len(frozen)} of {len(meetings)} snapshots are frozen with a fingerprint (hash). "
+         "Every run records the hash it read, and the runner refuses an unfrozen snapshot. Nothing dated after a snapshot's cutoff can enter it."),
+        ("The scorer is locked", scorer_lock.status_line().replace("**", "") + " Changing one needs a recorded decision, so the scoring "
+         "can't be adjusted to flatter a result."),
+        ("Three kinds of grader", "Code checks what is exact (citations, votes, statement edits). A different AI model checks judgment: "
+         "does each member's view follow from what it cites? It sees only what that member saw and must catch planted mismatches, "
+         "or its grades aren't trusted. A person checks what only a person can (the owner's reads, a peer trial)."),
+        ("Every run is kept", f"All {n_runs} full committee runs are kept, along with the earlier member-by-member pilot and batch runs "
+         "and every grading attempt; each run states its code version and token use. "
+         "Failures get their own issue before the fix, with results before and after."),
+    ]
+    return {"december": dec, "judged": judged,
+            "honest": [{"title": t, "text": x} for t, x in honest],
+            "decisions": [{"title": t, "text": x} for t, x in DECISIONS],
+            "credits": [{"title": t, "text": x} for t, x in CREDITS]}
+
+
 def summary(backtests: List[dict], headline: dict) -> dict:
     feat = sorted(backtests, key=lambda b: (len(((b["scores"].get(b["runs"][0]["run"]) or {}).get("actual") or {}).get("dissenters", [])),
                                              b["meeting_end"]), reverse=True)
@@ -767,6 +1022,7 @@ def build(results_dir: Path) -> dict:
             "limitations": limitations(), "notice": NOTICE}
     out["summary"] = summary(out["backtests"], out["headline"])
     out["explainer"] = explainer(out["backtests"], out["headline"])
+    out["project"] = project(out, results_dir)
     return out
 
 

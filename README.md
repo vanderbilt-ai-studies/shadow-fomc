@@ -1,8 +1,8 @@
 # Shadow FOMC
 
 *AI 1010 final project (solo) · **Status (2026-11-29): backtests scored; December early prediction
-committed; December final runs Dec 7–8; scoring Dec 9.** Latest tested code: [6d79e26](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/6d79e26)
-(all tests pass; later commits change documentation only). Every run records the commit it ran against in its `run.json`.*
+committed and its reasoning graded; December final runs Dec 7–8; scoring Dec 9.** All 198 tests pass at
+the latest commit (`python3 -m unittest discover -s tests`). Every run records the commit it ran against in its `run.json`.*
 
 A simulation of the Federal Reserve's rate committee (FOMC). Each of the 12 voting members is an
 AI agent built from that person's public record. Given only information published before each
@@ -12,8 +12,8 @@ and against simple baselines. **Every output is a simulation, not statements by 
 officials.**
 
 **Read first:** [SPEC.md](SPEC.md) (the working specification; §6a evaluation and standards; §9 all
-decisions D1–D43) · [docs/WRITEUP.md](docs/WRITEUP.md) (what testing changed, results, limits) ·
-[issues](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues) (#1–#16, each with goal, criteria, boundary and stop rule) ·
+decisions D1–D46) · [docs/WRITEUP.md](docs/WRITEUP.md) (what testing changed, results, limits) ·
+[issues](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues) (#1–#22, each with goal, criteria, boundary and stop rule) ·
 [docs/HANDOFF.md](docs/HANDOFF.md) (current state).
 
 ## The decisions that mattered most
@@ -72,7 +72,7 @@ The live page is a private claude.ai link. These screenshots walk through the Oc
 
 Desktop views: [scored October meeting](tests/artifact-screenshots/walkthrough/d42-2-october-desktop.jpg),
 [September dot plot](tests/artifact-screenshots/walkthrough/d42-1-september-desktop.jpg),
-[overview](tests/artifact-screenshots/walkthrough/p8-overview.jpg). A December screenshot is added
+[overview](tests/artifact-screenshots/walkthrough/p8-overview.jpg), [December live test](tests/artifact-screenshots/walkthrough/d46-1-december-desktop.jpg), [how it is judged](tests/artifact-screenshots/walkthrough/d46-2-judged-phone.jpg), [how results are kept honest](tests/artifact-screenshots/walkthrough/d46-3-honest-phone.jpg). A December result screenshot is added
 after the decision (#19).
 
 ## How the results are kept honest
