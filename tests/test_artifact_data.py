@@ -321,6 +321,17 @@ class ArtifactDataTests(unittest.TestCase):
             self.assertIn(keep, code)
         self.assertRegex(code, r'dotplot: \["dot plot", "[^"]*four times a year[^"]*"\]')
 
+    def test_data_and_ai_notice_on_the_opening_step(self):
+        """D45 (#20): the opening step shows the data and AI notice; its text lives in data, not the page."""
+        n = self.data["notice"]
+        for phrase in ("written by AI", "never said by any Federal Reserve official", "public", "Anthropic",
+                       "collects nothing", "not investment advice"):
+            self.assertIn(phrase, n["text"])
+        page = PAGE.read_text()
+        intro = page[page.index("function introHtml()"):page.index("const meetingButtons")]
+        self.assertIn("D.notice.text", intro)
+        self.assertNotIn("not investment advice", page)
+
     def test_dot_plot_text_comes_from_data(self):
         page = PAGE.read_text()
         for m in self.data["explainer"]["meetings"]:

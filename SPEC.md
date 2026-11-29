@@ -1,6 +1,6 @@
 # Shadow FOMC — Specification
 
-*Status (2026-11-29): **decisions D1–D43 recorded** (§9); evaluation standards set in §6a (D43,
+*Status (2026-11-29): **decisions D1–D43 recorded** (§9), D44–D45 proposed; evaluation standards set in §6a (D43,
 approved 2026-11-29). September and October backtests scored; December early prediction committed
 (raise_25); final runs Dec 7–8. Every revision cites its issue, result, or decision. Former **CHECK**
 items are now marked **Checked** with their evidence.*
@@ -254,6 +254,18 @@ early prediction is reported beside it, not scored against the standards.
 | E8 | **Reasoning grounded** (expert: a view is only checkable if its sources are real) | code (AC3) + person | — | 100% of citations resolve to snapshot items; in each final run I read 3 randomly chosen members and each states a policy view consistent with the quotes it cites (recorded in `tests/`) |
 | E9 | **A reader can understand the result** (users) | person (peer trial, AC9) | — | One reader who doesn't follow the Fed, unaided, states within 5 minutes the December prediction, the actual decision, and whether it beat the market and no-change baselines; recorded in `tests/peer-trial.md` |
 
+**Proposed amendment to E8 (D44, #17; not approved yet, so the row above still stands).** Grader
+becomes code (AC3) + **model** + person. The model grader (`scripts/grade_reasoning.py`,
+`.claude/skills/reasoning-grader/`) grades every member's economy view and preferred policy against
+the evidence lines it cites, from the packet that member saw; it runs on a different model from the
+members and each batch carries planted mismatches it must catch, or the batch is not trusted. It is
+reported beside the standard; **the pass standard is unchanged** (the person check decides E8). Its
+agreement with my person marks is reported in `tests/reasoning-grader-calibration.md`. Early runs
+(attempt 2, the one that counts): planted mismatches caught 4/4 and 4/4; 12/12 members consistent in
+both runs; preferred policy "supported" for 8/12 and 6/12, "partly" for the rest (mostly reasons
+taken from the member's profile that the cited lines don't show). Cost 376,586 tokens for both runs
+(attempt 1, superseded and kept: 478,937).
+
 **Weighing for the verdict.** E1 and E2 are gates: if either fails, December is not reported as a
 clean prediction. E4 and E5 carry the project's claim, because the market already prices the rate:
 the verdict is "adds value over the baselines" only if E3 passes and E4 or E5 passes; "matches the
@@ -300,6 +312,13 @@ standard is met by ties on member votes. They are recorded so December can be re
   sites' rate limits. Any needed API key is mine, kept in an environment variable, never committed.
 - Frozen snapshots and committed December outputs are never edited after the fact.
 - No API automation or spending without a decision recorded here first.
+- **A failure gets an issue before its fix** (from 2026-11-29; #14 comment): if a collector, check,
+  run or the scorer fails, open an issue with the failing command and its output first; the fixing
+  commit references it, and the issue records the result before and after, each with its commit. A
+  broken run is kept and a new run added.
+- **The scorer is locked** (#18): the scoring files and their tests match `tests/scorer-lock.json`
+  (taken at the D43 commit); changing one needs a recorded decision and a new lock entry, with the
+  old one kept.
 
 ## 9. Decisions
 
@@ -348,6 +367,8 @@ standard is met by ties on member votes. They are recorded so December can be re
 | D41 | **One linear walkthrough (display only; no numbers change, no new committee runs):** the #10 page becomes a single walkthrough that replaces the separate executive summary and explainer and reuses their pieces: intro (defaults to the meeting with real dissents; switcher for the others; December appears once runs exist) → the question and market expectations → inputs → committee → the Chair's proposal → vote → statement → how it scored → overview (what it is, one-diagram how it works, what's built, results at a glance with December first, key finding) with an "Explore further" section collapsed by default. Each step: one idea, a plain-language takeaway headline generated from the data, the visual, a one-line "what you're looking at" caption; tap-to-define terms; one legend (dove-to-hawk; Simulated vs Actual); "Step n of 8", Next/Back, arrow keys, "Skip to overview"; nothing animates unless the reader clicks Next. D39 labels, pinned banner, data-only, reduced motion, 375px, keyboard, no libraries or network calls all still apply. A fresh-reader readability check is kept in `tests/readability-check.md` | 2026-11-16 |
 | D42 | **Dot plot at every meeting (display only; no numbers or scoring change, no new model runs):** the walkthrough's scoring step and the overview show the same dot plot chart for every meeting in place of a "no dot plot" message. One panel per horizon (the meeting's year, the next two years, the longer run): simulated voters' dots next to the Fed's dots, both medians marked. At an SEP meeting the Fed side is that meeting's plot, labeled "Simulated (n voters)" and "Actual (n participants)" (counts from data, D38). At a meeting without an SEP (or before its SEP is out) the Fed side is the most recent official plot from before the meeting, labeled "Most recent official dot plot (date); the Fed doesn't publish one at this meeting.", drawn hollow, with a "Not scored" caption. Tapping (or Enter on) a simulated dot shows which simulated member it belongs to and rings that member's dots in every panel; the Fed's dots are anonymous and never labeled. The dot plot glossary tooltip says what a dot plot is and that the Fed publishes one four times a year. Simulated members submit dots only at SEP meetings (run template), so the October run has none; its chart says so rather than borrowing another run's dots. D39 labels, data-only, reduced motion, 375px, keyboard, no libraries or network calls still apply | 2026-11-16 |
 | D43 | **Evaluation criteria and standards (#15), approved by the owner 2026-11-29 ("Approve D43"):** §6a answers the seven evaluation questions and sets nine criteria with sources, graders, baselines and pass/fail standards (E1–E2 integrity gates; E3 rate; E4 dissents and votes; E5 statement; E6 dots; E7 cost and timing; E8 grounded reasoning; E9 reader understanding) and how they are weighed. Written after the early December runs and before the final runs and the decision; September and October rows are labeled after the fact. Scorer and metrics unchanged | 2026-11-29 |
+| D44 | **Model grader for E8 (#17), proposed 2026-11-29, awaiting owner approval:** E8's grader becomes code + model + person; the pass standard is unchanged. Fresh-context grader subagents on a different model (Sonnet; members are Opus) grade each member's economy view and preferred policy against only the evidence lines tagged with the ids it cites, from that member's own packet; two planted mismatches per batch (claim from one member, evidence from another; key kept out of the packet) must be marked unsupported or the batch is not trusted. Every grading attempt is kept. Calibrated against the owner's E8 marks (`tests/reasoning-grader-calibration.md`, members chosen by a seeded draw). Cost about 190k tokens per run | 2026-11-29 |
+| D45 | **Data and AI notice on the page (#20; display only, no numbers change), proposed 2026-11-29, awaiting owner approval:** the opening step shows a short notice from the page data (`NOTICE` in `build_artifact_data.py`): Simulated content is AI-written and never said by a Fed official; inputs are public and frozen in dated snapshots; prompts are processed by Anthropic; the page collects and stores nothing; not investment advice. The README keeps the full data notice | 2026-11-29 |
 | Scope | Backtest September and October 2026 first; other meetings are stretch goals (§2) | 2026-11-12 |
 
 ## 10. Known limitations

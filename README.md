@@ -51,6 +51,44 @@ decisions D1–D43) · [docs/WRITEUP.md](docs/WRITEUP.md) (what testing changed,
 - **Run a meeting:** the steps are in [Run the next meeting](#run-the-next-meeting) below and in
   `.claude/skills/meeting-runner/SKILL.md`; tests: `python3 -m unittest discover -s tests`.
 
+## See it working
+
+The live page is a private claude.ai link. These screenshots walk through the October 28 meeting
+(the one where members really dissented) as a phone reader sees it, in order. All are in
+[tests/artifact-screenshots/walkthrough/](tests/artifact-screenshots/walkthrough/).
+
+<table>
+<tr>
+<td width="33%"><img src="tests/artifact-screenshots/walkthrough/d45-notice-375.jpg" alt="Opening step: meeting choice and the data and AI notice"><br><b>1. Opening.</b> Pick a meeting; the data and AI notice is on this first screen.</td>
+<td width="33%"><img src="tests/artifact-screenshots/walkthrough/p3-committee.jpg" alt="The simulated committee, one seat per voter"><br><b>2. Committee.</b> Each simulated voter's preferred policy, with its cited sources.</td>
+<td width="33%"><img src="tests/artifact-screenshots/walkthrough/p4-proposal.jpg" alt="The Chair's proposal from the majority of preferences"><br><b>3. Proposal.</b> The Chair's rule (D33) turns preferences into one proposal.</td>
+</tr>
+<tr>
+<td><img src="tests/artifact-screenshots/walkthrough/p5-vote.jpg" alt="Simulated vote next to the actual vote"><br><b>4. Vote.</b> Simulated vote beside the actual one: Hammack's dissent caught, Cook's missed.</td>
+<td><img src="tests/artifact-screenshots/walkthrough/p6-statement.jpg" alt="Statement redline against the Fed's actual edits"><br><b>5. Statement.</b> The simulated edits as a redline, next to the Fed's actual edits.</td>
+<td><img src="tests/artifact-screenshots/walkthrough/d42-4-october-phone.jpg" alt="Scorecard and dot plot"><br><b>6. Score.</b> Every output against reality and the simple baselines, with the dot plot.</td>
+</tr>
+</table>
+
+Desktop views: [scored October meeting](tests/artifact-screenshots/walkthrough/d42-2-october-desktop.jpg),
+[September dot plot](tests/artifact-screenshots/walkthrough/d42-1-september-desktop.jpg),
+[overview](tests/artifact-screenshots/walkthrough/p8-overview.jpg). A December screenshot is added
+after the decision (#19).
+
+## How the results are kept honest
+
+- **No hindsight in the inputs:** every snapshot is frozen with a hash before its runs; each run
+  records the hash it read (E1).
+- **The scorer can't drift:** the scoring files are fingerprinted at the commit where the
+  evaluation standards were approved; `tests/test_scorer_lock.py` fails if any changes, and the
+  December report prints the lock status (`python3 scripts/scorer_lock.py check`, #18).
+- **Three kinds of grader:** code for exact checks (citations resolve, votes, statement diff),
+  a model grader for judgment (does each member's view follow from the evidence it cites?, #17)
+  and a person where only a person can judge (my E8 reads, the peer trial). The model grader is a
+  different model from the members, sees only what each member saw, and is tested with planted
+  mismatches it must catch; its agreement with my own reads is recorded in
+  [tests/reasoning-grader-calibration.md](tests/reasoning-grader-calibration.md).
+
 ## Findings so far
 
 - **Rate decision:** right at both backtest meetings, but so was market pricing (90.7% and 83% on

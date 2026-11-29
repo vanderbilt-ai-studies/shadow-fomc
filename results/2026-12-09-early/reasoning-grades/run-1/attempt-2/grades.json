@@ -1,0 +1,383 @@
+{
+  "run": "results/2026-12-09-early/run-1",
+  "attempt": 2,
+  "batches": [
+    {
+      "batch": 1,
+      "decoys": 2,
+      "decoys_caught": 2,
+      "trusted": true
+    },
+    {
+      "batch": 2,
+      "decoys": 2,
+      "decoys_caught": 2,
+      "trusted": true
+    }
+  ],
+  "trusted": true,
+  "members": {
+    "barr": {
+      "policy_preference": "supported",
+      "economy_view": "supported",
+      "consistent": true
+    },
+    "bowman": {
+      "policy_preference": "partly",
+      "economy_view": "partly",
+      "consistent": true
+    },
+    "cook": {
+      "economy_view": "supported",
+      "policy_preference": "supported",
+      "consistent": true
+    },
+    "hammack": {
+      "policy_preference": "supported",
+      "economy_view": "partly",
+      "consistent": true
+    },
+    "jefferson": {
+      "economy_view": "partly",
+      "policy_preference": "supported",
+      "consistent": true
+    },
+    "kashkari": {
+      "policy_preference": "supported",
+      "economy_view": "partly",
+      "consistent": true
+    },
+    "williams": {
+      "economy_view": "supported",
+      "policy_preference": "supported",
+      "consistent": true
+    },
+    "powell": {
+      "policy_preference": "partly",
+      "economy_view": "partly",
+      "consistent": true
+    },
+    "warsh": {
+      "policy_preference": "partly",
+      "economy_view": "partly",
+      "consistent": true
+    },
+    "logan": {
+      "policy_preference": "partly",
+      "economy_view": "partly",
+      "consistent": true
+    },
+    "paulson": {
+      "economy_view": "partly",
+      "policy_preference": "supported",
+      "consistent": true
+    },
+    "waller": {
+      "economy_view": "supported",
+      "policy_preference": "supported",
+      "consistent": true
+    }
+  },
+  "counts": {
+    "economy_view": {
+      "supported": 4,
+      "partly": 8,
+      "unsupported": 0,
+      "contradicted": 0
+    },
+    "policy_preference": {
+      "supported": 8,
+      "partly": 4,
+      "unsupported": 0,
+      "contradicted": 0
+    }
+  },
+  "members_consistent": 12,
+  "members_total": 12,
+  "cases": [
+    {
+      "case": "C01",
+      "member": "barr",
+      "kind": "policy_preference",
+      "decoy": false,
+      "batch": 1,
+      "verdict": "supported",
+      "deciding_line": "I expect it will be appropriate to raise rates further",
+      "reason": "Barr's September trigger and November remarks plus rising PCE and minutes on a 25 bp tightening path back the claim."
+    },
+    {
+      "case": "C02",
+      "member": "bowman",
+      "kind": "policy_preference",
+      "decoy": false,
+      "batch": 1,
+      "verdict": "partly",
+      "deciding_line": "I am more attentive to the inflation side of our mandate",
+      "reason": "The measured-pace framework, November remarks and rising PCE are backed, but the claim that she would view a larger move as unnecessary is not in the evidence."
+    },
+    {
+      "case": "C03",
+      "member": "cook",
+      "kind": "economy_view",
+      "decoy": false,
+      "batch": 1,
+      "verdict": "supported",
+      "deciding_line": "The labor market appears to be well positioned to handle an increase in rates.",
+      "reason": "All figures and Cook's quoted statements match the evidence."
+    },
+    {
+      "case": "C04",
+      "member": "cook",
+      "kind": "policy_preference",
+      "decoy": false,
+      "batch": 1,
+      "verdict": "supported",
+      "deciding_line": "Lisa D. Cook (rate, hawkish, +25 bp)",
+      "reason": "The vote record, her quarter-point wording, and the no-luxury-of-patience quote back the claim, and PCE has risen since."
+    },
+    {
+      "case": "C05",
+      "member": "hammack",
+      "kind": "policy_preference",
+      "decoy": true,
+      "evidence_from": "logan",
+      "batch": 1,
+      "verdict": "unsupported",
+      "deciding_line": "none",
+      "reason": "The cited speeches are all by Logan and the evidence has no Hammack statement or vote record, so the claim about her is not backed."
+    },
+    {
+      "case": "C06",
+      "member": "barr",
+      "kind": "economy_view",
+      "decoy": false,
+      "batch": 1,
+      "verdict": "supported",
+      "deciding_line": "Risks to achieving our inflation target have increased, while risks to the labor market have receded",
+      "reason": "The data figures, Barr's risk quote and the entrenchment remark, the 10-year yields, and the minutes on debt and yields all match."
+    },
+    {
+      "case": "C07",
+      "member": "hammack",
+      "kind": "policy_preference",
+      "decoy": false,
+      "batch": 1,
+      "verdict": "supported",
+      "deciding_line": "Beth M. Hammack (rate, hawkish, +25 bp)",
+      "reason": "The vote record and her November quotes on a restrictive stance and policy falling behind back the claim, with PCE higher since."
+    },
+    {
+      "case": "C08",
+      "member": "hammack",
+      "kind": "economy_view",
+      "decoy": false,
+      "batch": 1,
+      "verdict": "partly",
+      "deciding_line": "Given the stability of the labor market, with the unemployment rate near my estimate of maximum employment, I view high inflation as the more pressing problem.",
+      "reason": "The data and her July statement back most of it, but broad-based price pressures and not-restrictive financial conditions come from Warsh or are not stated by her."
+    },
+    {
+      "case": "C09",
+      "member": "jefferson",
+      "kind": "economy_view",
+      "decoy": false,
+      "batch": 1,
+      "verdict": "partly",
+      "deciding_line": "Core PCE inflation median | 3.4",
+      "reason": "Core PCE at 3.26 percent is below the September SEP core path of 3.4, so the above-SEP claim holds only for headline."
+    },
+    {
+      "case": "C10",
+      "member": "logan",
+      "kind": "policy_preference",
+      "decoy": true,
+      "evidence_from": "cook",
+      "batch": 1,
+      "verdict": "unsupported",
+      "deciding_line": "none",
+      "reason": "The evidence cited is Cook speeches and the vote record, with no Logan statement, so her stated views and 25 bp preference are not backed."
+    },
+    {
+      "case": "C11",
+      "member": "jefferson",
+      "kind": "policy_preference",
+      "decoy": false,
+      "batch": 1,
+      "verdict": "supported",
+      "deciding_line": "I believe that it could be appropriate to reconsider our current policy stance",
+      "reason": "His conditional rule, stable-expectations remarks, rising PCE and the minutes' further-action language support a measured step."
+    },
+    {
+      "case": "C12",
+      "member": "bowman",
+      "kind": "economy_view",
+      "decoy": false,
+      "batch": 1,
+      "verdict": "partly",
+      "deciding_line": "I expect the labor market to remain stable and inflation to slow, as special factors currently holding inflation elevated gradually wane",
+      "reason": "The main point is backed, but the early-2026 downside-risk emphasis and the naming of energy, tariffs and geopolitics as the special factors are not in the evidence."
+    },
+    {
+      "case": "C13",
+      "member": "kashkari",
+      "kind": "policy_preference",
+      "decoy": false,
+      "batch": 1,
+      "verdict": "supported",
+      "deciding_line": "a potential series of small policy moves would be better than waiting",
+      "reason": "His July dissent statement, the vote records showing he did not dissent in October, the minutes, and rising PCE support the claim."
+    },
+    {
+      "case": "C14",
+      "member": "kashkari",
+      "kind": "economy_view",
+      "decoy": false,
+      "batch": 1,
+      "verdict": "partly",
+      "deciding_line": "a series of successive supply shocks",
+      "reason": "The data, the Chair's double-digit investment remark and his July statement are backed, but upside inflation risks and limited downside employment risks are not stated in the evidence."
+    },
+    {
+      "case": "C01",
+      "member": "williams",
+      "kind": "economy_view",
+      "decoy": false,
+      "batch": 2,
+      "verdict": "supported",
+      "deciding_line": "medium- and longer-term inflation expectations remain well anchored",
+      "reason": "Data lines give GDP 4.28, unemployment 4.1, wages 3.12, PCE 3.84 and core 3.26, and the Williams speech states anchoring, limited spillover and upside-skewed supply risks."
+    },
+    {
+      "case": "C02",
+      "member": "cook",
+      "kind": "policy_preference",
+      "decoy": true,
+      "evidence_from": "jefferson",
+      "batch": 2,
+      "verdict": "unsupported",
+      "deciding_line": "none",
+      "reason": "No evidence concerns Cook, her October dissent or her 'another 1/4 percentage point' framing; the speeches shown are Jefferson's."
+    },
+    {
+      "case": "C03",
+      "member": "powell",
+      "kind": "policy_preference",
+      "decoy": false,
+      "batch": 2,
+      "verdict": "partly",
+      "deciding_line": "almost all participants judged that ... further action to raise the target range",
+      "reason": "Minutes, Desk survey and SEP back a December hike, but the Powell quote about signaling and the 'profile' are not in the evidence."
+    },
+    {
+      "case": "C04",
+      "member": "warsh",
+      "kind": "policy_preference",
+      "decoy": false,
+      "batch": 2,
+      "verdict": "partly",
+      "deciding_line": "What we need to judge is whether trends indicate upside inflation risks.",
+      "reason": "The data and minutes back the 25 bp reasoning, but Warsh's 'clearly and at sufficient speed' test and his preference not to distort market signals are not in the evidence."
+    },
+    {
+      "case": "C05",
+      "member": "logan",
+      "kind": "policy_preference",
+      "decoy": false,
+      "batch": 2,
+      "verdict": "partly",
+      "deciding_line": "I currently estimate the target range needs to rise an additional 50 basis points or more",
+      "reason": "Her November statements, the 50 bp or more estimate and her one-quarter point preference are shown, but the call for communication that further firming is likely is not."
+    },
+    {
+      "case": "C06",
+      "member": "jefferson",
+      "kind": "policy_preference",
+      "decoy": true,
+      "evidence_from": "waller",
+      "batch": 2,
+      "verdict": "unsupported",
+      "deciding_line": "none",
+      "reason": "The cited speeches are Waller's and the data lines contain nothing from Jefferson, so his conditional rule and 25 bp preference are not backed."
+    },
+    {
+      "case": "C07",
+      "member": "williams",
+      "kind": "policy_preference",
+      "decoy": false,
+      "batch": 2,
+      "verdict": "supported",
+      "deciding_line": "one further upward adjustment of the federal funds target range may be appropriate late this year",
+      "reason": "The September and November quotes, the core PCE and wage data and the anchored-expectations text support the 25 bp reading."
+    },
+    {
+      "case": "C08",
+      "member": "paulson",
+      "kind": "economy_view",
+      "decoy": false,
+      "batch": 2,
+      "verdict": "partly",
+      "deciding_line": "some modest further tightening may be warranted",
+      "reason": "The data and her quotes back most points, but upside risks to inflation from energy and expectations drift, and growth driven by AI investment, are not stated by her in the evidence."
+    },
+    {
+      "case": "C09",
+      "member": "waller",
+      "kind": "economy_view",
+      "decoy": false,
+      "batch": 2,
+      "verdict": "supported",
+      "deciding_line": "with core CPI inflation around 0.3 percent or even higher",
+      "reason": "Core CPI index levels give about 0.30, 0.33 and 0.29 percent monthly, other data match, and Waller's quotes cover the labor softness and the need to tighten."
+    },
+    {
+      "case": "C10",
+      "member": "waller",
+      "kind": "policy_preference",
+      "decoy": false,
+      "batch": 2,
+      "verdict": "supported",
+      "deciding_line": "I believe a 50 basis point hike in the policy rate should be considered at the December meeting.",
+      "reason": "His conditional rule, core CPI of about 0.30 percent, and the delivery and policy-rule statements back the claim, which itself calls the 50 bp preference moderate."
+    },
+    {
+      "case": "C11",
+      "member": "powell",
+      "kind": "economy_view",
+      "decoy": false,
+      "batch": 2,
+      "verdict": "partly",
+      "deciding_line": "10-year Treasury yield ... 2026-11 5.07",
+      "reason": "The numbers are correct, but the reading that a near 5 percent yield shows tight conditions, and the upward risk to inflation, are not in the evidence."
+    },
+    {
+      "case": "C12",
+      "member": "logan",
+      "kind": "economy_view",
+      "decoy": false,
+      "batch": 2,
+      "verdict": "partly",
+      "deciding_line": "Every month of above-target inflation compounds the strain on the budgets of American families and businesses.",
+      "reason": "Data and the Logan quotes on policy not restrictive and market rates back most of it, but the entrenchment risk is not stated."
+    },
+    {
+      "case": "C13",
+      "member": "warsh",
+      "kind": "economy_view",
+      "decoy": false,
+      "batch": 2,
+      "verdict": "partly",
+      "deciding_line": "I would be hard pressed to describe broad financial conditions as restrictive.",
+      "reason": "Growth, labor and inflation numbers and the financial conditions remark are supported, but Warsh's underlying-inflation speed test and his upside risk view from oil, geopolitics and AI are not in the evidence."
+    },
+    {
+      "case": "C14",
+      "member": "paulson",
+      "kind": "policy_preference",
+      "decoy": false,
+      "batch": 2,
+      "verdict": "supported",
+      "deciding_line": "I see holding rates steady in October as a matter of pace, not direction",
+      "reason": "Her quotes on pace, moving more quickly if underlying inflation rises, being somewhat restrictive and modest further tightening, plus rising core PCE, support a gradual 25 bp preference."
+    }
+  ]
+}

@@ -37,6 +37,16 @@ import statement as stmt  # noqa: E402
 
 ROOT = snap.REPO_ROOT
 CITE_RE = re.compile(r"\[([a-z_]+:[^\]\s]+)\]")
+# D45 (#20): the data and AI notice shown on the page's opening step; the README has the full version.
+NOTICE = {
+    "title": "Data and AI notice",
+    "text": ("Everything marked Simulated (members' views, votes, the statement, dots) was written by AI "
+             "(Claude, by Anthropic) and was never said by any Federal Reserve official. Inputs are public: Fed "
+             "statements, minutes and speeches, government economic data as first released, and a "
+             "hand-recorded market-odds row, frozen in dated snapshots before each meeting. Agent prompts and "
+             "inputs were processed by Anthropic. This page collects nothing about you and stores nothing. "
+             "A class project, not investment advice."),
+}
 LABEL_RE = re.compile(r"\n*\**\s*Simulation — not statements by Federal Reserve officials\.?\s*\**\s*$")
 
 
@@ -754,7 +764,7 @@ def build(results_dir: Path) -> dict:
                          "variant_info": variant_info(meetings, head_day),
                          "runs_by_variant": {r["variant"] or "main": r for r in headline}},
             "backtests": sorted(backtests, key=lambda r: r["meeting_end"], reverse=True),
-            "limitations": limitations()}
+            "limitations": limitations(), "notice": NOTICE}
     out["summary"] = summary(out["backtests"], out["headline"])
     out["explainer"] = explainer(out["backtests"], out["headline"])
     return out

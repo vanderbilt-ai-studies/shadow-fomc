@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_artifact_data as bad  # noqa: E402
 import check_member_output as cmo  # noqa: E402
 import market_pricing as mp  # noqa: E402
+import scorer_lock  # noqa: E402
 import snapshot as snap  # noqa: E402
 
 PENDING = "pending"
@@ -111,7 +112,7 @@ def report(day: str, results_dir: Path) -> str:
              + ". The early run is scored against this same day-before baseline, which saw more data than the early run did."
              if market else "- Market pricing (D2): **not recorded yet** (`data/market-pricing.csv`).")
     L.append("- No change: hold" + (f" {tick(bad.sc.smr.key_for(act['change']) == 'hold')}" if act else ""))
-    L += ["", f"*{cmo.LABEL}*"]
+    L += ["", "## Scorer integrity (#18)", "", scorer_lock.status_line(), "", f"*{cmo.LABEL}*"]
     return "\n".join(L) + "\n"
 
 

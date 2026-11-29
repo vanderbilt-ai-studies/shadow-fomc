@@ -350,6 +350,7 @@ sup.fn { font: 600 0.7rem var(--font-mono); color: var(--accent); margin-left: 1
 .w-opt .bar { height: 10px; border-radius: 5px; background: var(--rule); overflow: hidden; } .w-opt .bar i { display: block; height: 100%; background: var(--ink); }
 .w-opt .num { font-size: 0.85rem; }
 .w-intro { display: grid; gap: 18px; max-width: 44rem; padding-top: 6vh; }
+.w-intro .w-notice { border-top: 1px solid var(--rule); padding-top: 12px; }
 .w-intro h1 { font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 800; letter-spacing: -0.025em; }
 .w-lead { font-size: 1.15rem; }
 .w-start { font-size: 1.15rem; padding: 16px 26px; }
@@ -788,7 +789,8 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
       "<button type='button' class='cta w-start' id='w-start'>Start: walk through one meeting →</button>" +
       "<div class='x-meetings w-switch' role='group' aria-label='Choose a meeting'><span class='eyebrow'>Meeting</span>" + meetingButtons() + "</div>" +
       "<p class='note'>" + esc(mLabel(m)) + " is selected" + (m.actual_vote && m.actual_vote.dissenters.length ? " because members really dissented at it." : ".") + " " +
-      "<a href='#' id='w-skip0'>Skip to the overview</a></p></div>";
+      "<a href='#' id='w-skip0'>Skip to the overview</a></p>" +
+      (D.notice ? "<p class='note w-notice'><strong>" + esc(D.notice.title) + ":</strong> " + esc(D.notice.text) + "</p>" : "") + "</div>";
   }
   const meetingButtons = () => X.meetings.map((m) => "<button type='button' class='x-btn' data-id='" + esc(m.id) + "' aria-pressed='" + (m.id === xs.meeting) + "'>" + esc(mLabel(m)) + (m.mock ? " · TEST DATA" : "") + "</button>").join("");
 

@@ -1,0 +1,19 @@
+{
+  "locks": [
+    {
+      "commit": "34f28df26e4934f0579574f8b4a29ad36bec55c0",
+      "decision": "D43",
+      "files": {
+        "scripts/score_committee.py": "0dceb082ececf9c50ef2d0a787bcba85a9154b45e748aa37fbde83cb14b3274e",
+        "scripts/score_member_runs.py": "41eee70117480402e220a1b0a1735326f959c6472f5306d12088e6db4a8a79ea",
+        "scripts/pool_runs.py": "6274aafa8363f95b9749193ea68bf1e3127e718caea837a2a424f7a9c4600d50",
+        "scripts/chair.py": "d4a7cb3cbe5de87f26745fd8ff752c3ab2be3754f1e46b8ce3d5fd6e2f29ff96",
+        "scripts/statement.py": "0975dea369ff7c73784c5283c063b8a1a811e01b9708e93aadd1c40546b82b34",
+        "scripts/market_pricing.py": "1a5b5fddd2b0c7f2117e6ecf3154a8a1f752f82841c0b4ac1b1dd770ec4e62d2",
+        "scripts/check_member_output.py": "ab95a2e7735d1b0d819cea2d56aa5da8084b70deba487c67a0ddf91fc43fcb3a",
+        "tests/test_score_committee.py": "34aa362b2399f31af36ae61bc1ed6ee64f06bfb8f6d7524541f4bf5322f755ae",
+        "tests/test_pool_runs.py": "6b5f9ef04444debac1378b31d7f738366e5e0968865dd314d6413a3c2a6e1e88"
+      }
+    }
+  ]
+}
