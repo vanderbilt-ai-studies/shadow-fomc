@@ -1,7 +1,7 @@
 # Shadow FOMC
 
 *AI 1010 final project (solo) · **Status (2026-11-29): backtests scored; December early prediction
-committed and its reasoning graded; December final runs Dec 7–8; scoring Dec 9.** All 198 tests pass at
+committed and its reasoning graded; December final runs Dec 7–8; scoring Dec 9.** All 204 tests pass at
 the latest commit (`python3 -m unittest discover -s tests`). Every run records the commit it ran against in its `run.json`.*
 
 A simulation of the Federal Reserve's rate committee (FOMC). Each of the 12 voting members is an
@@ -12,8 +12,8 @@ and against simple baselines. **Every output is a simulation, not statements by 
 officials.**
 
 **Read first:** [SPEC.md](SPEC.md) (the working specification; §6a evaluation and standards; §9 all
-decisions D1–D46) · [docs/WRITEUP.md](docs/WRITEUP.md) (what testing changed, results, limits) ·
-[issues](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues) (#1–#22, each with goal, criteria, boundary and stop rule) ·
+decisions D1–D48) · [docs/WRITEUP.md](docs/WRITEUP.md) (what testing changed, results, limits) ·
+[issues](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues) (#1–#23, each with goal, criteria, boundary and stop rule) ·
 [docs/HANDOFF.md](docs/HANDOFF.md) (current state).
 
 ## The decisions that mattered most
@@ -72,7 +72,7 @@ The live page is a private claude.ai link. These screenshots walk through the Oc
 
 Desktop views: [scored October meeting](tests/artifact-screenshots/walkthrough/d42-2-october-desktop.jpg),
 [September dot plot](tests/artifact-screenshots/walkthrough/d42-1-september-desktop.jpg),
-[overview](tests/artifact-screenshots/walkthrough/p8-overview.jpg), [December live test](tests/artifact-screenshots/walkthrough/d46-1-december-desktop.jpg), [how it is judged](tests/artifact-screenshots/walkthrough/d46-2-judged-phone.jpg), [how results are kept honest](tests/artifact-screenshots/walkthrough/d46-3-honest-phone.jpg). A December result screenshot is added
+[overview](tests/artifact-screenshots/walkthrough/p8-overview.jpg), [December live test](tests/artifact-screenshots/walkthrough/d46-1-december-desktop.jpg), [how it is judged](tests/artifact-screenshots/walkthrough/d46-2-judged-phone.jpg), [how results are kept honest](tests/artifact-screenshots/walkthrough/d46-3-honest-phone.jpg), [opening answer](tests/artifact-screenshots/walkthrough/d47-1-opening-answer.jpg), [December committee](tests/artifact-screenshots/walkthrough/d47-2-december-committee.jpg), [what testing caught](tests/artifact-screenshots/walkthrough/d47-4-testing-caught-phone.jpg). A December result screenshot is added
 after the decision (#19).
 
 ## How the results are kept honest
@@ -141,6 +141,8 @@ License). PDF text extraction uses Apple's PDFKit.
   each reading only its own packet), and for web research (Fed pages, market reports).
 - **What I asked it to do:** draft and implement the issues, write the collection scripts,
   checks, scorer and page, run the committee, and draft documentation including this README.
+- **Verdict:** at my request (D48), the agent writes the December verdict against the standards from the
+  scores alone, labeled as agent-written; I do the checks only a person can (the E8 reads, the peer trial).
 - **What I kept, changed, or rejected:** I approved every issue, decision, freeze, and committee
   run; I corrected the agent's choices where the evidence said so (the five decisions above, the
   topic calls in `data/topic-calls.json`, the hand checks in `tests/spot-checks.md`, and the AC4

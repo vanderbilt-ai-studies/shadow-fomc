@@ -369,6 +369,13 @@ sup.fn { font: 600 0.7rem var(--font-mono); color: var(--accent); margin-left: 1
 .w-judge-h .mono { font: 500 0.82rem var(--font-mono); color: var(--muted); }
 .w-judge li > p { margin: 0; font-size: 0.92rem; }
 @media (max-width: 560px) { .w-tl li { grid-template-columns: 1fr auto; } .w-tl .w-tl-when { grid-column: 1 / -1; } }
+.w-role { font-size: 0.9rem; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 10px; max-width: 46rem; margin: 2px 0 6px; }
+.w-pend { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 10px; margin-bottom: 14px; }
+.w-pend-row { border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; display: grid; gap: 4px; align-content: start; }
+.w-pend-row h4 { margin: 0 0 2px; }
+.w-pend-row p { margin: 0; font-size: 0.92rem; }
+.w-sofar { font-size: 1.02rem; font-weight: 500; }
+.w-limits-short { border-left: 3px solid var(--warn); padding-left: 10px; }
 .w-over { display: grid; gap: 16px; }
 .w-over h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 800; }
 .w-over h2 { font-size: 1.2rem; margin-top: 8px; }
@@ -480,13 +487,13 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
   const xm = () => X.meetings.find((m) => m.id === xs.meeting) || X.meetings[0];
   const tag = (lab) => "<span class='x-tag " + (lab === "Actual" ? "act" : lab === "Market data" ? "mkt" : "sim") + "'>" + esc(lab) + "</span>";
   const segs = (list) => (list || []).map((g) => "<div class='seg seg-" + esc(g.label.toLowerCase().replace(/\s+/g, "-")) + "'><p><strong class='lab'>" + esc(g.label) + ":</strong> " + termify(g.text) + "</p></div>").join("");
-  const mLabel = (m) => day(m.meeting_end) + (m.variant ? " · " + m.variant : "") + (m.kind === "headline" ? " (headline)" : "");
+  const mLabel = (m) => day(m.meeting_end) + (m.label ? " · " + m.label : (m.variant ? " · " + m.variant : ""));
   const leanColor = (l) => "var(--lean-" + l + ")";
   const cleanTitle = (t) => String(t).replace(/\s*\([A-Z0-9]{4,}\)/g, "").replace(/ as of (\d{4}-\d{2}-\d{2})$/, ", figures as known on $1");
   const speaker = (id) => { const p = String(id).split(":"); return /^(speech|testimony|essay|dissent_statement|press_conference)$/.test(p[0]) && p[1] ? p[1][0].toUpperCase() + p[1].slice(1) + ": " : ""; };
   function citeNum(text, cites) {
     const order = [];
-    const html = esc(text).replace(/\s*\[([a-z_]+:[^\]\s]+)\]/g, (m0, id) => { let k = order.indexOf(id); if (k < 0) { order.push(id); k = order.length - 1; } return "<sup class='fn'>" + (k + 1) + "</sup>"; });
+    const html = esc(text).replace(/\s*\[([a-z_]+:[^\]\s]+)\]/g, (m0, id) => { let k = order.indexOf(id); if (k < 0) { order.push(id); k = order.length - 1; } return "<sup class='fn'>[" + (k + 1) + "]</sup>"; });
     const list = order.map((id, k) => { const c = cites[id] || {}; return "<li value='" + (k + 1) + "'>" + esc(speaker(id)) + (c.url ? "<a href='" + esc(c.url) + "' target='_blank' rel='noopener'>" + esc(cleanTitle(c.title || id)) + "</a>" : esc(id)) + (c.published_at ? " <span class='muted mono'>" + esc(c.published_at.slice(0, 10)) + "</span>" : "") + "</li>"; });
     return { html, list };
   }
@@ -550,7 +557,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
         "<div class='split' role='img' aria-label='" + esc(Object.entries(m.counts).map(([k, c]) => c + " " + opt(k)).join(", ")) + "'>" +
         Object.entries(m.counts).map(([k, c]) => "<div class='o-" + k + "' style='--w:" + (100 * c / total) + "%'>" + c + " " + esc(SHORT[k] || k) + "</div>").join("") + "<span class='half' aria-hidden='true'></span></div>" +
         "<div class='x-split-lab'>" + Object.entries(m.counts).map(([k, c]) => "<span><i class='o-" + k + "' style='background:" + leanColor(LEANKEY[k]) + "'></i>" + c + " " + esc(opt(k)) + "</span>").join("") + "</div>" +
-        "<div class='x-rule'><span><span class='eyebrow'>Majority rule (the rule used)</span><br><b>" + tag("Simulated") + " proposal: " + esc(opt(m.proposal)) + "</b></span><span class='muted'>" + esc(m.how) + "</span></div>" +
+        "<div class='x-rule'><span><span class='eyebrow'>Majority rule (the rule used)</span><br><b>" + tag("Simulated") + " proposal: " + esc(opt(m.proposal)) + "</b></span><span class='muted'>" + esc(m.how_plain || m.how) + "</span></div>" +
         "<div class='x-rule old'><span><span class='eyebrow'>Older rule we dropped: pick the move the fewest would vote against</span><br><b>Would have proposed: " + esc(opt(m.d32)) + "</b></span><span class='muted'>not used</span></div>" +
         (m.actual_vote ? "<div class='x-rule'><span><span class='eyebrow'>Actual decision</span><br><b>" + tag("Actual") + " " + esc(opt(m.actual_vote.decision)) + "</b></span><span class='" + (m.actual_vote.decision === m.proposal ? "x-mark ok'>✓ matches" : "x-mark bad'>✗ differs") + "</span></div>" : "") + "</div>";
       return { html, run() { later(() => $("x-tally").classList.add("go"), 150); } };
@@ -613,10 +620,18 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
         return "<div class='x-row'><h4>" + esc(r.label) + "</h4>" + meter("Simulated", r.simulated, r.max, "sim") + r.baselines.map((b) => meter(esc(b.name), b.value, r.max)).join("") +
           (r.note ? "<p class='note'>" + esc(r.note) + "</p>" : "") + "<p class='x-verdict'>" + esc(r.verdict) + "</p></div>";
       }).join("");
-      const html = (m.score_rows.length && m.actual_vote ? "<div class='x-score' id='x-score'>" + rows + "</div>" : "<div class='x-row'><h4>Scores pending</h4><p>Simulated prediction committed; it is scored once the actual decision is published.</p></div>") + dotChart(m);
+      const html = (m.score_rows.length && m.actual_vote ? "<div class='x-score' id='x-score'>" + rows + "</div>" : pendingCard(m)) + dotChart(m);
       return { html, run() { wireDots($("x-stage"), m); later(() => { const s = $("x-score"); if (s) s.classList.add("go"); }, 150); } };
     },
   };
+  function pendingCard(m) {
+    const rows = m.pending_scorecard || [];
+    if (!rows.length) return "<div class='x-row'><h4>Scores pending</h4><p>Simulated prediction committed; it is scored once the actual decision is published.</p></div>";
+    return "<div class='w-pend'>" + rows.map((r) => "<div class='w-pend-row'><h4>" + esc(r.label) + "</h4>" +
+      "<p>" + tag("Simulated") + " " + esc(r.simulated) + "</p>" +
+      r.baselines.map((b) => "<p class='muted'>Baseline: " + esc(b) + "</p>").join("") +
+      "<p>" + tag("Actual") + " <span class='muted'>after the decision</span></p></div>").join("") + "</div>";
+  }
   const LEANKEY = { lower_50: 0, lower_25: 1, hold: 2, raise_25: 3, raise_50: 4 };
 
   const stopAuto = () => {};
@@ -626,6 +641,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
   function dotChart(m) {
     const P = m.dot_plot;
     if (!P) return "";
+    if (!P.simulated && P.official_kind === "reference") return "<div class='dp dp-empty'><p class='note'>" + esc(P.sim_label) + ". " + esc(P.official_label) + "</p></div>";
     const hz = P.horizons, S = P.simulated, O = P.official, ref = P.official_kind === "reference";
     const vals = [];
     hz.forEach((h) => { if (S) { S.members.forEach((x) => { if (x.dots[h] != null) vals.push(x.dots[h]); }); if (S.median[h] != null) vals.push(S.median[h]); }
@@ -695,7 +711,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
   function scoreboardHtml() {
     const B = D.backtests;
     let html = "<div><p class='eyebrow'>Backtests vs. baselines</p><h2 id='scoreboard'>Scoreboard</h2></div>";
-    html += "<p class='note'>Past meetings (backtests), reported apart from the headline. Each was simulated twice: an earlier batch and one fresh full run. \"Both runs combined\" counts every simulated member's preferred move in both runs (12 members × 2 runs = 24). A baseline that matches or beats the simulation is shown as is.</p>";
+    html += "<p class='note'>Past meetings (backtests), reported apart from the headline. Each was simulated twice: an earlier batch and one fresh full run. \"Both runs combined\" counts every simulated member's preferred move in both runs (12 members × 2 runs = 24). Baselines that tie or beat the simulation are shown, not hidden.</p>";
     html += "<div class='table'><table><thead><tr><th>Meeting</th><th>Decision</th><th>Market pricing</th><th>No change</th><th>Both runs combined</th><th>Member votes right</th><th>Dissent odds error (Brier)</th><th>Statement word match</th><th>Did the AI already know?</th></tr></thead><tbody>";
     B.forEach((M) => {
       const sc = M.scores[M.runs[0].run], P = M.pooled || {};
@@ -703,13 +719,13 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
       const d = sc.decision, v = sc.votes, s = sc.statement || {}, mk = d.market;
       html += "<tr><td>" + esc(day(M.meeting_end)) + "</td>" +
         "<td>" + esc(opt(d["D33 (official)"])) + " " + mark(d["D33 right"]) + "</td>" +
-        "<td>" + (mk ? esc(opt(mk.most_likely)) + " " + mark(mk.right) + "<br><span class='muted'>" + mk.probability_on_actual + "% on actual" + (mk.notes && /STALE/.test(mk.notes) ? " · a few days old" : "") + "</span>" : "<span class='muted'>no pricing</span>") + "</td>" +
+        "<td>" + (mk ? esc(opt(mk.most_likely)) + " " + mark(mk.right) + "<br><span class='muted'>" + mk.probability_on_actual + "% on actual" + (mk.notes && /STALE/.test(mk.notes) ? " · several days old" : "") + "</span>" : "<span class='muted'>no pricing</span>") + "</td>" +
         "<td>Hold " + mark(d["baseline right"]) + "</td>" +
         "<td>" + esc(opt(P.decision)) + " " + mark(P.score ? P.score.decision_right : null) + "<br><span class='muted mono'>" + esc(splitText(P)) + "</span></td>" +
         "<td class='num'>" + esc(v.members_right_on_actual_proposal) + "<br><span class='muted'>majority " + esc(v.baseline1_right) + " · repeat " + esc(v.baseline2_right) + "</span></td>" +
         "<td class='num'>" + esc(v.model_brier) + "<br><span class='muted'>" + esc(v.baseline1_brier) + " · " + esc(v.baseline2_brier) + "</span></td>" +
         "<td class='num'>" + esc(s.word_similarity) + "<br><span class='muted'>copy last " + esc(s.copy_last_baseline_similarity) + "</span></td>" +
-        "<td>" + (M.probe ? "<span class='chip " + (M.probe.verdict === "appears to know" ? "no" : "yes") + "'>" + (M.probe.verdict === "appears to know" ? "it seems to recall it" : "no sign it did") + "</span><br><span class='muted'>asked with no inputs</span>" : "<span class='muted'>not run</span>") + "</td></tr>";
+        "<td>" + (M.probe ? "<span class='chip " + (M.probe.verdict === "appears to know" ? "no" : "yes") + "'>" + (M.probe.verdict === "appears to know" ? "it seems to recall it" : "no sign it did") + "</span><br><span class='muted'>asked cold, it guessed " + esc(opt(M.probe.answer && M.probe.answer.decision)) + (M.probe.answer && M.probe.actual && M.probe.answer.decision !== M.probe.actual.decision ? " (wrong)" : "") + "; the same test recalls an older meeting exactly, so it can detect memory</span>" : "<span class='muted'>not run</span>") + "</td></tr>";
     });
     html += "</tbody></table></div>";
     return html;
@@ -744,6 +760,15 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
     goround: ["go-round", "One pass around the table in which each member speaks: first on the economy, then on policy."],
     vrule: ["voting rule", "Each simulated member's own if-then rule: which proposals it would vote for, and which it would vote against."],
     secondcall: ["second call", "If a simulated member's voting rule doesn't clearly cover the actual proposal, it is asked once more how it would vote."],
+    sepabbr: ["SEP", "Short for the Summary of Economic Projections: the forecasts, including the dot plot, published four times a year."],
+    desk: ["Desk survey", "A New York Fed survey of market participants' expectations for the policy rate, reported in the minutes."],
+    reaction: ["reaction function", "How a policymaker says they will respond to the data, e.g. 'if inflation stays above 3%, I'd raise rates'."],
+    firming: ["firming / easing", "Firming means raising rates (tighter policy); easing means cutting them."],
+    neutral: ["neutral rate", "The interest rate that neither speeds up nor slows down the economy."],
+    outputgap: ["output gap", "How far the economy's actual output is above or below what it can sustainably produce."],
+    termprem: ["term premium", "The extra yield investors demand to hold a long-term bond instead of rolling over short-term ones."],
+    gdissent: ["guidance dissent", "A no vote over the statement's wording about future policy, rather than over the rate decision itself."],
+    batchrun: ["batch run vs. fresh run", "An earlier batch ran members one at a time while the system was being built; a fresh run is one complete committee meeting run end to end."],
     participants: ["participants vs. voters", "All Fed governors and all 12 regional bank presidents take part (about 18-19 people), but only 12 vote at a given meeting."],
   };
   let termSeq = 0;
@@ -776,6 +801,12 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
     statement: "What you're looking at: the committee's [[statement|statement]], edited by an AI statement writer from the previous one. Struck-through text was removed; highlighted text was added. Terms in it: [[ffr|federal funds rate]], [[mandate|dual mandate]], [[reserves|ample reserves]].",
     score: "What you're looking at: the simulation next to what really happened and next to simple [[baseline|baselines]]. Dissent odds are graded with a [[brier|Brier score]].",
   };
+  function caption(key, m) {
+    if (key === "vote" && !m.actual_vote) return CAPTION.vote.replace(/ Use "Show actual vote".*$/, " The actual vote appears here after the decision.");
+    if (key === "inputs" && m.fed_cut === m.data_cut) return CAPTION.inputs.replace(/ Members' own words stop earlier.*$/, " For this early run, members' words and the data share one cutoff.");
+    if (key === "score" && !m.actual_vote) return "What you're looking at: what will be compared on decision day: each simulated answer next to the simple [[baseline|baselines]] it has to beat. Nothing is scored yet.";
+    return CAPTION[key];
+  }
   const ORDER = ["intro", "question", "inputs", "committee", "tally", "vote", "statement", "score", "overview"];
   const NSTEPS = ORDER.length - 1;
   const recFor = (id) => D.backtests.find((b) => b.snapshot === id) || Object.values(D.headline.runs_by_variant || {}).find((r) => r.snapshot === id);
@@ -799,7 +830,8 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
     return "<div class='w-intro'><p class='eyebrow'>Shadow FOMC</p>" +
       "<h1 id='w-h' tabindex='-1'>Can AI agents predict a Federal Reserve rate decision?</h1>" +
       "<p class='w-lead'>" + termify("The Federal Reserve's rate committee, the [[fomc|FOMC]], meets eight times a year to set a quarter-point-wide [[range|target range]] for the interest rate banks charge each other overnight.") + "</p>" +
-      "<p class='w-lead'>This project simulates that meeting before it happens with " + R.member_skills + " AI members, each built only from a real member's public speeches and votes, then grades the result against what the real committee did.</p>" +
+      "<p class='w-lead'>This project simulates each meeting with " + R.member_skills + " AI members, each built only from a real member's public speeches and votes, using only what was public beforehand, then grades the result against what the real committee did. December is predicted before it happens; two past meetings were re-run afterwards as practice.</p>" +
+      (D.project && D.project.so_far ? "<p class='finding w-sofar'><span>" + esc(D.project.so_far) + "</span></p>" : "") +
       "<button type='button' class='cta w-start' id='w-start'>Start: walk through one meeting →</button>" +
       "<div class='x-meetings w-switch' role='group' aria-label='Choose a meeting'><span class='eyebrow'>Meeting</span>" + meetingButtons() + "</div>" +
       "<p class='note'>" + esc(mLabel(m)) + " is selected" + (m.actual_vote && m.actual_vote.dissenters.length ? " because members really dissented at it." : ".") + " " +
@@ -825,7 +857,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
     const j = P.judged;
     return "<h2>" + esc(j.title) + "</h2><p class='note'>" + esc(j.intro) + "</p><ul class='w-judge'>" + j.rows.map((r) => {
       const st = STATE[r.state] || [r.state, ""];
-      return "<li><div class='w-judge-h'><span class='mono'>" + esc(r.id) + "</span><b>" + esc(r.name) + "</b><span class='chip " + st[1] + "'>" + esc(st[0]) + "</span></div>" +
+      return "<li><div class='w-judge-h'><span class='mono'>Test " + esc(r.id.replace(/^E/, "")) + "</span><b>" + esc(r.name) + "</b><span class='chip " + st[1] + "'>" + esc(st[0]) + "</span></div>" +
         "<p class='note'>Standard: " + esc(r.standard) + "</p><p>" + esc(r.status) + "</p></li>";
     }).join("") + "</ul>";
   }
@@ -846,6 +878,8 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
       "<h2>Results at a glance</h2><p class='note'>Each card compares the simulation with the best simple baseline. The headline prediction comes first. Each past meeting was simulated twice (an earlier batch and one fresh full run).</p><div class='glance'>" + cards + "</div>" +
       "<p class='finding'><span>Key finding: " + esc(S.key_finding) + "</span>" + ((S.key_finding_segments || []).length ? "<small>" + esc(day(S.key_finding_meeting)) + " meeting. " +
         S.key_finding_segments.map((g) => "<strong class='lab'>" + esc(g.label) + ":</strong> " + esc(g.text)).join(" ") + "</small>" : "") + "</p>" +
+      (D.project && D.project.limits_short ? "<p class='note w-limits-short'><strong>Limits in brief:</strong> " + esc(D.project.limits_short) + " <a href='#limits-d' class='to-limits'>All limits</a></p>" : "") +
+      (D.project && D.project.testing ? "<h2>What testing caught</h2><p class='note'>Problems found by running and checking the system, and what changed.</p>" + projectList(D.project.testing) : "") +
       projectJudgedHtml() +
       "<h2>What's built</h2><p class='note'>The project's machinery, for readers curious how it was made. Claude skills are reusable instruction sets for AI agents.</p><div class='built'><div><span class='v'>" + R.skills_total + "</span><span class='l'>Claude skills: " + R.member_skills + " members, plus " + esc(words(R.other_skills.map((x) => x.replace(/-/g, " ")))) + "</span></div>" +
         "<div><span class='v'>" + R.pipeline.length + "</span><span class='l'>data pipeline scripts</span></div><div><span class='v'>" + (R.tests == null ? "—" : R.tests) + "</span><span class='l'>automated tests</span></div>" +
@@ -874,7 +908,8 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
   }
   function goround(text, cites) {
     const c = citeNum(text, cites);
-    return c.html.split(/\n\s*\n/).map((p) => p.replace(/^#+\s*/, "")).filter(Boolean).map((p) => "<p>" + p + "</p>").join("") + (c.list.length ? "<p class='eyebrow'>Sources cited</p><ol class='w-sources'>" + c.list.join("") + "</ol>" : "");
+    return c.html.split(/\n\s*\n/).map((p) => p.replace(/^#+\s*/, "").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>"))
+      .filter((p) => p && !/^<(strong|em)>Simulation — not statements/.test(p)).map((p) => "<p>" + p + "</p>").join("") + (c.list.length ? "<p class='eyebrow'>Sources cited</p><ol class='w-sources'>" + c.list.join("") + "</ol>" : "");
   }
   function exploreStatements(rec) {
     if (!rec) return "";
@@ -899,9 +934,11 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
     else {
       const out = key === "question" ? { html: questionHtml(m), run() {} } : STEP[key === "score" ? "score" : key](m);
       xs._run = out.run;
-      html = "<p class='eyebrow'>Step " + xs.step + " of " + NSTEPS + " · " + esc(mLabel(m)) + "</p><h1 id='w-h' class='w-takeaway' tabindex='-1'>" + esc(m.headlines[key]) + "</h1>" +
+      html = "<p class='eyebrow'>Step " + xs.step + " of " + NSTEPS + " · " + esc(mLabel(m)) + "</p>" + (m.role_line ? "<p class='w-role'>" + esc(m.role_line) + "</p>" : "") +
+        "<h1 id='w-h' class='w-takeaway' tabindex='-1'>" + esc(m.headlines[key]) + "</h1>" +
+        (key === "committee" && (m.chair_line || m.run_note) ? "<p class='note'>" + esc([m.chair_line, m.run_note].filter(Boolean).join(" ")) + "</p>" : "") +
         (["committee", "tally", "vote", "statement", "score"].includes(key) ? legendHtml() : "") +
-        "<div class='x-visual'>" + out.html + "</div><p class='w-caption'>" + termify(CAPTION[key] + (key === "score" && m.dot_plot ? (m.dot_plot.scored ? " The last score row grades the [[dotplot|dot plot]] shown above." : " The [[dotplot|dot plot]] above is for comparison only and is not scored.") : "")) + "</p>" +
+        "<div class='x-visual'>" + out.html + "</div><p class='w-caption'>" + termify(caption(key, m) + (key === "score" && m.dot_plot && m.dot_plot.score_note ? " " + m.dot_plot.score_note : "")) + "</p>" +
         ((m.segments[key] || []).length ? "<div class='x-caption'>" + segs(m.segments[key]) + "</div>" : "");
     }
     const stage = $("x-stage");

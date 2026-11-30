@@ -325,7 +325,7 @@ class ArtifactDataTests(unittest.TestCase):
         """D45 (#20): the opening step shows the data and AI notice; its text lives in data, not the page."""
         n = self.data["notice"]
         for phrase in ("written by AI", "never said by any Federal Reserve official", "public", "Anthropic",
-                       "collects nothing", "not investment advice"):
+                       "stores nothing about you", "Google", "not investment advice"):
             self.assertIn(phrase, n["text"])
         page = PAGE.read_text()
         intro = page[page.index("function introHtml()"):page.index("const meetingButtons")]
@@ -353,15 +353,69 @@ class ArtifactDataTests(unittest.TestCase):
         rows = {r["id"]: r for r in self.data["project"]["judged"]["rows"]}
         trial = (snap.REPO_ROOT / "tests" / "peer-trial.md").read_text()
         self.assertEqual(rows["E9"]["state"] == "met", bool(re.search(r"^\| Pass [^|]*\|[ \t]*[^|\s]", trial, re.M)))
-        self.assertIn(bad.scorer_lock.status_line().replace("**", ""), " ".join(h["text"] for h in self.data["project"]["honest"]))
+        honest = " ".join(h["text"] for h in self.data["project"]["honest"])
+        self.assertIn("unchanged since" if not bad.scorer_lock.problems() else "has changed", honest)
         early = self.data["headline"]["runs_by_variant"].get("early")
         if early:
             sha = json.loads((snap.SNAPSHOTS_DIR / early["snapshot"] / snap.FROZEN).read_text())["sha256"]
-            self.assertIn(sha[:8], rows["E1"]["status"])
+            matches = all(r["snapshot_hash"] == sha for r in early["runs"])
+            self.assertEqual(rows["E1"]["status"].startswith("Early: met."), matches)
             for r in early["runs"]:
-                self.assertIn(f"{r['tokens'] if isinstance(r['tokens'], int) else r['tokens']['total']:,}", rows["E7"]["status"])
+                t = r["tokens"] if isinstance(r["tokens"], int) else r["tokens"]["total"]
+                self.assertIn(f"{round(t, -4):,}", rows["E7"]["status"])
             if not self.data["headline"]["runs_by_variant"].get("final"):
                 self.assertNotEqual(rows["E1"]["state"], "met")  # the final snapshot isn't run yet
+
+    # ---- D47 (#23): whole project at a high level, readable
+
+    def test_every_meeting_says_what_it_is(self):
+        for m in self.data["explainer"]["meetings"]:
+            self.assertTrue(m["label"] and m["role_line"])
+            if m["kind"] == "backtest":
+                self.assertIn("re-run", m["label"])
+                self.assertIn("not a clean test", m["role_line"])
+            elif m["variant"] == "early":
+                self.assertIn("isn't graded", m["role_line"])
+        page = PAGE.read_text()
+        self.assertIn("m.role_line", page)
+        self.assertNotIn("before it happens with", page)  # the past meetings were re-run, not predicted
+
+    def test_unscored_meeting_shows_what_will_be_compared(self):
+        for m in self.data["explainer"]["meetings"]:
+            if m.get("actual_vote"):
+                self.assertEqual(m["pending_scorecard"], [])
+                continue
+            labels = [r["label"] for r in m["pending_scorecard"]]
+            self.assertIn("Rate decision", labels)
+            self.assertIn("Vote and dissents", labels)
+            self.assertTrue(all(r["simulated"] and r["baselines"] for r in m["pending_scorecard"]))
+            if m["dot_plot"]["simulated"]:
+                self.assertIn("scored after the decision", m["dot_plot"]["score_note"])
+
+    def test_dots_note_matches_the_meeting(self):
+        for m in self.data["explainer"]["meetings"]:
+            P = m["dot_plot"]
+            expected = "grades" if P["scored"] else ("scored after the decision" if m["question"] and P["official_label"].endswith("published with the decision.") else "comparison only")
+            self.assertIn(expected, P["score_note"])
+
+    def test_project_text_has_no_internal_codes(self):
+        P = self.data["project"]
+        text = " ".join([P["so_far"], P["limits_short"], P["judged"]["intro"]] + [r["status"] + " " + r["standard"] for r in P["judged"]["rows"]]
+                        + [x["text"] for k in ("honest", "decisions", "testing", "credits") for x in P[k]]
+                        + [m["role_line"] for m in self.data["explainer"]["meetings"]])
+        self.assertEqual(re.findall(r"\bD\d{1,2}\b|\bE\d\b|\b[0-9a-f]{7}\b|raise_25|lower_25", text), [])
+
+    def test_decisions_describe_logan_and_cook_correctly(self):
+        t = " ".join(d["text"] for d in self.data["project"]["decisions"])
+        self.assertIn("the real Logan called for more rate rises", t)
+        self.assertNotIn("simulated Logan signaled", t)
+
+    def test_opening_screen_gives_the_answer(self):
+        so = self.data["project"]["so_far"]
+        self.assertTrue(so.startswith("So far:"))
+        if any(c["key"] == "rate" and c["tone"] == "tie" for c in self.data["summary"]["cards"]):
+            self.assertIn("so was market pricing", so)
+        self.assertIn("D.project.so_far", PAGE.read_text())
 
     def test_december_card_uses_plain_words(self):
         card = self.data["summary"]["cards"][0]

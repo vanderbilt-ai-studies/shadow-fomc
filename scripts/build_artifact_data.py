@@ -44,9 +44,9 @@ NOTICE = {
     "title": "Data and AI notice",
     "text": ("Everything marked Simulated (members' views, votes, the statement, dots) was written by AI "
              "(Claude, by Anthropic) and was never said by any Federal Reserve official. Inputs are public: Fed "
-             "statements, minutes and speeches, government economic data as first released, and a "
-             "hand-recorded market-odds row, frozen in dated snapshots before each meeting. Agent prompts and "
-             "inputs were processed by Anthropic. This page collects nothing about you and stores nothing. "
+             "statements, minutes and speeches, government economic data as first released, and market "
+             "odds copied by hand from news reports, frozen in dated snapshots before each meeting. Agent prompts and "
+             "inputs were processed by Anthropic. This page stores nothing about you; its fonts load from Google, which sees your IP address. "
              "A class project, not investment advice."),
 }
 LABEL_RE = re.compile(r"\n*\**\s*Simulation — not statements by Federal Reserve officials\.?\s*\**\s*$")
@@ -296,6 +296,12 @@ def month(iso: str) -> str:
     return datetime.strptime(iso, "%Y-%m-%d").strftime("%B")
 
 
+def dots_mean(dd: dict) -> tuple:
+    """Average miss of the simulated median and of the repeat-last-projections baseline, over the years both have."""
+    hs = [h for h in dd["abs_error"] if h in dd["baseline_abs_error"]]
+    return (sum(dd["abs_error"][h] for h in hs) / len(hs), sum(dd["baseline_abs_error"][h] for h in hs) / len(hs)) if hs else (0.0, 0.0)
+
+
 def summary_cards(backtests: List[dict], headline: dict) -> List[dict]:
     scored = [(b, b["scores"].get(b["runs"][0]["run"])) for b in backtests]
     scored = [(b, s) for b, s in scored if s and not s.get("error")]
@@ -324,11 +330,18 @@ def summary_cards(backtests: List[dict], headline: dict) -> List[dict]:
         actual_d = sum(len(s["actual"]["dissenters"]) for _, s in scored)
         caught = sum(len(set(s["actual"]["dissenters"]) & set(s["votes"]["predicted_dissenters"])) for _, s in scored)
         rel = lambda a, b: "beats" if a > b else ("ties" if a == b else "trails")  # noqa: E731
-        verdict = ((f"The simple 'everyone votes with the majority' baseline beats the simulation in the first batch of runs ({sb} vs {sm} of {sn} member votes). "
-                    if stored and sb > sm else f"In the first batch of runs the simulation {rel(sm, sb)} the majority baseline ({sm} vs {sb} of {sn}). " if stored else "")
-                   + f"In the fresh full runs it {rel(fm, fb)} it ({fm} vs {fb} of {fn}).")
+        hit = sorted({n.split()[-1] for _, s in scored for n in set(s["actual"]["dissenters"]) & set(s["votes"]["predicted_dissenters"])})
+        missed = sorted({n.split()[-1] for _, s in scored for n in set(s["actual"]["dissenters"]) - set(s["votes"]["predicted_dissenters"])})
+        false = sorted({n.split()[-1] for _, s in scored for n in set(s["votes"]["predicted_dissenters"]) - set(s["actual"]["dissenters"])})
+        verdict = (f"Fresh runs: {fm} of {fn} votes right, " + ("the same as" if fm == fb else "more than" if fm > fb else "fewer than")
+                   + f" 'everyone votes with the majority' ({fb}). "
+                   + (f"First batch: {sm} vs {sb}, " + ("baseline ahead. " if sb > sm else "simulation ahead. " if sm > sb else "a tie. ") if stored else "")
+                   + (f"Named {len(hit)} of {actual_d} real dissenters" if actual_d else "No real dissents")
+                   + (f", missed {len(missed)}" if missed else "") + (f", and named {len(false)} member{'s' if len(false) > 1 else ''} who didn't dissent" if false else "")
+                   + ". The walkthrough shows who.")
         cards.append({"key": "votes", "title": "Votes and dissents",
-                      "tone": "behind" if (stored and sb > sm) or fm < fb else ("tie" if fm == fb else "ahead"), "model": f"{fm} of {fn} votes; {caught} of {actual_d} real dissents caught",
+                      "tone": "behind" if fm < fb else ("mixed" if stored and sb > sm else "tie" if fm == fb else "ahead"),
+                      "model": f"{fm} of {fn} votes right across both meetings; {caught} of {actual_d} real dissenters named",
                       "baseline": f"everyone votes with the majority: {fb} of {fn}" + (f" (first batch: simulation {sm} vs baseline {sb} of {sn})" if stored else ""),
                       "verdict": verdict, "detail": [f"{b['meeting_end']}: simulated votes that differed from the actual votes: "
                                  f"{', '.join('the simulated ' + n.split()[-1] for n in s['votes']['misses']) or 'none'}" for b, s in scored]})
@@ -348,9 +361,12 @@ def summary_cards(backtests: List[dict], headline: dict) -> List[dict]:
             lost = [h for _, dd in dots for h, e in dd["abs_error"].items() if h in dd["baseline_abs_error"] and e > dd["baseline_abs_error"][h]]
             total = sum(len([h for h in dd["abs_error"] if h in dd["baseline_abs_error"]]) for _, dd in dots)
             cards.append({"key": "dots", "title": "Rate projections (dots)",
-                          "tone": "mixed" if won and lost else ("ahead" if won else "behind"), "model": f"closer on {len(won)} of {total} horizons",
+                          "tone": "mixed" if won and lost else ("ahead" if won else "behind"),
+                          "model": f"{', '.join(month(b['meeting_end']) for b, _ in dots)} only: closer on {len(won)} of {total} years; average miss "
+                                   + " · ".join(f"{dots_mean(dd)[0]:.3f} vs {dots_mean(dd)[1]:.3f} points" for _, dd in dots),
                           "baseline": "repeat the last projections", "partial": dots[0][1]["note"] + "; only the 12 voters are simulated, but every participant submits a forecast",
-                          "verdict": (f"Mixed: closer for {', '.join(won) or 'none'}; further for {', '.join(lost) or 'none'}." if won and lost else
+                          "verdict": (f"Mixed: closer for {', '.join(won) or 'none'}; further for {', '.join(lost) or 'none'}"
+                                      + (", and slightly worse on average." if any(dots_mean(dd)[0] > dots_mean(dd)[1] for _, dd in dots) else ".") if won and lost else
                                       "Closer at every horizon." if won and not lost else "Not closer at any horizon."),
                           "detail": [f"{b['meeting_end']}: median {dd['simulated_median']} vs actual {dd['actual_median']}" for b, dd in dots]})
     runs = headline.get("runs_by_variant") or {}
@@ -358,9 +374,10 @@ def summary_cards(backtests: List[dict], headline: dict) -> List[dict]:
         v = "final" if "final" in runs else sorted(runs)[0]
         P = runs[v].get("pooled") or {}
         ps = P.get("score") or {}
-        cards.insert(0, {"key": "december", "title": "Headline prediction", "meeting_end": headline["meeting_end"], "status": "ready",
+        cards.insert(0, {"key": "december", "title": "Official prediction" if v == "final" else "Early prediction (official one comes from the final runs)",
+                      "meeting_end": headline["meeting_end"], "status": "ready",
                       "tone": "pending" if not ps.get("available") else ("ahead" if ps["decision_right"] else "behind"),
-                      "model": f"{opt_text(P.get('decision')).capitalize()} ({v} runs: {P.get('pooled_counts', {}).get(P.get('decision'), '?')} of {P.get('preferences_pooled', '?')} simulated member preferences)",
+                      "model": f"{opt_text(P.get('decision')).capitalize()} ({v} runs: {P.get('pooled_counts', {}).get(P.get('decision'), '?')} of {P.get('preferences_pooled', '?')} simulated member preferences were for it)",
                       "baseline": "scored after the decision" if not ps.get("available") else f"actual {ps['actual_decision']}",
                       "verdict": ("Prediction committed; score pending." if not ps.get("available") else
                                   ("Right." if ps["decision_right"] else "Wrong.")), "mock": bool(runs[v].get("mock"))})
@@ -531,11 +548,51 @@ def dot_plot_block(rec: dict, scored: bool) -> dict:
                    + ("" if n_sim else " The simulated members submit dots only at meetings with a dot plot, so this run has none."))
     else:
         caption = "Not scored yet: the actual dot plot for this meeting is not out yet."
-    return {"horizons": horizons, "scored": scored, "official_kind": off_kind,
+    score_note = ("The last score row grades the [[dotplot|dot plot]] shown above." if scored else
+                  "The [[dotplot|dot plot]] above is scored after the decision against the Fed's new plot (partial: only the 12 voters "
+                  "are simulated, but about 18 people submit dots)." if rec["sep"] else
+                  "The [[dotplot|dot plot]] above is for comparison only: the Fed publishes no new plot at this meeting.")
+    return {"horizons": horizons, "scored": scored, "official_kind": off_kind, "score_note": score_note,
             "sim_label": f"Simulated ({n_sim} voters)" if n_sim else "Simulated (no dots at this meeting)",
             "official_label": off_label, "caption": caption,
             "simulated": {"members": members, "median": {h: v for h, v in ((r.get("dots") or {}).get("median") or {}).items() if h in horizons}} if n_sim else None,
             "official": official}
+
+
+def pending_scorecard(rec: dict) -> List[dict]:
+    """D47 (#23): before the decision, what will be compared: the simulated answer beside each baseline,
+    with the actual column left for decision day. Only values known now; nothing is scored."""
+    import statistics
+    r = rec["runs"][0]
+    P = rec.get("pooled") or {}
+    key = P.get("decision") or (r.get("decision") or {}).get("proposal_key")
+    market = rec.get("market")
+    rows = [{"label": "Rate decision", "simulated": opt_text(key).capitalize(),
+             "baselines": ([f"Market odds: {opt_text(market['most_likely'])} ({market['probabilities'][market['most_likely']]:g}%)"] if market else [])
+             + ["No change: a hold"]}]
+    sim_d = sorted({d["name"] for x in rec["runs"] for d in x.get("dissents", [])})
+    last = sorted({d["name"] for d in sc.last_meeting_dissents(rec["snapshot"])})
+    rows.append({"label": "Vote and dissents",
+                 "simulated": f"{r['vote']['for']}–{r['vote']['against']}, " + (f"{names(sim_d, True)} dissent" if sim_d else "no dissents"),
+                 "baselines": ["Everyone votes with the majority: no dissents",
+                               "Last meeting's dissenters dissent again: " + (names(last, False) if last else "none")]})
+    prev = (rec.get("statement") or {}).get("previous")
+    simulated = (rec.get("statement") or {}).get("simulated")
+    if prev and simulated:
+        n_prev = len(stmt.sentences(prev))
+        changed = len(sentence_edits(prev, simulated, limit=999))
+        rows.append({"label": "Statement", "simulated": f"Edits {changed} sentences of the last statement ({n_prev} sentences)",
+                     "baselines": ["Copy the last statement unchanged"]})
+    if rec.get("sep") and r.get("dots"):
+        by = (r["dots"] or {}).get("by_member") or {}
+        year = rec["meeting_end"][:4]
+        vals = [v.get(year) for v in by.values() if isinstance(v.get(year), (int, float))]
+        prior = sc.snapshot_sep(rec["snapshot"])
+        pm = (prior["variables"][prior["fed_funds_variable"]]["median"].get(year) if prior else None)
+        if vals:
+            rows.append({"label": f"Dot plot, end of {year}", "simulated": f"Middle forecast {statistics.median(vals):.1f}% (12 voters; the Fed rounds to one decimal)",
+                         "baselines": [f"Repeat the last projections: {float(pm):g}%"] if pm else []})
+    return rows
 
 
 def explainer_meeting(rec: dict) -> dict:
@@ -590,7 +647,7 @@ def explainer_meeting(rec: dict) -> dict:
                      "baselines": [{"name": "Everyone votes with the majority", "value": b1}, {"name": "Last meeting's dissenters dissent again", "value": b2}],
                      "verdict": ("Simulated votes beat both baselines." if mv > max(b1, b2) else
                                  "Simulated votes tie the best baseline." if mv == max(b1, b2) else "A simple baseline gets more votes right.")})
-        rows.append({"key": "brier", "label": "Dissent odds error (Brier, lower is better)", "max": 0.25, "simulated": votes["model_brier"],
+        rows.append({"key": "brier", "label": "Dissent-odds error: how far the simulated chances of voting no were from what happened (0 is perfect; always guessing 50% scores 0.25)", "max": 0.25, "simulated": votes["model_brier"],
                      "baselines": [{"name": "Everyone votes with the majority", "value": votes["baseline1_brier"]}, {"name": "Last meeting's dissenters dissent again", "value": votes["baseline2_brier"]}],
                      "verdict": (("Simulated dissent odds are slightly closer than both baselines (a small margin)." if min(votes["baseline1_brier"], votes["baseline2_brier"]) - votes["model_brier"] < 0.02
                                   else "Simulated dissent odds are clearly closer than both baselines.") if votes["model_brier"] < min(votes["baseline1_brier"], votes["baseline2_brier"])
@@ -618,6 +675,7 @@ def explainer_meeting(rec: dict) -> dict:
            "matches": matches, "misses": misses, "statement": {"diff_simulated": rec["statement"]["diff_simulated"],
                                                                "diff_actual": rec["statement"]["diff_actual"]},
            "score_rows": rows,
+           "pending_scorecard": pending_scorecard(rec) if not act else [],
            "dot_plot": dot_plot_block(rec, scored=bool(dd)),
            "citations": {i: cites[i] for st_ in seats for i in CITE_RE.findall(st_["view"]) if i in cites}}
     tally_txt = ", ".join(f"{v} preferred {opt_text(k)}" for k, v in counts.items())
@@ -626,8 +684,10 @@ def explainer_meeting(rec: dict) -> dict:
                     f"Fed records and data through {long_date(data_cut)}. " + ("The bundle was then frozen, so it cannot change." if rec["frozen"] else
                     "Every item was checked against the cutoffs; this backtest bundle has not been formally frozen yet.")}],
         "committee": [{"label": "Simulated", "text": f"Each seat is a simulated member reading the same snapshot. {tally_txt}. Seat colors run from dovish (cuts) to hawkish (rises)."}],
-        "tally": [{"label": "Simulated", "text": f"{tally_txt}, so the majority rule proposes {opt_text(r['chair']['D33'])} ({r['chair']['D33_how']}). "
-                   f"An older rule we dropped (pick the option the fewest members would vote against) would have proposed {opt_text(r['chair']['D32'])}."}]
+        "tally": [{"label": "Simulated", "text": f"{tally_txt}, so the majority rule proposes {opt_text(r['chair']['D33'])} ({how_plain(r['chair']['D33_how'])}). "
+                   f"An older rule we dropped (pick the option the fewest members would vote against) would have proposed {opt_text(r['chair']['D32'])}."
+                   + (" The majority rule was adopted after the older one got a past meeting wrong, so past meetings aren't a fair test of it; "
+                      "the live prediction is." if rec.get("role") == "backtest" else "")}]
         + ([{"label": "Actual", "text": f"The Committee decided on {opt_text(act['decision'])}."}] if act else []),
         "vote": [{"label": "Simulated", "text": f"{r['vote']['for']}–{r['vote']['against']}, " + (f"{names(sim_d, True)} dissent." if sim_d else "no dissents.")
                   + (f" Second calls went to {names(r['second_calls'], True)}." if r["second_calls"] else "")}]
@@ -635,14 +695,22 @@ def explainer_meeting(rec: dict) -> dict:
              + f" {len(matches)} of {len(seats)} simulated votes match the actual votes."}] if act else []),
         "statement": [{"label": "Simulated", "text": "An AI statement writer edited the previous statement for the simulated decision and dissents."}]
         + ([{"label": "Actual", "text": "The Fed's own edits to the same previous statement are one click away."}] if rec["statement"].get("actual") else []),
-        "score": ([{"label": "Actual", "text": "Graded against the actual outcome and these simple [[baseline|baselines]]: market pricing, no change, "
+        "score": ([{"label": "How it's graded", "text": "Graded against the actual outcome and these simple [[baseline|baselines]]: market pricing, no change, "
                     "everyone votes with the majority, last meeting's dissenters dissent again, copy the last statement" + (", repeat the last projections." if dd else ".")}] if act else [{"label": "Simulated", "text": "Committed before the decision; scores appear after it."}]),
     }
     return exp
 
 
+HOW_PLAIN = {"absolute majority": "more than half wanted it", "pooled absolute majority": "more than half wanted it",
+             "tie broken by the Chair": "a tie, broken by the Chair's own preference"}
+
+
+def how_plain(how: str) -> str:
+    return HOW_PLAIN.get(how, how)
+
+
 def rate_range(r) -> str:
-    return f"{stmt.fed_rate(r[0])} to {stmt.fed_rate(r[1])} percent" if r else "—"
+    return f"{stmt.fed_rate(r[0])} to {stmt.fed_rate(r[1])} percent ({r[0]:g}%–{r[1]:g}%)" if r else "—"
 
 
 def question_block(rec: dict) -> dict:
@@ -677,17 +745,27 @@ def headlines(m: dict, q: dict) -> dict:
                       if mk else f"Would they raise, hold or cut from {q['range_text']}?"),
          "inputs": f"The simulation could only read {m['total']} public items, all published before the cutoff dates.",
          "committee": f"{c[0][1]} of {n} simulated members preferred {opt_text(c[0][0])}" + (f"; {c[1][1]} preferred {opt_text(c[1][0])}." if len(c) > 1 else "."),
-         "tally": (f"Most simulated members wanted {opt_text(m['proposal'])}, so the Chair proposed {opt_text(m['proposal'])}." if m["how"] == "absolute majority" else
+         "tally": (f"More than half of the simulated members wanted {opt_text(m['proposal'])}, so the Chair proposed it." if m["how"] == "absolute majority" else
                    f"The simulated members split {c[0][1]}\u2060–\u2060{c[1][1]}, so the Chair's own preference decided: {opt_text(m['proposal'])}." if "tie" in m["how"] else
                    f"No option had a majority, so the most popular one, {opt_text(m['proposal'])}, was proposed.")}
     v, A = m["vote"], m.get("actual_vote")
-    h["vote"] = (f"The simulated vote was {v['for']}\u2060–\u2060{v['against']}; {len(m['matches'])} of {n} simulated votes matched the real ones." if A else
-                 f"The simulated vote was {v['for']}\u2060–\u2060{v['against']}.")
+    if A:
+        sim_d, real_d = set(v["dissenters"]), set(A["dissenters"])
+        hit, wrong = sorted(sim_d & real_d), sorted(sim_d - real_d)
+        h["vote"] = (f"Simulated {v['for']}\u2060–\u2060{v['against']}, real {A['for']}\u2060–\u2060{A['against']}: "
+                     + (f"{len(hit)} of {len(real_d)} real dissenters named" + (f" ({', '.join(hit)})" if hit else "")
+                        + (f", {len(wrong)} named wrongly ({', '.join(wrong)})" if wrong else "") + "." if real_d else
+                        ("no one dissented, as simulated." if not sim_d else f"no one dissented, but the simulation named {', '.join(sorted(sim_d))}.")))
+    else:
+        h["vote"] = f"The simulated vote is {v['for']}\u2060–\u2060{v['against']}" + (f", with {', '.join(v['dissenters'])} voting no." if v["dissenters"] else ", with no dissents.")
     fed_n = len(m.get("fed_changed") or [])
     sim_n = m.get("sim_changed")
     add = lambda n: f" and added {n}" if n else ""  # noqa: E731
-    h["statement"] = (f"The simulated statement rewrote {sim_n} of the previous statement's sentences{add(m.get('sim_added', 0))}; "
-                      f"the Fed rewrote {fed_n}{add(m.get('fed_added', 0))}." if A and sim_n is not None else
+    prec = m.get("stmt_precision")
+    both = round(prec * sim_n) if (prec is not None and sim_n) else None
+    h["statement"] = (f"The simulated statement changed {sim_n} sentences{add(m.get('sim_added', 0))}"
+                      + (f", {both} of them ones the Fed also changed" if both is not None else "")
+                      + f"; the Fed changed {fed_n}{add(m.get('fed_added', 0))}." if A and sim_n is not None else
                       "The simulated statement edits the previous one for the simulated decision.")
     rows = {r["key"]: r for r in m["score_rows"]}
     if A and "decision" in rows:
@@ -701,8 +779,27 @@ def headlines(m: dict, q: dict) -> dict:
             part2 = "; member votes " + ("beat" if vr["simulated"] > best else "tied" if vr["simulated"] == best else "trailed") + " the simplest baseline"
         h["score"] = part1 + part2 + "."
     else:
-        h["score"] = "Scores appear after the real decision is published."
+        h["score"] = f"Nothing is scored yet: on {short_date(m['meeting_end'])} each simulated answer is compared with reality and with these baselines."
     return h
+
+
+def meeting_role(rec: dict, kind: str, variant: str) -> tuple:
+    """D47: the picker label and one line saying what this meeting is (past re-run, early or official prediction)."""
+    if kind == "backtest":
+        return "past meeting, re-run", ("Past meeting, re-run afterwards as practice. Its inputs stop at the cutoffs, but the simulated "
+                                        "members' profiles were written later, so it is not a clean test.")
+    meetings = snap.load_meetings()
+    fin = next((m for n, m in meetings.items() if m["meeting_end"] == rec["meeting_end"] and n.endswith("-final")), None)
+    if variant == "early":
+        made = short_date(rec["runs"][0]["assembled_at"][:10])
+        when = ""
+        if fin:
+            c = snap.compute_cutoffs(fin)
+            last = (c.data - __import__("datetime").timedelta(days=1)).date().isoformat()
+            when = f" on {date_span(last, fin['meeting_start'])}"
+        return "early prediction", (f"Early prediction, made {made}, before the meeting. The official prediction comes from the final runs{when}, "
+                                    "with the latest data; this early one is shown for progress and isn't graded.")
+    return "official prediction", "Official prediction from the final runs, committed before the decision and graded against the standards."
 
 
 def explainer(backtests: List[dict], headline: dict) -> dict:
@@ -714,9 +811,18 @@ def explainer(backtests: List[dict], headline: dict) -> dict:
         st = sc_.get("statement") if not sc_.get("error") else None
         m["fed_changed"] = (st or {}).get("fed_changed")
         m["sim_changed"] = len(st["sim_changed"]) if st and "sim_changed" in st else None
+        m["stmt_precision"] = (st or {}).get("changed_precision")
         S_ = rec["statement"]
         m["sim_added"] = sum(1 for e in sentence_edits(S_["previous"], S_["simulated"], 99) if not e["from"])
         m["fed_added"] = sum(1 for e in sentence_edits(S_["previous"], S_["actual"], 99) if not e["from"]) if S_.get("actual") else 0
+        m["label"], m["role_line"] = meeting_role(rec, kind, variant)
+        m["how_plain"] = how_plain(m.get("how") or "")
+        ros = snap.SNAPSHOTS_DIR / rec["snapshot"] / "items" / "fed_records" / "roster.json"
+        ro = json.loads(ros.read_text()) if ros.exists() else {}
+        m["chair_line"] = (f"{ro['chair']} chairs the committee" + (f" and {ro['vice_chair']} is Vice Chair" if ro.get("vice_chair") else "")
+                           + ". Simulated members sometimes mention roles they held earlier.") if ro.get("chair") else ""
+        m["run_note"] = (f"Showing run 1 of {len(rec['runs'])}; the prediction combines every member's preference across all {len(rec['runs'])} runs."
+                         if len(rec["runs"]) > 1 else "")
         m["question"] = question_block(rec)
         m["headlines"] = headlines(m, m["question"])
         m["segments"]["question"] = m["question"]["segments"]
@@ -741,21 +847,43 @@ PARITY = 90.0            # E3: a right call is parity, not an edge, when the mar
 DECISIONS = [
     ("Replaced the Chair rule after it failed October, and kept December as the clean test",
      "The first rule proposed whatever the fewest members would vote against; it proposed a hike in October when the "
-     "committee held. The new rule (D33) takes the majority of preferred policies. Because it was chosen after seeing "
-     "October, October no longer counts as a clean test for it; December does."),
+     "committee held. The new rule takes whatever more than half of the members prefer. Because it was chosen after "
+     "seeing October, October no longer counts as a clean test of it; December does."),
     ("Rebuilt the evidence summaries when the cheap version dropped the decisive sentences",
      "Both September runs expected a hold because the shortened evidence lost members' strongest policy sentences. "
-     "The fix (D27) puts stance and conclusion sentences first."),
+     "The fix puts each member's clearest statements of where they stand first."),
     ("Refused to refit members to October's surprises",
-     "The simulated Logan signaled tightening and the real Logan didn't dissent; the real Cook did. Editing their profiles "
-     "after seeing October would void the test, so both stay as written and the miss is a stated limit."),
+     "In speeches, the real Logan called for more rate rises but didn't dissent in October; the real Cook said little and "
+     "did dissent. The simulation got both backwards. Rewriting their profiles after seeing October would void the test, "
+     "so both stay as written and the miss is a stated limit."),
     ("Fixed in advance how repeat runs become one prediction",
-     "Before any December data, the rule for pooling repeated runs (D35) and breaking a tie (D36, by market pricing) was "
-     "written down, so the official prediction can't be picked after seeing which run looks best."),
+     "Before any December data, the rule for combining repeated runs (count every member's preference across all runs) "
+     "and for breaking a tie (by market pricing) was written down, so the official prediction can't be picked after "
+     "seeing which run looks best."),
     ("Spent the usage budget on real runs, not a rehearsal",
      "The September and October runs already exercised the whole pipeline, so the rehearsal's committee stage was "
-     "skipped (D37) and recorded as skipped, leaving the budget for December."),
+     "skipped and recorded as skipped, leaving the budget for December."),
 ]
+
+TESTING_CAUGHT = [
+    ("A missing government report inflated inflation", "A 2025 shutdown meant one month of consumer prices was never published, "
+     "and the code counted 12 months back by position, so August 2026 inflation showed 3.71% instead of 3.35%. A simulated "
+     "member's reasoning exposed it; values are now matched by calendar date and a check fails on the old numbers."),
+    ("Short evidence hid the decisive sentences", "Cutting each member's reading to save cost dropped their conclusions, so "
+     "both September test runs expected a hold. The evidence now puts each member's clearest statements first and includes "
+     "what markets expected."),
+    ("The first Chair rule failed a real meeting", "It proposed a rise in October when the committee held, so it was replaced, "
+     "and October no longer counts as a clean test of the new rule."),
+    ("The reasoning grader's first attempt was unfair", "The packets it graded left out lines the members had actually quoted, "
+     "so some reasoning looked unsupported when it wasn't. The packet builder was fixed, every member re-graded, and both "
+     "attempts kept."),
+    ("A score display error found by hand", "Recomputing the copy-the-last-statement score by hand found a display error "
+     "in a worksheet; a test now guards it."),
+]
+
+LIMITS_SHORT = ("Only two past meetings, with two real dissents, so the sample is small. The members' profiles were written after "
+                "those meetings. Market odds come from news reports, and some are several days old. Agents are kept apart only "
+                "by their instructions. December is the one clean test.")
 
 CREDITS = [
     ("Sources", "Federal Reserve Board and Reserve Bank statements, minutes, projections and speeches; FRED and ALFRED "
@@ -768,6 +896,12 @@ CREDITS = [
     ("Validation", "The agent's work counts only where a test or a scored result shows it: automated tests, a "
                    "verification report for every snapshot, hand checks, and every run scored against simple baselines."),
 ]
+
+
+def snap_name(n: str) -> str:
+    m = snap.load_meetings()[n]
+    v = n[len(m["meeting_end"]) + 1:] if n != m["meeting_end"] else ""
+    return short_date(m["meeting_end"]).rsplit(",", 1)[0] + (f" {v}" if v else "")
 
 
 def frozen_hash(snapshot: str) -> Optional[str]:
@@ -895,7 +1029,7 @@ def project(out: dict, results_dir: Path) -> dict:
     e1 = [(v, st(runs.get(v), hash_ok)) for v in ("early", "final")]
     row("E1", "No hindsight in the inputs", "Both December snapshots frozen; every run read the frozen copy", 
         "notmet" if any(ok is False for _, ok in e1) else ("met" if all(ok for _, ok in e1) else "ontrack" if any(ok for _, ok in e1) else "pending"),
-        " ".join(f"{v.capitalize()}: " + ("met (frozen; every run read the frozen copy, hash " + frozen_hash(runs[v]['snapshot'])[:8] + "…)." if ok else
+        " ".join(f"{v.capitalize()}: " + ("met. The inputs were frozen and every run read exactly the frozen copy (its fingerprint matches)." if ok else
                                          "not met." if ok is False else "pending.") for v, ok in e1))
 
     def pushed_runs(rec):
@@ -907,7 +1041,7 @@ def project(out: dict, results_dir: Path) -> dict:
             return f"{v.capitalize()}: pending.", None
         cs = pushed_runs(rec)
         ok = all(c and c["pushed"] and c["at"][:10] < day for c in cs) if day else False
-        return (f"{v.capitalize()}: {len(cs)} runs pushed before the decision ({', '.join(c['commit'] for c in cs if c)})." if ok
+        return (f"{v.capitalize()}: {len(cs)} runs saved to the public project history on {short_date(max(c['at'] for c in cs)[:10])}, before the decision." if ok
                 else f"{v.capitalize()}: not all runs pushed yet."), ok
     e2 = [e2_text(v) for v in ("early", "final")]
     row("E2", "Published before the decision", "Every December run and the official prediction pushed before 2 p.m. ET on decision day",
@@ -934,7 +1068,8 @@ def project(out: dict, results_dir: Path) -> dict:
         rec = runs.get(v)
         if rec:
             ts = [t for t in tokens_of(rec) if t]
-            e7.append((f"{v.capitalize()}: " + ", ".join(f"{t:,}" for t in ts) + f" tokens per run (limit {TOKEN_LIMIT:,}).", all(t <= TOKEN_LIMIT for t in ts) and bool(ts)))
+            e7.append((f"{v.capitalize()}: about " + " and ".join(f"{round(t, -4):,}" for t in ts) + f" tokens per run, the units of text the AI reads and writes (limit {TOKEN_LIMIT:,}).",
+                       all(t <= TOKEN_LIMIT for t in ts) and bool(ts)))
         else:
             e7.append((f"{v.capitalize()}: pending (at least 2 runs, 3 planned).", None))
     row("E7", "Cost and timing", f"Each committee run at most {TOKEN_LIMIT:,} tokens; at least 2 final runs done before the meeting",
@@ -949,17 +1084,20 @@ def project(out: dict, results_dir: Path) -> dict:
             g = latest_grades(results_dir / rec["snapshot"] / r["run"])
             if g:
                 dc = sum(b["decoys_caught"] for b in g["batches"]); dn = sum(b["decoys"] for b in g["batches"])
-                graded.append(f"{v} {r['run']}: {g['members_consistent']} of {g['members_total']} consistent (planted mismatches caught {dc} of {dn})")
+                part = sum(g["counts"][k]["partly"] for k in g["counts"])
+                tot = sum(sum(g["counts"][k].values()) for k in g["counts"])
+                graded.append(f"{v} {r['run'].replace('-', ' ')}: {g['members_consistent']} of {g['members_total']} members' views follow from their sources, "
+                              f"though {part} of {tot} stated reasons go partly beyond the lines cited (it caught {dc} of {dn} planted mismatches)")
     marked, total = owner_sheet_rows(ROOT / "tests" / "reasoning-grader-calibration.md", r"^\| results/")
-    row("E8", "Reasoning grounded", "Every citation resolves (code); each member's view follows from its sources (model grader, D44); the owner reads 3 members per final run",
+    row("E8", "Reasoning grounded", "Every citation resolves (code); each member's view follows from its sources (a second AI model checks); the owner reads 3 members per final run",
         "ontrack" if cites and not unresolved else ("notmet" if unresolved else "pending"),
         (f"All {len(cites)} cited sources resolve." if cites and not unresolved else f"{len(unresolved)} citations don't resolve." if unresolved else "")
         + (" Model grader: " + "; ".join(graded) + "." if graded else "")
-        + f" Owner's reads: {marked} of {total} marked. Final runs: pending.")
+        + (f" Owner's reads: {marked} of {total} marked." if marked else " Owner's reads: 3 members per final run, after Dec 8.") + " Final runs: pending.")
     row("E9", "A reader can understand the result", "Someone who doesn't follow the Fed states the prediction, the decision and whether it beat the baselines, in 5 minutes",
         "met" if peer_trial_done() else "pending", "Recorded." if peer_trial_done() else "Pending: run with the December result on the page.")
     judged = {"title": "How it's judged",
-              "intro": "Standards set before the final runs (D43) and kept fixed. They apply to the official prediction from the final "
+              "intro": "Nine tests, written down before the final runs and kept fixed. They apply to the official prediction from the final "
                        "runs; the early runs show progress and aren't scored against them. The verdict says the project adds value "
                        "only if the rate call is right and the dissents or the statement beat their baselines, since the market "
                        "already prices the rate.",
@@ -968,19 +1106,30 @@ def project(out: dict, results_dir: Path) -> dict:
     # How the results are kept honest
     frozen = [n for n in meetings if frozen_hash(n)]
     n_runs = sum(len(b["runs"]) for b in out["backtests"]) + sum(len(r["runs"]) for r in runs.values())
+    run_names = "; ".join(f"{snap_name(b['snapshot'])}: {len(b['runs'])}" for b in sorted(list(out["backtests"]) + list(runs.values()), key=lambda b: b["snapshot"]))
     honest = [
-        ("Inputs frozen before the runs", f"{len(frozen)} of {len(meetings)} snapshots are frozen with a fingerprint (hash). "
-         "Every run records the hash it read, and the runner refuses an unfrozen snapshot. Nothing dated after a snapshot's cutoff can enter it."),
-        ("The scorer is locked", scorer_lock.status_line().replace("**", "") + " Changing one needs a recorded decision, so the scoring "
-         "can't be adjusted to flatter a result."),
+        ("Inputs frozen before the runs", f"{len(frozen)} of {len(meetings)} input bundles are frozen with a fingerprint ("
+         + ", ".join(snap_name(n) for n in sorted(frozen)) + "; " + ", ".join(snap_name(n) + " not yet" for n in sorted(meetings) if n not in frozen) + "). "
+         "Every run records the fingerprint it read, and the runner refuses a bundle that isn't frozen. Nothing dated after a bundle's cutoff can enter it."),
+        ("The scorer is locked", (f"All {len(scorer_lock.current()['files'])} scoring files are unchanged since the tests were written down."
+                                  if not scorer_lock.problems() else "A scoring file has changed since the tests were written down: "
+                                  + ", ".join(scorer_lock.problems()) + ".") + " An automated test fails if one changes, so the "
+         "scoring can't be adjusted to flatter a result."),
         ("Three kinds of grader", "Code checks what is exact (citations, votes, statement edits). A different AI model checks judgment: "
          "does each member's view follow from what it cites? It sees only what that member saw and must catch planted mismatches, "
          "or its grades aren't trusted. A person checks what only a person can (the owner's reads, a peer trial)."),
-        ("Every run is kept", f"All {n_runs} full committee runs are kept, along with the earlier member-by-member pilot and batch runs "
+        ("Every run is kept", f"All {n_runs} full committee runs ({run_names}) are kept, along with the earlier member-by-member pilot and batch runs "
          "and every grading attempt; each run states its code version and token use. "
          "Failures get their own issue before the fix, with results before and after."),
     ]
-    return {"december": dec, "judged": judged,
+    cards = {c["key"]: c for c in out["summary"]["cards"]}
+    past = [c for k, c in cards.items() if k != "december"]
+    so_far = ("So far: " + (cards["rate"]["verdict"].replace("Right at 2 of 2 meetings", "right on the rate at both past meetings").replace("Right at", "right on the rate at").replace(": no edge over the market yet.", ".") if "rate" in cards else "")
+              + (" On votes it only tied the simple guess that everyone votes with the majority" if cards.get("votes", {}).get("tone") in ("tie", "mixed") else "")
+              + ("; on the statement it beat copying the last one." if cards.get("statement", {}).get("tone") == "ahead" else ".")
+              + (f" The real test is {short_date(day)}: early prediction {dec['prediction'][0].lower() + dec['prediction'][1:]}" if official else "")) if past else ""
+    return {"so_far": so_far, "limits_short": LIMITS_SHORT, "testing": [{"title": t, "text": x} for t, x in TESTING_CAUGHT],
+            "december": dec, "judged": judged,
             "honest": [{"title": t, "text": x} for t, x in honest],
             "decisions": [{"title": t, "text": x} for t, x in DECISIONS],
             "credits": [{"title": t, "text": x} for t, x in CREDITS]}
