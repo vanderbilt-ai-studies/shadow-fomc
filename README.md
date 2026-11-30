@@ -41,8 +41,7 @@ decisions D1–D48) · [docs/WRITEUP.md](docs/WRITEUP.md) (what testing changed,
 ## What exists and how to try it
 
 - **The page:** an interactive walkthrough of one meeting with the simulated committee beside the
-  real outcome ([artifact/index.html](artifact/index.html); a private claude.ai copy is shared on
-  request). To run it locally: `python3 scripts/build_artifact_data.py`, then
+  real outcome ([live page](https://claude.ai/artifact/6pGgoyBAJPrrF8LEWszHPa?sk=TfpZo6mZU2HiwoUFan_WeA), open to the Vanderbilt Claude organization; [recorded walkthrough](docs/DEMO.md) of every screen; source [artifact/index.html](artifact/index.html)). To run it locally: `python3 scripts/build_artifact_data.py`, then
   `python3 -m http.server 8765 --directory artifact` and open http://127.0.0.1:8765/ (opening the
   file directly doesn't load `data.js`).
 - **The results:** each run is in `results/<meeting>/run-<n>/` with its inputs (`snapshot-hash.txt`,
@@ -53,7 +52,8 @@ decisions D1–D48) · [docs/WRITEUP.md](docs/WRITEUP.md) (what testing changed,
 
 ## See it working
 
-The live page is a private claude.ai link. These screenshots walk through the October 28 meeting
+**[Open the live page](https://claude.ai/artifact/6pGgoyBAJPrrF8LEWszHPa?sk=TfpZo6mZU2HiwoUFan_WeA)** (anyone signed in to the Vanderbilt Claude organization), or read the
+**[recorded walkthrough](docs/DEMO.md)** of every screen. The screenshots below walk through the October 28 meeting
 (the one where members really dissented) as a phone reader sees it, in order. All are in
 [tests/artifact-screenshots/walkthrough/](tests/artifact-screenshots/walkthrough/).
 
