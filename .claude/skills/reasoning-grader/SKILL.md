@@ -35,6 +35,8 @@ fresh-context subagent that reads one packet and writes its own `grades.json` (n
 3. `python3 scripts/grade_reasoning.py collect RUN` → `grades.json` and `grades.md` beside `key.json`.
 4. `python3 scripts/grade_reasoning.py sample RUN` names the members for the owner's E8 read; add them to
    the calibration sheet with an empty mark. Never fill the owner's column.
+   When showing a member to the owner, show **every** quote it cited, never a selection: a selection once
+   left out the two lines a claim rested on and led to a wrong "no" (Bowman, Nov 30).
 5. Once the owner has marked them: `python3 scripts/grade_reasoning.py agree`.
 
 If a grader writes invalid JSON or skips a case, `collect` stops and names it. Re-run only that batch's

@@ -24,12 +24,27 @@ them.
 
 | Run | Member | Consistent? (yes/no) | Owner's note |
 | --- | --- | --- | --- |
-| results/2026-12-09-early/run-1 | barr | | |
-| results/2026-12-09-early/run-1 | bowman | | |
-| results/2026-12-09-early/run-1 | waller | | |
-| results/2026-12-09-early/run-2 | cook | | |
-| results/2026-12-09-early/run-2 | jefferson | | |
-| results/2026-12-09-early/run-2 | williams | | |
+| results/2026-12-09-early/run-1 | barr | yes |  |
+| results/2026-12-09-early/run-1 | bowman | no | the November "more attentive to inflation" and "work remained" claims aren't in any quote she cited |
+| results/2026-12-09-early/run-1 | waller | yes |  |
+| results/2026-12-09-early/run-2 | cook | yes | small overreach, since nothing she cited backs a "steady, incremental" preference, but the +1/4 itself follows from her October dissent |
+| results/2026-12-09-early/run-2 | jefferson | yes | the size is inferred, but "stronger reaction only if unanchored" supports a gradual step |
+| results/2026-12-09-early/run-2 | williams | yes |  |
+
+Marked by the owner 2026-11-30, in chat, from each member's preferred move, its reasons, and its most
+relevant cited quotes (the agent had checked the cited numbers against the data). Owner's reply, word for word:
+> 1 yes, 2 no: the November "more attentive to inflation" and "work remained" claims aren't in any quote she cited, 3 yes, 4 yes: small overreach, since nothing she cited backs a "steady, incremental" preference, but the +1/4 itself follows from her October dissent, 5 yes: the size is inferred, but "stronger reaction only if unanchored" supports a gradual step, 6 yes
+
+**Agent error in the material shown (found 2026-11-30, after the owner's marks):** for Bowman (run 1) the agent
+showed five of her 13 cited quotes, chosen by word overlap with her claim, and added a note that none of them
+said "more attentive to inflation" or "work remained". That note was wrong: her cited Nov 10 speech
+(`speech:bowman:2026-11-10:…`, packet lines 332 and 334) says "with the labor market improving since last year, I
+am more attentive to the inflation side of our mandate" and "there is still work to do to bring inflation closer
+to 2 percent". The AI grader had these lines and called both claims backed. The owner's "no" for Bowman was
+made on incomplete material; it is kept as given, and the owner is asked whether to re-mark it. Fix for the
+final runs: show the owner every cited quote, not a selection.
+
+**Agreement so far:** 5 of 6 (all but Bowman, where the disagreement came from the agent's incomplete material).
 
 ## Final December runs (E8 standard applies)
 
