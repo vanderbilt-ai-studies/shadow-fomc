@@ -309,7 +309,7 @@ body.x-open { overflow: hidden; }
   .seat.pulse .dot { animation: none !important; }
 }
 /* D41: one linear walkthrough */
-.w-main { padding-block: 20px 120px; display: grid; gap: 18px; }
+.w-main { padding-block: 20px calc(var(--nav-h, 64px) + 56px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 18px; }
 .w-top { display: grid; gap: 10px; }
 #w-progress { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 .x-stamp { margin-top: 6px; }
@@ -320,7 +320,7 @@ body.x-open { overflow: hidden; }
   .w-top-row { display: grid; grid-template-columns: auto auto; grid-template-areas: "restart skip" "meet meet"; gap: 6px; }
   #w-restart { grid-area: restart; } #w-skip { grid-area: skip; justify-self: end; } .w-meet { grid-area: meet; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; }
   .w-meet .eyebrow { display: none; } .w-meet .x-btn { font-size: 0.8rem; padding: 4px 10px; }
-  .w-main { padding-block: 12px 110px; gap: 12px; }
+  .w-main { padding-block: 12px calc(var(--nav-h, 64px) + 48px + env(safe-area-inset-bottom, 0px)); gap: 12px; }
 }
 .w-stage { min-height: 0; gap: 16px; }
 .w-takeaway { font-size: clamp(1.45rem, 3.6vw, 2.1rem); font-weight: 800; letter-spacing: -0.015em; max-width: 44rem; }
@@ -329,8 +329,9 @@ body.x-open { overflow: hidden; }
 .w-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: 0.8rem; color: var(--muted); }
 .x-tag.mkt { color: var(--ink); background: transparent; border: 1px solid var(--muted); }
 .tw { position: relative; display: inline; }
-.def { position: absolute; left: 0; top: calc(100% + 6px); width: min(20rem, 80vw); z-index: 6; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.def { position: absolute; left: 0; top: calc(100% + 6px); width: min(20rem, 80vw); z-index: 8; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
 .def[hidden] { display: none; }
+.def.up { top: auto; bottom: calc(100% + 6px); }
 sup.fn { font: 600 0.7rem var(--font-mono); color: var(--accent); margin-left: 1px; }
 .w-legend .sw { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; }
 .x-table.show-actual .seat .vb.act { display: none !important; }
@@ -789,7 +790,9 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
       const d = $(b.getAttribute("aria-controls")), open = b.getAttribute("aria-expanded") !== "true";
       closeTerms();
       b.setAttribute("aria-expanded", String(open)); d.hidden = !open;
-      if (open) { d.style.left = "0px"; const r = d.getBoundingClientRect(), lim = document.documentElement.clientWidth - 12; if (r.right > lim) d.style.left = Math.round(lim - r.right) + "px"; if (d.getBoundingClientRect().left < 12) d.style.left = Math.round(12 - b.getBoundingClientRect().left) + "px"; }
+      if (open) { d.style.left = "0px"; const r = d.getBoundingClientRect(), lim = document.documentElement.clientWidth - 12; if (r.right > lim) d.style.left = Math.round(lim - r.right) + "px"; if (d.getBoundingClientRect().left < 12) d.style.left = Math.round(12 - b.getBoundingClientRect().left) + "px";
+        d.classList.remove("up"); const nav = $("w-nav"), floor = nav && !nav.hidden ? nav.getBoundingClientRect().top : window.innerHeight;
+        if (d.getBoundingClientRect().bottom > floor - 8 && b.getBoundingClientRect().top > d.offsetHeight + 60) d.classList.add("up"); }
     }));
   }
   const CAPTION = {
@@ -962,7 +965,13 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
     $("w-prev").disabled = xs.step === 0;
     $("w-next").hidden = key === "overview";
     $("w-next").textContent = xs.step === NSTEPS - 1 ? "Overview →" : "Next →";
+    padForNav();
   }
+  function padForNav() {
+    const nav = $("w-nav");
+    document.documentElement.style.setProperty("--nav-h", (nav && !nav.hidden ? Math.ceil(nav.getBoundingClientRect().height) : 0) + "px");
+  }
+  window.addEventListener("resize", padForNav);
   function go(i, animate) { render(i, animate); window.scrollTo(0, 0); const h = $("w-h"); if (h) h.focus({ preventScroll: true }); }
   function renderDots(M) {
     const sec = $("dots-sec"); if (!sec) return;
