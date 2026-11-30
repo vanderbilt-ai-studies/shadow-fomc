@@ -41,7 +41,7 @@ said "more attentive to inflation" or "work remained". That note was wrong: her 
 (`speech:bowman:2026-11-10:…`, packet lines 332 and 334) says "with the labor market improving since last year, I
 am more attentive to the inflation side of our mandate" and "there is still work to do to bring inflation closer
 to 2 percent". The AI grader had these lines and called both claims backed. The owner's "no" for Bowman was
-made on incomplete material; it is kept as given, and the owner is asked whether to re-mark it. Fix for the
+made on incomplete material; it is kept as given, and the owner was asked whether to re-mark it and replied "probably leave it", so the "no" stands. Fix for the
 final runs: show the owner every cited quote, not a selection.
 
 **Agreement so far:** 5 of 6 (all but Bowman, where the disagreement came from the agent's incomplete material).
