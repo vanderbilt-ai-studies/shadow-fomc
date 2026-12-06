@@ -28,3 +28,43 @@
 
 ## What I changed afterwards
 (Each change gets its own issue with a before and after screenshot.)
+
+## Practice run (Dec 5, 2026): simulated reader, does not count for E9
+
+**Who:** a fresh-context AI agent (Sonnet) told to play a non-economics sophomore with no outside
+knowledge of the Fed. It isn't a person and can't stand in for the official trial. It was run at the
+owner's request ("pretend youre a different person with no prior knowledge").
+**How:** every screen of the page was saved as text (all three meetings, every step, every collapsible
+overview section, the glossary), with each clickable item pointing to the screen it opens. The reader
+started on the screen that loads first and could open only what was clickable. It kept a 300-second
+clock (about 250 words a minute when reading, faster when skimming, 3 s per click).
+**Page state:** before the decision, so the right answers were (1) early prediction a 1/4-point rise,
+(2) not decided yet, (3) not known for December.
+
+| Field | Entry |
+| --- | --- |
+| Time used | about 221 s of 300 |
+| Path | opening screen (October selected) → December button → overview → December "How it scored" → glossary ("baseline") |
+| (1) December prediction | "raises the rate by a quarter point (to about 4-4.25%), everyone voting yes (12-0)", sure |
+| (2) Actual decision | "I don't know. The page says it hasn't happened yet", sure |
+| (3) Beat the baselines? | December too early; a right call would only match the market. Practice meetings: tied the market on the rate, tied the majority guess on votes, beat copy-last on the statement |
+| Pass? | All three answered correctly for the page's state today (practice only) |
+
+**Where it got stuck (its words, summarized):**
+1. The first screen has October selected, but the text is about December, so it wasn't sure which
+   meeting the page was about. It had to click December itself.
+2. It wasn't sure whether "Start: walk through one meeting" or "Skip to the overview" was the quick way
+   to the answers. It guessed the overview.
+3. The overview is about 1,500 words. The answers are spread across the December box, the results cards and the
+   timeline, and "not decided yet" appears only about halfway down.
+4. A card labeled "Early prediction (official one comes from the final runs)" with a pending badge made it unsure whether the prediction counts.
+5. "22 of 24 simulated member preferences" next to "vote 12-0" looked inconsistent.
+6. It couldn't tell whether the badges ("ties best baseline", "ahead of baselines", "mixed") were good or bad.
+7. December "How it scored": the baseline "Last meeting's dissenters dissent again: Hammack and Cook" read as a contradiction of "12-0, no dissents".
+8. Words it didn't know: dissent, dots, similarity, precision/recall, parity, tokens, second calls, pooled.
+
+**Its one suggested change:** a short box at the top of the first screen with the three answers
+(the December prediction; "the Fed hasn't decided yet"; the practice results against the simple guesses),
+and December selected by default instead of October.
+
+**Outcome:** not decided yet (owner's call).
