@@ -67,4 +67,15 @@ clock (about 250 words a minute when reading, faster when skimming, 3 s per clic
 (the December prediction; "the Fed hasn't decided yet"; the practice results against the simple guesses),
 and December selected by default instead of October.
 
-**Outcome:** not decided yet (owner's call).
+**Outcome (owner: "Yes, fix both"):**
+1. **Three labeled answers on the opening screen**, replacing the "So far" paragraph:
+   "What does it predict for December?", "What did the Fed decide?", "Did it beat the simple guesses?".
+   They're generated from the results. Before the decision they say the Fed hasn't announced yet. Afterwards they give the
+   actual decision and whether the rate call beat, matched or lost to the market and "no change". Member names are never
+   shown there. Tests: `test_opening_screen_gives_the_three_answers`, `test_opening_answers_after_the_decision`.
+2. **December opens first once it's decided.** This was already the rule, but with both early and final runs the early ones
+   would have opened, because "early" sorts first. Now the official final runs open first.
+   Test: `test_decided_final_runs_open_first`.
+Not changed: the overview's length, the 22-of-24 vs 12–0 wording, the badge words, and the
+"last meeting's dissenters" baseline wording. The three answers now sit above all of these, so a reader
+needn't reach them to answer the questions.

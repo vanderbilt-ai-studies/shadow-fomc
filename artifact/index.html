@@ -375,7 +375,10 @@ sup.fn { font: 600 0.7rem var(--font-mono); color: var(--accent); margin-left: 1
 .w-pend-row { border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; display: grid; gap: 4px; align-content: start; }
 .w-pend-row h4 { margin: 0 0 2px; }
 .w-pend-row p { margin: 0; font-size: 0.92rem; }
-.w-sofar { font-size: 1.02rem; font-weight: 500; }
+.w-answers { margin: 18px 0 22px; padding: 0; display: grid; gap: 10px; }
+.w-answers > div { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; }
+.w-answers dt { font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.w-answers dd { margin: 2px 0 0; font-size: 1.02rem; font-weight: 500; }
 .w-limits-short { border-left: 3px solid var(--warn); padding-left: 10px; }
 .w-over { display: grid; gap: 16px; }
 .w-over h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 800; }
@@ -834,10 +837,10 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
       "<h1 id='w-h' tabindex='-1'>Can AI agents predict a Federal Reserve rate decision?</h1>" +
       "<p class='w-lead'>" + termify("The Federal Reserve's rate committee, the [[fomc|FOMC]], meets eight times a year to set a quarter-point-wide [[range|target range]] for the interest rate banks charge each other overnight.") + "</p>" +
       "<p class='w-lead'>This project simulates each meeting with " + R.member_skills + " AI members, each built only from a real member's public speeches and votes, using only what was public beforehand, then grades the result against what the real committee did. December is predicted before it happens; two past meetings were re-run afterwards as practice.</p>" +
-      (D.project && D.project.so_far ? "<p class='finding w-sofar'><span>" + esc(D.project.so_far) + "</span></p>" : "") +
+      (D.project && D.project.answers ? "<dl class='w-answers' aria-label='The answer so far'>" + D.project.answers.map((x) => "<div><dt>" + esc(x.q) + "</dt><dd>" + esc(x.a) + "</dd></div>").join("") + "</dl>" : "") +
       "<button type='button' class='cta w-start' id='w-start'>Start: walk through one meeting →</button>" +
       "<div class='x-meetings w-switch' role='group' aria-label='Choose a meeting'><span class='eyebrow'>Meeting</span>" + meetingButtons() + "</div>" +
-      "<p class='note'>" + esc(mLabel(m)) + " is selected" + (m.actual_vote && m.actual_vote.dissenters.length ? " because members really dissented at it." : ".") + " " +
+      "<p class='note'>" + esc(mLabel(m)) + " is selected" + (m.kind === "headline" && m.actual_vote ? ": it's the live test, predicted before the decision." : m.actual_vote && m.actual_vote.dissenters.length ? " because members really dissented at it." : ".") + " " +
       "<a href='#' id='w-skip0'>Skip to the overview</a></p>" +
       (D.notice ? "<p class='note w-notice'><strong>" + esc(D.notice.title) + ":</strong> " + esc(D.notice.text) + "</p>" : "") + "</div>";
   }

@@ -831,8 +831,9 @@ def explainer(backtests: List[dict], headline: dict) -> dict:
         metas.append(full(rec, "backtest", ""))
     for v, rec in sorted((headline.get("runs_by_variant") or {}).items()):
         metas.append(full(rec, "headline", rec.get("variant") or v))
-    # D41: open on the meeting with real dissents; the headline becomes the default once it has an actual result.
-    default = next((m["id"] for m in metas if m["kind"] == "headline" and m.get("actual_vote")), None) or (
+    # D41: open on the meeting with real dissents; the headline (official final runs first) becomes the default once it has an actual result.
+    decided = sorted((m for m in metas if m["kind"] == "headline" and m.get("actual_vote")), key=lambda m: m["variant"] != "final")
+    default = (decided[0]["id"] if decided else None) or (
         max(metas, key=lambda m: (len((m.get("actual_vote") or {}).get("dissenters", [])), m["meeting_end"]))["id"] if metas else None)
     return {"meetings": metas, "default": default,
             "steps": [{"key": "inputs", "name": "The inputs"}, {"key": "committee", "name": "The committee"}, {"key": "tally", "name": "The Chair's tally"},
@@ -958,6 +959,48 @@ def date_span(a: str, b: str) -> str:
 
 def pct(x: float) -> str:
     return f"{x:g}%"
+
+
+def move_size(k) -> float:
+    """Percentage points moved by a decision key (raise_25 -> 0.25, lower_50 -> -0.5, hold -> 0)."""
+    if not k or k == "hold":
+        return 0.0
+    return (1 if k.startswith("raise") else -1) * int(k.split("_")[1]) / 100
+
+
+def opening_answers(day, prediction, kind_note, ps, pred_key, market_top, past_text, actual_rng=None) -> list:
+    """Opening screen: the three things a newcomer should be able to say after five minutes (E9),
+    generated from the results. ps is the pooled score once the decision is known, else None."""
+    q1 = (prediction + (" " + kind_note if kind_note else "")).strip()
+    if ps is None:
+        q2 = (f"Not announced yet. The Fed announces on {long_date(day)} at 2 p.m. ET; this page is updated afterwards."
+              if day else "Not announced yet.")
+        parity = (f" With {pct(market_top[1])} of market odds already on {opt_text(market_top[0])}, a right rate call would only match the market."
+                  if market_top and market_top[0] == pred_key and market_top[1] >= PARITY else "")
+        q3 = "For December, scored after the decision." + parity + (" At the two past meetings, re-run as practice: " + past_text if past_text else "")
+    else:
+        act = ps["actual_decision"]
+        dis = ps.get("actual_dissenters") or []
+        q2 = (opt_text(act).capitalize() + (f", to {rate_range(actual_rng)}" if actual_rng else "")
+              + f"; vote {ps['actual_vote'].replace('-', '–')}"
+              + (f", with {len(dis)} dissent{'s' if len(dis) != 1 else ''}." if dis else ", no dissents."))
+        m = bool(ps["decision_right"])
+        def cmp(name, b):
+            if b is None:
+                return f"no {name} was recorded"
+            if m and not b:
+                return f"beat {name} (it was wrong)"
+            if m and b:
+                return f"matched {name} (both right)"
+            if not m and b:
+                return f"lost to {name} (it was right)"
+            return f"did no better than {name} (both wrong)"
+        mb = ps.get("market_baseline")
+        q3 = (f"On the rate, the prediction was {'right' if m else 'wrong'}: it {cmp('the market', mb['right'] if mb else None)} "
+              f"and {cmp('“no change”', act == 'hold')}. Dissents and the statement are scored in “How it scored”.")
+    return [{"q": "What does it predict for December?", "a": q1},
+            {"q": "What did the Fed decide?", "a": q2},
+            {"q": "Did it beat the simple guesses?", "a": q3}]
 
 
 def project(out: dict, results_dir: Path) -> dict:
@@ -1124,11 +1167,30 @@ def project(out: dict, results_dir: Path) -> dict:
     ]
     cards = {c["key"]: c for c in out["summary"]["cards"]}
     past = [c for k, c in cards.items() if k != "december"]
-    so_far = ("So far: " + (cards["rate"]["verdict"].replace("Right at 2 of 2 meetings", "right on the rate at both past meetings").replace("Right at", "right on the rate at").replace(": no edge over the market yet.", ".") if "rate" in cards else "")
-              + (" On votes it only tied the simple guess that everyone votes with the majority" if cards.get("votes", {}).get("tone") in ("tie", "mixed") else "")
-              + ("; on the statement it beat copying the last one." if cards.get("statement", {}).get("tone") == "ahead" else ".")
-              + (f" The real test is {short_date(day)}: early prediction {dec['prediction'][0].lower() + dec['prediction'][1:]}" if official else "")) if past else ""
-    return {"so_far": so_far, "limits_short": LIMITS_SHORT, "testing": [{"title": t, "text": x} for t, x in TESTING_CAUGHT],
+    past_bits = []
+    if "rate" in cards:
+        past_bits.append(cards["rate"]["verdict"].replace("Right at 2 of 2 meetings", "right on the rate at both").replace("Right at", "right on the rate at")
+                         .replace(": no edge over the market yet.", "").rstrip("."))
+    if cards.get("votes", {}).get("tone") in ("tie", "mixed"):
+        past_bits.append("on votes it only tied the simple guess that everyone votes with the majority")
+    if cards.get("statement", {}).get("tone") == "ahead":
+        past_bits.append("on the statement it beat copying the last one")
+    past_text = ("; ".join(past_bits) + ".") if past_bits else ""
+    if official:
+        made = short_date(official["runs"][0]["assembled_at"][:10])
+        when = f" on {date_span(fin['last_data_day'], fin['meeting_start'])}" if fin else ""
+        kind_note = ("This is the official prediction, committed before the decision." if final else
+                     f"This is the early prediction ({made}); the official one comes from the final runs{when}.")
+    else:
+        kind_note = ""
+    mtop = (max(market["probabilities"].items(), key=lambda x: x[1]) if market else None)
+    actual_rng = None
+    if scored and official and (first.get("decision") or {}).get("target_range"):
+        lo, hi = first["decision"]["target_range"]
+        shift = move_size(ps["actual_decision"]) - move_size(pred_key)
+        actual_rng = [lo + shift, hi + shift]
+    answers = opening_answers(day, dec.get("prediction", "Not made yet."), kind_note, ps if scored else None, pred_key, mtop, past_text, actual_rng)
+    return {"answers": answers, "limits_short": LIMITS_SHORT, "testing": [{"title": t, "text": x} for t, x in TESTING_CAUGHT],
             "december": dec, "judged": judged,
             "honest": [{"title": t, "text": x} for t, x in honest],
             "decisions": [{"title": t, "text": x} for t, x in DECISIONS],

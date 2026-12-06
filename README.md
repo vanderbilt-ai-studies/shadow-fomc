@@ -1,7 +1,7 @@
 # Shadow FOMC
 
 *AI 1010 final project (solo) · **Status (2026-11-29): backtests scored; December early prediction
-committed and its reasoning graded; December final runs Dec 7–8; scoring Dec 9.** All 204 tests pass at
+committed and its reasoning graded; December final runs Dec 7–8; scoring Dec 9.** All 206 tests pass at
 the latest commit (`python3 -m unittest discover -s tests`). Every run records the commit it ran against in its `run.json`.*
 
 A simulation of the Federal Reserve's rate committee (FOMC). Each of the 12 voting members is an

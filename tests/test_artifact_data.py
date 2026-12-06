@@ -400,7 +400,7 @@ class ArtifactDataTests(unittest.TestCase):
 
     def test_project_text_has_no_internal_codes(self):
         P = self.data["project"]
-        text = " ".join([P["so_far"], P["limits_short"], P["judged"]["intro"]] + [r["status"] + " " + r["standard"] for r in P["judged"]["rows"]]
+        text = " ".join([x["q"] + " " + x["a"] for x in P["answers"]] + [P["limits_short"], P["judged"]["intro"]] + [r["status"] + " " + r["standard"] for r in P["judged"]["rows"]]
                         + [x["text"] for k in ("honest", "decisions", "testing", "credits") for x in P[k]]
                         + [m["role_line"] for m in self.data["explainer"]["meetings"]])
         self.assertEqual(re.findall(r"\bD\d{1,2}\b|\bE\d\b|\b[0-9a-f]{7}\b|raise_25|lower_25", text), [])
@@ -410,12 +410,42 @@ class ArtifactDataTests(unittest.TestCase):
         self.assertIn("the real Logan called for more rate rises", t)
         self.assertNotIn("simulated Logan signaled", t)
 
-    def test_opening_screen_gives_the_answer(self):
-        so = self.data["project"]["so_far"]
-        self.assertTrue(so.startswith("So far:"))
+    def test_opening_screen_gives_the_three_answers(self):
+        """Practice peer trial (Dec 5): the opening screen answers the three E9 questions, from data."""
+        A = self.data["project"]["answers"]
+        self.assertEqual([x["q"] for x in A], ["What does it predict for December?", "What did the Fed decide?", "Did it beat the simple guesses?"])
+        html = PAGE.read_text()
+        self.assertIn("D.project.answers", html)
+        for x in A:
+            self.assertTrue(x["a"])
+            self.assertNotIn(x["a"], html)                               # generated, not written into the page
         if any(c["key"] == "rate" and c["tone"] == "tie" for c in self.data["summary"]["cards"]):
-            self.assertIn("so was market pricing", so)
-        self.assertIn("D.project.so_far", PAGE.read_text())
+            self.assertIn("so was market pricing", A[2]["a"])
+        P = (self.data["headline"].get("runs_by_variant") or {})
+        if P and not any(((r.get("pooled") or {}).get("score") or {}).get("available") for r in P.values()):
+            self.assertTrue(A[1]["a"].startswith("Not announced yet."))
+            self.assertTrue(A[2]["a"].startswith("For December, scored after the decision."))
+
+    def test_opening_answers_after_the_decision(self):
+        ps = {"actual_decision": "raise_25", "actual_vote": "11-1", "actual_dissenters": ["X"], "decision_right": True,
+              "market_baseline": {"right": True}}
+        A = bad.opening_answers("2026-12-09", "A 1/4-point rise; vote 12–0, no dissents.", "This is the official prediction, committed before the decision.",
+                                ps, "raise_25", ("raise_25", 98.1), "past.", [4.0, 4.25])
+        self.assertEqual(A[1]["a"], "A 1/4-point rise, to 4 to 4-1/4 percent (4%–4.25%); vote 11–1, with 1 dissent.")
+        self.assertIn("right: it matched the market (both right) and beat “no change” (it was wrong)", A[2]["a"])
+        self.assertNotIn("X", A[1]["a"] + A[2]["a"])                       # no member names on the opening screen
+        wrong = dict(ps, actual_decision="hold", decision_right=False, actual_dissenters=[], market_baseline={"right": False})
+        A = bad.opening_answers("2026-12-09", "p", "", wrong, "raise_25", None, "", None)
+        self.assertEqual(A[1]["a"], "A hold; vote 11–1, no dissents.")
+        self.assertIn("wrong: it did no better than the market (both wrong) and lost to “no change” (it was right)", A[2]["a"])
+        self.assertIn("no the market was recorded", bad.opening_answers("d", "p", "", dict(ps, market_baseline=None), "raise_25", None, "")[2]["a"])
+
+    def test_decided_final_runs_open_first(self):
+        b = self.data["backtests"]
+        if len(b) < 2:
+            self.skipTest("needs two past meetings to stand in for early and final")
+        fake = bad.explainer([], {"runs_by_variant": {"early": dict(b[1], variant="early"), "final": dict(b[0], variant="final")}})
+        self.assertEqual(fake["default"], b[0]["snapshot"])               # final, though early sorts first and is later
 
     def test_december_card_uses_plain_words(self):
         card = self.data["summary"]["cards"][0]

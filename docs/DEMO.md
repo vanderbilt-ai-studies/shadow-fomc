@@ -10,8 +10,10 @@ Nov 30, 2026 (commit 358a85a). To run it yourself: `python3 scripts/build_artifa
 *Everything marked Simulated was written by AI and was never said by any Federal Reserve official.*
 
 ## The opening screen
-The question, the answer so far, and a meeting picker: two past meetings re-run as practice, and the
-December meeting predicted before it happens.
+The question, then three labeled answers generated from the results: what it predicts for December,
+what the Fed decided ("not announced yet" until Dec 9), and whether it beat the simple guesses. Below
+them, a meeting picker: two past meetings re-run as practice, and December predicted before it happens.
+(Opening screen recaptured Dec 5, after the practice peer trial.)
 
 ![Opening screen](demo/00-opening.jpg)
 
