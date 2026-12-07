@@ -56,8 +56,8 @@ Manual checks against federalreserve.gov. Most checks are now automated in [veri
 ## 2026-12-09-final
 
 - [x] Previous statement (2026-10-28) matches [the Fed's page](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm) word for word — *covered by the automated check in [verification-report.md](verification-report.md) (PASS, Nov 12)*
-- [ ] Roster (12 voters, from minutes of the 2026-10-28 meeting) is right for this meeting; Chair: Kevin Warsh
-- [ ] No Board changes or alternates between the previous meeting and this one
+- [x] Roster (12 voters, from minutes of the 2026-10-28 meeting) is right for this meeting; Chair: Kevin Warsh — *checked Dec 7 against the Fed's FOMC page (updated Nov 18) and press releases through Dec 4 (no personnel releases Oct 29–Dec 7); owner approved: "Yes, all three"*
+- [x] No Board changes or alternates between the previous meeting and this one — *checked Dec 7 against the Fed's FOMC page (updated Nov 18) and press releases through Dec 4 (no personnel releases Oct 29–Dec 7); owner approved: "Yes, all three"*
 - [x] SEP (2026-09-16) medians and dot counts match [the projection materials](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm) — *cross-check*
 - [x] Dissents 2025-12-10: Stephen I. Miran (rate, dovish), Austan D. Goolsbee (rate, hawkish), Jeffrey R. Schmid (rate, hawkish) — [statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a.htm) — *second cross-check*
 - [x] Dissents 2026-01-28: Stephen I. Miran (rate, dovish), Christopher J. Waller (rate, dovish) — [statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20260128a.htm) — *second cross-check*
