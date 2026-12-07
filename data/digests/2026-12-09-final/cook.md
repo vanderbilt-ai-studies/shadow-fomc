@@ -2,15 +2,25 @@
 
 Snapshot `2026-12-09-final`. Verbatim sentences selected mechanically (D25); each cites its item id.
 
-Newest own item: 2026-09-30 (59 days before the Fed-communication cutoff 2026-11-28) — **STALE: more than a month before the cutoff; treat the current view as inferred**.
+Newest own item: 2026-11-20 (8 days before the Fed-communication cutoff 2026-11-28).
 
 ### Key stance statements (strongest, newest first)
+- 2026-11-20: "I preferred to raise the target range another 1/4 percentage point." [speech:cook:2026-11-20:cook20261120a-htm]
+- 2026-11-20: "When trade relationships between major economies are altered, other countries must decide how to respond: whether to deepen commercial ties elsewhere, reconfigure supply chains, or wait for greater clarity before committing to new investment." [speech:cook:2026-11-20:cook20261120a-htm]
 - 2026-09-28: "We could lower the federal funds rate in an attempt to bring down high unemployment, but that could risk fueling inflation." [speech:cook:2026-09-28:cook20260928a-htm]
 - 2026-09-28: "The labor market appears to be well positioned to handle an increase in rates." [speech:cook:2026-09-28:cook20260928a-htm]
 - 2026-08-05: "Still, I would support an increase, if it becomes necessary to bring inflation down." [speech:cook:2026-08-05:cook20260805a-htm]
-- 2026-08-05: "Thus, while we might be able to afford to wait for longer in a different environment, we do not have that luxury in this one." [speech:cook:2026-08-05:cook20260805a-htm]
-- 2026-07-15: "I look forward to engaging with my fellow Committee members at our next meeting in two weeks." [speech:cook:2026-07-15:cook20260715a-htm]
 - 2026-05-27: "But as a student of Paul Romer and endogenous growth more generally, I have been waiting for this moment when the post-WWII investment in the knowledge economy would increase the arrival rate of ideas." [speech:cook:2026-05-27:cook20260527a-htm]
+
+### 2026-11-20 · speech · The U.S. Economy in Global Context
+- "When trade relationships between major economies are altered, other countries must decide how to respond: whether to deepen commercial ties elsewhere, reconfigure supply chains, or wait for greater clarity before committing to new investment." [speech:cook:2026-11-20:cook20261120a-htm]
+- "The Federal Open Market Committee in September raised the target range for the federal funds rate to 3-3/4 to 4 percent to support a timelier return to the 2 percent objective." [speech:cook:2026-11-20:cook20261120a-htm]
+- "I preferred to raise the target range another 1/4 percentage point." [speech:cook:2026-11-20:cook20261120a-htm]
+- "Two main reasons informed my decision to dissent." [speech:cook:2026-11-20:cook20261120a-htm]
+- "As a result, holding our policy rate steady will lead to a positive and widening output gap and increasing inflationary pressure." [speech:cook:2026-11-20:cook20261120a-htm]
+- "Inflation has been above target for more than five and a half years, and every additional day poses greater risk that price- and wage-setters will adjust their inflation expectations upward." [speech:cook:2026-11-20:cook20261120a-htm]
+- "In a different environment, the Committee could afford to be patient, but I continue to believe that in this economic climate we do not have that luxury." [speech:cook:2026-11-20:cook20261120a-htm]
+- "Based on the most recent data available at the time, I saw risks to our mandate tilting toward inflation and noted that the longer inflation remains above target, the greater the probability that higher inflation will become entrenched in expectations." [speech:cook:2026-11-20:cook20261120a-htm]
 
 ### 2026-09-30 · speech · The Dual Mandate in Rural America
 - "As you can see in Figure 1, the unemployment rate in rural communities has generally been quite close to the national unemployment rate, with the exception of the pandemic period when it rose less and recovered more quickly." [speech:cook:2026-09-30:cook20260930a-htm]
@@ -22,12 +32,10 @@ Newest own item: 2026-09-30 (59 days before the Fed-communication cutoff 2026-11
 - "AI and the Labor Market While AI's implications for inflation are increasingly notable, the technology's potential effects on the labor market have long captured the public's attention and deserve policymakers' close study." [speech:cook:2026-09-28:cook20260928a-htm]
 - "In that case, we at the Fed would have limited tools." [speech:cook:2026-09-28:cook20260928a-htm]
 - "We could lower the federal funds rate in an attempt to bring down high unemployment, but that could risk fueling inflation." [speech:cook:2026-09-28:cook20260928a-htm]
-- "I am constantly evaluating the broadest possible set of data and considering the evolving outlook and the balance of risks when making policy decisions." [speech:cook:2026-09-28:cook20260928a-htm]
 - "The labor market appears to be well positioned to handle an increase in rates." [speech:cook:2026-09-28:cook20260928a-htm]
 
 ### 2026-08-05 · speech · Outlook for the U.S. and Alaskan Economies
 - "Taken together, these developments have shifted the balance of risks toward inflation and away from the labor market." [speech:cook:2026-08-05:cook20260805a-htm]
-- "That rate has barely changed from a year earlier and aligns with what many economists believe is the natural rate of unemployment." [speech:cook:2026-08-05:cook20260805a-htm]
 - "As I have described, inflation is too high, and I consider the risks to the inflation side of the dual mandate higher than the risks to the employment side at this point." [speech:cook:2026-08-05:cook20260805a-htm]
 - "Still, I would support an increase, if it becomes necessary to bring inflation down." [speech:cook:2026-08-05:cook20260805a-htm]
 - "If I do not see signs of continued disinflation soon, I am prepared to act." [speech:cook:2026-08-05:cook20260805a-htm]
@@ -38,14 +46,12 @@ Newest own item: 2026-09-30 (59 days before the Fed-communication cutoff 2026-11
 - "Though the labor market had been fairly solid through that spring, many forecasters expected the unemployment rate would step up, as uncertainty related to trade policy weighed on the economy." [speech:cook:2026-07-15:cook20260715a-htm]
 - "As a whole, I see a notable shift in the balance of risks relative to a year or so ago, with inflation risks now outweighing employment risks." [speech:cook:2026-07-15:cook20260715a-htm]
 - "Firms' pricing and wage decisions may depend more on what inflation has been rather than its source—implying a risk that the high inflation we have seen boosts inflation going forward.6 Nevertheless, I am comforted that medium- and long-run inflation expectations appear mostly anchored." [speech:cook:2026-07-15:cook20260715a-htm]
-- "Anchored inflation expectations comfort me only to the extent that they tell me that people believe we will do what is necessary to get inflation to target—they do not tell us what those policy actions need to be." [speech:cook:2026-07-15:cook20260715a-htm]
 - "I look forward to engaging with my fellow Committee members at our next meeting in two weeks." [speech:cook:2026-07-15:cook20260715a-htm]
 
 ### 2026-05-27 · speech · The Opportunities and Risks AI Presents for the Economy and Financial System
 - "But as a student of Paul Romer and endogenous growth more generally, I have been waiting for this moment when the post-WWII investment in the knowledge economy would increase the arrival rate of ideas." [speech:cook:2026-05-27:cook20260527a-htm]
 - "I see elevated risks to both sides of our mandate, and from a risk-management perspective, I currently believe that the right course of action is to hold rates steady." [speech:cook:2026-05-27:cook20260527a-htm]
 - "However, I want to be clear about my risk assessment: The risks remain tilted toward higher inflation.4 In my baseline forecast, disinflation should resume in upcoming months without having to raise rates." [speech:cook:2026-05-27:cook20260527a-htm]
-- "After five years of above-target inflation, I am particularly attuned to the risk that elevated inflation will become embedded in price- and wage-setting behavior." [speech:cook:2026-05-27:cook20260527a-htm]
 
 ### 2026-02-24 · speech · Opening Remarks for the “AI and Productivity across the Economy” Panel
 - "First, if AI continues to raise productivity, economic growth could remain strong, even as churn in the labor market leads to an increase in unemployment." [speech:cook:2026-02-24:cook20260224a-htm]

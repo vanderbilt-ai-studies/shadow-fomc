@@ -1,13 +1,13 @@
 {
  "series_id": "PCEPILFE",
  "name": "Core PCE inflation",
- "as_of": "2026-11-12",
- "vintage_date": "2026-10-29",
- "provisional": true,
+ "as_of": "2026-12-07",
+ "vintage_date": "2026-11-25",
+ "provisional": false,
  "target_as_of": "2026-12-07",
  "latest": {
-  "date": "2026-09-01",
-  "value": "130.902"
+  "date": "2026-10-01",
+  "value": "131.312"
  },
  "observations": [
   {
@@ -184,11 +184,15 @@
   },
   {
    "date": "2026-08-01",
-   "value": "130.489"
+   "value": "130.505"
   },
   {
    "date": "2026-09-01",
-   "value": "130.902"
+   "value": "130.929"
+  },
+  {
+   "date": "2026-10-01",
+   "value": "131.312"
   }
  ],
  "derived": {
@@ -320,11 +324,15 @@
    },
    {
     "date": "2026-08-01",
-    "value": 3.03
+    "value": 3.05
    },
    {
     "date": "2026-09-01",
-    "value": 3.12
+    "value": 3.14
+   },
+   {
+    "date": "2026-10-01",
+    "value": 3.26
    }
   ]
  },

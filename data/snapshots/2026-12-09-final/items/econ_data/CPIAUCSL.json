@@ -1,9 +1,9 @@
 {
  "series_id": "CPIAUCSL",
  "name": "CPI inflation",
- "as_of": "2026-11-12",
+ "as_of": "2026-12-07",
  "vintage_date": "2026-11-10",
- "provisional": true,
+ "provisional": false,
  "target_as_of": "2026-12-07",
  "latest": {
   "date": "2026-10-01",

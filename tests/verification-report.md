@@ -1,17 +1,16 @@
 # Verification report
 
-Generated 2026-11-29 12:15 EST by `scripts/verify_snapshot.py`, which runs after every collector. **Skim the first two sections**; the table below is the detail.
+Generated 2026-12-07 11:39 EST by `scripts/verify_snapshot.py`, which runs after every collector. **Skim the first two sections**; the table below is the detail.
 
-**4 snapshots · 85 passed · 2 failed · 1 need you · 49 notes**
+**4 snapshots · 87 passed · 0 failed · 0 need you · 50 notes**
 
 ## Failed
 
-- **2026-12-09-final** — Digests: every quote appears word for word in its cited item (D25): barr.md: cites speech:barr:2026-02-17:barr20260217a-htm, not in the snapshot; bowman.md: cites speech:bowman:2026-10-06:bowman20261006a-htm, not in the snapshot; bowman.md: cites speech:bowman:2026-10-06:bowman20261006a-htm, not in the snapshot; bowman.md: cites speech:bowman:2026-10-06:bowman20261006a-htm, not in the snapshot; briefing.md: cites fed:minutes-2026-09-16, not in the snapshot
-- **2026-12-09-final** — Digests: strongest stance sentences, Chair conclusions, minutes policy discussion, market expectations included (D27, D28): Williams: 1 of top 5 missing, e.g. "But the current stance of monetary policy is well positioned to balanc"; Barr: 1 of top 5 missing, e.g. "If the economy evolves as I currently forecast, I expect it will be ap"; Jefferson: 1 of top 5 missing, e.g. "Conversely, if the neutral rate declines, then policy effectively beco"; Cook: 1 of top 5 missing, e.g. "I preferred to raise the target range another 1/4 percentage point."; briefing: 16 minutes policy-discussion sentences missing
+None.
 
 ## Needs you
 
-- **2026-12-09-final** — Economic data: provisional — as-of date still in the future: collected with today's data; rerun collect_econ_data.py on or after 2026-12-07
+None.
 
 ## All checks
 
@@ -70,7 +69,7 @@ Generated 2026-11-29 12:15 EST by `scripts/verify_snapshot.py`, which runs after
 | Economic data: missing observations in a series | INFO | UNRATE: no observation before 2025-11-01; CPIAUCSL: no observation before 2025-11-01; CPILFESL: no observation before 2025-11-01 |
 | Economic data: latest values are the vintage in effect on the as-of date | PASS | all match ALFRED's revision history (DGS10 skipped: not revised) |
 | Economic data: latest values that are later estimates, not first releases | INFO | GDPC1 2026-04-01 (first release 24270.599, as-of value 24408.011) |
-| Economic data: values revised since (shows the snapshot isn't today's data) | INFO | PAYEMS 2026-09-01: 159044 then, 159128 now; PCEPI 2026-08-01: 131.579 then, 131.625 now; PCEPILFE 2026-08-01: 130.455 then, 130.505 now; CES0500000003 2026-09-01: 37.81 then, 37.86 now |
+| Economic data: values revised since (shows the snapshot isn't today's data) | INFO | PAYEMS 2026-09-01: 159044 then, 159071 now; PCEPI 2026-08-01: 131.579 then, 131.625 now; PCEPILFE 2026-08-01: 130.455 then, 130.505 now; CES0500000003 2026-09-01: 37.81 then, 37.88 now |
 | Vote counts add up | PASS | 8 meetings, 15 dissents |
 | Dissent type and lean labeled | PASS | every dissent has type (rate/guidance) and lean |
 | Previous meeting's dissenters (2026-09-16) are in the roster | PASS | no dissents |
@@ -110,6 +109,7 @@ Generated 2026-11-29 12:15 EST by `scripts/verify_snapshot.py`, which runs after
 | Economic data: missing observations in a series | INFO | UNRATE: no observation before 2025-11-01; CPIAUCSL: no observation before 2025-11-01; CPILFESL: no observation before 2025-11-01 |
 | Economic data: latest values are the vintage in effect on the as-of date | PASS | all match ALFRED's revision history (DGS10 skipped: not revised) |
 | Economic data: latest values that are later estimates, not first releases | INFO | GDPC1 2026-07-01 (first release 24611.077, as-of value 24665.201) |
+| Economic data: values revised since (shows the snapshot isn't today's data) | INFO | PAYEMS 2026-10-01: 159293 then, 159215 now; CES0500000003 2026-10-01: 38 then, 38.02 now |
 | Vote counts add up | PASS | 8 meetings, 15 dissents |
 | Dissent type and lean labeled | PASS | every dissent has type (rate/guidance) and lean |
 | Previous meeting's dissenters (2026-10-28) are in the roster | PASS | Lisa D. Cook, Beth M. Hammack |
@@ -139,16 +139,15 @@ Generated 2026-11-29 12:15 EST by `scripts/verify_snapshot.py`, which runs after
 | --- | --- | --- |
 | Nothing past its cutoff; manifest valid | PASS | 118 items |
 | Manual spot-checks still open | INFO | 2 box(es) in tests/spot-checks.md not covered by automation or a cross-check |
-| Digests: every quote appears word for word in its cited item (D25) | FAIL | barr.md: cites speech:barr:2026-02-17:barr20260217a-htm, not in the snapshot; bowman.md: cites speech:bowman:2026-10-06:bowman20261006a-htm, not in the snapshot; bowman.md: cites speech:bowman:2026-10-06:bowman20261006a-htm, not in the snapshot; bowman.md: cites speech:bowman:2026-10-06:bowman20261006a-htm, not in the snapshot; briefing.md: cites fed:minutes-2026-09-16, not in the snapshot |
-| Digests: members whose newest item is more than a month before the cutoff | INFO | cook (2026-09-30, 59 days), jefferson (2026-10-01, 58 days), kashkari (2026-07-31, 120 days), powell (2026-05-31, 181 days), warsh (2026-08-28, 92 days), williams (2026-09-29, 60 days) |
-| Digests: strongest stance sentences, Chair conclusions, minutes policy discussion, market expectations included (D27, D28) | FAIL | Williams: 1 of top 5 missing, e.g. "But the current stance of monetary policy is well positioned to balanc"; Barr: 1 of top 5 missing, e.g. "If the economy evolves as I currently forecast, I expect it will be ap"; Jefferson: 1 of top 5 missing, e.g. "Conversely, if the neutral rate declines, then policy effectively beco"; Cook: 1 of top 5 missing, e.g. "I preferred to raise the target range another 1/4 percentage point."; briefing: 16 minutes policy-discussion sentences missing |
+| Digests: every quote appears word for word in its cited item (D25) | PASS | 534 quotes in 13 files |
+| Digests: members whose newest item is more than a month before the cutoff | INFO | kashkari (2026-07-31, 120 days), powell (2026-05-31, 181 days) |
+| Digests: strongest stance sentences, Chair conclusions, minutes policy discussion, market expectations included (D27, D28) | PASS | 12 members covered |
 | Economic data: every agreed series present (D8) | PASS | 9 series |
-| Economic data: as-of and vintage dates before the data cutoff | PASS | as of 2026-11-12 |
-| Economic data: provisional — as-of date still in the future | NEEDS YOU | collected with today's data; rerun collect_econ_data.py on or after 2026-12-07 |
+| Economic data: as-of and vintage dates before the data cutoff | PASS | as of 2026-12-07 |
 | Economic data: derived figures recompute from raw values (matched by calendar date) | PASS | every derived value agrees |
 | Economic data: missing observations in a series | INFO | UNRATE: no observation before 2025-11-01; CPIAUCSL: no observation before 2025-11-01; CPILFESL: no observation before 2025-11-01 |
 | Economic data: latest values are the vintage in effect on the as-of date | PASS | all match ALFRED's revision history (DGS10 skipped: not revised) |
-| Economic data: values revised since (shows the snapshot isn't today's data) | INFO | PCEPI 2026-09-01: 132.257 then, 132.283 now; PCEPILFE 2026-09-01: 130.902 then, 130.929 now; GDPC1 2026-07-01: 24611.077 then, 24665.201 now |
+| Economic data: latest values that are later estimates, not first releases | INFO | GDPC1 2026-07-01 (first release 24611.077, as-of value 24665.201) |
 | Vote counts add up | PASS | 8 meetings, 15 dissents |
 | Dissent type and lean labeled | PASS | every dissent has type (rate/guidance) and lean |
 | Previous meeting's dissenters (2026-10-28) are in the roster | PASS | Lisa D. Cook, Beth M. Hammack |

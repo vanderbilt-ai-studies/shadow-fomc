@@ -1,13 +1,13 @@
 {
  "series_id": "PAYEMS",
  "name": "Nonfarm payrolls",
- "as_of": "2026-11-12",
- "vintage_date": "2026-11-06",
- "provisional": true,
+ "as_of": "2026-12-07",
+ "vintage_date": "2026-12-04",
+ "provisional": false,
  "target_as_of": "2026-12-07",
  "latest": {
-  "date": "2026-10-01",
-  "value": "159293"
+  "date": "2026-11-01",
+  "value": "159209"
  },
  "observations": [
   {
@@ -188,11 +188,15 @@
   },
   {
    "date": "2026-09-01",
-   "value": "159128"
+   "value": "159071"
   },
   {
    "date": "2026-10-01",
-   "value": "159293"
+   "value": "159215"
+  },
+  {
+   "date": "2026-11-01",
+   "value": "159209"
   }
  ],
  "derived": {
@@ -372,11 +376,15 @@
    },
    {
     "date": "2026-09-01",
-    "value": 60.0
+    "value": 3.0
    },
    {
     "date": "2026-10-01",
-    "value": 165.0
+    "value": 144.0
+   },
+   {
+    "date": "2026-11-01",
+    "value": -6.0
    }
   ]
  },
