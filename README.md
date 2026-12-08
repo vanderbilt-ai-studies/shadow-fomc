@@ -44,7 +44,7 @@ The two practice meetings re-run after the fact are `results/2026-09-16/` and `r
 the live test is `results/2026-12-09-final/`. What was learned is in [docs/WRITEUP.md](docs/WRITEUP.md).
 
 ### 3. Run it for the next meeting (a few hours, spread over the week before a meeting)
-**You need:** access to this repository; a Mac (one step reads PDF transcripts with a Mac tool);
+**You need:** a copy of this public repository (`git clone https://github.com/vanderbilt-ai-studies/shadow-fomc`); a Mac (one step reads PDF transcripts with a Mac tool);
 Python 3.9 or newer; a free [FRED API key](https://fred.stlouisfed.org/docs/api/api_key.html) for
 economic data; and [Claude Code](https://claude.com/claude-code), which runs the 12 simulated members
 (about 900k tokens per committee run; 1–3 runs per meeting).
