@@ -49,6 +49,16 @@ class GraderPacketTests(unittest.TestCase):
             for word in ("decoy", "planted", "evidence_from", "key.json"):
                 self.assertNotIn(word, text.lower())
 
+    def test_planted_cases_carry_only_the_other_members_own_speeches(self):
+        # D49 (#24): shared econ:/fed: items could genuinely support part of the claim.
+        ms = gr.members(self.run)
+        cases = [gr.claim_case(n, ms[n], k) for n in sorted(ms) for k in gr.CLAIMS]
+        import random
+        for d in gr.decoys(cases, random.Random(7), 4):
+            self.assertTrue(d["evidence"])
+            self.assertTrue(all(k.startswith("speech:") for k in d["evidence"]), list(d["evidence"]))
+            self.assertTrue(all(f"speech:{d['evidence_from']}:" in k for k in d["evidence"]))
+
     def test_evidence_comes_only_from_the_members_own_packet_and_cited_ids(self):
         ms = gr.members(self.run)
         for name, m in ms.items():

@@ -159,7 +159,9 @@ def seed_for(run_dir: Path) -> int:
 
 def decoys(cases: List[dict], rng: random.Random, n: int) -> List[dict]:
     """Claim from one member, evidence from another member's same kind of claim; only pairs whose
-    speech citations don't overlap, so the evidence really is someone else's."""
+    speech citations don't overlap, so the evidence really is someone else's. D49 (#24): the planted
+    case keeps only the other member's own speech items; shared econ:/fed: items are dropped, since
+    they can genuinely support part of any member's claim."""
     pool = [c for c in cases if c["kind"] == "policy_preference"]
     out, tries = [], 0
     while len(out) < n and tries < 200 and len(pool) > 1:
@@ -169,7 +171,8 @@ def decoys(cases: List[dict], rng: random.Random, n: int) -> List[dict]:
         sb = {k for k in b["evidence"] if k.startswith("speech:")}
         if not sb or sa & sb or any(d["surname"] == a["surname"] for d in out):
             continue
-        out.append(dict(a, evidence=b["evidence"], decoy=True, evidence_from=b["surname"]))
+        own = {k: v for k, v in b["evidence"].items() if k.startswith("speech:")}
+        out.append(dict(a, evidence=own, decoy=True, evidence_from=b["surname"]))
     return out
 
 
