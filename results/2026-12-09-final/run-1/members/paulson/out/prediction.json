@@ -1,0 +1,49 @@
+{
+  "member": "Anna Paulson",
+  "snapshot": "2026-12-09-final",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation remains well above target and has moved higher: headline PCE rose to 3.84 percent and core PCE to 3.26 percent over the 12 months to October, up from about 3.0 percent in July; CPI inflation also firmed. Growth is strong (real GDP rose 4.28 percent annualized in Q3), with robust capital investment. The labor market is stable rather than tight: unemployment is 4.0 percent, consistent with maximum employment, payroll gains are uneven (-6k in November), and wage growth has eased to 2.97 percent, so wage pressure is not the source of inflation. Underlying inflation moving higher after five years above target is the main risk; downside labor-market risk is secondary.",
+    "citations": ["econ:PCEPI", "econ:PCEPILFE", "econ:CPIAUCSL", "econ:CPILFESL", "econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "speech:paulson:2026-09-24:260924-10th-annual-fintech-conference-speech", "speech:paulson:2026-05-19:260519-2026-financial-markets-conference", "fed:statement-2026-10-28"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "She described the October hold as 'a matter of pace, not direction' and said she would act more quickly if underlying inflation moves higher; core PCE has since risen to 3.26 percent. With inflation above 2 percent for a long time she weights overheating risks more heavily, and markets and the Desk survey expect a December hike, so holding again would leave policy behind. A 25 bp step fits her preference for 'modest further tightening' while weighing labor-market risks given soft payrolls.",
+    "citations": ["speech:paulson:2026-11-19:261119-money-marketeers-speech", "speech:paulson:2026-11-10:261110-81st-annual-field-meeting-capstone-speech", "speech:paulson:2026-09-24:260924-10th-annual-fintech-conference-speech", "speech:paulson:2026-03-27:260327-macroeconomics-and-monetary-policy-conference", "econ:PCEPILFE", "econ:PAYEMS", "fed:minutes-2026-10-28"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "Almost all participants in October judged further increases likely appropriate, broadly consistent with the September SEP (2026 median 4.1, implying one more hike); markets and the Desk survey expected a December hike; the Chair repeatedly pledged to 'deliver price stability'; and inflation data since have been unfavorable. A larger move had only a couple of supporters, and the Committee has favored a gradual approach.",
+    "citations": ["fed:minutes-2026-10-28", "fed:sep-2026-09-16", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "speech:barr:2026-11-18:barr20261118a-htm", "econ:PCEPILFE", "fed:vote-record-2026-10-28"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "Easing with core inflation rising and above target contradicts her view that policy must be somewhat restrictive.",
+      "lower_25": "Same: cuts only after sustained progress on inflation, which has not occurred.",
+      "hold": "Not her preference, but she has never dissented and could accept a pause if guidance clearly signals further tightening, as in October.",
+      "raise_25": "Her preferred action: modest further tightening as underlying inflation moves higher.",
+      "raise_50": "She said she would move more quickly if underlying inflation rose, and it has; she would likely go along with a Chair-led larger step, though she prefers gradualism."
+    },
+    "guidance_conditions": "Her support for a hold depends on statement language making clear the direction is still toward tightening; a hold with a neutral or easing tilt would raise her dissent risk materially.",
+    "citations": ["speech:paulson:2026-11-19:261119-money-marketeers-speech", "speech:paulson:2026-11-10:261110-81st-annual-field-meeting-capstone-speech", "speech:paulson:2026-09-24:260924-10th-annual-fintech-conference-speech", "fed:vote-record-2026-10-28", "fed:vote-record-2026-09-16", "econ:PCEPILFE"]
+  },
+  "dissent_likelihood": {"lower_50": 95, "lower_25": 88, "hold": 30, "raise_25": 3, "raise_50": 22},
+  "vote": {
+    "vote": "yes",
+    "citations": ["speech:paulson:2026-11-19:261119-money-marketeers-speech", "speech:paulson:2026-11-10:261110-81st-annual-field-meeting-capstone-speech", "fed:minutes-2026-10-28"]
+  },
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.375, "2028": 3.875, "2029": 3.625, "Longer run": 3.125},
+  "evidence_note": "Evidence is current: her newest own item is 2026-11-19, nine days before the Fed-communication cutoff, so the profile's staleness flag (May 19) is superseded; her November remarks (October hold as 'pace, not direction') are followed over the older 'policy in a good place' view. Roster is the previous meeting's voters; she is listed as a voter. Dots are inferred, not stated.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

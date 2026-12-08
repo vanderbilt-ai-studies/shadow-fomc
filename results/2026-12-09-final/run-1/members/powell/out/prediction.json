@@ -1,0 +1,46 @@
+{
+  "member": "Jerome H. Powell",
+  "snapshot": "2026-12-09-final",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation is elevated and moving the wrong way: core PCE rose to 3.26% y/y in October from 3.00% in July, and headline PCE is 3.84% on energy. Growth is strong (Q3 real GDP 4.28% annualized) and unemployment is low at 4.0%, though payroll gains are uneven (-6k in November) and wage growth has eased to about 3%, so the labor market does not appear to be the source of inflation pressure. Inferred view: risks to inflation are skewed to the upside, and with the economy this strong there is little case for weighing downside employment risks yet.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "econ:CPIAUCSL", "fed:minutes-2026-10-28"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "Inferred, not stated. Core inflation rose further after the October hold, and the minutes show almost all participants expected further firming to be appropriate, with markets and the Desk survey pricing a December hike. That means the move has effectively been signaled, which fits his past emphasis on signaling moves before making them, and a 25 bp step keeps the gradual path that participants described in the minutes.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "fed:minutes-2026-10-28", "fed:sep-2026-09-16", "fed:statement-2026-10-28"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "Chair Warsh has repeatedly said the Committee 'will deliver price stability.' October was a hold with two hawkish dissents, almost all participants saw further hikes as likely appropriate, the September SEP median implies a 4.1% year-end rate, and markets and the Desk survey expect a December hike. Core PCE has risen further since October.",
+    "citations": ["speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "fed:minutes-2026-10-28", "fed:sep-2026-09-16", "fed:vote-record-2026-10-28", "econ:PCEPILFE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "Cutting with core inflation rising and growth strong would be far from the data and from the Committee's stated path.",
+      "lower_25": "Easing is inconsistent with inflation at 3.3-3.8% and almost all participants expecting further firming.",
+      "hold": "He supported the October hold, and as a former Chair he would likely back the Chair on a hold, though a hold looks increasingly hard to defend against the data.",
+      "raise_25": "This matches the signaled path, the SEP median, and his preference; it is a gradual, well-telegraphed step.",
+      "raise_50": "Only a couple of participants raised the idea of a larger step, and it was not signaled. He would probably defer to the Chair, but an unsignaled 50 bp move conflicts with his emphasis on signaling."
+    },
+    "guidance_conditions": "On a hold, he would want the statement or guidance to make clear that further firming is likely, as several participants suggested in October. Without that, his support for a hold becomes less certain.",
+    "citations": ["fed:minutes-2026-10-28", "fed:sep-2026-09-16", "fed:vote-record-2026-10-28", "econ:PCEPILFE", "econ:GDPC1"]
+  },
+  "dissent_likelihood": {"lower_50": 95, "lower_25": 88, "hold": 22, "raise_25": 5, "raise_50": 42},
+  "vote": {"vote": "yes", "citations": ["fed:minutes-2026-10-28", "fed:vote-record-2026-10-28", "fed:vote-record-2026-09-16", "econ:PCEPILFE"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.375, "2028": 4.125, "2029": 3.625, "Longer run": 3.25},
+  "evidence_note": "Thin and stale evidence. His newest own item in the packet is dated 2026-05-31, 181 days before the 2026-11-28 Fed-communication cutoff, and his recent items are about Fed independence rather than policy. Everything here is inferred from his record of never dissenting and from Committee and economic data, not from anything he has said recently. His dots are placed near the September SEP medians, shifted to reflect the December hike and the higher inflation since then.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

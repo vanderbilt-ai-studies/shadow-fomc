@@ -1,0 +1,46 @@
+{
+  "member": "Lisa D. Cook",
+  "snapshot": "2026-12-09-final",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation is moving the wrong way: headline PCE rose to 3.84% and core PCE to 3.26% over the 12 months to October, both up for several months in a row, and CPI inflation went up to 3.72% in September. Growth is strong, with real GDP up 4.28% annualized in Q3. The labor market is steady rather than weak: unemployment fell to 4.0% in November, payroll gains are uneven, and wage growth eased to 2.97%. She sees a positive and widening output gap, and every month above target adds to the risk that inflation becomes entrenched. Risks remain tilted toward inflation.",
+    "citations": ["econ:PCEPI", "econ:PCEPILFE", "econ:CPIAUCSL", "econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "speech:cook:2026-11-20:cook20261120a-htm", "speech:cook:2026-09-28:cook20260928a-htm", "fed:minutes-2026-10-28"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "She dissented in October in favor of a 25 bp increase, arguing that holding steady would widen the output gap and that 'we do not have that luxury' of patience. Since then, core and headline PCE inflation have both risen further, with no sign of the 'continued disinflation' she said she needed to see. She has judged that the labor market can handle higher rates, and unemployment is now 4.0%. Her consistent unit has been a quarter point, which fits the Committee's gradual firming path.",
+    "citations": ["fed:vote-record-2026-10-28", "fed:statement-2026-10-28", "speech:cook:2026-11-20:cook20261120a-htm", "speech:cook:2026-08-05:cook20260805a-htm", "speech:cook:2026-09-28:cook20260928a-htm", "econ:PCEPILFE", "econ:PCEPI", "econ:UNRATE"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "In October, almost all participants saw further increases as likely appropriate, and markets and the Desk survey expected a December hike. Inflation data since then have been unfavorable, and the Chair has repeatedly pledged to 'deliver price stability'. Barr and Paulson have also signaled further tightening.",
+    "citations": ["fed:minutes-2026-10-28", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "speech:barr:2026-11-18:barr20261118a-htm", "speech:paulson:2026-11-19:261119-money-marketeers-speech", "econ:PCEPILFE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "no",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "Easing while inflation is rising and above target for over five and a half years runs directly against her stated risk assessment.",
+      "lower_25": "Same as lower_50: she has warned that cutting rates risks fueling inflation.",
+      "hold": "She already dissented against a hold in October, and inflation has worsened since; a second hold would repeat the patience she says the Committee cannot afford.",
+      "raise_25": "This matches her stated preference for another quarter-point increase.",
+      "raise_50": "This is more than her preferred step, but it moves in her direction while inflation is accelerating; she would be very unlikely to dissent dovishly against firming."
+    },
+    "guidance_conditions": "Under raise_25, she would want the statement to keep the commitment to a timely return to 2 percent and leave room for further firming. If a hold were proposed, explicit guidance that further tightening is likely would lower, but not remove, her dissent risk.",
+    "citations": ["fed:vote-record-2026-10-28", "speech:cook:2026-11-20:cook20261120a-htm", "speech:cook:2026-09-28:cook20260928a-htm", "speech:cook:2026-08-05:cook20260805a-htm", "fed:minutes-2026-10-28", "econ:PCEPILFE"]
+  },
+  "dissent_likelihood": {"lower_50": 98, "lower_25": 95, "hold": 80, "raise_25": 4, "raise_50": 20},
+  "vote": {"vote": "yes", "citations": ["speech:cook:2026-11-20:cook20261120a-htm", "fed:minutes-2026-10-28"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.625, "2028": 4.125, "2029": 3.625, "Longer run": 3.25},
+  "evidence_note": "Her newest own item (2026-11-20) is 8 days before the Fed-communication cutoff, so the evidence is not stale. It is newer than the profile's evidence_through date (2026-08-05), and it confirms and strengthens the profile: she dissented in favor of a hike in October. Her dots are inferred; she has not stated them.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

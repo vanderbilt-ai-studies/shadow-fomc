@@ -1,0 +1,25 @@
+{
+ "proposal_key": "raise_25",
+ "target_range": [
+  4.0,
+  4.25
+ ],
+ "vote_for": 12,
+ "vote_against": 0,
+ "dissents": [],
+ "statement_guidance": null,
+ "votes": {
+  "Kevin Warsh": "yes",
+  "John C. Williams": "yes",
+  "Michael S. Barr": "yes",
+  "Michelle W. Bowman": "yes",
+  "Philip N. Jefferson": "yes",
+  "Neel Kashkari": "yes",
+  "Lorie K. Logan": "yes",
+  "Anna Paulson": "yes",
+  "Jerome H. Powell": "yes",
+  "Christopher J. Waller": "yes",
+  "Lisa D. Cook": "yes",
+  "Beth M. Hammack": "yes"
+ }
+}

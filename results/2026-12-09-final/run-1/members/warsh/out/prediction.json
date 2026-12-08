@@ -1,0 +1,46 @@
+{
+  "member": "Kevin Warsh",
+  "snapshot": "2026-12-09-final",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Underlying inflation is not moving toward 2 percent; it is drifting up. Core PCE inflation rose from 3.00 percent (July) to 3.26 percent (October) year over year, and the September and October monthly readings ran at roughly 3.5-4 percent annualized. Headline PCE is 3.84 percent, pushed up by energy. Activity is strong: real GDP grew at a 4.3 percent annual rate in Q3, and capex and consumer spending are robust. Unemployment edged down to 4.0 percent even though payroll gains are uneven. Wage growth has slowed to about 3 percent, but he treats wages as an unreliable guide to inflation. Financial conditions are not restrictive in his view. Long yields have risen to about 5.1 percent, and the minutes flag concerns about fiscal and financial-stability interactions. Risks to inflation are tilted to the upside.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:CPILFESL", "econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "econ:DGS10", "fed:minutes-2026-10-28", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "speech:warsh:2026-08-28:warsh20260828a-htm"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "His standard is confidence that underlying inflation is moving to 2 percent clearly and at sufficient speed. The data fail that test, because core PCE has accelerated since the September hike. In October the Committee held to gather more information. That information is now in, and it is unfavorable. Almost all participants already judged further firming likely appropriate. A 25 bp step continues the gradual tightening path. It matches market pricing, so it avoids a surprise to markets he wants to keep informative, and it avoids the larger, more disruptive move a few participants warned further delay could force.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "fed:minutes-2026-10-28", "fed:statement-2026-10-28", "speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "As Chair he makes the proposal, and his preference is a 25 bp increase. Futures and the Desk survey median expect a December hike. The October minutes show almost all participants anticipating further increases. Williams ('still work to do') and Barr (expects to 'raise rates further') have signaled support, and Cook and Hammack dissented in favor of a hike in October.",
+    "citations": ["fed:minutes-2026-10-28", "fed:vote-record-2026-10-28", "speech:williams:2026-11-23:wil261123", "speech:barr:2026-11-18:barr20261118a-htm", "speech:cook:2026-11-20:cook20261120a-htm", "speech:paulson:2026-11-19:261119-money-marketeers-speech"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "unclear",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "Easing while core PCE is accelerating and above 3 percent would contradict 'The Committee will deliver price stability.'",
+      "lower_25": "Same reason. No evidence shows underlying inflation falling, which is the condition under which he would ease.",
+      "hold": "He held in October to gather information, and the Chair rarely votes against the Committee. But the new inflation data are unfavorable, and a second hold would go against market and Committee expectations of firming.",
+      "raise_25": "This is his preferred action and the expected Chair proposal.",
+      "raise_50": "A couple of participants flagged 50 bp if inflation data were unfavorable, and he is committed to price stability. But he favors gradual firming that does not jolt markets, so 50 bp exceeds his preference without being clearly unacceptable."
+    },
+    "guidance_conditions": "He resists forward guidance and 'rolling commentary.' He would support a statement that keeps the 'deliver price stability' commitment without promising a path. He would oppose language implying that policy has peaked or that easing is near.",
+    "citations": ["speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "speech:warsh:2026-08-28:warsh20260828a-htm", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "fed:minutes-2026-10-28", "econ:PCEPILFE"]
+  },
+  "dissent_likelihood": {"lower_50": 92, "lower_25": 85, "hold": 50, "raise_25": 3, "raise_50": 38},
+  "vote": {"vote": "yes", "citations": ["speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "fed:minutes-2026-10-28", "econ:PCEPILFE"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.375, "2028": 3.875, "2029": 3.625, "Longer run": 3.25},
+  "evidence_note": "His newest own item (2026-11-16) is 12 days before the Fed-communication cutoff, so the evidence is not stale. However, the packet's excerpt of that speech contains only references, not a policy stance. His December view is therefore inferred from the October press conference, the Jackson Hole speech and the incoming data. He has been Chair only since mid-2026, so there are few items on his reaction function.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

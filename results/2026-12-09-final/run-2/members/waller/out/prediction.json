@@ -1,0 +1,46 @@
+{
+  "member": "Christopher J. Waller",
+  "snapshot": "2026-12-09-final",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation remains too high and is not improving: core PCE inflation rose to 3.26 percent over the 12 months to October (from 3.00 in July), headline PCE to 3.84 percent, and monthly core CPI was about 0.30 percent in October after roughly 0.29 and 0.34 percent in August and September, which meets his stated 'around 0.3 percent or even higher' hot-data trigger. Growth is strong (Q3 real GDP 4.3 percent annualized). The labor market looks stable on the headline (unemployment 4.0 percent in November) but softer underneath: payrolls were flat to negative in three of the last five months and wage growth slowed to about 3.0 percent, consistent with his view that the labor market may be less healthy than the unemployment rate indicates. Market-based tightening expectations are in place; risks to inflation remain tilted up.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:CPILFESL", "econ:CPIAUCSL", "econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "speech:waller:2026-11-10:waller20261110a-htm", "fed:minutes-2026-10-28"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "On Nov 10 he said he was leaning toward a 25 bp hike in December even if October inflation improved, and that hikes markets have been led to expect must be carried out in a reasonable period or financial conditions loosen undesirably. October core CPI came in near 0.3 percent, which by his own rule means a 50 bp move 'should be considered'; he would raise that option, but the softening payroll and wage data and his concern about labor-market health lead him to prefer 25 bp now with further tightening signaled, rather than insist on 50.",
+    "citations": ["speech:waller:2026-11-10:waller20261110a-htm", "speech:waller:2026-07-13:waller20260713a-htm", "econ:CPILFESL", "econ:PCEPILFE", "econ:PAYEMS", "econ:CES0500000003"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "In October almost all participants saw further hikes consistent with the September SEP as likely appropriate, futures priced a high probability of a 25 bp hike by year-end, and the Desk survey median expected a December hike. The Chair has repeatedly said the Committee 'will deliver price stability', and October's hold was framed as gathering information. Inflation data since then have been unfavorable, so a 25 bp increase is most likely; 50 bp is possible but only a couple of participants raised it.",
+    "citations": ["fed:minutes-2026-10-28", "fed:statement-2026-10-28", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "fed:sep-2026-09-16", "econ:PCEPILFE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "no",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "Easing with core inflation above 3 percent and rising contradicts his stated view that further tightening is needed sooner rather than later.",
+      "lower_25": "Same: any cut would loosen policy when he argues it must tighten.",
+      "hold": "He said promised hikes must be implemented in a reasonable period or markets will price them out and loosen conditions; after a hold in October and hot October data, a second hold would fail that test. He has not dissented since January, so this is a dissent but not a certain one.",
+      "raise_25": "Matches what he said he was leaning toward for December.",
+      "raise_50": "He said a 50 bp hike should be considered if October core CPI was around 0.3 percent, and it was; he would support it, though he prefers 25 given labor-market softness."
+    },
+    "guidance_conditions": "On a hold, a statement that clearly signals near-term tightening (so market expectations of hikes are kept) would lower his dissent odds, since his concern is that unexecuted hikes loosen conditions. On a 25 bp hike, statement language implying tightening is finished would be unwelcome but is unlikely to produce a dissent.",
+    "citations": ["speech:waller:2026-11-10:waller20261110a-htm", "speech:waller:2026-10-08:waller20261008a-htm", "fed:vote-record-2026-01-28", "econ:CPILFESL", "econ:PCEPILFE"]
+  },
+  "dissent_likelihood": {"lower_50": 97, "lower_25": 93, "hold": 62, "raise_25": 5, "raise_50": 20},
+  "vote": {"vote": "yes", "citations": ["speech:waller:2026-11-10:waller20261110a-htm", "fed:minutes-2026-10-28"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.375, "2028": 3.875, "2029": 3.375, "Longer run": 3.125},
+  "evidence_note": "Newest own item is 2026-11-20 (8 days before the cutoff), but the packet quotes no sentences from it; his reaction function here rests on the 2026-11-10 speech. His January 2026 dovish dissent is treated as history, per the profile, and is outweighed by his 2026 statements favoring tightening.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

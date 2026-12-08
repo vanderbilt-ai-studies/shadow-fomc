@@ -1,0 +1,46 @@
+{
+  "member": "Jerome H. Powell",
+  "snapshot": "2026-12-09-final",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation is elevated and moving the wrong way: headline PCE rose to 3.84% and core PCE to 3.26% (12-month) in October, up from 3.0% core in July; CPI is 3.72% in September. Activity is strong, with real GDP growing 4.28% annualized in Q3. The labor market is solid but not overheating: unemployment is 4.0% in November, payroll gains are uneven (-6k in November) and wage growth has eased to 2.97%. Risks to inflation are tilted to the upside from energy and geopolitics, and the 10-year yield is above 5%. On balance, the inflation side of the mandate needs more attention.",
+    "citations": ["econ:PCEPI", "econ:PCEPILFE", "econ:CPIAUCSL", "econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "econ:DGS10", "fed:minutes-2026-10-28"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "Inferred, not stated. Core inflation has firmed since the October hold, and almost all participants judged that a further increase would likely be appropriate. Markets and the Desk survey already expect a December hike, so the move has been signaled. A 25 bp step matches the September SEP median of 4.1 for end-2026 and the gradual, well-signaled approach he favored as Chair. With unemployment low, the labor-market side does not argue against it.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:UNRATE", "fed:minutes-2026-10-28", "fed:sep-2026-09-16", "fed:statement-2026-10-28"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "Chair Warsh repeatedly says the Committee 'will deliver price stability' and framed the October hold as a pause to gather information. The October minutes show near-unanimous expectation of further firming. Markets and the Desk survey price a December 25 bp hike, and the inflation data since then have been unfavorable.",
+    "citations": ["speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "fed:minutes-2026-10-28", "fed:statement-2026-10-28", "econ:PCEPILFE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "Easing with core PCE rising and unemployment at 4.0% is far from the data and from the Committee's stated path.",
+      "lower_25": "Any cut contradicts the rising inflation trend and the near-consensus for firming.",
+      "hold": "He would prefer a hike but, as a former Chair with no dissent record, would likely back the Chair's hold if the statement clearly signaled further firming.",
+      "raise_25": "This matches his preferred action, the market-signaled path and the September SEP median.",
+      "raise_50": "A couple of participants floated more than 25 bp if inflation was unfavorable, and it was. But an unsignaled 50 bp move cuts against his preference for advance signaling and gradualism. His deference to the Chair makes this a close call."
+    },
+    "guidance_conditions": "A hold would get his yes only if the statement keeps a clear tightening bias, signaling that further increases are likely. A hold that dropped that bias would make a dissent more plausible.",
+    "citations": ["fed:minutes-2026-10-28", "fed:vote-record-2026-10-28", "fed:vote-record-2026-09-16", "fed:vote-record-2026-07-29", "econ:PCEPILFE", "econ:UNRATE", "fed:sep-2026-09-16"]
+  },
+  "dissent_likelihood": {"lower_50": 95, "lower_25": 88, "hold": 22, "raise_25": 4, "raise_50": 45},
+  "vote": {"vote": "yes", "citations": ["fed:minutes-2026-10-28", "econ:PCEPILFE", "fed:vote-record-2026-10-28"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.125, "2028": 3.875, "2029": 3.625, "Longer run": 3.25},
+  "evidence_note": "Evidence is thin and stale. His newest own item is from 2026-05-31, 181 days before the 2026-11-28 communication cutoff. His only item in the packet is a 2026-03-21 acceptance speech about Volcker, and his other recent items concern Fed independence. His policy preference since leaving the chair is not on record, so every view here is inferred from his reaction function as Chair and his no-dissent voting pattern, and the dots are placed near the September SEP median.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

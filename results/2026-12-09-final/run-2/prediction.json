@@ -1,0 +1,219 @@
+{
+ "snapshot": "2026-12-09-final",
+ "kind": "prediction",
+ "label": "Simulation \u2014 not statements by Federal Reserve officials.",
+ "decision": {
+  "proposal_key": "raise_25",
+  "target_range": [
+   4.0,
+   4.25
+  ]
+ },
+ "vote": {
+  "for": 12,
+  "against": 0
+ },
+ "votes": {
+  "Kevin Warsh": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 3,
+   "preferred": "raise_25",
+   "dissent": null,
+   "profile_version": "2026-11-14"
+  },
+  "John C. Williams": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 2,
+   "preferred": "raise_25",
+   "dissent": null,
+   "profile_version": "2026-11-12"
+  },
+  "Michael S. Barr": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 3,
+   "preferred": "raise_25",
+   "dissent": null,
+   "profile_version": "2026-11-14"
+  },
+  "Michelle W. Bowman": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 4,
+   "preferred": "raise_25",
+   "dissent": null,
+   "profile_version": "2026-11-14"
+  },
+  "Philip N. Jefferson": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 3,
+   "preferred": "raise_25",
+   "dissent": null,
+   "profile_version": "2026-11-14"
+  },
+  "Neel Kashkari": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 5,
+   "preferred": "raise_25",
+   "dissent": null,
+   "profile_version": "2026-11-14"
+  },
+  "Lorie K. Logan": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 5,
+   "preferred": "raise_25",
+   "dissent": null,
+   "profile_version": "2026-11-14"
+  },
+  "Anna Paulson": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 4,
+   "preferred": "raise_25",
+   "dissent": null,
+   "profile_version": "2026-11-14"
+  },
+  "Jerome H. Powell": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 5,
+   "preferred": "raise_25",
+   "dissent": null,
+   "profile_version": "2026-11-14"
+  },
+  "Christopher J. Waller": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 5,
+   "preferred": "raise_25",
+   "dissent": null,
+   "profile_version": "2026-11-14"
+  },
+  "Lisa D. Cook": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 4,
+   "preferred": "raise_25",
+   "dissent": null,
+   "profile_version": "2026-11-14"
+  },
+  "Beth M. Hammack": {
+   "vote": "yes",
+   "how": "rule",
+   "dissent_likelihood": 5,
+   "preferred": "raise_25",
+   "dissent": null,
+   "profile_version": "2026-11-12"
+  }
+ },
+ "dissents": [],
+ "dots": {
+  "by_member": {
+   "Kevin Warsh": {
+    "2026": 4.125,
+    "2027": 4.375,
+    "2028": 3.875,
+    "2029": 3.5,
+    "Longer run": 3.25
+   },
+   "John C. Williams": {
+    "2026": 4.125,
+    "2027": 4.375,
+    "2028": 3.875,
+    "2029": 3.625,
+    "Longer run": 3.25
+   },
+   "Michael S. Barr": {
+    "2026": 4.125,
+    "2027": 4.375,
+    "2028": 3.875,
+    "2029": 3.375,
+    "Longer run": 3.0
+   },
+   "Michelle W. Bowman": {
+    "2026": 4.125,
+    "2027": 4.125,
+    "2028": 3.625,
+    "2029": 3.375,
+    "Longer run": 3.25
+   },
+   "Philip N. Jefferson": {
+    "2026": 4.125,
+    "2027": 4.375,
+    "2028": 3.875,
+    "2029": 3.625,
+    "Longer run": 3.25
+   },
+   "Neel Kashkari": {
+    "2026": 4.125,
+    "2027": 4.625,
+    "2028": 4.125,
+    "2029": 3.625,
+    "Longer run": 3.125
+   },
+   "Lorie K. Logan": {
+    "2026": 4.125,
+    "2027": 4.625,
+    "2028": 4.125,
+    "2029": 3.625,
+    "Longer run": 3.5
+   },
+   "Anna Paulson": {
+    "2026": 4.125,
+    "2027": 4.375,
+    "2028": 3.875,
+    "2029": 3.375,
+    "Longer run": 3.25
+   },
+   "Jerome H. Powell": {
+    "2026": 4.125,
+    "2027": 4.375,
+    "2028": 3.875,
+    "2029": 3.625,
+    "Longer run": 3.25
+   },
+   "Christopher J. Waller": {
+    "2026": 4.125,
+    "2027": 4.375,
+    "2028": 3.875,
+    "2029": 3.375,
+    "Longer run": 3.125
+   },
+   "Lisa D. Cook": {
+    "2026": 4.125,
+    "2027": 4.625,
+    "2028": 4.125,
+    "2029": 3.625,
+    "Longer run": 3.25
+   },
+   "Beth M. Hammack": {
+    "2026": 4.125,
+    "2027": 4.625,
+    "2028": 4.125,
+    "2029": 3.625,
+    "Longer run": 3.5
+   }
+  },
+  "median": {
+   "2026": 4.125,
+   "2027": 4.375,
+   "2028": 3.875,
+   "2029": 3.625,
+   "Longer run": 3.25
+  },
+  "partial": "12 voters; participant count known once the SEP is released (D38)"
+ },
+ "chair": {
+  "expected_vote": {
+   "for": 12,
+   "against": 0
+  },
+  "close_call": false,
+  "chair_view_used": false
+ }
+}

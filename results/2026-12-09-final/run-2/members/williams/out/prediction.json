@@ -1,0 +1,46 @@
+{
+  "member": "John C. Williams",
+  "snapshot": "2026-12-09-final",
+  "mode": "standalone",
+  "profile_version": "2026-11-12",
+  "economy_view": {
+    "summary": "Growth is strong (Q3 real GDP about 4.3 percent annualized) and the unemployment rate is low at 4.0 percent, though payroll gains are uneven. Inflation is too high and has moved up: headline PCE 3.8 percent and core PCE 3.3 percent in October, both rising since mid-year. Wage growth (about 3 percent) and the HPW tightness index show no labor-market pressure, and medium- and longer-term expectations remain well anchored. Supply-side risks to inflation (Middle East conflict, bottlenecks) are skewed to the upside, and AI-investment risks are two-sided.",
+    "citations": ["econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:PCEPI", "econ:PCEPILFE", "econ:CES0500000003", "econ:CPIAUCSL", "speech:williams:2026-11-23:wil261123", "fed:statement-2026-10-28"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "In September he said one further upward adjustment late this year may be appropriate if the economy evolved as he forecast. Since then the economy has stayed strong and inflation has kept running too high, and core PCE has moved up. A 25 bp step guards against broader, persistent inflation and keeps expectations anchored. Anchored expectations and the lack of labor-market pressure argue against a larger move.",
+    "citations": ["speech:williams:2026-09-29:wil260929", "speech:williams:2026-11-23:wil261123", "econ:PCEPILFE", "econ:PCEPI", "econ:CES0500000003"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "The Chair keeps repeating 'We will deliver price stability' and frames the September hike as part of a package. In the October minutes almost all participants expected further firming consistent with the September SEP, whose 2026 median implies one more hike. Market and Desk-survey expectations point to a December hike, and inflation data since October have been unfavorable.",
+    "citations": ["speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "fed:minutes-2026-10-28", "fed:sep-2026-09-16", "econ:PCEPILFE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "Cutting with inflation rising and above 3.5 percent is far from his reading; this would be the rare case where he breaks from leadership.",
+      "lower_25": "Inconsistent with his view that there is 'still work to do' on inflation, but his consensus role tempers the dissent probability.",
+      "hold": "Not his preference, but as Vice Chair he would back a Chair-led pause with clear tightening guidance, as he did in October.",
+      "raise_25": "Matches his own September guidance and the Committee's expected path.",
+      "raise_50": "Larger than he would choose given anchored expectations, but some participants flagged it as possible, and he would support a Chair-led move."
+    },
+    "guidance_conditions": "A hold would be easier for him to support if the statement signaled that further firming is likely.",
+    "citations": ["speech:williams:2026-09-29:wil260929", "speech:williams:2026-11-23:wil261123", "fed:vote-record-2026-10-28", "fed:minutes-2026-10-28"]
+  },
+  "dissent_likelihood": {"lower_50": 85, "lower_25": 72, "hold": 15, "raise_25": 2, "raise_50": 15},
+  "vote": {"vote": "yes", "citations": ["speech:williams:2026-09-29:wil260929", "speech:williams:2026-11-23:wil261123", "fed:minutes-2026-10-28"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.375, "2028": 3.875, "2029": 3.625, "Longer run": 3.25},
+  "evidence_note": "Newest own item is 2026-11-23, within a month of the Fed-communication cutoff, so evidence is current. His 2026-03-03 view that cuts would eventually be warranted is superseded by the September and November speeches, which support firming. Chair's November speech excerpt in the packet contains only references, so the expected proposal relies on the October press conference and minutes. Dots are inferred, not stated.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

@@ -1,0 +1,11 @@
+# Jerome H. Powell — simulated remarks, December 2026 (standalone)
+
+*Evidence note: thin and stale. His newest own item is from 2026-05-31. These remarks are inferred from his reaction function as Chair, not from statements he made.*
+
+**Economy go-round.** Activity is strong. Real GDP grew at a 4.3 percent annual rate in the third quarter [econ:GDPC1]. The labor market is solid: unemployment is 4.0 percent [econ:UNRATE]. Payroll gains have been uneven, though, including a small decline in November [econ:PAYEMS]. Wage growth has eased to about 3 percent [econ:CES0500000003], so I don't see labor costs driving inflation. Inflation is the concern. Core PCE inflation has moved up from 3.0 percent in July to 3.26 percent in October, and headline PCE is at 3.84 percent [econ:PCEPILFE] [econ:PCEPI]. In October, some colleagues expected the next inflation release to be unfavorable, and it was [fed:minutes-2026-10-28]. With energy and geopolitical risks and the 10-year yield above 5 percent [econ:DGS10], the risks to inflation are tilted to the upside.
+
+**Policy go-round.** I support raising the target range by 25 basis points to 4 to 4-1/4 percent. In October we held to gather information, and almost all of us judged that further firming would likely be appropriate [fed:minutes-2026-10-28] [fed:statement-2026-10-28]. Markets and the Desk survey have priced a December increase, so this move has been well signaled [fed:minutes-2026-10-28]. It also brings us to the September SEP median for year-end [fed:sep-2026-09-16]. I would not go 50 basis points today. A gradual approach gives households and businesses time to adjust, and we haven't prepared the public for a larger step. If inflation keeps surprising us, we should say so and act. The Chair's commitment to price stability is the right message [speech:warsh:2026-10-28:fomcpresconf20261028-pdf], and I'll support the proposal. My projections put the funds rate at 4.125 percent this year and next, easing gradually after that, with a longer-run rate of 3.25 percent [fed:sep-2026-09-16].
+
+Like the history I spoke about in March, this episode shows that delivering price stability takes steadiness [speech:powell:2026-03-21:powell20260321a-htm].
+
+*Simulation — not statements by Federal Reserve officials.*

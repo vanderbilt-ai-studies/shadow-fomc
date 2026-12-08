@@ -1,0 +1,132 @@
+{
+ "D33": {
+  "rule": "D33",
+  "proposal_key": "raise_25",
+  "how": "absolute majority",
+  "preference_counts": {
+   "lower_50": 0,
+   "lower_25": 0,
+   "hold": 0,
+   "raise_25": 12,
+   "raise_50": 0
+  },
+  "preferences": {
+   "Kevin Warsh": "raise_25",
+   "John C. Williams": "raise_25",
+   "Michael S. Barr": "raise_25",
+   "Michelle W. Bowman": "raise_25",
+   "Philip N. Jefferson": "raise_25",
+   "Neel Kashkari": "raise_25",
+   "Lorie K. Logan": "raise_25",
+   "Anna Paulson": "raise_25",
+   "Jerome H. Powell": "raise_25",
+   "Christopher J. Waller": "raise_25",
+   "Lisa D. Cook": "raise_25",
+   "Beth M. Hammack": "raise_25"
+  },
+  "chair_preference": "raise_25",
+  "proposal": {
+   "action": "raise",
+   "change_bp": 25,
+   "target_range": [
+    4.0,
+    4.25
+   ]
+  },
+  "expected_vote": {
+   "for": 12,
+   "against": 0
+  },
+  "expected_dissenters": [],
+  "unclear_members": [],
+  "expected_dissents_sum": 0.52
+ },
+ "D32": {
+  "rule": "D32",
+  "proposal_key": "raise_25",
+  "tally": {
+   "lower_50": {
+    "yes": 0,
+    "no": 12,
+    "unclear": 0,
+    "expected_dissents": 11.37,
+    "likely_dissenters": [
+     "Barr",
+     "Bowman",
+     "Cook",
+     "Hammack",
+     "Jefferson",
+     "Kashkari",
+     "Logan",
+     "Paulson",
+     "Powell",
+     "Waller",
+     "Warsh",
+     "Williams"
+    ]
+   },
+   "lower_25": {
+    "yes": 0,
+    "no": 12,
+    "unclear": 0,
+    "expected_dissents": 10.49,
+    "likely_dissenters": [
+     "Barr",
+     "Bowman",
+     "Cook",
+     "Hammack",
+     "Jefferson",
+     "Kashkari",
+     "Logan",
+     "Paulson",
+     "Powell",
+     "Waller",
+     "Warsh",
+     "Williams"
+    ]
+   },
+   "hold": {
+    "yes": 6,
+    "no": 5,
+    "unclear": 1,
+    "expected_dissents": 5.62,
+    "likely_dissenters": [
+     "Cook",
+     "Hammack",
+     "Kashkari",
+     "Logan",
+     "Waller"
+    ]
+   },
+   "raise_25": {
+    "yes": 12,
+    "no": 0,
+    "unclear": 0,
+    "expected_dissents": 0.52,
+    "likely_dissenters": []
+   },
+   "raise_50": {
+    "yes": 8,
+    "no": 0,
+    "unclear": 4,
+    "expected_dissents": 3.14,
+    "likely_dissenters": []
+   }
+  },
+  "proposal": {
+   "action": "raise",
+   "change_bp": 25,
+   "target_range": [
+    4.0,
+    4.25
+   ]
+  },
+  "expected_vote": {
+   "for": 12,
+   "against": 0
+  },
+  "expected_dissenters": [],
+  "unclear_members": [],
+  "expected_dissents_sum": 0.52
+ }
+}

@@ -1,0 +1,46 @@
+{
+  "member": "Lorie K. Logan",
+  "snapshot": "2026-12-09-final",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation is moving away from target, not toward it: core PCE rose to 3.26% y/y in October from 3.00% in July, and headline PCE reached 3.84%. Activity is strong (Q3 real GDP 4.28% annualized) and the unemployment rate is 4.0%, below the staff's longer-run estimate, though payroll gains are uneven. Long-run inflation expectations are near 2%, but higher market rates signal that policy has more work to do rather than acting as an independent headwind. Strong growth and resilient spending show that policy is not restrictive. Risks to inflation are to the upside.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:CPILFESL", "fed:minutes-2026-10-28", "speech:logan:2026-11-10:lkl261110", "speech:logan:2026-10-01:lkl261001", "speech:logan:2026-07-31:nr260731dissent"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "She said in October that the range needed to rise another 50 bp or more, and in November that tighter policy is necessary and policy must become 'more restrictive, not less.' Core inflation has firmed since then. Her preference for modest, steady steps over a sharp move later points to 25 bp now, with more to come. A 50 bp move is defensible given the unfavorable core PCE data, but 25 bp fits her stated approach.",
+    "citations": ["speech:logan:2026-10-01:lkl261001", "speech:logan:2026-11-10:lkl261110", "speech:logan:2026-11-13:lkl261113", "speech:logan:2026-07-31:nr260731dissent", "econ:PCEPILFE"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "Almost all participants in October expected further hikes consistent with the September SEP, whose 2026 median dot is 4.125. Markets and the Desk survey expected a December hike. The October hold was framed as gathering information, not softening, and Chair Warsh keeps repeating 'we will deliver price stability.' Inflation data since then have been unfavorable.",
+    "citations": ["fed:minutes-2026-10-28", "fed:sep-2026-09-16", "fed:statement-2026-10-28", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "econ:PCEPILFE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "no",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "Easing while core inflation is rising and policy is not restrictive goes against everything she has said.",
+      "lower_25": "Any cut runs against her view that policy must be 'more restrictive, not less.'",
+      "hold": "She supported the October hold only with a December hike expected. A second hold after unfavorable core PCE data would repeat the July case in which she dissented on the rate.",
+      "raise_25": "Matches her preferred step and her stated need for further tightening.",
+      "raise_50": "This moves in her preferred direction and stays within her estimate of '50 basis points or more.' She would support it, though it is larger than her usual preferred step."
+    },
+    "guidance_conditions": "Under raise_25, she could dissent on guidance (as in April 2026) if the statement signaled that tightening was finished, since she believes more than 25 bp is needed. Under hold, explicit language committing to near-term tightening would lower her dissent odds somewhat but probably not below 50%.",
+    "citations": ["fed:vote-record-2026-04-29", "fed:vote-record-2026-07-29", "fed:vote-record-2026-10-28", "speech:logan:2026-10-01:lkl261001", "speech:logan:2026-11-13:lkl261113", "speech:logan:2026-07-31:nr260731dissent", "fed:minutes-2026-10-28"]
+  },
+  "dissent_likelihood": {"lower_50": 98, "lower_25": 95, "hold": 78, "raise_25": 8, "raise_50": 15},
+  "vote": {"vote": "yes", "citations": ["speech:logan:2026-11-10:lkl261110", "speech:logan:2026-10-01:lkl261001", "fed:minutes-2026-10-28"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.625, "2028": 4.375, "2029": 3.875, "Longer run": 3.5},
+  "evidence_note": "Her newest own item (2026-11-13) is 15 days before the Fed-communication cutoff, so the evidence is not stale. She voted with the majority for the October hold even though her profile shows a pattern of dissenting on holds. That suggests she accepted the pause on the expectation of a December hike, and her November remarks still call for tighter policy. The roster is the previous meeting's voter list; she is assumed to vote. The dots extrapolate from her 'additional 50 basis points or more' estimate and her remark about higher neutral rates. They are inferred, not stated.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

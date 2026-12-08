@@ -1,0 +1,236 @@
+{
+ "snapshot": "2026-12-09-final",
+ "rule": "D35",
+ "runs": 3,
+ "preferences_pooled": 36,
+ "pooled_counts": {
+  "lower_50": 0,
+  "lower_25": 0,
+  "hold": 0,
+  "raise_25": 36,
+  "raise_50": 0
+ },
+ "pooled_split": "36 raise_25",
+ "decision": "raise_25",
+ "how": "pooled absolute majority",
+ "D36": null,
+ "chair": "Kevin Warsh",
+ "chair_preferences": [
+  "raise_25",
+  "raise_25",
+  "raise_25"
+ ],
+ "per_run_D33": [
+  {
+   "D33": "raise_25",
+   "how": "absolute majority",
+   "counts": {
+    "lower_50": 0,
+    "lower_25": 0,
+    "hold": 0,
+    "raise_25": 12,
+    "raise_50": 0
+   }
+  },
+  {
+   "D33": "raise_25",
+   "how": "absolute majority",
+   "counts": {
+    "lower_50": 0,
+    "lower_25": 0,
+    "hold": 0,
+    "raise_25": 12,
+    "raise_50": 0
+   }
+  },
+  {
+   "D33": "raise_25",
+   "how": "absolute majority",
+   "counts": {
+    "lower_50": 0,
+    "lower_25": 0,
+    "hold": 0,
+    "raise_25": 12,
+    "raise_50": 0
+   }
+  }
+ ],
+ "preferences_by_member": {
+  "Anna Paulson": [
+   "raise_25",
+   "raise_25",
+   "raise_25"
+  ],
+  "Beth M. Hammack": [
+   "raise_25",
+   "raise_25",
+   "raise_25"
+  ],
+  "Christopher J. Waller": [
+   "raise_25",
+   "raise_25",
+   "raise_25"
+  ],
+  "Jerome H. Powell": [
+   "raise_25",
+   "raise_25",
+   "raise_25"
+  ],
+  "John C. Williams": [
+   "raise_25",
+   "raise_25",
+   "raise_25"
+  ],
+  "Kevin Warsh": [
+   "raise_25",
+   "raise_25",
+   "raise_25"
+  ],
+  "Lisa D. Cook": [
+   "raise_25",
+   "raise_25",
+   "raise_25"
+  ],
+  "Lorie K. Logan": [
+   "raise_25",
+   "raise_25",
+   "raise_25"
+  ],
+  "Michael S. Barr": [
+   "raise_25",
+   "raise_25",
+   "raise_25"
+  ],
+  "Michelle W. Bowman": [
+   "raise_25",
+   "raise_25",
+   "raise_25"
+  ],
+  "Neel Kashkari": [
+   "raise_25",
+   "raise_25",
+   "raise_25"
+  ],
+  "Philip N. Jefferson": [
+   "raise_25",
+   "raise_25",
+   "raise_25"
+  ]
+ },
+ "label": "Simulation \u2014 not statements by Federal Reserve officials.",
+ "mean_dissent_likelihood": {
+  "Anna Paulson": {
+   "mean": 3.3,
+   "by_run": [
+    3,
+    4,
+    3
+   ],
+   "derived_runs": 0
+  },
+  "Beth M. Hammack": {
+   "mean": 5.7,
+   "by_run": [
+    5,
+    5,
+    7
+   ],
+   "derived_runs": 0
+  },
+  "Christopher J. Waller": {
+   "mean": 5.3,
+   "by_run": [
+    4,
+    5,
+    7
+   ],
+   "derived_runs": 0
+  },
+  "Jerome H. Powell": {
+   "mean": 4.7,
+   "by_run": [
+    5,
+    5,
+    4
+   ],
+   "derived_runs": 0
+  },
+  "John C. Williams": {
+   "mean": 2.3,
+   "by_run": [
+    2,
+    2,
+    3
+   ],
+   "derived_runs": 0
+  },
+  "Kevin Warsh": {
+   "mean": 3.0,
+   "by_run": [
+    3,
+    3,
+    3
+   ],
+   "derived_runs": 0
+  },
+  "Lisa D. Cook": {
+   "mean": 4.0,
+   "by_run": [
+    4,
+    4,
+    4
+   ],
+   "derived_runs": 0
+  },
+  "Lorie K. Logan": {
+   "mean": 7.0,
+   "by_run": [
+    8,
+    5,
+    8
+   ],
+   "derived_runs": 0
+  },
+  "Michael S. Barr": {
+   "mean": 3.0,
+   "by_run": [
+    3,
+    3,
+    3
+   ],
+   "derived_runs": 0
+  },
+  "Michelle W. Bowman": {
+   "mean": 4.7,
+   "by_run": [
+    6,
+    4,
+    4
+   ],
+   "derived_runs": 0
+  },
+  "Neel Kashkari": {
+   "mean": 6.3,
+   "by_run": [
+    6,
+    5,
+    8
+   ],
+   "derived_runs": 0
+  },
+  "Philip N. Jefferson": {
+   "mean": 3.0,
+   "by_run": [
+    3,
+    3,
+    3
+   ],
+   "derived_runs": 0
+  }
+ },
+ "predicted_dissenters": [],
+ "predicted_vote": "12-0",
+ "score": {
+  "available": false
+ }
+}

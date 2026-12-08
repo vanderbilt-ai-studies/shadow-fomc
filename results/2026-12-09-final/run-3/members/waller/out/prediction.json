@@ -1,0 +1,46 @@
+{
+  "member": "Christopher J. Waller",
+  "snapshot": "2026-12-09-final",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation remains too high and is not improving. Core PCE inflation rose to 3.26 percent (12-month) in October from 3.00 percent in July, and headline PCE reached 3.84 percent. October core CPI rose about 0.30 percent on the month, after about 0.33 percent in September and 0.29 percent in August, which is the 'around 0.3 percent' pattern he set as his trigger. Growth is strong (Q3 real GDP at a 4.28 percent annual rate). Unemployment is low at 4.0 percent, but payroll gains are erratic and weak (-6k in November). Wage growth has eased to 2.97 percent, and he has flagged that the labor market may be less healthy than the headline unemployment rate shows. The 10-year yield is above 5 percent. He reads the inflation risks as skewed to the upside and the labor market as near full employment but softening at the margin.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:CPILFESL", "econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "econ:DGS10", "speech:waller:2026-11-10:waller20261110a-htm"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "On Nov 10 he said he was leaning toward a 25 bp hike in December even if October inflation improved. He said a 50 bp hike should be considered if core CPI again ran around 0.3 percent, and October core CPI came in at about 0.30 percent. Two things keep him at 25 bp rather than 50. First, his signaling framework: what matters is that the hikes markets have priced in are carried out in a reasonable time, not consecutive or outsized moves. Second, his concern about softening labor-market dynamics. He would openly support further hikes in early 2027 and would accept 50 bp.",
+    "citations": ["speech:waller:2026-11-10:waller20261110a-htm", "speech:waller:2026-10-08:waller20261008a-htm", "econ:CPILFESL", "econ:PCEPILFE", "econ:PAYEMS", "econ:CES0500000003"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "In October almost all participants judged that further hikes consistent with the September SEP would likely be appropriate. Markets assigned high probabilities to a 25 bp hike by year-end, and the Desk survey median expected a December hike. The Chair repeatedly pledged to 'deliver price stability'. Inflation data since October have been unfavorable.",
+    "citations": ["fed:minutes-2026-10-28", "fed:sep-2026-09-16", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "fed:statement-2026-10-28", "econ:PCEPILFE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "no",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "Easing with core inflation rising above 3 percent runs against his July rule that calls for raising rates in this situation.",
+      "lower_25": "Same reason. Any cut would loosen policy while inflation is well above target.",
+      "hold": "He said the priced-in hikes must be carried out in a reasonable time, or markets would loosen policy in an undesirable way. He already accepted the October pause on that basis, and his October trigger for a hike has been met.",
+      "raise_25": "This is his stated lean as of Nov 10.",
+      "raise_50": "He said a 50 bp hike should be considered if core CPI stayed near 0.3 percent, and it did. He would likely support it, though he leans toward 25 bp given labor-market softness."
+    },
+    "guidance_conditions": "If the hike is 25 bp, he would want the statement or SEP to keep signaling that more tightening is likely. A hike paired with guidance implying a prolonged pause would raise his dissent risk.",
+    "citations": ["speech:waller:2026-11-10:waller20261110a-htm", "speech:waller:2026-07-13:waller20260713a-htm", "speech:waller:2026-10-08:waller20261008a-htm", "econ:CPILFESL", "fed:minutes-2026-10-28"]
+  },
+  "dissent_likelihood": {"lower_50": 97, "lower_25": 93, "hold": 68, "raise_25": 7, "raise_50": 25},
+  "vote": {"vote": "yes", "citations": ["speech:waller:2026-11-10:waller20261110a-htm", "fed:minutes-2026-10-28"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.375, "2028": 3.875, "2029": 3.375, "Longer run": 3.125},
+  "evidence_note": "His newest item (2026-11-20) is within a month of the cutoff, but the packet quotes nothing from it. His latest stated reaction function is therefore from 2026-11-10. As the profile instructs, his January 2026 dovish dissent is treated as history, not as his current view.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

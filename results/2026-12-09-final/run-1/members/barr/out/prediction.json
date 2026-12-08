@@ -1,0 +1,46 @@
+{
+  "member": "Michael S. Barr",
+  "snapshot": "2026-12-09-final",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation is not moderating; it is moving the wrong way. Headline PCE inflation rose to 3.84 percent in October from 3.37 percent in July, and core PCE rose to 3.26 percent from 3.0 percent, both above the September SEP path. Growth is strong: real GDP rose at a 4.28 percent annual rate in Q3. Unemployment is low at 4.0 percent. Payroll gains are uneven (-6k in November), but wage growth has eased to 2.97 percent, which suggests the labor market is not the source of inflation pressure. Risks to the inflation goal have grown, and labor-market risks have receded. Inflation has now been above target for a long time, so the risk of entrenchment is rising. Long-term yields above 5 percent are a financial-stability consideration worth watching.",
+    "citations": ["econ:PCEPI", "econ:PCEPILFE", "econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "econ:DGS10", "fed:sep-2026-09-16", "speech:barr:2026-09-29:barr20260929a-htm", "speech:barr:2026-09-01:barr20260901a-htm", "fed:minutes-2026-10-28"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "Barr's September trigger was to act decisively to raise rates if inflation was not moderating sufficiently. Since then, headline and core PCE inflation have both moved up. On November 18 he said that, if the economy evolved as he forecast, he expected further rate increases to be appropriate. The October minutes show that almost all participants saw further firming as likely, some described a gradual approach as appropriate, and markets price a December hike. That makes 25 bp the natural step, and his record of voting with the Committee fits it.",
+    "citations": ["speech:barr:2026-09-01:barr20260901a-htm", "speech:barr:2026-11-18:barr20261118a-htm", "econ:PCEPI", "econ:PCEPILFE", "fed:minutes-2026-10-28"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "At the October meeting, almost all participants judged that further increases in line with the September SEP were likely appropriate, and some saw the hold as acceptable only because markets expected a December hike. Inflation data since October have been unfavorable. The Chair keeps repeating 'we will deliver price stability.' Two members dissented in favor of a hike in October. A couple of participants raised the possibility of a move larger than 25 bp if the data were unfavorable, but the gradualist majority and market pricing point to a 25 bp increase.",
+    "citations": ["fed:minutes-2026-10-28", "fed:vote-record-2026-10-28", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "econ:PCEPI", "econ:PCEPILFE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "A cut while inflation is rising and above target would directly contradict his stated expectation of further increases.",
+      "lower_25": "Same reasoning: easing with inflation accelerating risks entrenchment, which he has repeatedly warned about.",
+      "hold": "This would be a close call because his trigger argues for raising. He has never dissented on monetary policy, though, and would likely accept a hold if the statement clearly signals further tightening.",
+      "raise_25": "This is his preferred action and matches his November 18 expectation of further rate increases.",
+      "raise_50": "This goes further than his baseline, but it is consistent with his willingness to 'act decisively.' As a consensus voter, he would not dissent dovishly against a Chair-led larger hike."
+    },
+    "guidance_conditions": "A hold would win his vote much more easily if the statement or Chair clearly signaled that further tightening is likely. A hold paired with neutral or easing-leaning language would raise the chance of a hawkish dissent.",
+    "citations": ["speech:barr:2026-11-18:barr20261118a-htm", "speech:barr:2026-09-01:barr20260901a-htm", "fed:vote-record-2026-10-28", "fed:vote-record-2026-07-29", "fed:vote-record-2026-09-16", "econ:PCEPILFE"]
+  },
+  "dissent_likelihood": {"lower_50": 97, "lower_25": 92, "hold": 35, "raise_25": 3, "raise_50": 22},
+  "vote": {"vote": "yes", "citations": ["speech:barr:2026-11-18:barr20261118a-htm", "fed:minutes-2026-10-28"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.375, "2028": 3.875, "2029": 3.375, "Longer run": 3.125},
+  "evidence_note": "Newest own item is 2026-11-18, 10 days before the Fed-communication cutoff, so evidence is not stale. The profile is built from evidence through September. The newer November 18 statement is consistent with it and moves his stance to an explicit expectation of further hikes. His monetary-policy views rest on a few items, since many of his speeches cover regulation, AI and inequality. Dots are inferred, not stated.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

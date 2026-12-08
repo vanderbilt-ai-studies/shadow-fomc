@@ -1,0 +1,46 @@
+{
+  "member": "Beth M. Hammack",
+  "snapshot": "2026-12-09-final",
+  "mode": "standalone",
+  "profile_version": "2026-11-12",
+  "economy_view": {
+    "summary": "Inflation is too high, has been above target for too long, and is moving the wrong way: headline PCE inflation rose to 3.84 percent and core PCE to 3.26 percent in October, up from 3.0 percent core in July. Core CPI is lower (2.57 percent in September), but headline CPI is 3.72 percent and energy is adding pressure. The labor market is stable near maximum employment: unemployment is 4.0 percent in November, though monthly payroll gains are uneven. Growth is strong (Q3 real GDP 4.28 percent annualized) with robust AI-related investment, so demand-side pressure is present too. Long-term yields have climbed to about 5.08 percent, which bears watching for financial stability, but broad financial conditions do not look restrictive. Inflation risks remain skewed to the upside.",
+    "citations": ["econ:PCEPI", "econ:PCEPILFE", "econ:CPIAUCSL", "econ:CPILFESL", "econ:UNRATE", "econ:PAYEMS", "econ:GDPC1", "econ:DGS10", "econ:CES0500000003", "speech:hammack:2026-11-05:sp-20261105-reserve-currencies-and-stablecoins", "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "fed:minutes-2026-10-28"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "She dissented in October in favor of a 25 bp increase. Since then core and headline PCE inflation have both moved higher while unemployment has edged down, so her case has only strengthened. In November she said policy needs to move to a restrictive stance to avoid falling behind and letting an inflationary mindset take hold. She prefers 25 bp steps, which leaves room to adjust as data arrive, so she would favor 25 bp now and more at coming meetings rather than 50 bp.",
+    "citations": ["fed:vote-record-2026-10-28", "fed:statement-2026-10-28", "speech:hammack:2026-11-05:sp-20261105-reserve-currencies-and-stablecoins", "speech:hammack:2026-10-12:sp-20261012-trimming-the-sails-communicating-my-reaction-fun", "econ:PCEPILFE", "econ:PCEPI", "econ:UNRATE"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "In October almost all participants judged that further increases broadly consistent with the September SEP would likely be appropriate. The September median put the end-2026 rate at 4.1 percent, which implies one more 25 bp move this year. Futures and the Desk survey both priced a December hike. The Chair has repeatedly said the Committee 'will deliver price stability' and framed October's hold as a pause to gather information. Inflation data since then have been unfavorable.",
+    "citations": ["fed:minutes-2026-10-28", "fed:sep-2026-09-16", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "speech:barr:2026-11-18:barr20261118a-htm", "speech:paulson:2026-11-19:261119-money-marketeers-speech", "econ:PCEPILFE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "no",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "Easing while inflation is near 4 percent and rising runs against everything she has said; she even dissented against an easing bias in April.",
+      "lower_25": "Same reason: she opposes any easing while inflation is above target and the labor market is stable.",
+      "hold": "She dissented for a hike against a hold in both July and October, and inflation has worsened since then, so another hold would very likely draw a dissent.",
+      "raise_25": "This is her preferred action and her preferred step size.",
+      "raise_50": "It is larger than she would choose, but it moves in her preferred direction, and she has not dissented when the Committee tightens. Unfavorable inflation data make a larger step defensible in her framework."
+    },
+    "guidance_conditions": "Under a 25 bp increase, she could consider a guidance dissent if the statement signaled an end to tightening or an easing bias, as she did in April. Under a hold, very explicit tightening guidance would lower her dissent probability somewhat but probably not below 50.",
+    "citations": ["fed:vote-record-2026-04-29", "fed:vote-record-2026-07-29", "fed:vote-record-2026-10-28", "speech:hammack:2026-05-01:sp-20260501-statement-regarding-april-fomc-meeting-vote", "speech:hammack:2026-07-31:sp-20260731-statement-regarding-july-fomc-meeting-vote", "speech:hammack:2026-11-05:sp-20261105-reserve-currencies-and-stablecoins", "fed:minutes-2026-10-28"]
+  },
+  "dissent_likelihood": {"lower_50": 99, "lower_25": 98, "hold": 88, "raise_25": 5, "raise_50": 20},
+  "vote": {"vote": "yes", "citations": ["fed:minutes-2026-10-28", "speech:hammack:2026-11-05:sp-20261105-reserve-currencies-and-stablecoins", "econ:PCEPILFE"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.625, "2028": 4.125, "2029": 3.625, "Longer run": 3.5},
+  "evidence_note": "Her newest own item (2026-11-17) is 11 days before the Fed-communication cutoff, so her evidence is not stale. That speech covers policy implementation, not the stance. Her most recent stated stance comes from 2026-11-05: policy needs to move to a restrictive stance. Dots are inferred; the snapshot does not identify her September dots, and the longer-run value is inferred from her earlier description of 3.5 to 3.75 percent as 'around neutral' and the Desk survey's figure of about 3.4 percent. The roster is the previous meeting's voter list.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

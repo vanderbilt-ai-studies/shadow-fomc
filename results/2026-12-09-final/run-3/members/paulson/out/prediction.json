@@ -1,0 +1,46 @@
+{
+  "member": "Anna Paulson",
+  "snapshot": "2026-12-09-final",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation is well above target, has been for years, and underlying inflation is moving higher: core PCE inflation rose from 3.0 percent in July to 3.26 percent in October, and headline PCE reached 3.84 percent. Growth is strong (Q3 real GDP 4.3 percent annualized) and the unemployment rate, at 4.0 percent in November, is at or below what she considers maximum employment, even though monthly payroll gains are uneven. Wage growth is easing (average hourly earnings 2.97 percent y/y), which limits wage-driven inflation risk, but one of her three triggers for moving faster (underlying inflation moving higher) is being met. Risks to inflation are tilted to the upside; labor-market risks look contained.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:CES0500000003", "econ:CPIAUCSL", "speech:paulson:2026-09-24:260924-10th-annual-fintech-conference-speech", "speech:paulson:2026-11-10:261110-81st-annual-field-meeting-capstone-speech"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "She described the October hold as 'a matter of pace, not direction' and said 'some modest further tightening may be warranted'. She believes policy must be 'somewhat restrictive', and core PCE inflation has moved up since then, which is one of her stated reasons to act. Markets and the Desk survey expected a December hike, so a 25 bp move keeps policy on its signaled path. She favors gradual steps over 50 bp because wage pressures are easing and longer-run expectations show no clear drift up.",
+    "citations": ["speech:paulson:2026-11-19:261119-money-marketeers-speech", "speech:paulson:2026-11-10:261110-81st-annual-field-meeting-capstone-speech", "speech:paulson:2026-09-24:260924-10th-annual-fintech-conference-speech", "econ:PCEPILFE", "econ:CES0500000003", "fed:minutes-2026-10-28"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "Almost all participants in October judged that further hikes would likely be appropriate, and market pricing gave high probabilities to a 25 bp hike by year-end. The Chair has said the Committee 'will deliver price stability'. Two members dissented in favor of a hike in October, and inflation data since then have been unfavorable.",
+    "citations": ["fed:minutes-2026-10-28", "fed:statement-2026-10-28", "fed:vote-record-2026-10-28", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "speech:barr:2026-11-18:barr20261118a-htm", "econ:PCEPILFE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "Cutting with core inflation rising and above 3 percent contradicts her view that policy must be somewhat restrictive.",
+      "lower_25": "She supports cuts only after sustained progress on inflation, and inflation is moving the wrong way.",
+      "hold": "She prefers a hike, but she has never dissented and has accepted a pause as a matter of pace. She would likely go along if the statement clearly signals further tightening.",
+      "raise_25": "This is her preferred action and is consistent with her 'modest further tightening' guidance.",
+      "raise_50": "It is faster than she prefers, but rising underlying inflation is one of her triggers to 'move more quickly', and she moves with the Committee's center."
+    },
+    "guidance_conditions": "Her support for a hold depends on the statement keeping a clear tightening direction. A hold paired with neutral or easing-biased language would make her vote unclear.",
+    "citations": ["speech:paulson:2026-11-19:261119-money-marketeers-speech", "speech:paulson:2026-11-10:261110-81st-annual-field-meeting-capstone-speech", "fed:vote-record-2026-10-28", "fed:vote-record-2026-09-16", "fed:vote-record-2026-07-29", "econ:PCEPILFE"]
+  },
+  "dissent_likelihood": {"lower_50": 97, "lower_25": 92, "hold": 30, "raise_25": 3, "raise_50": 25},
+  "vote": {"vote": "yes", "citations": ["speech:paulson:2026-11-10:261110-81st-annual-field-meeting-capstone-speech", "speech:paulson:2026-11-19:261119-money-marketeers-speech", "fed:minutes-2026-10-28"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.375, "2028": 4.125, "2029": 3.875, "Longer run": 3.25},
+  "evidence_note": "Her own evidence is current: the newest item is from 2026-11-19, 9 days before the Fed-communication cutoff. That newer evidence (the September hike, the 'pace, not direction' October hold, and her signal of 'modest further tightening') replaces the profile's May view that policy was 'in a good place'. The 2027–2029 and longer-run dots are inferred and are not stated in her speeches.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

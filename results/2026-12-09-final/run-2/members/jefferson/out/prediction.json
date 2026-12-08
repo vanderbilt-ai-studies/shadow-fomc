@@ -1,0 +1,46 @@
+{
+  "member": "Philip N. Jefferson",
+  "snapshot": "2026-12-09-final",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Inflation is not cooling: headline PCE inflation rose to 3.84% and core PCE to 3.26% (12-month, October), both up since July, and CPI inflation was 3.72% in September. Growth is strong (Q3 real GDP 4.3% annualized) and the unemployment rate edged down to 4.0% in November, although payroll gains are uneven (-6k in November). Longer-term inflation expectations remain anchored, but inflation has been too high for too long and risks to inflation are to the upside; risks to activity and employment are roughly balanced, with AI-related displacement a downside labor risk. The 10-year yield near 5.1% tightens financial conditions somewhat.",
+    "citations": ["econ:PCEPI", "econ:PCEPILFE", "econ:CPIAUCSL", "econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:DGS10", "speech:jefferson:2026-10-01:jefferson20261001a-htm", "speech:jefferson:2026-11-13:jefferson20261113a-htm"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "His stated condition for reconsidering the stance (inflation not starting to cool) has been met: core and headline PCE inflation have moved up since the September hike. Expectations are still anchored, so a gradual 25 bp step rather than a larger move fits his two-sided risk framing and the uneven payroll data. Almost all participants saw further firming as likely appropriate, and markets price a December hike, so a 25 bp move is consistent with his habit of moving with the Committee.",
+    "citations": ["speech:jefferson:2026-07-16:jefferson20260716a-htm", "speech:jefferson:2026-11-19:jefferson20261119a-htm", "speech:jefferson:2026-10-01:jefferson20261001a-htm", "econ:PCEPILFE", "econ:PCEPI", "econ:PAYEMS", "fed:minutes-2026-10-28"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "The October minutes show almost all participants expected further firming consistent with the September SEP, which put the 2026 median at 4.125 (one more hike). Markets and the Desk survey expect a December hike. Chair Warsh has repeatedly pledged to deliver price stability, and inflation data since October have been unfavorable. Two members already dissented for a hike in October.",
+    "citations": ["fed:minutes-2026-10-28", "fed:sep-2026-09-16", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "fed:vote-record-2026-10-28", "econ:PCEPI", "econ:PCEPILFE"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "yes",
+    "raise_25": "yes",
+    "raise_50": "yes",
+    "reasons": {
+      "lower_50": "Cutting with inflation rising and upside risks would contradict his commitment to avoid unanchoring expectations.",
+      "lower_25": "Same: inflation not cooling and labor market not weakening enough to prioritize employment.",
+      "hold": "He prefers a hike but has never dissented and would accept a Chair-led hold if paired with a clear signal of further firming.",
+      "raise_25": "His preferred action; the gradual step balances upside inflation risk against uneven job growth.",
+      "raise_50": "Larger than he prefers with expectations anchored, but he would likely support the Chair given his no-dissent record; a closer call."
+    },
+    "guidance_conditions": "A hold would be easier for him to support if the statement signals that further tightening is likely; a 50 bp hike would be easier if framed as front-loading rather than a commitment to a faster pace.",
+    "citations": ["fed:vote-record-2026-09-16", "fed:vote-record-2026-10-28", "speech:jefferson:2026-11-19:jefferson20261119a-htm", "speech:jefferson:2026-10-01:jefferson20261001a-htm", "fed:minutes-2026-10-28"]
+  },
+  "dissent_likelihood": {"lower_50": 97, "lower_25": 90, "hold": 20, "raise_25": 3, "raise_50": 25},
+  "vote": {"vote": "yes", "citations": ["fed:minutes-2026-10-28", "speech:jefferson:2026-11-19:jefferson20261119a-htm", "fed:vote-record-2026-10-28"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.375, "2028": 3.875, "2029": 3.625, "Longer run": 3.25},
+  "evidence_note": "Evidence is current: newest own item 2026-11-19, nine days before the Fed-communication cutoff. His November remarks are conditional and give no explicit call for December, so the preference is inferred from his reaction function applied to the data. The packet roster lists John C. Williams as Vice Chair, unlike the profile; Jefferson is still listed as a voter.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}
