@@ -62,7 +62,7 @@ Members picked Dec 8 by `grade_reasoning.py sample` (seeded). The material shown
 | results/2026-12-09-final/run-3 | logan |  |  |
 | results/2026-12-09-final/run-3 | warsh |  |  |
 
-Model grader status (attempt 1, batches of 6): run 1 caught 3 of 4 planted mismatches (**not trusted**, grades kept, not counted toward E8); runs 2 and 3 caught 4 of 4 (trusted). Verdicts stay out of this sheet until the owner has marked.
+Model grader status (attempt 1, batches of 6): run 1 caught 3 of 4 planted mismatches (**not trusted**, grades kept, not counted toward E8); runs 2 and 3 caught 4 of 4 (trusted). **Run 1 attempt 2** (owner, Dec 8: "Re-grade run 1"): again 3 of 4, **not trusted**; it missed the same planted case (Powell's policy claim paired with Waller's evidence, graded "partly" both times). The planted cases are seeded by the run path, so both attempts got the same ones; that claim also cites the minutes and core PCE, which are not member-specific, so the swap leaves some genuine support. Both attempts are kept; run 1's grades do not count toward E8. No further attempts. Verdicts stay out of this sheet until the owner has marked.
 
 ## Agreement
 
