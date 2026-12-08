@@ -105,7 +105,7 @@ def steps(name: str, meetings: Dict[str, dict], runs_wanted: Optional[int] = Non
         base = name.split("-early")[0].split("-final")[0]
         end = base if len(base) == 10 and base[4] == base[7] == "-" else "<decision day>"
         return [Step(1, "Register the meeting", False,
-                     f"{name!r} isn't in data/meetings.json yet. Check the dates and whether it has a dot plot "
+                     f"{name!r} isn't registered yet (a meeting's inputs live in a snapshot folder named after its decision day). Check the dates and whether it has a dot plot "
                      "(marked * on federalreserve.gov/monetarypolicy/fomccalendars.htm).",
                      f"python3 scripts/snapshot.py add-meeting --start <first day> --end {end} [--sep]"
                      " [--variant early --data-cutoff blackout]")]
@@ -133,7 +133,7 @@ def steps(name: str, meetings: Dict[str, dict], runs_wanted: Optional[int] = Non
              f"python3 scripts/collect_speeches.py {name} --refresh",
              when=f"after the blackout starts ({cut.fed_communication.date().isoformat()})"),
         Step(5, "Refresh member profiles if a voter is new or has shifted", None,
-             "a new Reserve Bank president also needs an entry in data/member-sources.json",
+             "compare this snapshot's roster with the last meeting's; a new voter needs a profile, and a new Reserve Bank president an entry in data/member-sources.json",
              "edit profiles/<member>.md and bump its profile_version"),
         Step(6, "Collect economic data", "economic_data" in types and not _econ_provisional(sdir, items),
              "needs your FRED key in .env" + ("; collected early, so marked provisional: rerun"

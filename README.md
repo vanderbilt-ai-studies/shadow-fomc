@@ -12,6 +12,14 @@ Federal Reserve officials.**
 (a 1/4-point raise to 4–4.25%, 12–0, no dissents; [details](results/2026-12-09-final/pooled-d35.md));
 it is scored after the Fed's decision on Dec 9. All 216 tests pass: `python3 -m unittest discover -s tests`.*
 
+**Words you'll see:** *FOMC*, the Fed committee that sets the interest rate; it meets eight times a
+year and announces at 2 p.m. ET on the decision day. *Dot plot*, each official's forecast of future
+rates, published at four meetings a year. *Snapshot*, the folder of everything the simulation may read
+for one meeting, all published before set cutoffs; *freezing* it locks it with a fingerprint.
+*Blackout*, the quiet period before a meeting when officials stop speaking publicly. *Baselines*, the
+simple guesses the simulation must beat. *raise_25*, a 1/4-point (0.25 percentage point) increase.
+Codes like *D33* or *E8* point to a numbered decision or test in [SPEC.md](SPEC.md) (§9 and §6a).
+
 ## Three ways to use it
 
 ### 1. Look at it (1 minute)
@@ -26,7 +34,7 @@ Everything is plain files in this repo. For any meeting, `results/<meeting>/` ho
 
 | File | What it is |
 | --- | --- |
-| `pooled-d35.md` | The official prediction when there are several runs, and how each member leaned |
+| `pooled-d35.md` | The official prediction when there are several runs (for December: `raise_25`, a raise to 4–4.25%), and each member's chance of dissenting, in percent |
 | `run-<n>/transcript.md` | One run, member by member: preferred move, reasons, cited sources |
 | `run-<n>/statement.md` | The simulated statement (and `statement.diff`, its edits to the last one) |
 | `run-<n>/score.md` | The score against what happened and the simple guesses (after the meeting) |
@@ -41,6 +49,15 @@ Python 3.9 or newer; a free [FRED API key](https://fred.stlouisfed.org/docs/api/
 economic data; and [Claude Code](https://claude.com/claude-code), which runs the 12 simulated members
 (about 900k tokens per committee run; 1–3 runs per meeting).
 
+**Which meeting is next:** December 2026 is already run (it is scored after Dec 9). The next one is
+**January 26–27, 2027**, decision day January 27, no dot plot (tentative on the
+[Fed calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) as of Nov 12, 2026;
+check it before you start). Its snapshot is named after the decision day: `2027-01-27`.
+
+**What costs what:** steps 1–9 (collecting and freezing the inputs) cost nothing but time. Step 10, the
+committee runs, uses about 900k Claude tokens per run. Some steps can only happen on certain days (for
+example, speeches after the blackout starts); `status` tells you when.
+
 **Easiest:** open this folder in Claude Code and say **"run the next meeting"**. It follows
 [.claude/skills/next-meeting/SKILL.md](.claude/skills/next-meeting/SKILL.md): checks your setup,
 tells you which step you're on, runs each step, and stops to ask you before anything that costs a lot
@@ -53,11 +70,11 @@ python3 scripts/next_meeting.py setup
 ```
 
 ```bash
-python3 scripts/next_meeting.py status 2026-12-09-final
+python3 scripts/next_meeting.py status 2027-01-27
 ```
 
-`setup` checks your computer. `status` prints the checklist for a meeting (the example is December's;
-for a new meeting use its decision day, and if it isn't registered yet it shows how), ticks off what's done from the files in the
+`setup` checks your computer. `status` prints the checklist for a meeting (for January, it first shows
+how to register it; try `status 2026-12-09-final` to see a finished one), ticks off what's done from the files in the
 repo, and prints the exact next command and the earliest date it can run. The full manual steps are in
 [Run the next meeting](#run-the-next-meeting) below.
 
@@ -192,58 +209,44 @@ License). PDF text extraction uses Apple's PDFKit.
 
 ## Run the next meeting
 
-Shadow FOMC is meant to be rerun every meeting. `python3 scripts/next_meeting.py status <decision day>`
-tracks these steps for you, and the `next-meeting` skill walks through them in Claude Code. Steps marked *(added by #N)* get their exact
-command when that issue is done.
+These are the same 14 steps, with the same numbers, that `python3 scripts/next_meeting.py status <decision day>`
+checks off and the `next-meeting` skill walks through. `<snapshot>` is the decision day, e.g. `2027-01-27`.
 
-1. **Register the meeting.** Check the date and whether it has a dot plot (marked * on the
-   [Fed calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm)), then:
+1. **Register the meeting.** Check the dates and whether it has a dot plot (marked * on the
+   [Fed calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm)), then
    `python3 scripts/snapshot.py add-meeting --start YYYY-MM-DD --end YYYY-MM-DD [--sep]`
-   (add `--variant early --data-cutoff blackout` for an early run).
-2. **Check the cutoffs:** `python3 scripts/snapshot.py cutoffs`
-3. **Create the snapshot:** `python3 scripts/snapshot.py init <decision-day>`
-4. **Collect Fed records:** `python3 scripts/collect_fed_records.py <snapshot>` — previous
-   statement, implementation note, minutes, latest SEP, 12 months of vote records, and the
-   roster. It then runs `scripts/verify_snapshot.py` automatically: skim
-   `tests/verification-report.md` for anything failed or marked NEEDS YOU. If the previous
-   meeting's minutes weren't out yet, rerun with `--refresh` after they are.
-5. **Collect speeches and testimony** after the blackout begins:
-   `python3 scripts/collect_speeches.py <snapshot> --refresh` — up to 10 items per voter from the 6 months
-   before the blackout, plus dissent statements. A new Reserve Bank president needs an entry in
-   `data/member-sources.json`. Then skim `tests/verification-report.md`; for any "topic unclear"
-   item, set its `call` in `data/topic-calls.json` and rerun. Press-conference transcripts are read
-   with macOS PDFKit (`scripts/tools/pdf_text.swift`), so this step needs a Mac.
-6. **Refresh member profiles** for any new voter or any member whose views have shifted; bump
-   `profile_version` *(added by #5)*.
-7. **Collect economic data** on or after the as-of date (the day before the data cutoff):
-   `python3 scripts/collect_econ_data.py <snapshot>` — needs your FRED key in `.env` (see
-   [data/README.md](data/README.md)). If run earlier, the snapshot is marked provisional.
-8. **Record market pricing** by hand in `data/market-pricing.csv` (one row per outcome: meeting,
-   as-of date, outcome, probability in percent, source type `WIRP` or `news_article`, source, source
-   date, URL for articles; Bloomberg WIRP the day before the meeting, D2). Probabilities only, no
-   screenshots or exports. Then check it: `python3 scripts/market_pricing.py validate`
-   Record a row as of the snapshot's last data day too: a D35 tie with a split Chair is broken by
-   pricing as of the data cutoff (D36). `python3 scripts/market_pricing.py show <decision-day>` prints the latest.
-9. **Validate and freeze:** `python3 scripts/snapshot.py validate <snapshot>`, then
-   `python3 scripts/snapshot.py freeze <snapshot>`.
-10. **Run the meeting** the agreed number of times (D34), following `.claude/skills/meeting-runner/SKILL.md`:
-    `scripts/runner.py prepare` → one member call each → `runner.py chair` (computed, D33) → `runner.py second`
-    (second calls only for unclear rules, D29) → `runner.py decision` → statement call → `runner.py assemble`.
-    With repeated runs, the official prediction pools them (D35):
+   (add `--variant early --data-cutoff blackout` for an early run). `python3 scripts/snapshot.py cutoffs` shows its cutoffs.
+2. **Create the snapshot folder:** `python3 scripts/snapshot.py init <snapshot>`
+3. **Collect Fed records:** `python3 scripts/collect_fed_records.py <snapshot>`: previous statement, implementation
+   note, minutes, latest dot plot, 12 months of votes, the roster. It then checks the snapshot; skim
+   `tests/verification-report.md` for anything FAILED or marked NEEDS YOU. If the last minutes weren't out yet,
+   rerun with `--refresh` once they are.
+4. **Collect speeches and testimony** after the blackout starts: `python3 scripts/collect_speeches.py <snapshot> --refresh`,
+   up to 10 items per voter from the 6 months before, plus dissent statements. A new Reserve Bank president needs an
+   entry in `data/member-sources.json`. For any "topic unclear" item in the verification report, set its `call` in
+   `data/topic-calls.json` and rerun. Needs a Mac (press-conference PDFs are read with `scripts/tools/pdf_text.swift`).
+5. **Refresh member profiles** if a voter is new or the roster changed (compare the snapshot's roster with the last
+   meeting's): edit `profiles/<member>.md` and bump its `profile_version`. `status` can't check this one for you.
+6. **Collect economic data** on or after the day before the meeting: `python3 scripts/collect_econ_data.py <snapshot>`.
+   Needs your FRED key in `.env` (see [data/README.md](data/README.md)); if run earlier, it is marked provisional.
+7. **Build the evidence digests** (the short packets the members read): `python3 scripts/build_digests.py <snapshot>`.
+8. **Record the market's odds** by hand in `data/market-pricing.csv`: one row per outcome (meeting, as-of date,
+   outcome, probability in percent, source type `WIRP` or `news_article`, source, source date, URL), from a dated
+   source the day before the decision. Probabilities only, no screenshots. Check: `python3 scripts/market_pricing.py validate`.
+9. **Check and freeze the snapshot:** `python3 scripts/snapshot.py validate <snapshot>`, then
+   `python3 scripts/snapshot.py freeze <snapshot>`. After this its inputs can't change.
+10. **Run the committee** the agreed number of times, following `.claude/skills/meeting-runner/SKILL.md`:
+    `scripts/runner.py prepare` → one call per member → `runner.py chair` (computed) → `runner.py second` (only for
+    members whose vote is unclear) → `runner.py decision` → statement call → `runner.py assemble`.
+11. **Combine repeated runs into the official prediction:**
     `python3 scripts/pool_runs.py <snapshot> results/<snapshot>/run-1/chair/runs.json results/<snapshot>/run-2/chair/runs.json … --md results/<snapshot>/pooled-d35.md --json results/<snapshot>/pooled-d35.json`
-11. **Publish before the decision:** commit and push the run outputs before 2 p.m. ET on
-    decision day.
-12. **After the decision:** once a later snapshot has the meeting's vote record and statement, score each run
-    and the pooled result: `python3 scripts/score_committee.py <snapshot> results/<snapshot>/run-<n> --md results/<snapshot>/run-<n>/score.md`
-    and rerun `pool_runs.py` (step 10). For a backtest, run the memorization probe (D5): for each meeting,
-    `python3 scripts/memorization_probe.py prompt <decision-day> results/memorization-probe/<decision-day>/answer.json`
-    gives the prompt for one fresh input-free call; then
-    `python3 scripts/memorization_probe.py score <decision-day> results/memorization-probe/<decision-day>/answer.json`
-    and `python3 scripts/memorization_probe.py summary results/memorization-probe --md results/memorization-probe/README.md`.
-    Headline meetings get the side-by-side report (early and final, kept apart from backtests; every score cell says
-    "pending" until the actual outcome is in a snapshot): `python3 scripts/december_report.py <decision-day> --md <out.md>`.
-    The scorer's own check (the actual outcome scored as a prediction must be perfect):
-    `python3 scripts/score_committee.py self-check <snapshot>`. Rehearsal runs are refused by the scorer.
-13. **Update the page:** `python3 scripts/build_artifact_data.py` regenerates `artifact/data.js` from `results/`
-    (the page itself never changes). Preview locally with `python3 -m http.server 8765 --directory artifact`
-    and open http://localhost:8765. Don't publish it without the owner's OK.
+12. **Commit and push before 2 p.m. ET on decision day** (run `git status` first; `.env` must not appear).
+13. **Score against what happened**, once a later snapshot holds the meeting's vote record and statement:
+    `python3 scripts/score_committee.py <snapshot> results/<snapshot>/run-<n> --md results/<snapshot>/run-<n>/score.md`
+    for each run, then rerun step 11. The scorer's own check: `python3 scripts/score_committee.py self-check <snapshot>`.
+    Headline meetings also get `python3 scripts/december_report.py <decision day> --md <out.md>`. For a meeting re-run
+    after the fact, run the memorization probe: `python3 scripts/memorization_probe.py prompt|score|summary …` (see its
+    `--help`).
+14. **Rebuild the page data:** `python3 scripts/build_artifact_data.py` regenerates `artifact/data.js` from `results/`.
+    Preview with `python3 -m http.server 8765 --directory artifact` and open http://localhost:8765. Publishing needs the
+    owner's OK.
