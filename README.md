@@ -1,20 +1,70 @@
 # Shadow FOMC
 
-*AI 1010 final project (solo) · **Status (2026-11-29): backtests scored; December early prediction
-committed and its reasoning graded; December final runs Dec 7–8; scoring Dec 9.** All 206 tests pass at
-the latest commit (`python3 -m unittest discover -s tests`). Every run records the commit it ran against in its `run.json`.*
+A simulation of the Federal Reserve's rate committee (the FOMC). Each of the 12 voting members is an
+AI agent built from that person's public record. Before a meeting, using only information published
+before set cutoffs, the simulated committee predicts the rate decision, each vote and any dissent, the
+statement's wording and the dot plot, with its reasoning and sources. Afterwards it is scored against
+what actually happened and against simple guesses (the market's odds, "no change", "everyone votes
+with the majority", "copy the last statement"). **Every output is a simulation, not statements by
+Federal Reserve officials.**
 
-A simulation of the Federal Reserve's rate committee (FOMC). Each of the 12 voting members is an
-AI agent built from that person's public record. Given only information published before each
-meeting's cutoffs, the committee predicts the decision, each vote and any dissent, the edits to the
-statement, and the dot plot, shows its reasoning with sources, and is scored against what happened
-and against simple baselines. **Every output is a simulation, not statements by Federal Reserve
-officials.**
+*AI 1010 final project (solo). **Status, Dec 8, 2026:** the official December prediction is committed
+(a 1/4-point raise to 4–4.25%, 12–0, no dissents; [details](results/2026-12-09-final/pooled-d35.md));
+it is scored after the Fed's decision on Dec 9. All 216 tests pass: `python3 -m unittest discover -s tests`.*
 
-**Read first:** [SPEC.md](SPEC.md) (the working specification; §6a evaluation and standards; §9 all
-decisions D1–D48) · [docs/WRITEUP.md](docs/WRITEUP.md) (what testing changed, results, limits) ·
-[issues](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues) (#1–#23, each with goal, criteria, boundary and stop rule) ·
-[docs/HANDOFF.md](docs/HANDOFF.md) (current state).
+## Three ways to use it
+
+### 1. Look at it (1 minute)
+Open the **[live page](https://claude.ai/artifact/6pGgoyBAJPrrF8LEWszHPa?sk=TfpZo6mZU2HiwoUFan_WeA)**
+(needs a sign-in to the Vanderbilt Claude organization). It answers three questions on its first
+screen (what it predicts for December, what the Fed decided, whether it beat the simple guesses),
+then walks through one meeting step by step. No sign-in? Read the
+**[recorded walkthrough](docs/DEMO.md)**, which shows every screen.
+
+### 2. Check the results (10 minutes)
+Everything is plain files in this repo. For any meeting, `results/<meeting>/` holds:
+
+| File | What it is |
+| --- | --- |
+| `pooled-d35.md` | The official prediction when there are several runs, and how each member leaned |
+| `run-<n>/transcript.md` | One run, member by member: preferred move, reasons, cited sources |
+| `run-<n>/statement.md` | The simulated statement (and `statement.diff`, its edits to the last one) |
+| `run-<n>/score.md` | The score against what happened and the simple guesses (after the meeting) |
+| `run-<n>/run.json`, `tokens.json` | The exact inputs (frozen data fingerprint, code version) and cost |
+
+The two practice meetings re-run after the fact are `results/2026-09-16/` and `results/2026-10-28/`;
+the live test is `results/2026-12-09-final/`. What was learned is in [docs/WRITEUP.md](docs/WRITEUP.md).
+
+### 3. Run it for the next meeting (a few hours, spread over the week before a meeting)
+**You need:** access to this repository; a Mac (one step reads PDF transcripts with a Mac tool);
+Python 3.9 or newer; a free [FRED API key](https://fred.stlouisfed.org/docs/api/api_key.html) for
+economic data; and [Claude Code](https://claude.com/claude-code), which runs the 12 simulated members
+(about 900k tokens per committee run; 1–3 runs per meeting).
+
+**Easiest:** open this folder in Claude Code and say **"run the next meeting"**. It follows
+[.claude/skills/next-meeting/SKILL.md](.claude/skills/next-meeting/SKILL.md): checks your setup,
+tells you which step you're on, runs each step, and stops to ask you before anything that costs a lot
+or can't be undone (market odds, freezing the inputs, each committee run, publishing).
+
+**By hand:** two commands tell you everything:
+
+```bash
+python3 scripts/next_meeting.py setup
+```
+
+```bash
+python3 scripts/next_meeting.py status 2026-12-09-final
+```
+
+`setup` checks your computer. `status` prints the checklist for a meeting (the example is December's;
+for a new meeting use its decision day, and if it isn't registered yet it shows how), ticks off what's done from the files in the
+repo, and prints the exact next command and the earliest date it can run. The full manual steps are in
+[Run the next meeting](#run-the-next-meeting) below.
+
+**More detail:** [SPEC.md](SPEC.md) is the full specification (§6a how it is judged; §9 every decision,
+D1–D49); [docs/HANDOFF.md](docs/HANDOFF.md) is the current state;
+[issues](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues) #1–#24 record the work; the
+original proposal is in [docs/PROPOSAL.md](docs/PROPOSAL.md).
 
 ## The decisions that mattered most
 
@@ -37,18 +87,6 @@ decisions D1–D48) · [docs/WRITEUP.md](docs/WRITEUP.md) (what testing changed,
    runs already exercised the full pipeline, so the rehearsal's committee stage was skipped and
    recorded as skipped. Records: [SPEC §9 D37](SPEC.md#9-decisions), [rehearsal stage 1](tests/rehearsal-20261115.md),
    [b514d85](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/b514d85).
-
-## What exists and how to try it
-
-- **The page:** an interactive walkthrough of one meeting with the simulated committee beside the
-  real outcome ([live page](https://claude.ai/artifact/6pGgoyBAJPrrF8LEWszHPa?sk=TfpZo6mZU2HiwoUFan_WeA), open to the Vanderbilt Claude organization; [recorded walkthrough](docs/DEMO.md) of every screen; source [artifact/index.html](artifact/index.html)). To run it locally: `python3 scripts/build_artifact_data.py`, then
-  `python3 -m http.server 8765 --directory artifact` and open http://127.0.0.1:8765/ (opening the
-  file directly doesn't load `data.js`).
-- **The results:** each run is in `results/<meeting>/run-<n>/` with its inputs (`snapshot-hash.txt`,
-  the frozen snapshot), the commit it ran against and its token use (`run.json`, `tokens.json`),
-  the raw member outputs (`members/*/out/`), and its score (`score.md`).
-- **Run a meeting:** the steps are in [Run the next meeting](#run-the-next-meeting) below and in
-  `.claude/skills/meeting-runner/SKILL.md`; tests: `python3 -m unittest discover -s tests`.
 
 ## See it working
 
@@ -152,134 +190,10 @@ License). PDF text extraction uses Apple's PDFKit.
 
 ---
 
-# Original proposal (Nov 12; kept as written, so its status and timeline are out of date)
-
-## The ambition
-
-Market pricing tells you what the Fed will probably do to the rate. It doesn't tell you
-*who* will dissent, *how* the statement's wording will change, or *where* the dots will land —
-and it never shows its reasoning. I want to build a transparent, reasoned prediction of
-each FOMC meeting that anyone following Fed policy (students, analysts, people recruiting
-for finance) can read and check.
-
-The stretch is doing this as a committee rather than a single forecast: 19 distinct
-participants, each grounded in their own speeches, testimony, and dissent history, running
-the meeting's actual structure — economy go-round, policy go-round, Chair's proposal, vote,
-dissents. The output is not a number but the products the real meeting produces: an edited
-statement and a Summary of Economic Projections dot plot. It is meant to be rerun every
-meeting, building a public track record.
-
-The real test is the **December 8–9, 2026 meeting**. Fed speeches freeze when the blackout
-begins on **November 28**; economic data keeps coming out, so the data freezes the **night of
-December 7**, after the early-December jobs report. I will publish the prediction before the
-decision is announced on December 9 — a genuinely out-of-sample result nobody can fit after
-the fact.
-
-## Why this matters to me
-
-Almost everything in finance moves with Fed policy: deal financing, valuations, and how
-markets price risk. Most people follow the Fed only through market pricing and headlines,
-which tell you what is expected but not how the committee actually reaches a decision. I want
-to understand that process — who pushes which way, why someone dissents, why one word in the
-statement changes. Building a model that has to reason through it, and then getting graded
-live by the real decision, teaches that in a way reading about it can't.
-
-## The opportunity
-
-Without AI, modeling individual policymakers means hand-reading hundreds of speeches and
-building a separate judgment for each person. Language models make it possible to give each
-participant an agent that reasons from their own words and positions, and to have those agents
-deliberate. They can also do what this task actually requires — edit last meeting's statement
-sentence by sentence — rather than only predicting a rate. My contribution is the design of
-the meeting, the choice of what goes into each agent, and the judgment about what counts as a
-good prediction.
-
-## The approach (approved at the consult)
-
-The simulation is built as a set of Claude skills:
-
-- **Member skills:** one per voting member — **12 to start** — each built from that person's
-  public speeches, congressional testimony, press conference remarks, and dissent history
-  (federalreserve.gov and the regional bank sites). The **7 non-voting participants** are added
-  if time allows.
-- **Meeting runner:** runs the meeting's structure — economy go-round, policy go-round, Chair's
-  proposal, vote, dissents — and collects each member's dots.
-- **Statement writer:** edits the previous statement into a new one, shown as a diff.
-- **Scorer:** compares each prediction with the actual outcome and with the baselines below.
-- **Inputs, with two cutoffs per meeting:** Fed communication up to the start of that meeting's
-  blackout, and economic data up to the night before the meeting. The AI pulls all inputs with
-  **saved, rerunnable collection scripts**, writing dated snapshots so each run only sees what
-  was knowable at the time. Backtests use the same rule.
-- **Human checks:** I spot-check the high-stakes facts — dissent history, prior statements, and
-  the data releases a meeting turns on — rather than trusting collected inputs blindly.
-- **Tools:** the agents run through Claude Code on my course Teams seat, so there is no
-  separate API cost; runs are limited by the seat's usage limits. Running automatically through
-  the API, with a spending cap, is a possible later upgrade for rerunning every meeting.
-- **Backtest:** run on the 2026 meetings before December, then save results so each future
-  meeting adds to the track record.
-- **Early demonstration:** one full past meeting run end to end, so I can see whether the
-  members differ from each other in sensible ways and whether the statement edits look like
-  what the Fed actually does.
-- **Final deliverable:** an interactive artifact summarizing the whole project — the simulated
-  meeting, the December prediction against the real outcome, backtest results against the
-  baselines, and limits.
-
-## The evidence
-
-I'll compare against simple baselines that are hard to beat:
-
-| Output | Baseline | What success looks like |
-| --- | --- | --- |
-| Rate decision | Market-implied pricing before the meeting | Matches at least as often (usually priced in, so not the main test) |
-| Dissents | No dissents / last meeting's dissenters | Correctly names who dissents and in which direction |
-| Statement | Copy the last statement unchanged | Changes the sentences the Fed actually changed, closer to the real text |
-| Dots | Repeat the last dot plot | Median and spread closer to the actual projections |
-
-**Hard cases:** participants whose views recently shifted (their old speeches point the wrong
-way) and newer members with few speeches to learn from.
-
-**Known limit of starting with 12:** the real dot plot has 19 anonymous dots, so a 12-member
-plot is only a partial comparison until the non-voters are added. The scorer will report dots
-with that caveat.
-
-**Biggest risk — the model may already know what happened.** Backtests on past meetings could
-look good because the model remembers the outcome, not because the simulation works. I plan
-to check this by asking the model to recall each meeting's outcome with no inputs, comparing
-backtest accuracy on meetings before vs. after its training cutoff, and treating the December
-prediction as the only fully clean test.
-
-## Responsibility
-
-These agents simulate real public officials. Every output will be labeled as a simulation,
-agent text will never be presented as something a participant said, and profiles will use
-only public sources with links.
-
-## Questions from the consult — now decided
-
-All four consult questions are settled and recorded in [SPEC.md §9](SPEC.md#9-decisions):
-start with the 12 voters (D9, D10); December is the headline and backtests are flagged for
-memorization (D5); statement scoring is "same sentences changed" first, word similarity second
-(D3); and December gets an early run (data frozen November 28) and a final run (December 7) (D6).
-
-## Time and timeline
-
-About 3.5 weeks after the consult, at roughly 6 hours per week, with less over Thanksgiving.
-Work is tracked in [issues #1–#13](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues).
-
-| When | What |
-| --- | --- |
-| Now | Snapshot format (#1); Fed records, speeches, economic data (#2–#4) |
-| Before Thanksgiving | December rehearsal on a snapshot frozen that day (#13); member skills (#5–#7) |
-| By November 28 | Fed communication frozen as the blackout begins |
-| Thanksgiving week (lighter) | Statement writer, runner, artifact draft (#8–#10); September and October backtests |
-| Early December | Market pricing and scorer (#11, #12); early December run (data frozen November 28) |
-| Night of December 7 | Economic data frozen (includes early-December jobs report); final run |
-| By December 9, before 2 p.m. | Prediction published and committed |
-| December 9–11 | Score against the actual decision, statement, and dots; interactive artifact; submit |
-
 ## Run the next meeting
 
-Shadow FOMC is meant to be rerun every meeting. Steps marked *(added by #N)* get their exact
+Shadow FOMC is meant to be rerun every meeting. `python3 scripts/next_meeting.py status <decision day>`
+tracks these steps for you, and the `next-meeting` skill walks through them in Claude Code. Steps marked *(added by #N)* get their exact
 command when that issue is done.
 
 1. **Register the meeting.** Check the date and whether it has a dot plot (marked * on the
