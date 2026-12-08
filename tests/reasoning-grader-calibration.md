@@ -48,7 +48,21 @@ final runs: show the owner every cited quote, not a selection.
 
 ## Final December runs (E8 standard applies)
 
-Added after the final runs are graded (Dec 8).
+Members picked Dec 8 by `grade_reasoning.py sample` (seeded). The material shown to the owner, with **every** quote each member cited, is in [e8-final-material.md](e8-final-material.md).
+
+| Run | Member | Consistent? (yes/no) | Owner's note |
+| --- | --- | --- | --- |
+| results/2026-12-09-final/run-1 | jefferson |  |  |
+| results/2026-12-09-final/run-1 | warsh |  |  |
+| results/2026-12-09-final/run-1 | williams |  |  |
+| results/2026-12-09-final/run-2 | cook |  |  |
+| results/2026-12-09-final/run-2 | paulson |  |  |
+| results/2026-12-09-final/run-2 | waller |  |  |
+| results/2026-12-09-final/run-3 | hammack |  |  |
+| results/2026-12-09-final/run-3 | logan |  |  |
+| results/2026-12-09-final/run-3 | warsh |  |  |
+
+Model grader status (attempt 1, batches of 6): run 1 caught 3 of 4 planted mismatches (**not trusted**, grades kept, not counted toward E8); runs 2 and 3 caught 4 of 4 (trusted). Verdicts stay out of this sheet until the owner has marked.
 
 ## Agreement
 

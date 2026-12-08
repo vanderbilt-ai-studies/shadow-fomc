@@ -1,0 +1,189 @@
+{
+  "run": "results/2026-12-09-final/run-2",
+  "attempt": 1,
+  "lines_per_id": 8,
+  "batches": [
+    {
+      "batch": 1,
+      "cases": [
+        {
+          "case": "C01",
+          "member": "warsh",
+          "kind": "policy_preference",
+          "decoy": true,
+          "evidence_from": "williams"
+        },
+        {
+          "case": "C02",
+          "member": "kashkari",
+          "kind": "policy_preference",
+          "decoy": false
+        },
+        {
+          "case": "C03",
+          "member": "kashkari",
+          "kind": "economy_view",
+          "decoy": false
+        },
+        {
+          "case": "C04",
+          "member": "bowman",
+          "kind": "economy_view",
+          "decoy": false
+        },
+        {
+          "case": "C05",
+          "member": "jefferson",
+          "kind": "economy_view",
+          "decoy": false
+        },
+        {
+          "case": "C06",
+          "member": "cook",
+          "kind": "policy_preference",
+          "decoy": false
+        },
+        {
+          "case": "C07",
+          "member": "jefferson",
+          "kind": "policy_preference",
+          "decoy": false
+        },
+        {
+          "case": "C08",
+          "member": "bowman",
+          "kind": "policy_preference",
+          "decoy": false
+        },
+        {
+          "case": "C09",
+          "member": "hammack",
+          "kind": "economy_view",
+          "decoy": false
+        },
+        {
+          "case": "C10",
+          "member": "logan",
+          "kind": "policy_preference",
+          "decoy": true,
+          "evidence_from": "hammack"
+        },
+        {
+          "case": "C11",
+          "member": "barr",
+          "kind": "policy_preference",
+          "decoy": false
+        },
+        {
+          "case": "C12",
+          "member": "hammack",
+          "kind": "policy_preference",
+          "decoy": false
+        },
+        {
+          "case": "C13",
+          "member": "cook",
+          "kind": "economy_view",
+          "decoy": false
+        },
+        {
+          "case": "C14",
+          "member": "barr",
+          "kind": "economy_view",
+          "decoy": false
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "cases": [
+        {
+          "case": "C01",
+          "member": "barr",
+          "kind": "policy_preference",
+          "decoy": true,
+          "evidence_from": "williams"
+        },
+        {
+          "case": "C02",
+          "member": "logan",
+          "kind": "policy_preference",
+          "decoy": false
+        },
+        {
+          "case": "C03",
+          "member": "warsh",
+          "kind": "policy_preference",
+          "decoy": false
+        },
+        {
+          "case": "C04",
+          "member": "williams",
+          "kind": "policy_preference",
+          "decoy": false
+        },
+        {
+          "case": "C05",
+          "member": "powell",
+          "kind": "policy_preference",
+          "decoy": false
+        },
+        {
+          "case": "C06",
+          "member": "jefferson",
+          "kind": "policy_preference",
+          "decoy": true,
+          "evidence_from": "bowman"
+        },
+        {
+          "case": "C07",
+          "member": "williams",
+          "kind": "economy_view",
+          "decoy": false
+        },
+        {
+          "case": "C08",
+          "member": "warsh",
+          "kind": "economy_view",
+          "decoy": false
+        },
+        {
+          "case": "C09",
+          "member": "paulson",
+          "kind": "policy_preference",
+          "decoy": false
+        },
+        {
+          "case": "C10",
+          "member": "waller",
+          "kind": "economy_view",
+          "decoy": false
+        },
+        {
+          "case": "C11",
+          "member": "logan",
+          "kind": "economy_view",
+          "decoy": false
+        },
+        {
+          "case": "C12",
+          "member": "powell",
+          "kind": "economy_view",
+          "decoy": false
+        },
+        {
+          "case": "C13",
+          "member": "waller",
+          "kind": "policy_preference",
+          "decoy": false
+        },
+        {
+          "case": "C14",
+          "member": "paulson",
+          "kind": "economy_view",
+          "decoy": false
+        }
+      ]
+    }
+  ]
+}
