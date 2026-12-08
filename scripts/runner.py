@@ -11,7 +11,7 @@ Usage:
         after the Chair: list members whose rule is unclear for the proposal (D29); build their packets
     python3 scripts/runner.py decision <snapshot> <run-dir>
         after second calls: derive votes, write decision.json for the statement writer
-    python3 scripts/runner.py assemble <snapshot> <run-dir> [--kind prediction|rehearsal|backtest] [--allow-unfrozen]
+    python3 scripts/runner.py assemble <snapshot> <run-dir> [--kind prediction|rehearsal|backtest] [--allow-unfrozen] [--model=<model id>]
         after the statement: write prediction.json, transcript.md, statement.diff, run.json
 
 Run-dir layout: members/<surname>/{packet.md,out/}, members/<surname>/second/{packet.md,out/},
@@ -151,7 +151,7 @@ def git_commit() -> str:
     return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=snap.REPO_ROOT, capture_output=True, text=True).stdout.strip()
 
 
-def assemble(snapshot: str, run_dir: Path, kind: str, allow_unfrozen: bool):
+def assemble(snapshot: str, run_dir: Path, kind: str, allow_unfrozen: bool, model: str = ""):
     h = verify(snapshot, allow_unfrozen)
     meeting = snap.load_meetings()[snapshot]
     dec = json.loads((run_dir / "statement" / "decision.json").read_text())
@@ -198,6 +198,8 @@ def assemble(snapshot: str, run_dir: Path, kind: str, allow_unfrozen: bool):
            "assembled_at": datetime.now(snap.ET).replace(microsecond=0).isoformat(),
            "profile_versions": {v: m["profile_version"] for v, m in members.items()},
            "second_calls": sc.get("second_calls", []), "statement_check": problems, "label": LABEL}
+    if model:  # which AI model wrote the members (recorded from Dec 2026 on; earlier runs don't have it)
+        run["model"] = model
     (run_dir / "run.json").write_text(json.dumps(run, indent=1))
     print(f"assembled {run_dir}: {dec['proposal_key']} {dec['vote_for']}-{dec['vote_against']}; "
           f"second calls: {len(run['second_calls'])}; statement check: {'pass' if not hard else hard}")
@@ -209,6 +211,7 @@ if __name__ == "__main__":
     flags = [a for a in sys.argv[1:] if a.startswith("--")]
     allow = "--allow-unfrozen" in flags
     kind = next((f.split("=", 1)[1] for f in flags if f.startswith("--kind=")), "prediction")
+    model = next((f.split("=", 1)[1] for f in flags if f.startswith("--model=")), "")
     if len(args) != 3:
         print(__doc__)
         sys.exit(2)
@@ -222,7 +225,7 @@ if __name__ == "__main__":
     elif cmd == "decision":
         decision(snapshot, run_dir)
     elif cmd == "assemble":
-        sys.exit(assemble(snapshot, run_dir, kind, allow))
+        sys.exit(assemble(snapshot, run_dir, kind, allow, model))
     else:
         print(__doc__)
         sys.exit(2)

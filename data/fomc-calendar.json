@@ -1,0 +1,15 @@
+{
+  "_note": "Upcoming FOMC meetings, copied by hand from https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm (page last updated 2026-11-18, read 2026-12-08). 'Each meeting date is tentative until confirmed at the meeting immediately preceding it.' sep: true/false once the Fed marks it with an asterisk, null while unmarked. policy_decision: false for a strategy-only meeting. Add new years as the Fed publishes them; never edit a meeting that already has a snapshot (data/meetings.json is the record for those).",
+  "source_checked": "2026-12-08",
+  "meetings": [
+    {"start": "2027-01-26", "end": "2027-01-27", "sep": null, "policy_decision": true},
+    {"start": "2027-03-16", "end": "2027-03-17", "sep": null, "policy_decision": true},
+    {"start": "2027-04-27", "end": "2027-04-28", "sep": null, "policy_decision": true},
+    {"start": "2027-06-08", "end": "2027-06-09", "sep": null, "policy_decision": true},
+    {"start": "2027-07-27", "end": "2027-07-28", "sep": null, "policy_decision": true},
+    {"start": "2027-09-14", "end": "2027-09-15", "sep": null, "policy_decision": true},
+    {"start": "2027-10-26", "end": "2027-10-27", "sep": null, "policy_decision": false, "note": "Monetary Policy Strategy Meeting"},
+    {"start": "2027-11-16", "end": "2027-11-17", "sep": null, "policy_decision": true},
+    {"start": "2028-01-25", "end": "2028-01-26", "sep": null, "policy_decision": true}
+  ]
+}

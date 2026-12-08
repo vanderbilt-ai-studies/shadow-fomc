@@ -23,7 +23,10 @@ The person you're helping may know nothing about this project. Speak plainly: no
      ```
      Then confirm with `git status --ignored | grep .env` that it shows as ignored (`!! .env`).
    - **Not a Mac:** everything except collecting press-conference transcripts works; say that step needs a Mac.
-2. Ask which meeting (its decision day, from federalreserve.gov/monetarypolicy/fomccalendars.htm) unless they said.
+2. Run `python3 scripts/next_meeting.py next` to find the next meeting (from data/fomc-calendar.json) and confirm it with
+   them unless they named one. If it says no upcoming meeting, the next year's dates need adding to that file from
+   federalreserve.gov/monetarypolicy/fomccalendars.htm (ask first). If the blackout is a week or less away, also run
+   `python3 scripts/next_meeting.py check-sources` and report any failing source (a failure gets an issue before a fix).
 3. Run `python3 scripts/next_meeting.py status <decision-day>` and show them the checklist.
 
 ## The loop
@@ -43,7 +46,9 @@ If the next step says **not yet**, tell them the date it becomes possible and st
 
 - **Registering the meeting (step 1):** confirm the first and last day and whether it has a dot plot (marked * on the
   Fed calendar) before running `add-meeting`.
-- **Member profiles (step 5):** if a voter is new or the roster changed, say so and ask before editing a profile.
+- **Member profiles (step 5):** if `status` lists a voter with no profile or no speech source, or warns about the
+  January rotation, say so and follow docs/NEW-MEMBER.md with them. Writing a profile is research the person checks;
+  ask before writing or editing one, and never hand-edit a snapshot's roster.json.
 - **Market odds (step 8):** find the CME FedWatch odds in a dated news report from the day before the decision
   (or as close before it as exists), show the source link, date and each outcome's percentage, and add the rows only after they say OK.
   Record their words in the row's notes. Then `python3 scripts/market_pricing.py validate`.
@@ -51,7 +56,8 @@ If the next step says **not yet**, tell them the date it becomes possible and st
 - **Each committee run (step 10):** about 900k tokens and 15–20 minutes. Ask before starting; one "run all three" covers
   all of them. Then follow `.claude/skills/meeting-runner/SKILL.md` exactly.
 - **Committing and pushing (step 12):** run `git status` first and confirm `.env` is not listed; commit the
-  `results/<snapshot>` folder before 2 p.m. ET on decision day. Ask before pushing if they haven't said to.
+  `results/<snapshot>` folder before 2 p.m. ET on decision day. Ask before pushing if they haven't said to. After the
+  commit, run `python3 scripts/next_meeting.py lock-results` and commit `tests/results-lock.json`.
 - **Publishing the page:** rebuild `artifact/data.js` freely; publishing it anywhere needs their OK.
 
 ## Rules that never bend

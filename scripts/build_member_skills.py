@@ -68,14 +68,21 @@ def check_profile(path: Path, against: str) -> List[str]:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--check-only", action="store_true")
-    parser.add_argument("--against", default=None, help="snapshot to check against (default: the earliest registered)")
+    parser.add_argument("--against", default=None, help="snapshot to check against (default: the earliest registered, "
+                        "or a profile's own `first_meeting`)")
     args = parser.parse_args(argv)
+    explicit = args.against is not None
     if args.against is None:  # the earliest meeting is the strictest no-hindsight test (D1, D14)
         meetings = snap.load_meetings()
         args.against = min(meetings, key=lambda n: (meetings[n]["meeting_start"], n))
+    default_against = args.against
     run_section = (PROFILES / "_run-section.md").read_text()
     failed = False
     for profile in sorted(p for p in PROFILES.glob("*.md") if not p.name.startswith("_")):
+        # A member added later (e.g. after the January voter rotation) is checked against the first meeting
+        # it is used in, named in its profile as `first_meeting`; profiles without it keep the default.
+        own = re.search(r"`first_meeting`: (\S+)", profile.read_text())
+        args.against = own.group(1) if (own and not explicit) else default_against
         problems = check_profile(profile, args.against)
         name = profile.stem
         if problems:

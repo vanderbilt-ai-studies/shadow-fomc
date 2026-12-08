@@ -105,5 +105,124 @@ class SetupTests(unittest.TestCase):
         self.assertIn("fred.stlouisfed.org", key.note)
 
 
+class ContinuityTests(unittest.TestCase):
+    """Calendar, new voters, scoring source, source checks and the past-results lock."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        (self.root / "data").mkdir()
+        (self.root / "profiles").mkdir()
+        for s in ("williams", "powell"):
+            (self.root / "profiles" / f"{s}.md").write_text("x")
+        (self.root / "data" / "member-sources.json").write_text(json.dumps({"presidents": {
+            "John C. Williams": {"source": "ny"}, "Austan D. Goolsbee": {"source": "chi"}}}))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _snapshot(self, name, voters, source, extra_items=()):
+        d = self.root / "data" / "snapshots" / name
+        (d / "items").mkdir(parents=True)
+        (d / "items" / "roster.json").write_text(json.dumps({"voters": voters, "source": source}))
+        items = [{"id": "fed:roster", "type": "roster", "path": "items/roster.json"}] + list(extra_items)
+        (d / snap.MANIFEST).write_text(json.dumps({"items": items}))
+        return d, items
+
+    def test_new_voter_without_profile_or_collector_is_flagged(self):
+        d, items = self._snapshot("2031-01-29", ["Jerome H. Powell", "John C. Williams", "Austan D. Goolsbee"],
+                                  "minutes of 2030-12-10")
+        rc = nm.roster_check(d, items, "2031-01-29", self.root)
+        self.assertEqual(rc["no_profile"], ["Austan D. Goolsbee"])
+        self.assertEqual(rc["no_source"], ["Austan D. Goolsbee"])
+        self.assertTrue(rc["rotation"], "a January roster copied from December minutes should warn about rotation")
+
+    def test_same_year_roster_with_profiles_is_clean(self):
+        d, items = self._snapshot("2031-03-19", ["Jerome H. Powell", "John C. Williams"], "minutes of 2031-01-29")
+        rc = nm.roster_check(d, items, "2031-03-19", self.root)
+        self.assertEqual((rc["no_profile"], rc["no_source"], rc["rotation"]), ([], [], False))
+
+    def test_outcome_comes_only_from_a_later_snapshot(self):
+        self._snapshot("2031-03-19", [], "x")
+        self.assertIsNone(nm.later_outcome_snapshot("2031-03-19", "2031-03-19", self.root))
+        self._snapshot("2031-04-30", [], "x", [{"id": "fed:vote-record-2031-03-19", "type": "vote_record"}])
+        self.assertEqual(nm.later_outcome_snapshot("2031-03-19", "2031-03-19", self.root), "2031-04-30")
+
+    def test_next_meeting_skips_past_and_no_decision_meetings(self):
+        cal = self.root / "cal.json"
+        cal.write_text(json.dumps({"source_checked": "t", "meetings": [
+            {"start": "2031-01-28", "end": "2031-01-29", "sep": False},
+            {"start": "2031-02-10", "end": "2031-02-11", "sep": None, "policy_decision": False},
+            {"start": "2031-03-18", "end": "2031-03-19", "sep": True}]}))
+        m = nm.upcoming(datetime(2031, 1, 29, 15, tzinfo=snap.ET), cal)  # after the 2 p.m. decision
+        self.assertEqual(m["end"], "2031-03-19")
+        out = nm.render_next(m, {})
+        self.assertIn("add-meeting --start 2031-03-18 --end 2031-03-19", out)
+        self.assertIn("registered as", nm.render_next(m, {"2031-03-19": MEETING}).lower())
+        self.assertIsNone(nm.upcoming(datetime(2031, 4, 1, tzinfo=snap.ET), cal))
+
+    def test_check_sources_flags_changed_pages_and_missing_collectors(self):
+        def fetch(url):
+            return (200, "a page with nothing expected") if "fomccalendars" in url else (200, '"d" fomcminutes seriess')
+        res = {r["name"]: r for r in nm.check_sources(fetch, self.root)}
+        self.assertFalse(res["Fed meeting calendar"]["ok"])
+        self.assertIn("looks different", res["Fed meeting calendar"]["note"])
+        self.assertTrue(res["speeches for John C. Williams"]["ok"])
+        self.assertFalse(res["speeches for Austan D. Goolsbee"]["ok"])
+        self.assertTrue(all("api_key" not in (r.get("url") or "") for r in res.values()))
+
+    def test_lock_adds_new_outputs_but_never_rewrites_old_ones(self):
+        run = self.root / "results" / "2031-03-19" / "run-1"
+        run.mkdir(parents=True)
+        (run / "prediction.json").write_text("{}")
+        (run / "score.md").write_text("scored later")
+        lock = self.root / "lock.json"
+        self.assertEqual(nm.lock_add_new(self.root, lock), 1, "score.md is not locked")
+        self.assertEqual(nm.lock_check(self.root, lock), {"changed": [], "missing": [], "new": []})
+        (run / "prediction.json").write_text('{"edited": true}')
+        self.assertEqual(nm.lock_check(self.root, lock)["changed"], ["results/2031-03-19/run-1/prediction.json"])
+        before = lock.read_text()
+        nm.lock_add_new(self.root, lock)
+        self.assertEqual(lock.read_text(), before, "an existing entry is never updated")
+
+
+class FirstMeetingTests(unittest.TestCase):
+    def test_profile_with_first_meeting_is_checked_against_it(self):
+        import build_member_skills as bms
+        with tempfile.TemporaryDirectory() as t:
+            prof = Path(t)
+            (prof / "_run-section.md").write_text("")
+            (prof / "old.md").write_text("an existing member")
+            (prof / "new.md").write_text("joined later\n`first_meeting`: 2031-01-29\n")
+            seen = {}
+            orig = (bms.PROFILES, bms.check_profile, bms.snap.load_meetings)
+            bms.PROFILES = prof
+            bms.check_profile = lambda path, against: seen.setdefault(path.stem, against) and []
+            bms.snap.load_meetings = lambda: {"2030-09-17": {"meeting_start": "2030-09-16"},
+                                              "2031-01-29": {"meeting_start": "2031-01-28"}}
+            import contextlib, io
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(bms.main(["--check-only"]), 0)
+            finally:
+                bms.PROFILES, bms.check_profile, bms.snap.load_meetings = orig
+        self.assertEqual(seen, {"old": "2030-09-17", "new": "2031-01-29"})
+
+
+class RunnerModelTests(unittest.TestCase):
+    def test_assemble_records_the_model_when_given(self):
+        import shutil
+        import runner
+        src = Path(__file__).resolve().parent.parent / "results" / "2026-12-09-final" / "run-1"
+        with tempfile.TemporaryDirectory() as t:
+            run = Path(t) / "run"
+            shutil.copytree(src, run)
+            import contextlib, io
+            with contextlib.redirect_stdout(io.StringIO()):
+                runner.assemble("2026-12-09-final", run, "prediction", False, model="test-model-id")
+            self.assertEqual(json.loads((run / "run.json").read_text())["model"], "test-model-id")
+        self.assertNotIn("model", json.loads((src / "run.json").read_text()), "the committed run is untouched")
+
+
 if __name__ == "__main__":
     unittest.main()

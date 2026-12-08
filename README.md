@@ -51,8 +51,11 @@ economic data; and [Claude Code](https://claude.com/claude-code), which runs the
 
 **Which meeting is next:** December 2026 is already run (it is scored after Dec 9). The next one is
 **January 26–27, 2027**, decision day January 27, no dot plot (tentative on the
-[Fed calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) as of Nov 12, 2026;
+[Fed calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) as of Dec 8, 2026;
 check it before you start). Its snapshot is named after the decision day: `2027-01-27`.
+`python3 scripts/next_meeting.py next` always prints the next meeting and its key dates, from
+[data/fomc-calendar.json](data/fomc-calendar.json) (add each new year's dates there when the Fed publishes them).
+January is when four voting seats rotate: new voters need profiles first ([docs/NEW-MEMBER.md](docs/NEW-MEMBER.md)).
 
 **What costs what:** steps 1–9 (collecting and freezing the inputs) cost nothing but time. Step 10, the
 committee runs, uses about 900k Claude tokens per run. Some steps can only happen on certain days (for
@@ -63,17 +66,21 @@ example, speeches after the blackout starts); `status` tells you when.
 tells you which step you're on, runs each step, and stops to ask you before anything that costs a lot
 or can't be undone (market odds, freezing the inputs, each committee run, publishing).
 
-**By hand:** two commands tell you everything:
+**By hand:** three commands tell you everything:
 
 ```bash
 python3 scripts/next_meeting.py setup
 ```
 
 ```bash
+python3 scripts/next_meeting.py next
+```
+
+```bash
 python3 scripts/next_meeting.py status 2027-01-27
 ```
 
-`setup` checks your computer. `status` prints the checklist for a meeting (for January, it first shows
+`setup` checks your computer. `next` names the next meeting. `status` prints the checklist for a meeting (for January, it first shows
 how to register it; try `status 2026-12-09-final` to see a finished one), ticks off what's done from the files in the
 repo, and prints the exact next command and the earliest date it can run. The full manual steps are in
 [Run the next meeting](#run-the-next-meeting) below.
@@ -137,6 +144,12 @@ after the decision (#19).
 - **The scorer can't drift:** the scoring files are fingerprinted at the commit where the
   evaluation standards were approved; `tests/test_scorer_lock.py` fails if any changes, and the
   December report prints the lock status (`python3 scripts/scorer_lock.py check`, #18).
+- **Past runs can't change:** every committed run output (member answers, predictions, statements,
+  run records) is listed with its fingerprint in `tests/results-lock.json`; `tests/test_past_results.py`
+  fails if one is edited or deleted. New meetings only add entries (`next_meeting.py lock-results`).
+- **Sources are checked before they're needed:** `python3 scripts/next_meeting.py check-sources` confirms
+  the Fed calendar, Board feeds, each bank's speech page and FRED still respond as the collectors expect.
+  Run it a week before each blackout; a failure gets an issue before any fix.
 - **Three kinds of grader:** code for exact checks (citations resolve, votes, statement diff),
   a model grader for judgment (does each member's view follow from the evidence it cites?, #17)
   and a person where only a person can judge (my E8 reads, the peer trial). The model grader is a
@@ -225,8 +238,11 @@ checks off and the `next-meeting` skill walks through. `<snapshot>` is the decis
    up to 10 items per voter from the 6 months before, plus dissent statements. A new Reserve Bank president needs an
    entry in `data/member-sources.json`. For any "topic unclear" item in the verification report, set its `call` in
    `data/topic-calls.json` and rerun. Needs a Mac (press-conference PDFs are read with `scripts/tools/pdf_text.swift`).
-5. **Refresh member profiles** if a voter is new or the roster changed (compare the snapshot's roster with the last
-   meeting's): edit `profiles/<member>.md` and bump its `profile_version`. `status` can't check this one for you.
+5. **Every voter has a member profile.** `status` lists any voter in the snapshot's roster with no profile or no
+   supported speech source, and warns in January, when the rotating seats change. Follow
+   [docs/NEW-MEMBER.md](docs/NEW-MEMBER.md) to add one (profile, speech source, `first_meeting`, then
+   `python3 scripts/build_member_skills.py`). For a returning member whose views shifted, edit `profiles/<member>.md`
+   and bump its `profile_version`.
 6. **Collect economic data** on or after the day before the meeting: `python3 scripts/collect_econ_data.py <snapshot>`.
    Needs your FRED key in `.env` (see [data/README.md](data/README.md)); if run earlier, it is marked provisional.
 7. **Build the evidence digests** (the short packets the members read): `python3 scripts/build_digests.py <snapshot>`.
@@ -237,11 +253,14 @@ checks off and the `next-meeting` skill walks through. `<snapshot>` is the decis
    `python3 scripts/snapshot.py freeze <snapshot>`. After this its inputs can't change.
 10. **Run the committee** the agreed number of times, following `.claude/skills/meeting-runner/SKILL.md`:
     `scripts/runner.py prepare` → one call per member → `runner.py chair` (computed) → `runner.py second` (only for
-    members whose vote is unclear) → `runner.py decision` → statement call → `runner.py assemble`.
+    members whose vote is unclear) → `runner.py decision` → statement call →
+    `runner.py assemble … --model=<model id>` (records which AI model played the members).
 11. **Combine repeated runs into the official prediction:**
     `python3 scripts/pool_runs.py <snapshot> results/<snapshot>/run-1/chair/runs.json results/<snapshot>/run-2/chair/runs.json … --md results/<snapshot>/pooled-d35.md --json results/<snapshot>/pooled-d35.json`
-12. **Commit and push before 2 p.m. ET on decision day** (run `git status` first; `.env` must not appear).
-13. **Score against what happened**, once a later snapshot holds the meeting's vote record and statement:
+12. **Commit and push before 2 p.m. ET on decision day** (run `git status` first; `.env` must not appear). Then
+    `python3 scripts/next_meeting.py lock-results` adds the new run outputs to `tests/results-lock.json`; commit that too.
+13. **Score against what happened**, once a later snapshot holds the meeting's vote record and statement (in
+    practice: register the following meeting and run step 3 for it; `status` names the snapshot once it exists):
     `python3 scripts/score_committee.py <snapshot> results/<snapshot>/run-<n> --md results/<snapshot>/run-<n>/score.md`
     for each run, then rerun step 11. The scorer's own check: `python3 scripts/score_committee.py self-check <snapshot>`.
     Headline meetings also get `python3 scripts/december_report.py <decision day> --md <out.md>`. For a meeting re-run

@@ -30,7 +30,7 @@ make the model calls, each as a separate subagent that reads one packet file and
    `RUN/members/<surname>/second/packet.md` → `…/second/out`. The list is logged in `RUN/second-calls.json`.
 5. **Decision and statement (#8):** `python3 scripts/runner.py decision <snapshot> RUN`, then one subagent on
    `RUN/statement/packet.md` → `RUN/statement/out`.
-6. **Assemble:** `python3 scripts/runner.py assemble <snapshot> RUN --kind=prediction|rehearsal|backtest`
+6. **Assemble:** `python3 scripts/runner.py assemble <snapshot> RUN --kind=prediction|rehearsal|backtest --model=<the model id the member subagents ran on>`
    writes `prediction.json`, `transcript.md`, `statement.md`, `statement.diff`, `run.json`.
 7. **Report** total tokens (sum of every subagent's usage), the second-call count, and, once the actual
    decision is known, the score against it and against the D31 baselines.

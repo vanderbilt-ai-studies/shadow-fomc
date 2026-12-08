@@ -67,3 +67,21 @@ Follow **[#14 December runs](https://github.com/vanderbilt-ai-studies/shadow-fom
 - **Explainer (D40, superseded by D41):** `build_artifact_data.py` writes `explainer` (one entry per meeting with runs: input cards and counts, 12 seats with simulated preference/odds/vote/view/sources and actual vote, tally, statement diffs, score rows with verdicts, labeled captions). Opens at `#explainer`; ←/→ move steps, Esc returns. Tests: explainer data-only, D39 labels, keyboard/motion/no-network, headline meetings appear automatically. Screenshots in `tests/artifact-screenshots/explainer/`. Browser preview caches `index.html`; add a `?v=n` query when reloading.
 - **The page is data-only:** never edit `artifact/index.html` to add a meeting; rerun `scripts/build_artifact_data.py`. Opening `index.html` as a file in the app's browser pane doesn't load `data.js`; serve the folder (`.claude/launch.json` config `artifact`, or `http.server`). A mock-December test folder must stay outside `results/` and must never be committed; regenerate `data.js` from `results/` after any mock test (check: `grep -c '"mock": true' artifact/data.js` is 0).
 - **Every collector rewrites** [verification-report.md](../tests/verification-report.md); "needs you" items are the owner's.
+
+## Continuity safeguards (Dec 8)
+
+So the project keeps working for future meetings without changing past ones:
+
+- `next_meeting.py next` reads `data/fomc-calendar.json`: the 2027 dates, tentative, checked Dec 8. Add each new year's dates when the Fed publishes them.
+- `status` step 5 now checks the roster. It flags voters with no profile, voters with no supported speech source, and a January roster copied from last year's minutes.
+- `status` step 13 names the later snapshot that holds the outcome.
+- `check-sources` tests every collector's source before a blackout.
+- `lock-results` plus `tests/test_past_results.py` fingerprint every committed run output. 263 are locked so far. New entries are only ever added.
+- A profile can declare `first_meeting`, so a new member is checked against the meeting where they first vote.
+- `runner.py assemble --model=` records which model played the members (new runs only).
+- New members: see docs/NEW-MEMBER.md.
+
+**Open before January 2027:**
+- Profiles and speech collectors for the four rotating voters (likely Chicago, Richmond, San Francisco, Atlanta).
+- Their entries in member-sources.
+- An owner-approved way to correct the January roster. Today it is copied from December's minutes.
