@@ -24,8 +24,8 @@ as the owner wrote them.
 | Time used | About 15 minutes ("spent around 15 minutes on it") |
 | (1) December prediction, in their words | "It predicted that the fed would raise rates with a 12-0 vote." Right on direction and vote; the size (1/4 point) wasn't stated |
 | (2) Actual decision, in their words | "the fed decided exactly that." Right |
-| (3) Beat the market? Beat no change? In their words | Not recorded. Owner's note: "(this is my words not matts: im confused on what 3 means)" |
-| Pass (all three right within 5 minutes)? | No: about 15 minutes against the 5-minute standard, and question 3 has no answer |
+| (3) Beat the market? Beat no change? In their words | "yes the prediction tied it so both were right and it didnt beat it, but the prediction had a better prediction of the statement rather than just copying last months." (Relayed by the owner after the trial, Dec 9.) Right on the market; "no change" not mentioned |
+| Pass (all three right within 5 minutes)? | No: about 15 minutes against the 5-minute standard; the answers were right on the prediction, the decision and the market |
 | Where they got stuck or misread something | "sometimes seemed a little geared more towards people will prior knowledge on the topic which is totally fine." Owner's note: "i couldnt scroll down far enough to see the bottom line because the bar at the bottom was blocking it" |
 | One change they'd suggest | None given; "thought it was overall really good." |
 
