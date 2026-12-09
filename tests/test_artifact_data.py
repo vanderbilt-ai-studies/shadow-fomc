@@ -352,7 +352,10 @@ class ArtifactDataTests(unittest.TestCase):
     def test_project_statuses_follow_the_repo(self):
         rows = {r["id"]: r for r in self.data["project"]["judged"]["rows"]}
         trial = (snap.REPO_ROOT / "tests" / "peer-trial.md").read_text()
-        self.assertEqual(rows["E9"]["state"] == "met", bool(re.search(r"^\| Pass [^|]*\|[ \t]*[^|\s]", trial, re.M)))
+        real = trial.split("## Practice run")[0]                       # the simulated practice reader doesn't count
+        cells = [c.strip() for c in re.findall(r"^\| Pass [^|]*\|([^|]*)\|", real, re.M)]
+        self.assertEqual(rows["E9"]["state"] == "met", any(c.lower().startswith("yes") for c in cells))   # a "No" is not met
+        self.assertEqual(rows["E9"]["state"] == "pending", not any(cells))
         honest = " ".join(h["text"] for h in self.data["project"]["honest"])
         self.assertIn("unchanged since" if not bad.scorer_lock.problems() else "has changed", honest)
         early = self.data["headline"]["runs_by_variant"].get("early")
@@ -499,3 +502,18 @@ class ArtifactDataTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PeerTrialTests(unittest.TestCase):
+    def test_a_recorded_no_is_not_met(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "peer-trial.md"
+            f.write_text("## Record\n\n| Time used | About 15 minutes |\n| Pass (all three right within 5 minutes)? | No: over time |\n\n"
+                         "## Practice run (Dec 5)\n\n| Pass (all three right within 5 minutes)? | Yes |\n")
+            trials = bad.peer_trial_results(f)
+            self.assertEqual(len(trials), 1)                      # the practice run doesn't count
+            self.assertFalse(trials[0]["passed"])
+            self.assertEqual(bad.e9_row(trials)[0], "notmet")
+            self.assertEqual(bad.e9_row([])[0], "pending")
+            self.assertEqual(bad.e9_row(trials + [{"passed": True, "pass_cell": "Yes", "time": ""}])[0], "met")

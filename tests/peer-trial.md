@@ -12,19 +12,22 @@
 
 ## Record
 
+Trial 1, recorded from the owner's message on Dec 9, 2026. The owner's notes are kept apart from the reader's words,
+as the owner wrote them.
+
 | Field | Entry |
 | --- | --- |
-| Date | |
-| Reader (first name or "a classmate"; no other personal details) | |
-| Follows the Fed? | |
-| Device (phone / laptop) | |
-| Time used | |
-| (1) December prediction, in their words | |
-| (2) Actual decision, in their words | |
-| (3) Beat the market? Beat no change? In their words | |
-| Pass (all three right within 5 minutes)? | |
-| Where they got stuck or misread something | |
-| One change they'd suggest | |
+| Date | Dec 9, 2026 (evening, after the page was republished with the December result) |
+| Reader (first name or "a classmate"; no other personal details) | Matt |
+| Follows the Fed? | No ("Doesn't follow the fed") |
+| Device (phone / laptop) | Laptop |
+| Time used | About 15 minutes ("spent around 15 minutes on it") |
+| (1) December prediction, in their words | "It predicted that the fed would raise rates with a 12-0 vote." Right on direction and vote; the size (1/4 point) wasn't stated |
+| (2) Actual decision, in their words | "the fed decided exactly that." Right |
+| (3) Beat the market? Beat no change? In their words | Not recorded. Owner's note: "(this is my words not matts: im confused on what 3 means)" |
+| Pass (all three right within 5 minutes)? | No: about 15 minutes against the 5-minute standard, and question 3 has no answer |
+| Where they got stuck or misread something | "sometimes seemed a little geared more towards people will prior knowledge on the topic which is totally fine." Owner's note: "i couldnt scroll down far enough to see the bottom line because the bar at the bottom was blocking it" |
+| One change they'd suggest | None given; "thought it was overall really good." |
 
 ## What I changed afterwards
 (Each change gets its own issue with a before and after screenshot.)

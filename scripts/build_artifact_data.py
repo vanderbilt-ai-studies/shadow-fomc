@@ -1020,12 +1020,34 @@ def grader_tokens(meeting_dir: Path) -> Optional[int]:
     return sum(a.get("total", 0) for a in json.loads(f.read_text()).get("attempts", {}).values()) or None
 
 
-def peer_trial_done() -> bool:
-    f = ROOT / "tests" / "peer-trial.md"
+def peer_trial_results(path: Optional[Path] = None) -> List[dict]:
+    """Every recorded peer trial (E9): its pass cell and time used. A trial passes only if its pass cell starts with "Yes"."""
+    f = path or ROOT / "tests" / "peer-trial.md"
     if not f.exists():
-        return False
-    m = re.search(r"^\| Pass \(all three right within 5 minutes\)\? \|\s*([^|]*)\|", f.read_text(), re.M)
-    return bool(m and m.group(1).strip())
+        return []
+    out = []
+    for block in re.split(r"^## ", f.read_text(), flags=re.M):
+        if block.startswith("Practice run"):
+            continue  # simulated reader, doesn't count for E9
+        m = re.search(r"^\| Pass \(all three right within 5 minutes\)\? \|\s*([^|]*)\|", block, re.M)
+        if m and m.group(1).strip():
+            t = re.search(r"^\| Time used \|\s*([^|]*)\|", block, re.M)
+            out.append({"passed": m.group(1).strip().lower().startswith("yes"), "pass_cell": m.group(1).strip(),
+                        "time": t.group(1).strip() if t else ""})
+    return out
+
+
+def e9_row(trials: List[dict]) -> tuple:
+    """E9 state and status from the recorded trials; every trial is reported, a pass in any one meets it."""
+    if not trials:
+        return "pending", "Pending: run with the December result on the page."
+    text = " ".join(f"Trial {i}: {'passed' if t['passed'] else 'not passed'} ({t['pass_cell'].split(': ', 1)[-1]})."
+                    for i, t in enumerate(trials, 1))
+    return ("met" if any(t["passed"] for t in trials) else "notmet"), text
+
+
+def peer_trial_done() -> bool:
+    return bool(peer_trial_results())
 
 
 def date_span(a: str, b: str) -> str:
@@ -1383,7 +1405,7 @@ def project(out: dict, results_dir: Path) -> dict:
         + (" Model grader: " + "; ".join(graded) + "." if graded else "")
         + (" " + " ".join(person) if person else (f" Owner's reads: {marked} of {total} marked." if marked else " Owner's reads: 3 members per final run, after Dec 8.")))
     row("E9", "A reader can understand the result", "Someone who doesn't follow the Fed states the prediction, the decision and whether it beat the baselines, in 5 minutes",
-        "met" if peer_trial_done() else "pending", "Recorded." if peer_trial_done() else "Pending: run with the December result on the page.")
+        *e9_row(peer_trial_results()))
     judged = {"title": "How it's judged",
               "intro": "Nine tests, written down before the final runs and kept fixed. They apply to the official prediction from the final "
                        "runs; the early runs show progress and aren't scored against them. The verdict says the project adds value "
