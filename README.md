@@ -13,6 +13,8 @@ Federal Reserve officials.**
 it is scored after the Fed's decision on Dec 9. **Latest tested version:** tag `tested-2026-12-08` (229 tests pass:
 `python3 -m unittest discover -s tests`); the December final runs ran on code `941448a`, recorded in each run's `run.json`.*
 
+*Project consults: Nov 12, 2026 (approach approved; [the proposal as written then](docs/PROPOSAL.md)) and Dec 10, 2026 (scheduled).*
+
 **Words you'll see:** *FOMC*, the Fed committee that sets the interest rate; it meets eight times a
 year and announces at 2 p.m. ET on the decision day. *Dot plot*, each official's forecast of future
 rates, published at four meetings a year. *Snapshot*, the folder of everything the simulation may read

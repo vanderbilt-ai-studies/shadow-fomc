@@ -1,6 +1,6 @@
 # Original proposal (Nov 12, 2026)
 
-*Kept as written at the consult, so its status and timeline are out of date. Moved here from the README on Dec 8 so the README can start with how to use the project.*
+*Kept as written at the Nov 12, 2026 consult, so its status and timeline are out of date. Moved here from the README on Dec 8 so the README can start with how to use the project.*
 
 ## The ambition
 
