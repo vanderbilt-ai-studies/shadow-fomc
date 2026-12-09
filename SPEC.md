@@ -1,9 +1,9 @@
 # Shadow FOMC — Specification
 
-*Status (2026-12-08): **decisions D1–D51 recorded** (§9); evaluation standards set in §6a (D43,
+*Status (2026-12-09): **decisions D1–D51 recorded** (§9); evaluation standards set in §6a (D43,
 approved 2026-11-29). September and October backtests scored; December early prediction committed
 (raise_25, Nov 29); final December snapshot frozen Dec 7 and the official D35 prediction from 3 final runs
-committed Dec 8 (raise_25, 12–0, e9d32a9); scored after the Dec 9 decision. Every revision cites its issue, result, or decision. Former **CHECK**
+committed Dec 8 (raise_25, 12–0, e9d32a9); scored Dec 9 (the Fed did the same; verdict in docs/WRITEUP.md, standards unchanged). Every revision cites its issue, result, or decision. Former **CHECK**
 items are now marked **Checked** with their evidence.*
 
 ## 1. User need

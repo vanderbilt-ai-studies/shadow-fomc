@@ -1,0 +1,83 @@
+{
+ "snapshot": "2026-12-09-final",
+ "kind": "plain-baseline (D50)",
+ "actual": {
+  "decision": "raise_25",
+  "vote": "12-0",
+  "dissenters": []
+ },
+ "decision": {
+  "plain_model": "raise_25",
+  "right": true,
+  "market_most_likely": "raise_25",
+  "market_probability_on_actual": 94.9
+ },
+ "votes": {
+  "predicted": "12-0",
+  "predicted_dissenters": [],
+  "members_right_on_actual_proposal": "12 of 12",
+  "brier": 0.011,
+  "misses": [],
+  "baseline_rates": {
+   "base_rate": 0.15625,
+   "repeat_rate": 0.23076923076923078,
+   "fresh_rate": 0.1267605633802817
+  }
+ },
+ "dissent_types": {
+  "excluded": [],
+  "rate": {
+   "voter_and_lean": {
+    "predicted": [],
+    "actual": [],
+    "right": [],
+    "precision": null,
+    "recall": null
+   },
+   "voter_only": {
+    "predicted": [],
+    "actual": [],
+    "right": [],
+    "precision": null,
+    "recall": null
+   }
+  },
+  "guidance": {
+   "voter_and_lean": {
+    "predicted": [],
+    "actual": [],
+    "right": [],
+    "precision": null,
+    "recall": null
+   },
+   "voter_only": {
+    "predicted": [],
+    "actual": [],
+    "right": [],
+    "precision": null,
+    "recall": null
+   }
+  }
+ },
+ "statement": {
+  "previous_sentences": 11,
+  "fed_changed": [
+   0,
+   1,
+   8,
+   10
+  ],
+  "sim_changed": [
+   0,
+   1,
+   6,
+   8,
+   10
+  ],
+  "changed_precision": 0.8,
+  "changed_recall": 1.0,
+  "word_similarity": 0.871,
+  "copy_last_baseline_similarity": 0.787,
+  "beats_copy_last": true
+ }
+}

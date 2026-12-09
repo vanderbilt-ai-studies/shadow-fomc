@@ -8,9 +8,10 @@ what actually happened and against simple guesses (the market's odds, "no change
 with the majority", "copy the last statement"). **Every output is a simulation, not statements by
 Federal Reserve officials.**
 
-*AI 1010 final project (solo). **Status, Dec 8, 2026:** the official December prediction is committed
-(a 1/4-point raise to 4–4.25%, 12–0, no dissents; [details](results/2026-12-09-final/pooled-d35.md));
-it is scored after the Fed's decision on Dec 9. **Latest tested version:** tag `tested-2026-12-08` (229 tests pass:
+*AI 1010 final project (solo). **Status, Dec 9, 2026:** December is scored. The official prediction, committed
+Dec 8 (a 1/4-point raise to 4–4.25%, 12–0, no dissents; [details](results/2026-12-09-final/pooled-d35.md)), matched
+the Fed's decision exactly. [The verdict](docs/WRITEUP.md#december-9-2026): it passes the standards set before
+December, but a plain single AI call did about as well. **Latest tested version:** tag `tested-2026-12-09` (236 tests pass:
 `python3 -m unittest discover -s tests`); the December final runs ran on code `941448a`, recorded in each run's `run.json`.*
 
 *Project consults: Nov 12, 2026 (approach approved; [the proposal as written then](docs/PROPOSAL.md)) and Dec 10, 2026 (scheduled).*
@@ -52,10 +53,11 @@ Python 3.9 or newer; a free [FRED API key](https://fred.stlouisfed.org/docs/api/
 economic data; and [Claude Code](https://claude.com/claude-code), which runs the 12 simulated members
 (about 900k tokens per committee run; 1–3 runs per meeting).
 
-**Which meeting is next:** December 2026 is already run (it is scored after Dec 9). The next one is
+**Which meeting is next:** December 2026 is run and scored. The next one is
 **January 26–27, 2027**, decision day January 27, no dot plot (tentative on the
 [Fed calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) as of Dec 8, 2026;
-check it before you start). Its snapshot is named after the decision day: `2027-01-27`.
+check it before you start). Its snapshot is named after the decision day: `2027-01-27`. It was registered on
+Dec 9 to hold December's outcome for scoring, so step 1 is already done; its Fed records will be recollected later.
 `python3 scripts/next_meeting.py next` always prints the next meeting and its key dates, from
 [data/fomc-calendar.json](data/fomc-calendar.json) (add each new year's dates there when the Fed publishes them).
 January is when four voting seats rotate: new voters need profiles first ([docs/NEW-MEMBER.md](docs/NEW-MEMBER.md)).
@@ -170,10 +172,17 @@ after the decision (#19).
 - **Statement:** closer to the Fed's real edits than copying the last statement at both meetings.
 - **Dots:** September's 12-voter median was slightly *worse* on average than repeating the last
   projections (0.356 vs 0.350 points), a partial comparison (12 voters vs 18 participants).
-- **December (the clean test):** official prediction committed Dec 8 from 3 final runs: a 1/4-point hike,
-  12–0, no dissents (all 36 simulated preferences; the early runs had 22 of 24, with the simulated Waller at
-  +1/2). The market had 94.9% on the same outcome, so a right rate call is parity, not an edge. Scored after
-  Dec 9 against the standards in [SPEC §6a](SPEC.md#6a-evaluation-d43-15).
+- **December (the clean test):** the official prediction, committed Dec 8 from 3 final runs, was a 1/4-point
+  hike, 12–0, no dissents. The Fed did exactly that. Against the standards in [SPEC §6a](SPEC.md#6a-evaluation-d43-15):
+  - **Rate:** right, but the market had 94.9% on it, so this is parity, not an edge.
+  - **Votes:** 12 of 12, which only ties "everyone votes with the majority".
+  - **Statement:** closer than copying the last one (0.92 vs 0.787). But its edits were the ones implied
+    by the rate call, and it missed the Fed's one real wording change.
+  - **Dots:** closer than repeating the last projections (average miss 0.156 vs 0.225 points; partial).
+  - **Plain-model baseline:** one call to the same model passed the same rate, votes and statement tests,
+    at about 1/8 the cost of one committee run.
+  - **Not tested:** nobody dissented, so dissent-calling, the part the project exists for, wasn't tested
+    ([verdict](docs/WRITEUP.md#december-9-2026), written by the agent at my request).
 - **Reasoning grounded (E8): not met** in 2 of 3 final runs. My reads found the simulated Warsh, in two
   separate runs, building his case on a test that isn't in his sources, which suggests the model fills in
   views from its own background knowledge ([calibration sheet](tests/reasoning-grader-calibration.md)).

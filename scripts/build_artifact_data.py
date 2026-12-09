@@ -1082,6 +1082,138 @@ def opening_answers(day, prediction, kind_note, ps, pred_key, market_top, past_t
             {"q": "Did it beat the simple guesses?", "a": q3}]
 
 
+def of12(text) -> int:
+    """'12 of 12' -> 12."""
+    return int(str(text).split(" of ")[0]) if text else 0
+
+
+def plain_baseline_record(results_dir: Path, snapshot: str) -> Optional[dict]:
+    """D50 (#26): the plain-model baseline's score and cost for a snapshot, if it was run and scored."""
+    d = results_dir / snapshot / "plain-baseline"
+    sc_, run = load_json(d / "score.json"), load_json(d / "run.json")
+    if not sc_ or not run or run.get("check") != "pass":
+        return None
+    return {"score": sc_, "tokens": run.get("tokens")}
+
+
+def quote_start(sentence: str, words: int = 8) -> str:
+    w = sentence.split()
+    return " ".join(w[:words]) + ("…" if len(w) > words else "")
+
+
+def scored_e4_e6(fin: dict, ps: dict, plain: Optional[dict]) -> dict:
+    """E4–E6 (SPEC §6a) for the official final prediction once the decision is known, with D51 tie readings
+    and the D50 plain-model comparison. Standards as written; only the reading of ties is added."""
+    S = [v for _, v in sorted((fin.get("scores") or {}).items())]
+    if not S:
+        return {}
+    mean = lambda xs: sum(xs) / len(xs)
+    out = {}
+    # E4: dissents (official pooled prediction), member votes and dissent Brier (mean over final runs)
+    actual = ps.get("actual_dissenters") or []
+    predicted = (ps.get("dissenters_right") or []) + (ps.get("false_dissenters") or [])
+    if actual:
+        rec = len(ps.get("dissenters_right") or []) / len(actual)
+        d_ok = rec >= 0.5 and len(ps.get("false_dissenters") or []) <= 1
+        d_txt = (f"Dissenters: {len(ps.get('dissenters_right') or [])} of {len(actual)} named"
+                 + (f", {len(ps['false_dissenters'])} false" if ps.get("false_dissenters") else "") + ".")
+    else:
+        d_ok = len(predicted) <= 1
+        d_txt = ("None predicted, none occurred." if not predicted else f"{len(predicted)} predicted, none occurred.")
+    vm = mean([of12(x["votes"]["members_right_on_actual_proposal"]) for x in S])
+    vb = max(of12(S[0]["votes"]["baseline1_right"]), of12(S[0]["votes"]["baseline2_right"]))
+    bm = round(mean([x["votes"]["model_brier"] for x in S]), 3)
+    bb = min(S[0]["votes"]["baseline1_brier"], S[0]["votes"]["baseline2_brier"])
+    e4_ok = d_ok and vm >= vb and bm < bb
+    e4 = (f"{d_txt} Members' votes right: {vm:g} of 12 vs the best simple guess's {vb} of 12, {tie_reading(vm, vb)}. "
+          f"Dissent odds score (Brier, lower is better; mean over final runs): {bm:g} vs the best simple guess's {bb:g}, "
+          f"{tie_reading(bm, bb, higher_is_better=False)}.")
+    if not actual:
+        e4 += " With nobody dissenting, low odds for everyone score almost perfectly, so this is weak evidence."
+    out["E4"] = ("met" if e4_ok else "notmet", e4)
+    # E5: every final run's statement against the standard
+    st0 = S[0]["statement"]
+    e5_ok = all(x["statement"]["changed_precision"] >= 0.67 and x["statement"]["changed_recall"] >= 0.5
+                and x["statement"]["beats_copy_last"] for x in S)
+    rng = lambda k: "–".join(sorted({f"{x['statement'][k]:g}" for x in S}))
+    e5 = (f"Changed sentences: precision {rng('changed_precision')}, recall {rng('changed_recall')}; "
+          f"word similarity {rng('word_similarity')} vs copying the last statement {st0['copy_last_baseline_similarity']:g}.")
+    prev = stmt.sentences(stmt.previous_statement(fin["snapshot"])[1])
+    missed = sorted(set(st0["fed_changed"]) - set().union(*[set(x["statement"]["sim_changed"]) for x in S]))
+    if missed:
+        e5 += " Missed the Fed's change to: " + "; ".join("“" + quote_start(prev[i]) + "”" for i in missed if i < len(prev)) + "."
+    out["E5"] = ("met" if e5_ok else "notmet", e5)
+    # E6: dots, mean absolute error over this year, the next two and the longer run
+    y = int(fin["meeting_end"][:4])
+    hs = [str(y), str(y + 1), str(y + 2), "Longer run"]
+    dots = [x["dots"] for x in S if x.get("dots") and x["dots"].get("abs_error")]
+    if dots and fin.get("sep"):
+        me = round(mean([mean([d["abs_error"][h] for h in hs]) for d in dots]), 3)
+        be = round(mean([dots[0]["baseline_abs_error"][h] for h in hs]), 3)
+        cur = max(d["abs_error"][str(y)] for d in dots)
+        e6_ok = me <= be and cur <= 0.25
+        out["E6"] = ("met" if e6_ok else "notmet",
+                     f"Average miss on the middle dot ({', '.join(hs)}): {me:g} point vs {be:g} for repeating the last projections, "
+                     f"{tie_reading(me, be, higher_is_better=False)}; this year's off by {cur:g}. (The test uses these four; the walkthrough's dot row also counts "
+                     f"{', '.join(h for h in dots[0]['abs_error'] if h not in hs) or 'no other year'}, so its numbers differ.) Partial: 12 voters against "
+                     f"{dots[0].get('note', 'all participants').split(' of ')[-1].split(' who')[0]}.")
+    # D50: the plain model on the same E3–E5 standards
+    if plain:
+        P_ = plain["score"]
+        pv, pst = P_["votes"], P_["statement"]
+        p_e3 = bool(P_["decision"]["right"])
+        p_e4 = (len(pv.get("predicted_dissenters") or []) <= 1 if not actual else True) and of12(pv["members_right_on_actual_proposal"]) >= vb and pv["brier"] < bb
+        p_e5 = pst["changed_precision"] >= 0.67 and pst["changed_recall"] >= 0.5 and pst["beats_copy_last"]
+        better, worse = [], []
+        for name, cm, pm, hib in (("dissent odds score", bm, pv["brier"], False),
+                                  ("statement precision", mean([x["statement"]["changed_precision"] for x in S]), pst["changed_precision"], True),
+                                  ("statement recall", mean([x["statement"]["changed_recall"] for x in S]), pst["changed_recall"], True),
+                                  ("statement similarity", mean([x["statement"]["word_similarity"] for x in S]), pst["word_similarity"], True)):
+            r = tie_reading(cm, pm, hib)
+            (better if r.startswith("better") else worse if r.startswith("worse") else []).append(f"{name} ({cm:g} vs {pm:g})")
+        run_tokens = [r["tokens"] if isinstance(r.get("tokens"), int) else (r.get("tokens") or {}).get("total") for r in fin["runs"]]
+        out["plain"] = {"passes": {"E3": p_e3, "E4": p_e4, "E5": p_e5}, "better": better, "worse": worse,
+                        "tokens": plain["tokens"], "run_tokens": round(mean([t for t in run_tokens if t])),
+                        "text": (f"The same AI model in one plain call, with the same inputs and no simulated committee: "
+                                 f"{opt_text(P_['decision']['plain_model'])} ({'right' if p_e3 else 'wrong'}), vote {pv['predicted'].replace('-', '–')}, "
+                                 f"members' votes {pv['members_right_on_actual_proposal']}, dissent odds score {pv['brier']:g}; statement precision "
+                                 f"{pst['changed_precision']:g}, recall {pst['changed_recall']:g}, similarity {pst['word_similarity']:g}. "
+                                 f"It {'passes' if p_e3 and p_e4 and p_e5 else 'does not pass'} the same rate, votes and statement tests"
+                                 f"{'' if p_e3 and p_e4 and p_e5 else ' (' + ', '.join(k for k, v in (('rate', p_e3), ('votes', p_e4), ('statement', p_e5)) if not v) + ' not met)'}. "
+                                 f"The committee did better on " + (", ".join(better) or "nothing") + "; worse on " + (", ".join(worse) or "nothing")
+                                 + f". Cost: {plain['tokens']:,} tokens vs about {round(mean([t for t in run_tokens if t])):,} for one committee run.")}
+    out["vote_tie"] = vm == vb
+    out["no_dissents"] = not actual
+    return out
+
+
+def verdict_block(E: List[dict], extra: dict) -> Optional[dict]:
+    """The weighing rule (SPEC §6a) applied to the computed rows, with D50/D51 qualifiers. Labeled agent-written (D48)."""
+    st_ = {r["id"]: r["state"] for r in E}
+    if any(st_.get(k) == "pending" for k in ("E3", "E4", "E5")):
+        return None
+    if not (st_.get("E1") == "met" and st_.get("E2") == "met"):
+        rule = "Not a clean prediction: a gate (no hindsight, or published before the decision) failed."
+    elif st_.get("E3") == "met" and (st_.get("E4") == "met" or st_.get("E5") == "met"):
+        rule = "By the rule written before December: adds value over the simple guesses (rate right, and votes or statement beat their baselines)."
+    elif st_.get("E3") == "met":
+        rule = "By the rule written before December: matches the market, no added value shown."
+    else:
+        rule = "By the rule written before December: the rate call was wrong."
+    q = []
+    if extra.get("vote_tie"):
+        q.append("the members' votes only tie the simple guess (parity, not added value)")
+    if extra.get("no_dissents"):
+        q.append("nobody dissented, so the part the project exists for, calling dissents, wasn't tested")
+    pl = extra.get("plain")
+    if pl and all(pl["passes"].values()):
+        q.append(f"one plain call to the same AI model passes the same rate, votes and statement tests at about "
+                 f"1/{max(1, round(pl['run_tokens'] / pl['tokens']))} the cost of one committee run, so the simulated committee hasn't shown it adds value over that")
+    text = rule + (" But " + "; ".join(q) + "." if q else "")
+    return {"label": "Verdict, written by the AI agent at the owner's request; full reasoning in the write-up",
+            "text": text, "link": REPO_URL + "/blob/main/docs/WRITEUP.md#december-9-2026"}
+
+
 def project(out: dict, results_dir: Path) -> dict:
     meetings = snap.load_meetings()
     h = out["headline"]
@@ -1181,16 +1313,17 @@ def project(out: dict, results_dir: Path) -> dict:
     if scored:
         right = ps["decision_right"]
         row("E3", "Rate decision right", "The official prediction names the actual target range", "met" if right else "notmet",
-            ("Right" if right else "Wrong") + f": predicted {opt_text(pred_key)}, actual {ps.get('actual_decision')}." + (" Parity with the market, not an edge." if dec.get("parity") and right else ""))
+            ("Right" if right else "Wrong") + f": predicted {opt_text(pred_key)}, actual {opt_text(ps.get('actual_decision'))}." + (" Parity with the market, not an edge." if dec.get("parity") and right else ""))
     else:
         row("E3", "Rate decision right", "The official prediction names the actual target range (parity, not an edge, if the market had 90%+ on it)",
             "pending", f"Scored after the decision. {'Official prediction' if final else 'Early prediction'}: {opt_text(pred_key) if pred_key else 'none yet'}." + (" " + dec["parity"].split(";")[0] + "." if dec.get("parity") else ""))
-    row("E4", "Dissents and votes right", "Named dissenters match (recall 0.5+, at most 1 false); votes and dissent odds beat the simple baselines",
-        "pending", "Scored after the decision. " + (f"{'Official prediction' if final else 'Early runs'}: {dec['prediction'].split('; ', 1)[-1]}" if official else ""))
-    row("E5", "Statement edits right", "Changed sentences match the Fed's (precision 0.67+, recall 0.5+) and closer than copying the last statement",
-        "pending", "Scored after the decision against the Fed's actual statement.")
-    row("E6", "Dots close", "Closer than repeating the last projections, and this year's middle forecast within 0.25 point",
-        "pending", "Scored after the decision (December has new projections); a partial comparison, since only the 12 voters are simulated.")
+    extra = scored_e4_e6(final, ps, plain_baseline_record(results_dir, final["snapshot"])) if (scored and final) else {}
+    e4s = extra.get("E4") or ("pending", "Scored after the decision. " + (f"{'Official prediction' if final else 'Early runs'}: {dec['prediction'].split('; ', 1)[-1]}" if official else ""))
+    row("E4", "Dissents and votes right", "Named dissenters match (recall 0.5+, at most 1 false); votes and dissent odds beat the simple baselines", *e4s)
+    e5s = extra.get("E5") or ("pending", "Scored after the decision against the Fed's actual statement.")
+    row("E5", "Statement edits right", "Changed sentences match the Fed's (precision 0.67+, recall 0.5+) and closer than copying the last statement", *e5s)
+    e6s = extra.get("E6") or ("pending", "Scored after the decision (December has new projections); a partial comparison, since only the 12 voters are simulated.")
+    row("E6", "Dots close", "Closer than repeating the last projections, and this year's middle forecast within 0.25 point", *e6s)
 
     def tokens_of(rec):
         return [r["tokens"] if isinstance(r.get("tokens"), int) else (r.get("tokens") or {}).get("total") for r in rec["runs"]]
@@ -1256,7 +1389,9 @@ def project(out: dict, results_dir: Path) -> dict:
                        "runs; the early runs show progress and aren't scored against them. The verdict says the project adds value "
                        "only if the rate call is right and the dissents or the statement beat their baselines, since the market "
                        "already prices the rate.",
-              "rows": E}
+              "rows": E,
+              "plain": (extra.get("plain") or {}).get("text"),
+              "verdict": verdict_block(E, extra)}
 
     # How the results are kept honest
     frozen = [n for n in meetings if frozen_hash(n)]
@@ -1308,6 +1443,13 @@ def project(out: dict, results_dir: Path) -> dict:
         shift = move_size(ps["actual_decision"]) - move_size(pred_key)
         actual_rng = [lo + shift, hi + shift]
     answers = opening_answers(day, dec.get("prediction", "Not made yet."), kind_note, ps if scored else None, pred_key, mtop, past_text, actual_rng)
+    if judged.get("verdict"):
+        pl = extra.get("plain")
+        answers[2]["a"] = answers[2]["a"].replace(" Dissents and the statement are scored in “How it scored”.", "") + (
+            f" On the votes it {'only tied' if extra.get('vote_tie') else 'beat'} “everyone votes with the majority”"
+            + (" (nobody dissented)" if extra.get("no_dissents") else "")
+            + f", and its statement {'beat' if (extra.get('E5') or ('',))[0] == 'met' else 'did not beat'} copying the last one."
+            + (" But one plain call to the same AI did about as well, at a fraction of the cost." if pl and all(pl["passes"].values()) else ""))
     return {"answers": answers, "limits_short": LIMITS_SHORT, "testing": [{"title": t, "text": x} for t, x in TESTING_CAUGHT],
             "december": dec, "judged": judged,
             "honest": [{"title": t, "text": x} for t, x in honest],

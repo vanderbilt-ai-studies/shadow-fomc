@@ -4,7 +4,7 @@
 
 ## What the project is
 
-Shadow FOMC is a multi-agent simulation of the Federal Open Market Committee built as Claude skills. Twelve agents, one per 2026 voting member, read only what was public before a meeting's cutoff, then hold the meeting: each gives an economy view, a preferred policy and a voting rule; a Chair rule picks the proposal; members vote; a statement writer edits the previous statement. The prediction for December 9, 2026 is committed before the 2 p.m. ET announcement and scored afterwards. September and October 2026 are backtests that supported the build. [SPEC.md](../SPEC.md) is the source of truth; every decision I made is recorded in [SPEC §9](../SPEC.md#9-decisions) (D1–D49).
+Shadow FOMC is a multi-agent simulation of the Federal Open Market Committee built as Claude skills. Twelve agents, one per 2026 voting member, read only what was public before a meeting's cutoff, then hold the meeting: each gives an economy view, a preferred policy and a voting rule; a Chair rule picks the proposal; members vote; a statement writer edits the previous statement. The prediction for December 9, 2026 is committed before the 2 p.m. ET announcement and scored afterwards. September and October 2026 are backtests that supported the build. [SPEC.md](../SPEC.md) is the source of truth; every decision I made is recorded in [SPEC §9](../SPEC.md#9-decisions) (D1–D51).
 
 ## How it works
 
@@ -57,22 +57,45 @@ The results are presented as one linear walkthrough of a single meeting ([artifa
 
 Two meetings with two actual dissents is a small sample. The profiles were written in November with knowledge of the fall, even though their cited evidence predates September. Non-dissenters' preferences can't be observed, so they are scored only against the decision. The simulated dot plot has 12 voters against about 18 participants. Agent isolation is by instruction. October's market number is stale. Full list: [SPEC §10](../SPEC.md#10-known-limitations).
 
-## December 9, 2026 (pending)
+## December 9, 2026
 
-Runs follow [#14](../../../issues/14). This section will be filled from `scripts/december_report.py 2026-12-09` after the decision. The market had 98.1% on a 1/4-point rise as of Nov 25, so a right rate call will show parity with the market, not an edge; the test is in the dissents, the statement and the dots. Each early run cost about 970k tokens (limit 1.3M).
+Runs follow [#14](../../../issues/14); scores from `score_committee.py` (each run's `score.md`), `pool_runs.py`, [december-report.md](../results/2026-12-09-final/december-report.md) and the plain-model baseline's [score.md](../results/2026-12-09-final/plain-baseline/score.md). The actual outcome came from the Fed's Dec 9 statement and projections, collected into the next meeting's snapshot (`2027-01-27`), never into a December one. The scorer lock held: all 9 scoring files unchanged since D43.
 
 | | Early (data through Nov 27) | Final (data through Dec 7) |
 | --- | --- | --- |
 | Official prediction (D35/D36) | a 1/4-point rise (reported beside the official one, not scored against the standards) | **a 1/4-point rise, to 4–4.25%** (official; [pooled-d35.md](../results/2026-12-09-final/pooled-d35.md)) |
 | Pooled split | 22 of 24 preferences for +25; 2 for +50 (the simulated Waller, both runs) | 36 of 36 for +25 |
 | Predicted dissenters | none (12–0 in both runs) | none (12–0 in all 3 runs) |
-| Committed before 2 p.m. ET Dec 9 | yes, Nov 29 ([4581cbe](../../../commit/4581cbe), [6d79e26](../../../commit/6d79e26)) | yes, Dec 8 ([e9d32a9](../../../commit/e9d32a9)); market 94.9% on +25 as of Dec 8 |
-| Actual decision | *pending* | *pending* |
-| Decision vs. actual; vs. market | *pending* | *pending* |
-| Dissents by type (P/R) vs. baselines | *pending* | *pending* |
-| Statement vs. copy-last | *pending* | *pending* |
-| Dots vs. repeat-last-SEP (partial) | *pending* | *pending* |
+| Committed before 2 p.m. ET Dec 9 | yes, Nov 29 ([4581cbe](../../../commit/4581cbe), [6d79e26](../../../commit/6d79e26)) | yes, Dec 8 3:39 p.m. ET ([e9d32a9](../../../commit/e9d32a9)); market 94.9% on +25 as of Dec 8 |
+| Actual decision | a 1/4-point rise to 4–4.25%, 12–0, no dissents | same |
+| Decision vs. actual; vs. market | right; the market had 94.9% on it (parity); "no change" wrong | right; parity with the market; "no change" wrong |
+| Dissents and votes vs. baselines | none predicted, none occurred; member votes 12 of 12 (majority baseline 12 of 12, last meeting's dissenters 10 of 12); Brier 0.005–0.006 (baselines 0.024 / 0.022) | none predicted, none occurred; member votes 12 of 12 in every run (baselines 12 and 10 of 12); Brier 0.002–0.003, mean 0.002 (baselines 0.024 / 0.022) |
+| Statement vs. copy-last | changed sentences precision 1.0, recall 0.75; word similarity 0.92 vs 0.787 | same in all 3 runs: 1.0 / 0.75; 0.92 vs 0.787 |
+| Dots vs. repeat-last-SEP (partial, 12 voters of 18) | same as final | median error 2026 / 2027 / 2028 / longer run: 0.025 / 0.225 / 0.225 / 0.15, mean 0.156; baseline 0 / 0.5 / 0.2 / 0.2, mean 0.225 |
+| Plain-model baseline (D50; one call, same inputs) | — | +25 right, 12–0 right, members 12 of 12, Brier 0.011; statement precision 0.8, recall 1.0, similarity 0.871; 107,728 tokens (one committee run: about 885,000) |
 
-**What December tests:** D33 and D35 on data that didn't exist when they were chosen, and whether the unchanged Logan and Cook profiles miss again. *[Pending: one paragraph on what the result shows.]*
+**What December tests:** D33 and D35 on data that didn't exist when they were chosen, and whether the unchanged Logan and Cook profiles miss again. D33 and D35 gave the right call: all 36 final preferences were for +25, so the Chair rule had nothing to decide and D36 never applied. The early runs' two +50 preferences (the simulated Waller) disappeared once the data released Nov 28 to Dec 7 was in. Logan and Cook did not miss: the simulated Logan put her dissent odds at 7% and Cook at 4%, and neither dissented. But nobody dissented at all, so December tests the profiles only weakly: it shows they don't invent dissents at a unanimous meeting, not that they can call a real one. Every run agreed: three of the five statements are identical word for word, and the dots are identical in all five, so repeat runs showed almost no spread.
 
-**Verdict against the standards** *(written by the agent at the owner's request, D48; from the December report and scores only, after Dec 9; [#21](../../../issues/21))*: *pending.*
+**Verdict against the standards** *(written by the agent at the owner's request, D48; from the December report and scores only, after Dec 9; [#21](../../../issues/21))*:
+
+- **E1, no hindsight (gate): met.** Both December snapshots frozen; every run's fingerprint matches its frozen snapshot (early 7e1a2fb2…, final acc5ec15…); verification 22 passed, 0 failed, 0 need you; every spot check ticked.
+- **E2, published before the decision (gate): met.** Early runs pushed Nov 29; the official prediction pushed Dec 8 at 3:39 p.m. ET; the plain-model baseline at 8:59 p.m. ET Dec 8.
+- **E3, rate decision: met, as parity.** Right, but the market had 94.9% on the same outcome, so it matches the market and shows no edge.
+- **E4, dissents and votes: met.** None predicted, none occurred (the standard allows at most 1). Member votes 12 of 12 equal the best baseline, so that part is **parity, not added value (D51)**. Mean dissent Brier 0.002 beats the best baseline's 0.022, so the pass rests on the Brier. That is the low-variance case §6a question 7 warns about: when nobody is near a dissent, low odds for everyone score almost perfectly.
+- **E5, statement edits: met, but only on mechanical edits.** Precision 1.0, recall 0.75, similarity 0.92 > 0.787. The Fed changed 4 sentences: the vote line, the rate sentence, the dropped dissent sentence, and one real wording change ("The accumulation of more information will help…" became "Today's policy action will help support…"). The committee changed the first three. Each follows from predicting a 12–0 raise. It missed the one real wording change.
+- **E6, dots: met (partial, weighs least).** Mean error 0.156 vs the baseline's 0.225; this year's median off by 0.025. This is a real win, not a tie, but it is 12 voters against 18 participants at one meeting.
+- **E7, cost and timing: met.** Final runs 884,896 / 885,409 / 885,718 tokens (limit 1.3M); 3 final runs done Dec 8.
+- **E8, reasoning grounded: not met.** All 52 cited sources resolve, and the model grader found 12 of 12 members consistent in every run. But the owner's check, which decides E8, found the simulated Warsh not supported by his cited quotes in final runs 1 and 3 (run 2 met). The owner and the model grader agree on 7 of 9 members.
+- **E9, a reader understands the result: pending** (peer trial, Dec 10).
+
+**Under the weighing rule:** the gates pass, E3 passes and E4 and E5 pass, so the rule written on Nov 29 reads **"adds value over the baselines."** Weighed with D50 and D51, the evidence for that is thin:
+
+- **Votes:** a tie with the majority baseline, so parity.
+- **Brier:** a win in the case the standards themselves call low-variance.
+- **Statement:** the win comes from edits implied by the rate call.
+- **The plain model passes the same E3–E5 standards.** Same decision, same votes, Brier 0.011 (also under the baselines), and statement precision 0.8, recall 1.0, similarity 0.871. Under D50, the committee adds something over the plain model only where it beats it on the same criterion:
+  - It beat the plain model on Brier (0.002 vs 0.011), statement precision (1.0 vs 0.8) and similarity (0.92 vs 0.871).
+  - The plain model beat it on recall (1.0 vs 0.75), because the plain model found the one real wording change. It also changed one sentence the Fed didn't.
+  - The plain model cost about an eighth of one committee run.
+
+**In one sentence:** December was an easy, unanimous meeting. The committee got everything right that the market already prices, plus the votes and the dots, but it did not show that simulating each member adds value over one plain call to the same model. The part the project exists for, calling dissents, went untested because nobody dissented. One live meeting is a very small sample.

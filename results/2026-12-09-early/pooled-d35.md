@@ -23,4 +23,7 @@ Runs pooled: 2 (24 first-round preferred policies). Sources: `results/2026-12-09
 | Kevin Warsh | raise_25, raise_25 | 2, 3 | 2.5 |
 | John C. Williams | raise_25, raise_25 | 2, 2 | 2.0 |
 
+**Score vs. actual** (raise_25, vote 12-0, dissenters: none): decision ✓; dissenters right: none; false: none; missed: none; Brier (mean likelihoods) 0.005.
+Market baseline (D2): raise_25 ✓ (94.9% on the actual outcome; CME FedWatch as reported by CoinGabbar, as of 2026-12-08). Note: FedWatch reading as of 2026-12-08 3:15:20 PM IST (09:45:20 UTC, 4:45 AM ET); the article gives 'a rate cut or pause was priced at 0%', recorded as hold 0. After the final data cutoff (last data day 2026-12-07), so D36 tie-breaks would still use the 2026-11-25 row (no tie arose). Cross-checks only, not used: WiseVoter (article dated 2026-12-07 7:16 PM ET) 93.6 raise_25 / 6.4 raise_50 'as of December 8'; HeyGotrade 2026-12-08 'roughly 95%' via TipRanks. Owner approved 2026-12-08: "OK the odds"
+
 *Simulation — not statements by Federal Reserve officials.*

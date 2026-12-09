@@ -865,7 +865,9 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size:
       const st = STATE[r.state] || [r.state, ""];
       return "<li><div class='w-judge-h'><span class='mono'>Test " + esc(r.id.replace(/^E/, "")) + "</span><b>" + esc(r.name) + "</b><span class='chip " + st[1] + "'>" + esc(st[0]) + "</span></div>" +
         "<p class='note'>Standard: " + esc(r.standard) + "</p><p>" + esc(r.status) + "</p></li>";
-    }).join("") + "</ul>";
+    }).join("") + "</ul>" +
+      (j.plain ? "<div class='card'><p class='note'>" + tag("Simulated") + " <b>Compared with a plain AI call.</b> " + esc(j.plain) + "</p></div>" : "") +
+      (j.verdict ? "<div class='card w-verdict'><p class='note'>" + esc(j.verdict.label) + " (<a href='" + esc(j.verdict.link) + "' target='_blank' rel='noopener'>write-up</a>)</p><p><b>" + esc(j.verdict.text) + "</b></p></div>" : "");
   }
   const projectList = (items) => "<dl class='w-gloss'>" + items.map((x) => "<dt>" + esc(x.title) + "</dt><dd>" + esc(x.text) + "</dd>").join("") + "</dl>";
 

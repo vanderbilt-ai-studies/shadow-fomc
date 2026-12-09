@@ -450,10 +450,12 @@ class ArtifactDataTests(unittest.TestCase):
         for x in A:
             self.assertTrue(x["a"])
             self.assertNotIn(x["a"], html)                               # generated, not written into the page
-        if any(c["key"] == "rate" and c["tone"] == "tie" for c in self.data["summary"]["cards"]):
-            self.assertIn("so was market pricing", A[2]["a"])
         P = (self.data["headline"].get("runs_by_variant") or {})
-        if P and not any(((r.get("pooled") or {}).get("score") or {}).get("available") for r in P.values()):
+        decided = any(((r.get("pooled") or {}).get("score") or {}).get("available") for r in P.values())
+        if any(c["key"] == "rate" and c["tone"] == "tie" for c in self.data["summary"]["cards"]):
+            # before the decision the practice meetings say "so was market pricing"; after it, December's own result
+            self.assertIn("matched the market" if decided else "so was market pricing", A[2]["a"])
+        if P and not decided:
             self.assertTrue(A[1]["a"].startswith("Not announced yet."))
             self.assertTrue(A[2]["a"].startswith("For December, scored after the decision."))
 

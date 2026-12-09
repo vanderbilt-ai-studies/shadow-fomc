@@ -231,6 +231,24 @@
  "predicted_dissenters": [],
  "predicted_vote": "12-0",
  "score": {
-  "available": false
+  "available": true,
+  "actual_decision": "raise_25",
+  "actual_vote": "12-0",
+  "actual_dissenters": [],
+  "decision_right": true,
+  "dissenters_right": [],
+  "false_dissenters": [],
+  "missed_dissenters": [],
+  "brier_mean_likelihood": 0.002,
+  "note": "Brier here uses each member's mean likelihood on the pooled decision",
+  "market_baseline": {
+   "most_likely": "raise_25",
+   "right": true,
+   "probability_on_actual": 94.9,
+   "as_of_date": "2026-12-08",
+   "source": "CME FedWatch as reported by CoinGabbar",
+   "source_date": "2026-12-08",
+   "notes": "FedWatch reading as of 2026-12-08 3:15:20 PM IST (09:45:20 UTC, 4:45 AM ET); the article gives 'a rate cut or pause was priced at 0%', recorded as hold 0. After the final data cutoff (last data day 2026-12-07), so D36 tie-breaks would still use the 2026-11-25 row (no tie arose). Cross-checks only, not used: WiseVoter (article dated 2026-12-07 7:16 PM ET) 93.6 raise_25 / 6.4 raise_50 'as of December 8'; HeyGotrade 2026-12-08 'roughly 95%' via TipRanks. Owner approved 2026-12-08: \"OK the odds\""
+  }
  }
 }
