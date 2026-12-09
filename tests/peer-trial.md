@@ -29,6 +29,25 @@ as the owner wrote them.
 | Where they got stuck or misread something | "sometimes seemed a little geared more towards people will prior knowledge on the topic which is totally fine." Owner's note: "i couldnt scroll down far enough to see the bottom line because the bar at the bottom was blocking it" |
 | One change they'd suggest | None given; "thought it was overall really good." |
 
+## Trial 2
+
+Recorded from the owner's answers on Dec 9, 2026 ("Matt again"; time "15"; "they are the same answers as before").
+The reader had already seen the page and heard the three questions in trial 1, so this is not a fresh reader.
+
+| Field | Entry |
+| --- | --- |
+| Date | Dec 9, 2026 (evening, after the bottom-bar fix, #29) |
+| Reader (first name or "a classmate"; no other personal details) | Matt (same reader as trial 1) |
+| Follows the Fed? | No |
+| Device (phone / laptop) | Laptop |
+| Time used | About 15 minutes |
+| (1) December prediction, in their words | Same as trial 1: "It predicted that the fed would raise rates with a 12-0 vote." |
+| (2) Actual decision, in their words | Same as trial 1: "the fed decided exactly that." |
+| (3) Beat the market? Beat no change? In their words | Same as trial 1: "yes the prediction tied it so both were right and it didnt beat it, but the prediction had a better prediction of the statement rather than just copying last months." Right on the market; "no change" not mentioned |
+| Pass (all three right within 5 minutes)? | No: about 15 minutes against the 5-minute standard; same reader as trial 1, so not unaided by prior exposure |
+| Where they got stuck or misread something | Not reported separately |
+| One change they'd suggest | Not reported separately |
+
 ## What I changed afterwards
 (Each change gets its own issue with a before and after screenshot.)
 
