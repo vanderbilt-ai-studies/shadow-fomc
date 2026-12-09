@@ -717,7 +717,9 @@ def question_block(rec: dict) -> dict:
     """D41 step 1: what the committee was deciding and what markets expected (real data, labeled)."""
     recs = sorted((snap.SNAPSHOTS_DIR / rec["snapshot"] / "items" / "fed_records").glob("vote-record-*.json"))
     prev = json.loads(recs[-1].read_text()) if recs else None
-    mk = mp.latest(rec["meeting_end"])
+    # An early run is shown the pricing it could have seen (as of its own cutoff), not a later row.
+    early_cut = snap.load_meetings()[rec["snapshot"]].get("data_cutoff") == "blackout"
+    mk = mp.for_snapshot(rec["snapshot"]) if early_cut else mp.latest(rec["meeting_end"])
     q = {"range_before": prev["target_range"] if prev else None, "range_text": rate_range(prev["target_range"]) if prev else "—",
          "prev": {"meeting": prev["meeting"], "decision": change_key(prev["change"]), "vote": f"{prev['vote_for']}–{prev['vote_against']}",
                   "dissents": len(prev["dissents"])} if prev else None,
@@ -878,25 +880,74 @@ TESTING_CAUGHT = [
     ("The reasoning grader's first attempt was unfair", "The packets it graded left out lines the members had actually quoted, "
      "so some reasoning looked unsupported when it wasn't. The packet builder was fixed, every member re-graded, and both "
      "attempts kept."),
+    ("The grader's planted test was too easy to half-pass", "The reasoning grader must catch planted mismatches (one member's "
+     "claim paired with another's evidence) before its grades count. On the final runs it missed the same planted case twice, "
+     "because the planted case kept shared evidence (the minutes, inflation data) that half-supported the claim. Now a planted "
+     "case keeps only the other member's own speeches; all three runs were re-graded and caught 4 of 4. This change came after "
+     "the failure and makes passing easier; both earlier attempts are kept."),
+    ("A simulated member borrowed views from outside its sources", "The owner's reads of the final runs found the simulated "
+     "Warsh, in two separate runs, building his case on a test of inflation 'clearly and at sufficient speed' that none of his "
+     "cited speeches contain, once in quotation marks. The model grader noticed it too but counted it as a partial stretch. It "
+     "suggests the AI fills in a member's views from its own background knowledge, the leak the reasoning check exists to catch, "
+     "so the reasoning standard is not met for two of the three final runs."),
     ("A score display error found by hand", "Recomputing the copy-the-last-statement score by hand found a display error "
      "in a worksheet; a test now guards it."),
 ]
 
 LIMITS_SHORT = ("Only two past meetings, with two real dissents, so the sample is small. The members' profiles were written after "
                 "those meetings. Market odds come from news reports, and some are several days old. Agents are kept apart only "
-                "by their instructions. December is the one clean test.")
+                "by their instructions. In two of three final runs a simulated member's reasoning went beyond its sources. Only the "
+                "2026 voters have profiles: the January 2027 voters need new ones first. December is the one clean test.")
 
 CREDITS = [
     ("Sources", "Federal Reserve Board and Reserve Bank statements, minutes, projections and speeches; FRED and ALFRED "
                 "economic data (Federal Reserve Bank of St. Louis; uses the FRED API but is not endorsed by it); CME "
-                "FedWatch probabilities as reported in news articles, each linked in the repository."),
+                "FedWatch probabilities as reported in news articles (247 Wall St, Norada Real Estate, StockTwits via Yahoo "
+                "Finance, CoinGabbar), each linked in the repository. Fonts: IBM Plex Mono and Public Sans (SIL Open Font "
+                "License). PDF text extraction uses Apple's PDFKit."),
     ("AI use", "Built with Claude Code (Claude Opus) under a course seat: the agent drafted and implemented each issue, "
                "wrote the collection scripts, checks, scorer and this page, and ran the committee (one AI call per "
                "member, each reading only its own packet). A different model (Claude Sonnet) grades the members' "
-               "reasoning. The owner approved every issue, decision, snapshot freeze and committee run."),
+               "reasoning. The owner approved every issue, decision, snapshot freeze and committee run, marked the "
+               "sampled members' reasoning by hand, and corrected or rejected the agent where the evidence said so. At the "
+               "owner's request the agent writes the December verdict, labeled as agent-written."),
     ("Validation", "The agent's work counts only where a test or a scored result shows it: automated tests, a "
                    "verification report for every snapshot, hand checks, and every run scored against simple baselines."),
 ]
+
+
+def results_lock_count() -> int:
+    f = ROOT / "tests" / "results-lock.json"
+    return len(json.loads(f.read_text()).get("files", {})) if f.exists() else 0
+
+
+REPO_URL = "https://github.com/vanderbilt-ai-studies/shadow-fomc"
+
+
+def use_it() -> List[tuple]:
+    """How to run it yourself and keep it going for future meetings (from the calendar file and the repo)."""
+    import next_meeting as nm
+    try:
+        m = nm.upcoming()
+    except (OSError, ValueError, KeyError):
+        m = None
+    nxt = (f"The next meeting is {long_date(m['start'])} to {long_date(m['end'])} (dates tentative on the Fed's calendar). "
+           f"'next_meeting.py next' prints its key dates; 'next_meeting.py status {m['end']}' gives the checklist."
+           if m else "Add the next year's meeting dates to data/fomc-calendar.json from the Fed's calendar.")
+    return [
+        ("The code is public", f"Everything is at {REPO_URL}: the code, the specification, every run and score, and the "
+         "issues that directed the work. Python's standard library only; a Mac is needed for one step."),
+        ("Run it for the next meeting", "Open the folder in Claude Code and say \"run the next meeting\": a guided skill checks your "
+         "setup, finds the next meeting, works through a 14-step checklist and stops to ask before anything costly or "
+         "permanent (freezing the inputs, each committee run, publishing). By hand: 'python3 scripts/next_meeting.py setup', "
+         "then 'next', then 'status'. " + nxt),
+        ("New voters", "Each January four Reserve Bank voting seats rotate, and members join or leave. A new member needs a "
+         "profile written from their public record, checked against the first meeting it is used in, before its skill is "
+         "built (docs/NEW-MEMBER.md). The January 2027 voters' profiles don't exist yet, and correcting a January roster still "
+         "needs an approved method; the checklist flags both."),
+        ("Built to keep running", "Each meeting adds its own snapshot and results and never changes earlier ones. The Fed "
+         "calendar is a data file, the source check runs before each blackout, and past outputs are fingerprinted."),
+    ]
 
 
 def snap_name(n: str) -> str:
@@ -939,6 +990,26 @@ def owner_sheet_rows(path: Path, pattern: str) -> tuple:
     rows = [r for r in path.read_text().splitlines() if re.match(pattern, r)]
     filled = [r for r in rows if [c.strip() for c in r.strip("|").split("|")][2:3] != [""]]
     return len(filled), len(rows)
+
+
+def owner_marks(path: Path, snapshot: str) -> Dict[str, List[tuple]]:
+    """The owner's E8 marks for one snapshot's runs: {run: [(member, mark), ...]} from the calibration sheet."""
+    out: Dict[str, List[tuple]] = {}
+    if not path.exists():
+        return out
+    for line in path.read_text().splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 3 and cells[0].startswith(f"results/{snapshot}/run-") and cells[2]:
+            out.setdefault(cells[0].rsplit("/", 1)[1], []).append((cells[1], cells[2].lower()))
+    return out
+
+
+def grader_tokens(meeting_dir: Path) -> Optional[int]:
+    """All reasoning-grader tokens for a meeting, every attempt counted."""
+    f = meeting_dir / "reasoning-grades" / "tokens.json"
+    if not f.exists():
+        return None
+    return sum(a.get("total", 0) for a in json.loads(f.read_text()).get("attempts", {}).values()) or None
 
 
 def peer_trial_done() -> bool:
@@ -1032,7 +1103,16 @@ def project(out: dict, results_dir: Path) -> dict:
         dec["basis"] = (f"Pooled across {P.get('runs')} {which} runs: {P.get('pooled_counts', {}).get(pred_key, 0)} of "
                         f"{P.get('preferences_pooled')} simulated member preferences"
                         + "".join(f"; {v} for {opt_text(k)} ({names(who[k], True)})" for k, v in others.items()) + ".")
-        dec["official"] = ("This is the official prediction (final runs)." if final else
+        ep = results_dir / early["snapshot"] / "pooled-d35.json" if (final and early) else None
+        compare = ""
+        if ep and ep.exists():
+            E_ = json.loads(ep.read_text())
+            eo = {k: v for k, v in (E_.get("pooled_counts") or {}).items() if v and k != pred_key}
+            ew = {k: sorted(surname(n) for n, prefs in (E_.get("preferences_by_member") or {}).items() if k in prefs) for k in eo}
+            compare = (f" The early runs (Nov 29, same speeches, economic data released before Nov 28) had {E_.get('pooled_counts', {}).get(pred_key, 0)} of "
+                       f"{E_.get('preferences_pooled')} for {opt_text(pred_key)}" + "".join(f" and {v} for {opt_text(k)} ({names(ew[k], True)})" for k, v in eo.items())
+                       + "; the only input change was the data released Nov 28 to Dec 7.")
+        dec["official"] = ("This is the official prediction (final runs)." + compare if final else
                            "Early runs only: the official prediction comes from the final runs, just before the meeting, "
                            "with the latest data.")
     else:
@@ -1096,9 +1176,9 @@ def project(out: dict, results_dir: Path) -> dict:
             ("Right" if right else "Wrong") + f": predicted {opt_text(pred_key)}, actual {ps.get('actual_decision')}." + (" Parity with the market, not an edge." if dec.get("parity") and right else ""))
     else:
         row("E3", "Rate decision right", "The official prediction names the actual target range (parity, not an edge, if the market had 90%+ on it)",
-            "pending", f"Scored after the decision. Early prediction: {opt_text(pred_key) if pred_key else 'none yet'}." + (" " + dec["parity"].split(";")[0] + "." if dec.get("parity") else ""))
+            "pending", f"Scored after the decision. {'Official prediction' if final else 'Early prediction'}: {opt_text(pred_key) if pred_key else 'none yet'}." + (" " + dec["parity"].split(";")[0] + "." if dec.get("parity") else ""))
     row("E4", "Dissents and votes right", "Named dissenters match (recall 0.5+, at most 1 false); votes and dissent odds beat the simple baselines",
-        "pending", "Scored after the decision. " + (f"Early runs: {dec['prediction'].split('; ', 1)[-1]}" if official else ""))
+        "pending", "Scored after the decision. " + (f"{'Official prediction' if final else 'Early runs'}: {dec['prediction'].split('; ', 1)[-1]}" if official else ""))
     row("E5", "Statement edits right", "Changed sentences match the Fed's (precision 0.67+, recall 0.5+) and closer than copying the last statement",
         "pending", "Scored after the decision against the Fed's actual statement.")
     row("E6", "Dots close", "Closer than repeating the last projections, and this year's middle forecast within 0.25 point",
@@ -1111,7 +1191,9 @@ def project(out: dict, results_dir: Path) -> dict:
         rec = runs.get(v)
         if rec:
             ts = [t for t in tokens_of(rec) if t]
-            e7.append((f"{v.capitalize()}: about " + " and ".join(f"{round(t, -4):,}" for t in ts) + f" tokens per run, the units of text the AI reads and writes (limit {TOKEN_LIMIT:,}).",
+            gt = grader_tokens(results_dir / rec["snapshot"])
+            e7.append((f"{v.capitalize()}: " + ", ".join(f"{t:,}" for t in ts) + f" tokens per run, the units of text the AI reads and writes (limit {TOKEN_LIMIT:,})"
+                       + (f"; grading their reasoning took {gt:,} more, all attempts counted." if gt else "."),
                        all(t <= TOKEN_LIMIT for t in ts) and bool(ts)))
         else:
             e7.append((f"{v.capitalize()}: pending (at least 2 runs, 3 planned).", None))
@@ -1131,12 +1213,34 @@ def project(out: dict, results_dir: Path) -> dict:
                 tot = sum(sum(g["counts"][k].values()) for k in g["counts"])
                 graded.append(f"{v} {r['run'].replace('-', ' ')}: {g['members_consistent']} of {g['members_total']} members' views follow from their sources, "
                               f"though {part} of {tot} stated reasons go partly beyond the lines cited (it caught {dc} of {dn} planted mismatches)")
-    marked, total = owner_sheet_rows(ROOT / "tests" / "reasoning-grader-calibration.md", r"^\| results/")
+    sheet = ROOT / "tests" / "reasoning-grader-calibration.md"
+    marked, total = owner_sheet_rows(sheet, r"^\| results/")
+    person, person_state = [], None
+    if final:
+        marks = owner_marks(sheet, final["snapshot"])
+        per = []
+        for r in final["runs"]:
+            ms = marks.get(r["run"], [])
+            if len(ms) < 3:
+                per = None
+                break
+            yes = sum(1 for _, mk_ in ms if mk_.startswith("yes"))
+            misses = [m for m, mk_ in ms if not mk_.startswith("yes")]
+            per.append((r["run"], yes, len(ms), misses))
+        if per:
+            person_state = "met" if all(y == n for _, y, n, _ in per) else "notmet"
+            person.append("Owner's check (3 random members per final run, all must hold up): " + "; ".join(
+                f"{run.replace('-', ' ')} {'met' if y == n else 'not met'} ({y} of {n}" + (", " + ", ".join(m.capitalize() for m in miss) + " not supported" if miss else "") + ")"
+                for run, y, n, miss in per) + ".")
+            agree = re.search(r"Final runs: (\d+) of (\d+) agree", sheet.read_text())
+            if agree:
+                person.append(f"The owner and the model grader agree on {agree.group(1)} of {agree.group(2)} members.")
+    e8_state = ("notmet" if unresolved else person_state if person_state else "ontrack" if cites else "pending")
     row("E8", "Reasoning grounded", "Every citation resolves (code); each member's view follows from its sources (a second AI model checks); the owner reads 3 members per final run",
-        "ontrack" if cites and not unresolved else ("notmet" if unresolved else "pending"),
+        e8_state,
         (f"All {len(cites)} cited sources resolve." if cites and not unresolved else f"{len(unresolved)} citations don't resolve." if unresolved else "")
         + (" Model grader: " + "; ".join(graded) + "." if graded else "")
-        + (f" Owner's reads: {marked} of {total} marked." if marked else " Owner's reads: 3 members per final run, after Dec 8.") + " Final runs: pending.")
+        + (" " + " ".join(person) if person else (f" Owner's reads: {marked} of {total} marked." if marked else " Owner's reads: 3 members per final run, after Dec 8.")))
     row("E9", "A reader can understand the result", "Someone who doesn't follow the Fed states the prediction, the decision and whether it beat the baselines, in 5 minutes",
         "met" if peer_trial_done() else "pending", "Recorded." if peer_trial_done() else "Pending: run with the December result on the page.")
     judged = {"title": "How it's judged",
@@ -1152,8 +1256,10 @@ def project(out: dict, results_dir: Path) -> dict:
     run_names = "; ".join(f"{snap_name(b['snapshot'])}: {len(b['runs'])}" for b in sorted(list(out["backtests"]) + list(runs.values()), key=lambda b: b["snapshot"]))
     honest = [
         ("Inputs frozen before the runs", f"{len(frozen)} of {len(meetings)} input bundles are frozen with a fingerprint ("
-         + ", ".join(snap_name(n) for n in sorted(frozen)) + "; " + ", ".join(snap_name(n) + " not yet" for n in sorted(meetings) if n not in frozen) + "). "
-         "Every run records the fingerprint it read, and the runner refuses a bundle that isn't frozen. Nothing dated after a bundle's cutoff can enter it."),
+         + "; ".join(x for x in (", ".join(snap_name(n) for n in sorted(frozen)),
+                                 ", ".join(snap_name(n) + " not yet" for n in sorted(meetings) if n not in frozen)) if x) + "). "
+         "Every run records the fingerprint it read. The runner refuses a bundle that isn't frozen unless told to (used only for "
+         "rehearsals, which are labeled and never scored). Nothing dated after a bundle's cutoff can enter it."),
         ("The scorer is locked", (f"All {len(scorer_lock.current()['files'])} scoring files are unchanged since the tests were written down."
                                   if not scorer_lock.problems() else "A scoring file has changed since the tests were written down: "
                                   + ", ".join(scorer_lock.problems()) + ".") + " An automated test fails if one changes, so the "
@@ -1161,6 +1267,10 @@ def project(out: dict, results_dir: Path) -> dict:
         ("Three kinds of grader", "Code checks what is exact (citations, votes, statement edits). A different AI model checks judgment: "
          "does each member's view follow from what it cites? It sees only what that member saw and must catch planted mismatches, "
          "or its grades aren't trusted. A person checks what only a person can (the owner's reads, a peer trial)."),
+        ("Past results can't change", f"Every committed run output (each member's answer, the predictions, statements and run records; "
+         f"{results_lock_count()} files so far) is fingerprinted, and an automated test fails if one is edited or deleted. "
+         "New meetings only add entries. Before each meeting, a source check confirms the Fed, Reserve Bank and FRED pages "
+         "still look the way the collectors expect."),
         ("Every run is kept", f"All {n_runs} full committee runs ({run_names}) are kept, along with the earlier member-by-member pilot and batch runs "
          "and every grading attempt; each run states its code version and token use. "
          "Failures get their own issue before the fix, with results before and after."),
@@ -1194,7 +1304,8 @@ def project(out: dict, results_dir: Path) -> dict:
             "december": dec, "judged": judged,
             "honest": [{"title": t, "text": x} for t, x in honest],
             "decisions": [{"title": t, "text": x} for t, x in DECISIONS],
-            "credits": [{"title": t, "text": x} for t, x in CREDITS]}
+            "credits": [{"title": t, "text": x} for t, x in CREDITS],
+            "use": [{"title": t, "text": x} for t, x in use_it()], "repo_url": REPO_URL}
 
 
 def summary(backtests: List[dict], headline: dict) -> dict:

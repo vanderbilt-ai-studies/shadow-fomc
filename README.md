@@ -10,7 +10,8 @@ Federal Reserve officials.**
 
 *AI 1010 final project (solo). **Status, Dec 8, 2026:** the official December prediction is committed
 (a 1/4-point raise to 4–4.25%, 12–0, no dissents; [details](results/2026-12-09-final/pooled-d35.md));
-it is scored after the Fed's decision on Dec 9. All 216 tests pass: `python3 -m unittest discover -s tests`.*
+it is scored after the Fed's decision on Dec 9. **Latest tested version:** tag `tested-2026-12-08` (229 tests pass:
+`python3 -m unittest discover -s tests`); the December final runs ran on code `941448a`, recorded in each run's `run.json`.*
 
 **Words you'll see:** *FOMC*, the Fed committee that sets the interest rate; it meets eight times a
 year and announces at 2 p.m. ET on the decision day. *Dot plot*, each official's forecast of future
@@ -167,8 +168,13 @@ after the decision (#19).
 - **Statement:** closer to the Fed's real edits than copying the last statement at both meetings.
 - **Dots:** September's 12-voter median was slightly *worse* on average than repeating the last
   projections (0.356 vs 0.350 points), a partial comparison (12 voters vs 18 participants).
-- **December (the clean test):** early prediction committed Nov 29: a 1/4-point hike, 12–0, no
-  dissents. Final prediction and score pending; judged against the standards in [SPEC §6a](SPEC.md#6a-evaluation-d43-15).
+- **December (the clean test):** official prediction committed Dec 8 from 3 final runs: a 1/4-point hike,
+  12–0, no dissents (all 36 simulated preferences; the early runs had 22 of 24, with the simulated Waller at
+  +1/2). The market had 94.9% on the same outcome, so a right rate call is parity, not an edge. Scored after
+  Dec 9 against the standards in [SPEC §6a](SPEC.md#6a-evaluation-d43-15).
+- **Reasoning grounded (E8): not met** in 2 of 3 final runs. My reads found the simulated Warsh, in two
+  separate runs, building his case on a test that isn't in his sources, which suggests the model fills in
+  views from its own background knowledge ([calibration sheet](tests/reasoning-grader-calibration.md)).
 
 **Limits:** two backtest meetings is a small sample; profiles were written in November with
 hindsight; non-dissenters' preferences can't be observed; market numbers come from news reports of

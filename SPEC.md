@@ -1,8 +1,9 @@
 # Shadow FOMC — Specification
 
-*Status (2026-11-29): **decisions D1–D48 recorded** (§9); evaluation standards set in §6a (D43,
+*Status (2026-12-08): **decisions D1–D49 recorded** (§9); evaluation standards set in §6a (D43,
 approved 2026-11-29). September and October backtests scored; December early prediction committed
-(raise_25); final runs Dec 7–8. Every revision cites its issue, result, or decision. Former **CHECK**
+(raise_25, Nov 29); final December snapshot frozen Dec 7 and the official D35 prediction from 3 final runs
+committed Dec 8 (raise_25, 12–0, e9d32a9); scored after the Dec 9 decision. Every revision cites its issue, result, or decision. Former **CHECK**
 items are now marked **Checked** with their evidence.*
 
 ## 1. User need
@@ -297,7 +298,7 @@ standard is met by ties on member votes. They are recorded so December can be re
 | AC5 | One past meeting runs end to end and writes every file in §5 | Run it; check file presence and that `prediction.json` validates against its schema | Met: `results/2026-09-16/run-1/`, `results/2026-10-28/run-1/`; `tests/test_runner.py` |
 | AC6 | The statement is an edit of the previous one, not a rewrite | Diff is produced; unchanged sentences stay word-for-word | Met: each run's `statement.diff` and "statement check: pass"; `tests/chair-and-statement-results.md` |
 | AC7 | The scorer is correct | Scoring the actual outcome as a prediction gives a perfect score; scoring the copy-last baseline matches a hand calculation for one meeting | Met: `tests/test_score_committee.py` (actual-as-prediction scores perfectly); `tests/copy-last-hand-check.md` |
-| AC8 | Both December runs are published before the decision | Commits pushed to GitHub before 2 p.m. ET on December 9, each from a snapshot whose hash matches its frozen one | Early runs pushed Nov 29 (4581cbe, 6d79e26); final runs pending (Dec 7–9) |
+| AC8 | Both December runs are published before the decision | Commits pushed to GitHub before 2 p.m. ET on December 9, each from a snapshot whose hash matches its frozen one | Early runs pushed Nov 29 (4581cbe, 6d79e26); final runs and pooled prediction pushed Dec 8 (e9d32a9, code 941448a, snapshot hash in each `run.json`) |
 | AC9 | The final artifact shows the December result, the backtests vs. baselines, and the limits | I review it against this list and have one other person try it | Pending: fresh-reader check `tests/readability-check.md` done; peer trial (E9) pending |
 | AC10 | Every market-pricing number has a recorded source | Validation script rejects a row with a missing source or date | Met: `tests/test_market_pricing.py`; `scripts/market_pricing.py validate` |
 | AC11 | The pipeline works for a meeting other than the one it was built on (D14) | The October backtest runs with the code and skills built and checked on September, changing only the snapshot name; `run.json` for both shows the same code version (or any change between them is explained) | Met: October ran with Sept-built skills, snapshot name only changed; code bcafe40 (Sep) → 1ff6b9b (Oct) added only `market_pricing.py` and `pool_runs.py`, not the run path |
@@ -327,7 +328,7 @@ standard is met by ties on member votes. They are recorded so December can be re
 | D1 | Member skills hold reasoning; dated evidence comes from the snapshot. Limitation: profiles written with November knowledge (§4) | 2026-11-12 |
 | D2 | Market pricing recorded by hand from Bloomberg WIRP the day before each meeting; fallback dated news articles citing FedWatch; source recorded per number (§4) | 2026-11-12 |
 | D3 | Statement: primary = same sentences changed; secondary = word similarity vs. copy-last baseline (§6) | 2026-11-12 |
-| D4 | 3 runs per backtest meeting; December: 3 early, 5 final (§5) | 2026-11-12 |
+| D4 | 3 runs per backtest meeting; December: 3 early, 5 final (§5). *Counts superseded by D26, then D34.* | 2026-11-12 |
 | D5 | December is the headline; backtests reported separately as supporting evidence, flagged for memorization (§6) | 2026-11-12 |
 | D6 | Two December runs: data frozen November 28 (early) and December 7 (final) (§4) | 2026-11-12 |
 | D7 | Speeches: 6 months before each cutoff, 10 most recent per member, plus all dissent statements (§4) | 2026-11-12 |

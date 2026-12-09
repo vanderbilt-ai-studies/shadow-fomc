@@ -4,7 +4,7 @@
 
 ## What the project is
 
-Shadow FOMC is a multi-agent simulation of the Federal Open Market Committee built as Claude skills. Twelve agents, one per 2026 voting member, read only what was public before a meeting's cutoff, then hold the meeting: each gives an economy view, a preferred policy and a voting rule; a Chair rule picks the proposal; members vote; a statement writer edits the previous statement. The prediction for December 9, 2026 is committed before the 2 p.m. ET announcement and scored afterwards. September and October 2026 are backtests that supported the build. [SPEC.md](../SPEC.md) is the source of truth; every decision I made is recorded in [SPEC §9](../SPEC.md#9-decisions) (D1–D46).
+Shadow FOMC is a multi-agent simulation of the Federal Open Market Committee built as Claude skills. Twelve agents, one per 2026 voting member, read only what was public before a meeting's cutoff, then hold the meeting: each gives an economy view, a preferred policy and a voting rule; a Chair rule picks the proposal; members vote; a statement writer edits the previous statement. The prediction for December 9, 2026 is committed before the 2 p.m. ET announcement and scored afterwards. September and October 2026 are backtests that supported the build. [SPEC.md](../SPEC.md) is the source of truth; every decision I made is recorded in [SPEC §9](../SPEC.md#9-decisions) (D1–D49).
 
 ## How it works
 
@@ -63,10 +63,10 @@ Runs follow [#14](../../../issues/14). This section will be filled from `scripts
 
 | | Early (data through Nov 27) | Final (data through Dec 7) |
 | --- | --- | --- |
-| Official prediction (D35/D36) | a 1/4-point rise (reported beside the official one, not scored against the standards) | *pending* |
-| Pooled split | 22 of 24 preferences for +25; 2 for +50 (the simulated Waller, both runs) | *pending* |
-| Predicted dissenters | none (12–0 in both runs) | *pending* |
-| Committed before 2 p.m. ET Dec 9 | yes, Nov 29 ([4581cbe](../../../commit/4581cbe), [6d79e26](../../../commit/6d79e26)) | *pending* |
+| Official prediction (D35/D36) | a 1/4-point rise (reported beside the official one, not scored against the standards) | **a 1/4-point rise, to 4–4.25%** (official; [pooled-d35.md](../results/2026-12-09-final/pooled-d35.md)) |
+| Pooled split | 22 of 24 preferences for +25; 2 for +50 (the simulated Waller, both runs) | 36 of 36 for +25 |
+| Predicted dissenters | none (12–0 in both runs) | none (12–0 in all 3 runs) |
+| Committed before 2 p.m. ET Dec 9 | yes, Nov 29 ([4581cbe](../../../commit/4581cbe), [6d79e26](../../../commit/6d79e26)) | yes, Dec 8 ([e9d32a9](../../../commit/e9d32a9)); market 94.9% on +25 as of Dec 8 |
 | Actual decision | *pending* | *pending* |
 | Decision vs. actual; vs. market | *pending* | *pending* |
 | Dissents by type (P/R) vs. baselines | *pending* | *pending* |

@@ -362,9 +362,34 @@ class ArtifactDataTests(unittest.TestCase):
             self.assertEqual(rows["E1"]["status"].startswith("Early: met."), matches)
             for r in early["runs"]:
                 t = r["tokens"] if isinstance(r["tokens"], int) else r["tokens"]["total"]
-                self.assertIn(f"{round(t, -4):,}", rows["E7"]["status"])
+                self.assertIn(f"{t:,}", rows["E7"]["status"])  # exact counts (was rounded to 10k before Dec 8)
             if not self.data["headline"]["runs_by_variant"].get("final"):
                 self.assertNotEqual(rows["E1"]["state"], "met")  # the final snapshot isn't run yet
+
+    def test_e8_follows_the_owners_marks(self):
+        rows = {r["id"]: r for r in self.data["project"]["judged"]["rows"]}
+        final = self.data["headline"]["runs_by_variant"].get("final")
+        if not final:
+            return
+        marks = bad.owner_marks(snap.REPO_ROOT / "tests" / "reasoning-grader-calibration.md", final["snapshot"])
+        if not all(len(marks.get(r["run"], [])) >= 3 for r in final["runs"]):
+            return
+        all_yes = all(m.startswith("yes") for r in final["runs"] for _, m in marks[r["run"]])
+        self.assertEqual(rows["E8"]["state"], "met" if all_yes else "notmet")
+        self.assertNotIn("pending", rows["E8"]["status"])
+
+    def test_early_run_shows_only_the_market_odds_it_could_see(self):
+        for m in self.data["explainer"]["meetings"]:
+            if m.get("variant") == "early":
+                mk = bad.mp.for_snapshot(m["snapshot"])
+                self.assertIn(f"{mk['probabilities'][mk['most_likely']]:g}%", m["headlines"]["question"])
+
+    def test_page_says_how_to_run_it_for_future_meetings(self):
+        use = " ".join(u["text"] for u in self.data["project"]["use"])
+        self.assertIn("github.com/vanderbilt-ai-studies/shadow-fomc", use)
+        self.assertIn("next_meeting.py", use)
+        self.assertIn("NEW-MEMBER", use)
+        self.assertIn("D.project.use", PAGE.read_text())
 
     # ---- D47 (#23): whole project at a high level, readable
 

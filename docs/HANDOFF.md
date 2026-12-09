@@ -1,4 +1,4 @@
-# Handoff — Shadow FOMC (as of 2026-11-15, #12 and #13 closed; December steps in #14)
+# Handoff — Shadow FOMC (as of 2026-12-08: official December prediction committed; scoring after Dec 9 in #14)
 
 Read first: [CLAUDE.md](../CLAUDE.md) (agent rules, commands), [SPEC.md](../SPEC.md) (§9 decisions, §10 limitations), [README](../README.md) "Run the next meeting". The owner approves issues, decisions, freezes, and writes judgments (record them word for word).
 
