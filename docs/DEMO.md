@@ -9,6 +9,27 @@ Nov 30, 2026 (commit 358a85a). To run it yourself: `python3 scripts/build_artifa
 
 *Everything marked Simulated was written by AI and was never said by any Federal Reserve official.*
 
+## December, scored (captured Dec 9, 2026, after the Fed's decision; commit 2e328a2)
+
+The opening screen now answers all three questions: what it predicted, what the Fed decided (the same: a 1/4-point
+rise, 12–0), and how it compared with the simple guesses.
+
+![December scored: opening answers](demo/12-december-scored-opening.jpg)
+
+"How it scored" for the official prediction: right on the decision, but the market had 94.9% on it.
+
+![December scored: decision](demo/13-december-scored-decision.jpg)
+
+Votes tie "everyone votes with the majority"; the statement is closer than copying the last one.
+
+![December scored: votes and statement](demo/14-december-scored-votes-statement.jpg)
+
+The overview ends with the plain-AI comparison and the verdict, written by the AI agent at the owner's request.
+
+![December verdict](demo/15-december-verdict.jpg)
+
+The rest of this page was captured before the decision.
+
 ## The opening screen
 The question, then three labeled answers generated from the results: what it predicts for December,
 what the Fed decided ("not announced yet" until Dec 9), and whether it beat the simple guesses. Below
