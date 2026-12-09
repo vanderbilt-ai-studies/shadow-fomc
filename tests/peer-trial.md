@@ -48,6 +48,25 @@ The reader had already seen the page and heard the three questions in trial 1, s
 | Where they got stuck or misread something | Not reported separately |
 | One change they'd suggest | Not reported separately |
 
+## Trial 3
+
+Recorded from the owner's message on Dec 9, 2026 ("mason just did it at the same time, spent 4:30 minutes"). Run at the
+same time as trial 2. A new reader who had not seen the page before.
+
+| Field | Entry |
+| --- | --- |
+| Date | Dec 9, 2026 (evening, after the bottom-bar fix, #29) |
+| Reader (first name or "a classmate"; no other personal details) | Mason |
+| Follows the Fed? | No ("doesn't follow the fed") |
+| Device (phone / laptop) | Laptop |
+| Time used | 4 minutes 30 seconds ("spent 4:30 minutes") |
+| (1) December prediction, in their words | "the model predicted that the fed would raise rates with a voting score of 12 to 0." Right on direction and vote; the size (1/4 point) wasn't stated |
+| (2) Actual decision, in their words | "The model predicted it correctly." Right, by implication: the Fed did what was predicted |
+| (3) Beat the market? Beat no change? In their words | "It didn't beat it, it tied. Predicted statement also beat out just reusing last month's." On "no change", the owner, asked afterwards: "yeah wait sorry he said that too so it should pass" (his exact words on it weren't relayed). Right on the market and on "no change" |
+| Pass (all three right within 5 minutes)? | Yes: 4:30, all three answered right, by the owner's call ("so it should pass"); run at the same time as trial 2 |
+| Where they got stuck or misread something | Not reported |
+| One change they'd suggest | Not reported |
+
 ## What I changed afterwards
 (Each change gets its own issue with a before and after screenshot.)
 
