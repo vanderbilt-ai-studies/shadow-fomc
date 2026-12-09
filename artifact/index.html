@@ -309,7 +309,7 @@ body.x-open { overflow: hidden; }
   .seat.pulse .dot { animation: none !important; }
 }
 /* D41: one linear walkthrough */
-.w-main { padding-block: 20px calc(var(--nav-h, 64px) + 56px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 18px; }
+.w-main { padding-block: 20px 40px; display: grid; gap: 18px; }  /* the step bar is sticky (#29): it takes its own place, so no padding for it */
 .w-top { display: grid; gap: 10px; }
 #w-progress { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 .x-stamp { margin-top: 6px; }
@@ -320,7 +320,7 @@ body.x-open { overflow: hidden; }
   .w-top-row { display: grid; grid-template-columns: auto auto; grid-template-areas: "restart skip" "meet meet"; gap: 6px; }
   #w-restart { grid-area: restart; } #w-skip { grid-area: skip; justify-self: end; } .w-meet { grid-area: meet; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; }
   .w-meet .eyebrow { display: none; } .w-meet .x-btn { font-size: 0.8rem; padding: 4px 10px; }
-  .w-main { padding-block: 12px calc(var(--nav-h, 64px) + 48px + env(safe-area-inset-bottom, 0px)); gap: 12px; }
+  .w-main { padding-block: 12px 32px; gap: 12px; }
 }
 .w-stage { min-height: 0; gap: 16px; }
 .w-takeaway { font-size: clamp(1.45rem, 3.6vw, 2.1rem); font-weight: 800; letter-spacing: -0.015em; max-width: 44rem; }
@@ -397,7 +397,7 @@ sup.fn { font: 600 0.7rem var(--font-mono); color: var(--accent); margin-left: 1
 .w-sources { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; font-size: 0.9rem; overflow-wrap: anywhere; }
 .w-st { display: grid; gap: 6px; margin-bottom: 10px; }
 .w-explore .member summary { grid-template-columns: minmax(8rem, 1fr) auto auto auto 1.2rem; }
-.w-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; background: var(--paper); border-top: 1px solid var(--rule); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.w-nav { position: sticky; bottom: 0; z-index: 7; background: var(--paper); border-top: 1px solid var(--rule); padding-bottom: env(safe-area-inset-bottom, 0px); }
 .w-nav .wrap { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding-block: 10px; }
 .w-nav .count { font: 500 0.85rem var(--font-mono); color: var(--muted); text-align: center; flex: 1; }
 @media (max-width: 760px) {

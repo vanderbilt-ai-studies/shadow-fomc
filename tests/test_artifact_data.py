@@ -517,3 +517,11 @@ class PeerTrialTests(unittest.TestCase):
             self.assertEqual(bad.e9_row(trials)[0], "notmet")
             self.assertEqual(bad.e9_row([])[0], "pending")
             self.assertEqual(bad.e9_row(trials + [{"passed": True, "pass_cell": "Yes", "time": ""}])[0], "met")
+
+
+class StepBarTests(unittest.TestCase):
+    def test_step_bar_is_sticky_not_fixed(self):
+        # #29: a fixed bar covered the footer, the last line of every step; a sticky one takes its own place
+        css = re.search(r"\.w-nav \{([^}]*)\}", PAGE.read_text()).group(1)
+        self.assertIn("position: sticky", css)
+        self.assertNotIn("position: fixed", css)
