@@ -1,6 +1,6 @@
 # Shadow FOMC — Specification
 
-*Status (2026-12-08): **decisions D1–D49 recorded** (§9); evaluation standards set in §6a (D43,
+*Status (2026-12-08): **decisions D1–D51 recorded** (§9); evaluation standards set in §6a (D43,
 approved 2026-11-29). September and October backtests scored; December early prediction committed
 (raise_25, Nov 29); final December snapshot frozen Dec 7 and the official D35 prediction from 3 final runs
 committed Dec 8 (raise_25, 12–0, e9d32a9); scored after the Dec 9 decision. Every revision cites its issue, result, or decision. Former **CHECK**
@@ -274,6 +274,20 @@ market, no added value shown" if E3 passes and neither does. E6 is reported but 
 comparison, one meeting). E7 is pass/fail on practicality. Repeat runs (D34, D35) show spread; if the
 final runs disagree, the verdict says so and cites the pooled split.
 
+**Added comparison: a plain-model baseline, every meeting (D50, #26; approved by the owner 2026-12-08, "approve both but
+i dont want this to just be for january but all in the future").** Before each decision, one call to the same model the
+members run on reads the same inputs (the snapshot's shared briefing and every voter's digest) with no member skills, no
+Chair rule and no second calls. It predicts the decision, each voter's vote and dissent likelihood, the dissents and the
+statement (`scripts/plain_baseline.py`; outputs in `results/<snapshot>/plain-baseline/`, committed with the runs). It is
+scored on E3–E5 beside the committee and the simple baselines. The verdict says the committee adds something over the
+plain model only where it beats it on the same criterion. The E1–E9 standards are unchanged. Dots are not covered. Recorded
+2026-12-08, before the December decision.
+
+**Reading ties (D51, #27; same approval).** Where a standard passes on equality with a baseline (E4: member votes "≥ the
+best baseline"; E6: error "≤ the baseline's"), a pass that rests only on a tie is reported as **parity, not added value**,
+in the verdict and on the page. This matches E3's existing parity reading. The pass marks above stay word for word.
+Applies to every meeting from December 2026 on; recorded 2026-12-08, before the December decision.
+
 ### Backtests against these standards (after the fact)
 
 | | September (fresh run) | October (fresh run) |
@@ -374,6 +388,8 @@ standard is met by ties on member votes. They are recorded so December can be re
 | D47 | **Page at a high level, readable by a non-expert (#23; display only, no numbers or scoring change, no model runs), requested by the owner 2026-11-30 ("update the artifact to ensure that it reflects the entire project and makes sure its as high of a level it can be while maintaining literacy"):** a fresh-context reviewer read every screen's text as a newcomer and as a grader; its 25 findings and what was done about each are in `tests/readability-check-2.md`. Main changes: the opening screen gives the answer so far; past meetings are labeled as re-runs (not clean tests) and December as early vs official; the unscored December screen shows what will be compared with which baseline; internal codes are removed from page text; "What testing caught" and "Limits in brief" join the overview; the Logan/Cook wording is corrected. All text comes from `build_artifact_data.py` | 2026-11-30 |
 | D48 | **Who writes the verdict, decided by the owner 2026-11-30 ("im gonna have you write the verdict yourself"):** after Dec 9 the agent writes the verdict against E1–E9 and the weighing rule (§6a), from `december_report.py` and the scores only, and labels it as agent-written in the write-up and the AI use note. It changes no standard or score. The owner still does the person checks that only a person can (E8 reads, E9 peer trial) | 2026-11-30 |
 | D49 | **Planted grader cases carry only the other member's own speeches (#24), approved by the owner 2026-12-08 ("Approve D49"):** in `grade_reasoning.py` a planted mismatch now keeps only the evidence member's `speech:` items; shared `econ:`/`fed:` items are dropped, because they can genuinely support part of any member's claim (final run 1 missed the same planted case twice: Powell's claim with Waller's evidence, graded "partly"). Pass standard unchanged. All three final runs are re-graded with the fixed grader; every earlier attempt is kept and the before/after is recorded in #24. Made after seeing the failure; trade-off: planted cases without data lines may be easier to spot, so passing is easier | 2026-12-08 |
+| D50 | **Plain-model baseline every meeting (#26), approved by the owner 2026-12-08 ("approve both but i dont want this to just be for january but all in the future"):** the same model, the same inputs (briefing plus every voter's digest), one call, no member skills, Chair rule or second calls; committed before each decision and scored on E3–E5 beside the committee (§6a). Standards unchanged; dots not covered | 2026-12-08 |
+| D51 | **Ties with a baseline read as parity, not added value (#27), same approval:** for E4 member votes and E6 dots, a pass resting only on equality is reported as parity in the verdict and on the page; pass marks unchanged; every meeting from December 2026 on (§6a) | 2026-12-08 |
 | Scope | Backtest September and October 2026 first; other meetings are stretch goals (§2) | 2026-11-12 |
 
 ## 10. Known limitations
