@@ -170,6 +170,23 @@ def _member_step(sdir: Path, items: List[dict], decision_day: str, repo_root: Pa
                 "all voters have profiles; refresh any whose views have shifted (bump profile_version)", cmd, notes=notes)
 
 
+def plain_baseline_required(name: str, m: dict, repo_root: Path = REPO_ROOT) -> bool:
+    """D50: official predictions from data/plain-baseline.json's first meeting on get a plain-model baseline."""
+    try:
+        start = json.loads((repo_root / "data" / "plain-baseline.json").read_text())["from_meeting"]
+    except (OSError, ValueError, KeyError):
+        return False
+    return m.get("data_cutoff") != "blackout" and m["meeting_end"] >= start
+
+
+def _plain_done(res: Path) -> bool:
+    f = res / "plain-baseline" / "run.json"
+    try:
+        return json.loads(f.read_text()).get("check") == "pass"
+    except (OSError, ValueError):
+        return False
+
+
 def steps(name: str, meetings: Dict[str, dict], runs_wanted: Optional[int] = None,
           repo_root: Path = REPO_ROOT, now: Optional[datetime] = None) -> List[Step]:
     """The checklist for one snapshot, in order. Reads files only."""
@@ -193,6 +210,8 @@ def steps(name: str, meetings: Dict[str, dict], runs_wanted: Optional[int] = Non
     runs_wanted = runs_wanted or default_runs(name)
     runs = sorted(p.parent for p in res.glob("run-*/run.json"))
     frozen = (sdir / snap.FROZEN).exists()
+    needs_plain = plain_baseline_required(name, m, repo_root)
+    plain_ok = _plain_done(res)
     decided = now >= datetime.combine(date.fromisoformat(decision_day), datetime.min.time(), tzinfo=snap.ET) + timedelta(hours=14)
     out = [
         Step(1, "Register the meeting", True, f"meeting {m['meeting_start']} to {decision_day}"
@@ -218,9 +237,14 @@ def steps(name: str, meetings: Dict[str, dict], runs_wanted: Optional[int] = Non
              "python3 scripts/market_pricing.py validate"),
         Step(9, "Check and freeze the snapshot", frozen, "after freezing, its inputs can't change",
              f"python3 scripts/snapshot.py validate {name} && python3 scripts/snapshot.py freeze {name}"),
-        Step(10, f"Run the committee ({runs_wanted} run{'s' if runs_wanted != 1 else ''})", len(runs) >= runs_wanted,
-             f"{len(runs)} of {runs_wanted} done; about 900k tokens each",
-             f"in Claude Code: \"run the committee for {name}\" (skill: meeting-runner)", who="Claude Code"),
+        Step(10, f"Run the committee ({runs_wanted} run{'s' if runs_wanted != 1 else ''})"
+             + (" and the plain-model baseline" if needs_plain else ""),
+             len(runs) >= runs_wanted and (plain_ok if needs_plain else True),
+             f"{len(runs)} of {runs_wanted} done; about 900k tokens each"
+             + (f"; plain-model baseline (D50, one call, ~110k tokens): {'done' if plain_ok else 'not yet'}" if needs_plain else ""),
+             f"in Claude Code: \"run the committee for {name}\" (skill: meeting-runner)"
+             + (f"; baseline: python3 scripts/plain_baseline.py prepare {name}, one subagent call, then record" if needs_plain and not plain_ok else ""),
+             who="Claude Code"),
     ]
     if runs_wanted > 1:
         out.append(Step(11, "Combine the runs into the official prediction", (res / "pooled-d35.json").exists(), "",
@@ -423,7 +447,9 @@ def check_sources(fetch=_fetch, repo_root: Path = REPO_ROOT) -> List[dict]:
 LOCK_FILE = REPO_ROOT / "tests" / "results-lock.json"
 LOCK_GLOBS = ["run-*/members/*/out/*", "run-*/members/*/second/out/*", "run-*/statement/out/*", "run-*/chair/out/*",
               "run-*/prediction.json", "run-*/transcript.md", "run-*/statement.md", "run-*/statement.diff",
-              "run-*/run.json", "run-*/tokens.json", "run-*/snapshot-hash.txt"]
+              "run-*/run.json", "run-*/tokens.json", "run-*/snapshot-hash.txt",
+              "plain-baseline/packet.md", "plain-baseline/prediction.json", "plain-baseline/statement.md",
+              "plain-baseline/run.json", "plain-baseline/snapshot-hash.txt", "plain-baseline/attempt-*/*"]
 
 
 def results_files(repo_root: Path = REPO_ROOT) -> Dict[str, str]:

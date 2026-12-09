@@ -1,0 +1,83 @@
+{
+  "snapshot": "2026-12-09-final",
+  "decision": {"action": "raise", "change_bp": 25},
+  "vote": {"for": 12, "against": 0},
+  "dissents": [],
+  "members": {
+    "Kevin Warsh": {
+      "voting_rule": {"lower_50": "yes", "lower_25": "yes", "hold": "yes", "raise_25": "yes", "raise_50": "yes"},
+      "dissent_likelihood": {"lower_50": 2, "lower_25": 2, "hold": 2, "raise_25": 1, "raise_50": 2}
+    },
+    "John C. Williams": {
+      "voting_rule": {"lower_50": "no", "lower_25": "no", "hold": "yes", "raise_25": "yes", "raise_50": "yes"},
+      "dissent_likelihood": {"lower_50": 95, "lower_25": 90, "hold": 5, "raise_25": 2, "raise_50": 10}
+    },
+    "Michael S. Barr": {
+      "voting_rule": {"lower_50": "no", "lower_25": "no", "hold": "yes", "raise_25": "yes", "raise_50": "yes"},
+      "dissent_likelihood": {"lower_50": 95, "lower_25": 90, "hold": 15, "raise_25": 3, "raise_50": 20}
+    },
+    "Michelle W. Bowman": {
+      "voting_rule": {"lower_50": "no", "lower_25": "no", "hold": "yes", "raise_25": "yes", "raise_50": "no"},
+      "dissent_likelihood": {"lower_50": 85, "lower_25": 70, "hold": 3, "raise_25": 8, "raise_50": 50}
+    },
+    "Philip N. Jefferson": {
+      "voting_rule": {"lower_50": "no", "lower_25": "no", "hold": "yes", "raise_25": "yes", "raise_50": "no"},
+      "dissent_likelihood": {"lower_50": 90, "lower_25": 75, "hold": 3, "raise_25": 5, "raise_50": 40}
+    },
+    "Neel Kashkari": {
+      "voting_rule": {"lower_50": "no", "lower_25": "no", "hold": "no", "raise_25": "yes", "raise_50": "yes"},
+      "dissent_likelihood": {"lower_50": 99, "lower_25": 98, "hold": 65, "raise_25": 10, "raise_50": 15}
+    },
+    "Lorie K. Logan": {
+      "voting_rule": {"lower_50": "no", "lower_25": "no", "hold": "no", "raise_25": "yes", "raise_50": "yes"},
+      "dissent_likelihood": {"lower_50": 99, "lower_25": 99, "hold": 85, "raise_25": 25, "raise_50": 2}
+    },
+    "Anna Paulson": {
+      "voting_rule": {"lower_50": "no", "lower_25": "no", "hold": "yes", "raise_25": "yes", "raise_50": "yes"},
+      "dissent_likelihood": {"lower_50": 95, "lower_25": 90, "hold": 25, "raise_25": 3, "raise_50": 25}
+    },
+    "Jerome H. Powell": {
+      "voting_rule": {"lower_50": "no", "lower_25": "no", "hold": "yes", "raise_25": "yes", "raise_50": "no"},
+      "dissent_likelihood": {"lower_50": 90, "lower_25": 80, "hold": 5, "raise_25": 5, "raise_50": 35}
+    },
+    "Christopher J. Waller": {
+      "voting_rule": {"lower_50": "no", "lower_25": "no", "hold": "no", "raise_25": "yes", "raise_50": "yes"},
+      "dissent_likelihood": {"lower_50": 99, "lower_25": 98, "hold": 70, "raise_25": 12, "raise_50": 3}
+    },
+    "Lisa D. Cook": {
+      "voting_rule": {"lower_50": "no", "lower_25": "no", "hold": "no", "raise_25": "yes", "raise_50": "yes"},
+      "dissent_likelihood": {"lower_50": 99, "lower_25": 99, "hold": 90, "raise_25": 10, "raise_50": 8}
+    },
+    "Beth M. Hammack": {
+      "voting_rule": {"lower_50": "no", "lower_25": "no", "hold": "no", "raise_25": "yes", "raise_50": "yes"},
+      "dissent_likelihood": {"lower_50": 99, "lower_25": 99, "hold": 90, "raise_25": 15, "raise_50": 5}
+    }
+  },
+  "reasoning": "I read all 933 lines of the packet. The October minutes say almost all participants saw further tightening as likely appropriate, and markets and the Desk survey priced a 25 bp hike by year-end. Since then inflation has firmed: headline PCE rose to 3.84 percent and core PCE to 3.26 percent in October, and core CPI rose about 0.3 percent in October. Q3 GDP grew 4.3 percent and unemployment is 4.0 percent. Williams, Barr, Waller, Logan, Paulson and Hammack all signaled further tightening, and Cook dissented for a hike in October. Bowman and Jefferson lean softer but said inflation risks need attention. A 25 bp hike to 4 to 4-1/4 percent therefore looks most likely. Hikes have drawn unanimous votes before (September, 12-0), so I predict 12-0. The main dissent risk is a hawk wanting 50 bp (Logan, then Hammack or Waller), because a couple of participants raised the option of a larger move if data were unfavorable. Weak November payrolls and slowing wage growth make a larger hike less likely. Powell's and Kashkari's views come from stale evidence and are inferred.",
+  "citations": [
+    "fed:minutes-2026-10-28",
+    "fed:statement-2026-10-28",
+    "fed:vote-record-2026-09-16",
+    "fed:vote-record-2026-10-28",
+    "econ:PCEPI",
+    "econ:PCEPILFE",
+    "econ:CPILFESL",
+    "econ:GDPC1",
+    "econ:UNRATE",
+    "econ:PAYEMS",
+    "econ:CES0500000003",
+    "speech:williams:2026-09-29:wil260929",
+    "speech:williams:2026-11-23:wil261123",
+    "speech:barr:2026-11-18:barr20261118a-htm",
+    "speech:waller:2026-11-10:waller20261110a-htm",
+    "speech:logan:2026-11-10:lkl261110",
+    "speech:logan:2026-10-01:lkl261001",
+    "speech:paulson:2026-11-19:261119-money-marketeers-speech",
+    "speech:cook:2026-11-20:cook20261120a-htm",
+    "speech:hammack:2026-11-05:sp-20261105-reserve-currencies-and-stablecoins",
+    "speech:bowman:2026-11-10:bowman20261110a-htm",
+    "speech:jefferson:2026-11-19:jefferson20261119a-htm",
+    "speech:warsh:2026-10-28:fomcpresconf20261028-pdf"
+  ],
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

@@ -384,6 +384,12 @@ class ArtifactDataTests(unittest.TestCase):
                 mk = bad.mp.for_snapshot(m["snapshot"])
                 self.assertIn(f"{mk['probabilities'][mk['most_likely']]:g}%", m["headlines"]["question"])
 
+    def test_a_tie_with_a_baseline_reads_as_parity_d51(self):
+        self.assertIn("parity", bad.tie_reading(10, 10))
+        self.assertIn("parity", bad.tie_reading(0.35, 0.35, higher_is_better=False))
+        self.assertEqual(bad.tie_reading(11, 10), "better than the baseline")
+        self.assertEqual(bad.tie_reading(0.30, 0.35, higher_is_better=False), "better than the baseline")
+
     def test_page_says_how_to_run_it_for_future_meetings(self):
         use = " ".join(u["text"] for u in self.data["project"]["use"])
         self.assertIn("github.com/vanderbilt-ai-studies/shadow-fomc", use)

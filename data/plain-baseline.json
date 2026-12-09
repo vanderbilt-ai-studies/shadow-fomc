@@ -1,0 +1,4 @@
+{
+  "_note": "D50 (#26): every official prediction from this meeting on also gets a plain-model baseline (scripts/plain_baseline.py). Early runs (data_cutoff 'blackout') don't. Recorded 2026-12-08 before the December decision; earlier meetings are not back-filled.",
+  "from_meeting": "2026-12-09"
+}

@@ -54,7 +54,8 @@ If the next step says **not yet**, tell them the date it becomes possible and st
   Record their words in the row's notes. Then `python3 scripts/market_pricing.py validate`.
 - **Freezing (step 9):** freezing locks the inputs for good. Ask first.
 - **Each committee run (step 10):** about 900k tokens and 15–20 minutes. Ask before starting; one "run all three" covers
-  all of them. Then follow `.claude/skills/meeting-runner/SKILL.md` exactly.
+  all of them. Then follow `.claude/skills/meeting-runner/SKILL.md` exactly, including its plain-model baseline section
+  (D50: one call, about 110k tokens, for every official prediction; step 10 isn't done without it).
 - **Committing and pushing (step 12):** run `git status` first and confirm `.env` is not listed; commit the
   `results/<snapshot>` folder before 2 p.m. ET on decision day. Ask before pushing if they haven't said to. After the
   commit, run `python3 scripts/next_meeting.py lock-results` and commit `tests/results-lock.json`.

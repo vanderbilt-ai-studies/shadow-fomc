@@ -992,6 +992,14 @@ def owner_sheet_rows(path: Path, pattern: str) -> tuple:
     return len(filled), len(rows)
 
 
+def tie_reading(model: float, baseline: float, higher_is_better: bool = True) -> str:
+    """D51 (#27): a pass that rests only on equality with a baseline is parity, not added value."""
+    if model == baseline:
+        return "parity with the baseline, not added value"
+    better = model > baseline if higher_is_better else model < baseline
+    return "better than the baseline" if better else "worse than the baseline"
+
+
 def owner_marks(path: Path, snapshot: str) -> Dict[str, List[tuple]]:
     """The owner's E8 marks for one snapshot's runs: {run: [(member, mark), ...]} from the calibration sheet."""
     out: Dict[str, List[tuple]] = {}

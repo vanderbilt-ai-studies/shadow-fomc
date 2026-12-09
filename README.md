@@ -260,12 +260,14 @@ checks off and the `next-meeting` skill walks through. `<snapshot>` is the decis
 10. **Run the committee** the agreed number of times, following `.claude/skills/meeting-runner/SKILL.md`:
     `scripts/runner.py prepare` → one call per member → `runner.py chair` (computed) → `runner.py second` (only for
     members whose vote is unclear) → `runner.py decision` → statement call →
-    `runner.py assemble … --model=<model id>` (records which AI model played the members).
+    `runner.py assemble … --model=<model id>` (records which AI model played the members). Every official prediction also
+    gets the **plain-model baseline** (D50): the same model and inputs with no committee, one call
+    (`scripts/plain_baseline.py`; see the meeting-runner skill). The committee adds something only where it beats it.
 11. **Combine repeated runs into the official prediction:**
     `python3 scripts/pool_runs.py <snapshot> results/<snapshot>/run-1/chair/runs.json results/<snapshot>/run-2/chair/runs.json … --md results/<snapshot>/pooled-d35.md --json results/<snapshot>/pooled-d35.json`
 12. **Commit and push before 2 p.m. ET on decision day** (run `git status` first; `.env` must not appear). Then
     `python3 scripts/next_meeting.py lock-results` adds the new run outputs to `tests/results-lock.json`; commit that too.
-13. **Score against what happened**, once a later snapshot holds the meeting's vote record and statement (in
+13. **Score against what happened** (including `python3 scripts/plain_baseline.py score <snapshot> --md …`), once a later snapshot holds the meeting's vote record and statement (in
     practice: register the following meeting and run step 3 for it; `status` names the snapshot once it exists):
     `python3 scripts/score_committee.py <snapshot> results/<snapshot>/run-<n> --md results/<snapshot>/run-<n>/score.md`
     for each run, then rerun step 11. The scorer's own check: `python3 scripts/score_committee.py self-check <snapshot>`.

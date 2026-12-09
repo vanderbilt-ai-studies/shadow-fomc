@@ -1,0 +1,14 @@
+{
+ "snapshot": "2026-12-09-final",
+ "kind": "plain-baseline (D50)",
+ "snapshot_hash": "acc5ec15049f02f9f555410b20c6f45965aac08f6d1f05493fa53398a73e6e87",
+ "code_version": "72dbdcd",
+ "model": "claude-opus-5-5",
+ "tokens": 73093,
+ "calls": 1,
+ "recorded_at": "2026-12-08T20:57:23-05:00",
+ "check": [
+  "FAILED: input incomplete. The Read tool truncated packet.md at line 360 of 934 and the subagent was told to make a single Read call, so it never saw the evidence for 9 of 12 voters (its own note in prediction.json reasoning). Kept, not scored (#26)."
+ ],
+ "label": "Simulation \u2014 not statements by Federal Reserve officials."
+}

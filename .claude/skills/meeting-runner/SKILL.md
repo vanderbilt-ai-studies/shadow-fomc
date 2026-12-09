@@ -38,3 +38,18 @@ make the model calls, each as a separate subagent that reads one packet file and
 Model calls per run: 12 members + second calls + 1 statement writer (the Chair step is computed).
 
 8. **Score** (once the actual decision is known): `python3 scripts/score_committee.py <snapshot> RUN --md RUN/score.md`.
+
+## Plain-model baseline (D50, #26): once per official prediction, not per run
+
+Every official (non-early) snapshot from `data/plain-baseline.json`'s first meeting on also gets the same task done
+without the committee. Do it once, alongside the runs, before the decision:
+
+1. `python3 scripts/plain_baseline.py prepare <snapshot>` writes `results/<snapshot>/plain-baseline/packet.md`.
+2. One general-purpose subagent on the same model as the members: "Read this whole file: <packet>. It is <N> lines and
+   one Read call won't show all of it. Read it in parts with offset and limit until the last line, then follow its
+   instructions. The output folder is: <out>. Write only prediction.json and statement.md; read nothing else; in
+   reasoning include 'I read all <N> lines of the packet.'" (December's first attempt was told to make one Read call,
+   saw 360 of 934 lines, and was kept as failed.)
+3. `python3 scripts/plain_baseline.py record <snapshot> --model=<model id> --tokens=<subagent tokens>`. If the check
+   fails, keep the attempt in a labeled folder and make **one** labeled rerun. Never rerun to get a better answer.
+4. After the decision: `python3 scripts/plain_baseline.py score <snapshot> --md results/<snapshot>/plain-baseline/score.md`.

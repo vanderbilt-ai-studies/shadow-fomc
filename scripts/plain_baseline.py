@@ -13,8 +13,9 @@ Usage:
     python3 scripts/plain_baseline.py record <snapshot> [<out-dir>] --model=<id> --tokens=<n>
     python3 scripts/plain_baseline.py score <snapshot> [<out-dir>] [--md <out.md>]
 
-The model call itself is made by the orchestrating agent (one general-purpose subagent, told to read packet.md and
-write prediction.json and statement.md into the out folder). One call per meeting: no retries to pick a better
+The model call itself is made by the orchestrating agent (one general-purpose subagent, told to read ALL of
+packet.md, in parts with offset/limit since one Read call truncates it, and write prediction.json and statement.md
+into the out folder). One call per meeting: no retries to pick a better
 answer. A malformed output is kept and labeled failed; one labeled rerun is allowed (#26).
 """
 
@@ -88,7 +89,10 @@ def build_packet(snapshot: str) -> str:
             f"Cutoffs: Fed communication {manifest['cutoffs']['fed_communication'][:10]}, data {manifest['cutoffs']['data'][:10]}.\n\n"
             "Voters at this meeting (use these exact names):\n" + "\n".join(f"- {v}" for v in voters) + "\n")
     digests = [f"## Evidence for {v}\n\n" + (folder / f"{runner.surname(v)}.md").read_text().strip() for v in voters]
-    return "\n\n".join([head, INSTRUCTIONS.strip(), (folder / "briefing.md").read_text().strip()] + digests) + "\n"
+    body = "\n\n".join([head, INSTRUCTIONS.strip(), (folder / "briefing.md").read_text().strip()] + digests) + "\n"
+    # Attempt 1 in December read only part of its packet (#26): say up front how long it is.
+    n = body.count("\n") + 2
+    return body.replace(head, head + f"\nThis packet is {n} lines long. Read all of it, in parts if needed, before predicting.\n", 1)
 
 
 def prepare(snapshot: str, out: Path) -> str:

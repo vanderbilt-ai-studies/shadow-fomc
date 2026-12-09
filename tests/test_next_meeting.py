@@ -84,6 +84,21 @@ class StatusTests(unittest.TestCase):
         pub = [s for s in self.status(runs=1) if s.n == 12][0]
         self.assertIsNot(pub.done, True)
 
+    def test_official_predictions_need_the_plain_baseline_d50(self):
+        (self.root / "data" / "plain-baseline.json").write_text(json.dumps({"from_meeting": "2031-01-01"}))
+        res = self.root / "results" / NAME
+        for i in (1, 2, 3):
+            (res / f"run-{i}").mkdir(parents=True)
+            (res / f"run-{i}" / "run.json").write_text("{}")
+        step10 = next(s for s in self.status(runs=3) if s.n == 10)
+        self.assertFalse(step10.done)
+        self.assertIn("plain-model baseline", step10.title)
+        (res / "plain-baseline").mkdir()
+        (res / "plain-baseline" / "run.json").write_text(json.dumps({"check": "pass"}))
+        self.assertTrue(next(s for s in self.status(runs=3) if s.n == 10).done)
+        early = dict(MEETING, data_cutoff="blackout")
+        self.assertFalse(nm.plain_baseline_required("x-early", early, self.root))
+
     def test_default_run_counts(self):
         self.assertEqual(nm.default_runs("x-early"), 2)
         self.assertEqual(nm.default_runs("x-final"), 3)
