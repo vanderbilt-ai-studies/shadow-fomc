@@ -1,0 +1,50 @@
+{
+  "meeting": "2026-04-29",
+  "target_range": [
+    3.5,
+    3.75
+  ],
+  "change": 0.0,
+  "vote_for": 8,
+  "vote_against": 4,
+  "voting_for": [
+    "Jerome H. Powell",
+    "John C. Williams",
+    "Michael S. Barr",
+    "Michelle W. Bowman",
+    "Lisa D. Cook",
+    "Philip N. Jefferson",
+    "Anna Paulson",
+    "Christopher J. Waller"
+  ],
+  "dissents": [
+    {
+      "name": "Stephen I. Miran",
+      "reason": "preferred to lower the target range for the federal funds rate by 1/4 percentage point at this meeting",
+      "preferred_change": -0.25,
+      "type": "rate",
+      "lean": "dovish"
+    },
+    {
+      "name": "Beth M. Hammack",
+      "reason": "supported maintaining the target range for the federal funds rate but did not support inclusion of an easing bias in the statement at this time",
+      "preferred_change": 0.0,
+      "type": "guidance",
+      "lean": "hawkish"
+    },
+    {
+      "name": "Neel Kashkari",
+      "reason": "supported maintaining the target range for the federal funds rate but did not support inclusion of an easing bias in the statement at this time",
+      "preferred_change": 0.0,
+      "type": "guidance",
+      "lean": "hawkish"
+    },
+    {
+      "name": "Lorie K. Logan",
+      "reason": "supported maintaining the target range for the federal funds rate but did not support inclusion of an easing bias in the statement at this time",
+      "preferred_change": 0.0,
+      "type": "guidance",
+      "lean": "hawkish"
+    }
+  ]
+}

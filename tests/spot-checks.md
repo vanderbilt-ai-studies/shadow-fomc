@@ -66,3 +66,17 @@ Manual checks against federalreserve.gov. Most checks are now automated in [veri
 - [x] Dissents 2026-07-29: Beth M. Hammack (rate, hawkish), Neel Kashkari (rate, hawkish), Lorie K. Logan (rate, hawkish) — [statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm) — *cross-check*
 - [x] Dissents 2026-10-28: Lisa D. Cook (rate, hawkish), Beth M. Hammack (rate, hawkish) — [statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm) — *cross-check*
 <!-- end 2026-12-09-final -->
+
+<!-- begin 2027-01-27 -->
+## 2027-01-27
+
+- [ ] Previous statement (2026-12-09) matches [the Fed's page](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm) word for word
+- [ ] Roster (12 voters, from minutes of the 2026-10-28 meeting) is right for this meeting; Chair: Kevin Warsh
+- [ ] No Board changes or alternates between the previous meeting and this one
+- [ ] SEP (2026-12-09) medians and dot counts match [the projection materials](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm)
+- [ ] Dissents 2026-01-28: Stephen I. Miran (rate, dovish), Christopher J. Waller (rate, dovish) — [statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20260128a.htm)
+- [ ] Dissents 2026-03-18: Stephen I. Miran (rate, dovish) — [statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20260318a.htm)
+- [ ] Dissents 2026-04-29: Stephen I. Miran (rate, dovish), Beth M. Hammack (guidance, hawkish), Neel Kashkari (guidance, hawkish), Lorie K. Logan (guidance, hawkish) — [statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20260429a.htm)
+- [ ] Dissents 2026-07-29: Beth M. Hammack (rate, hawkish), Neel Kashkari (rate, hawkish), Lorie K. Logan (rate, hawkish) — [statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm)
+- [ ] Dissents 2026-10-28: Lisa D. Cook (rate, hawkish), Beth M. Hammack (rate, hawkish) — [statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm)
+<!-- end 2027-01-27 -->

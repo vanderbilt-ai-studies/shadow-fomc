@@ -24,6 +24,12 @@
       "meeting_end": "2026-12-09",
       "sep": true,
       "data_cutoff": "night_before"
+    },
+    "2027-01-27": {
+      "meeting_start": "2027-01-26",
+      "meeting_end": "2027-01-27",
+      "sep": false,
+      "data_cutoff": "night_before"
     }
   }
 }

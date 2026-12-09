@@ -1,6 +1,7 @@
 """Checks for issue #2: parsing Fed statements, minutes, and SEPs (offline, from saved pages).
 
-Fixtures in tests/fixtures/fed/ are public federalreserve.gov pages saved on 2026-11-12.
+Fixtures in tests/fixtures/fed/ are public federalreserve.gov pages saved on 2026-11-12 (the Dec 9, 2026
+statement on 2026-12-09).
 Each one covers a format that broke an earlier version of the parser.
 Run: python3 -m unittest discover -s tests -v
 """
@@ -56,6 +57,13 @@ class StatementTests(unittest.TestCase):
         self.assertEqual([d["name"] for d in wording], ["Beth M. Hammack", "Neel Kashkari", "Lorie K. Logan"])
         self.assertTrue(all(d["preferred_change"] == 0 for d in wording))
         self.assertEqual(st["vote_against"], len(st["dissents"]))
+
+    def test_unspaced_vote_count(self):
+        # Dec 9, 2026 wrote "by a 12-0 vote" without spaces; the parser had read it as no count (#14).
+        st = c.parse_statement(page("monetary20261209a.htm"))
+        self.assertEqual((st["vote_for"], st["vote_against"]), (12, 0))
+        self.assertEqual(st["target_range"], [Fraction(4), Fraction(17, 4)])
+        self.assertEqual(st["dissents"], [])
 
     def test_dissent_count_mismatch_is_an_error(self):
         broken = page("monetary20260729a.htm").replace("9 – 3 vote", "9 – 4 vote")

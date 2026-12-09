@@ -1,8 +1,8 @@
 # Verification report
 
-Generated 2026-12-07 11:41 EST by `scripts/verify_snapshot.py`, which runs after every collector. **Skim the first two sections**; the table below is the detail.
+Generated 2026-12-09 14:32 EST by `scripts/verify_snapshot.py`, which runs after every collector. **Skim the first two sections**; the table below is the detail.
 
-**1 snapshots · 22 passed · 0 failed · 0 need you · 12 notes**
+**1 snapshots · 22 passed · 0 failed · 0 need you · 13 notes**
 
 ## Failed
 
@@ -14,7 +14,7 @@ None.
 
 ## All checks
 
-### 2026-12-09-final
+### 2026-12-09-early
 
 | Check | Result | Detail |
 | --- | --- | --- |
@@ -25,11 +25,12 @@ None.
 | Digests: members whose newest item is more than a month before the cutoff | INFO | kashkari (2026-07-31, 120 days), powell (2026-05-31, 181 days) |
 | Digests: strongest stance sentences, Chair conclusions, minutes policy discussion, market expectations included (D27, D28) | PASS | 12 members covered |
 | Economic data: every agreed series present (D8) | PASS | 9 series |
-| Economic data: as-of and vintage dates before the data cutoff | PASS | as of 2026-12-07 |
+| Economic data: as-of and vintage dates before the data cutoff | PASS | as of 2026-11-27 |
 | Economic data: derived figures recompute from raw values (matched by calendar date) | PASS | every derived value agrees |
 | Economic data: missing observations in a series | INFO | UNRATE: no observation before 2025-11-01; CPIAUCSL: no observation before 2025-11-01; CPILFESL: no observation before 2025-11-01 |
 | Economic data: latest values are the vintage in effect on the as-of date | PASS | all match ALFRED's revision history (DGS10 skipped: not revised) |
 | Economic data: latest values that are later estimates, not first releases | INFO | GDPC1 2026-07-01 (first release 24611.077, as-of value 24665.201) |
+| Economic data: values revised since (shows the snapshot isn't today's data) | INFO | PAYEMS 2026-10-01: 159293 then, 159215 now; CES0500000003 2026-10-01: 38 then, 38.02 now |
 | Vote counts add up | PASS | 8 meetings, 15 dissents |
 | Dissent type and lean labeled | PASS | every dissent has type (rate/guidance) and lean |
 | Previous meeting's dissenters (2026-10-28) are in the roster | PASS | Lisa D. Cook, Beth M. Hammack |

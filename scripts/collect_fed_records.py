@@ -220,7 +220,7 @@ def parse_statement(page: str) -> dict:
         raise CollectError("target range not found in statement")
     low, high = (parse_rate(x) for x in ranges[0])
 
-    vote = re.search(r"by a (\d+) - (\d+) vote", text)
+    vote = re.search(r"by a (\d+) ?- ?(\d+) vote", text)  # "10 – 2" (Oct 2026) or "12-0" (Dec 2026)
     # Vote sentences are parsed within their paragraph; names contain initials ("Stephen I. Miran"),
     # so a period is not a reliable sentence end.
     vote_para = norm(next((p for p in body if "Voting for" in p or "Voting against" in p), ""))

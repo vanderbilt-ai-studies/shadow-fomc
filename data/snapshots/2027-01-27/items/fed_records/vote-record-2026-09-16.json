@@ -1,0 +1,12 @@
+{
+  "meeting": "2026-09-16",
+  "target_range": [
+    3.75,
+    4.0
+  ],
+  "change": 0.25,
+  "vote_for": 12,
+  "vote_against": 0,
+  "voting_for": null,
+  "dissents": []
+}
