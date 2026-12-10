@@ -107,6 +107,17 @@
 - **Tokens:** 107,728 (1 call)
 - **Full record:** [results/2026-12-09-final/plain-baseline/run.json](2026-12-09-final/plain-baseline/run.json)
 
+### results/2026-12-09-final/plain-baseline-call-2-after-the-fact
+
+- **Kind:** plain-baseline (D50); **snapshot:** `2026-12-09-final`, hash `acc5ec15049f…` (matches the frozen hash)
+- **Code commit it ran on:** `e814802`; **added to the repo by:** `not committed yet`
+- **Model:** claude-opus-5-5
+- **Inputs:** snapshot manifest `data/snapshots/2026-12-09-final/manifest.json`; one packet `packet.md`
+- **Raw output:** `prediction.json`, `statement.md`
+- **Score:** [results/2026-12-09-final/plain-baseline-call-2-after-the-fact/score.md](2026-12-09-final/plain-baseline-call-2-after-the-fact/score.md), [results/2026-12-09-final/plain-baseline-call-2-after-the-fact/score.json](2026-12-09-final/plain-baseline-call-2-after-the-fact/score.json)
+- **Tokens:** 106,175 (1 call)
+- **Full record:** [results/2026-12-09-final/plain-baseline-call-2-after-the-fact/run.json](2026-12-09-final/plain-baseline-call-2-after-the-fact/run.json)
+
 ## Other result folders
 
 | Folder | What it is | Explained in |
@@ -118,4 +129,5 @@
 | `results/2026-12-09-early/reasoning-grades/` | E8 model-grader attempts (all kept) | [tests/reasoning-grader-calibration.md](../tests/reasoning-grader-calibration.md) |
 | `results/2026-12-09-final/reasoning-grades/` | E8 model-grader attempts (all kept) | [tests/reasoning-grader-calibration.md](../tests/reasoning-grader-calibration.md) |
 | `results/2026-09-16/assembly-test/` | first end-to-end assembly of the pipeline; not a scored run | [tests/chair-and-statement-results.md](../tests/chair-and-statement-results.md) |
+| `results/2026-12-09-final/retest-32-warsh/` | labeled after-the-fact retest (#32: Warsh only, member rule 7); each call has packet.md, out/, retest.json | [tests/e8-retest-32.md](../tests/e8-retest-32.md) |
 | `results/2026-12-09-final/plain-baseline/attempt-1-truncated/` | plain-model baseline attempt 1, truncated and kept, not counted (#26) | [docs/WRITEUP.md](../docs/WRITEUP.md) |

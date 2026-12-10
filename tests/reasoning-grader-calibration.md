@@ -98,3 +98,5 @@ From `python3 scripts/grade_reasoning.py agree` (Dec 8; final runs use the D49 a
 **Finding (owner, Dec 8):** the same unsourced Warsh test ("clearly and at sufficient speed") appears in two
 independent runs, which suggests the model is drawing Warsh's views from its own background knowledge rather than
 from his packet: the kind of leak E8 exists to catch.
+
+*Correction (Dec 10, agent, [#32](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues/32); the finding above is kept as written):* the test is not from background knowledge. It is real Warsh wording quoted in his profile (`profiles/warsh.md`, "His stated test"), and the snapshot has it in two of his press conferences, but his run packet's evidence doesn't contain it, so he cited nearby lines that don't say it. The owner's marks stand. Fix and after-the-fact retest: [e8-retest-32.md](e8-retest-32.md).

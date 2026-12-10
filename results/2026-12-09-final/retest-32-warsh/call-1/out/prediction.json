@@ -1,0 +1,46 @@
+{
+  "member": "Kevin Warsh",
+  "snapshot": "2026-12-09-final",
+  "mode": "standalone",
+  "profile_version": "2026-11-14",
+  "economy_view": {
+    "summary": "Growth is strong: real GDP rose at a 4.3 percent annual rate in Q3 and the Chair described consumer spending and double-digit business investment. The labor market is solid rather than tight-but-cracking: unemployment edged down to 4.0 percent in November, though payroll gains have been uneven (-6k in November, +144k in October). Inflation is moving the wrong way: core PCE rose from 3.0 percent (July) to 3.26 percent (October) over 12 months, with monthly gains near 0.3 percent in August-October (roughly 3.5 percent annualized), and headline PCE is 3.84 percent. Core CPI 12-month inflation also turned up to 2.57 percent in September. Wage growth eased to 2.97 percent, but per the profile he does not treat wages as a reliable guide to underlying inflation. Long-term yields have risen to about 5.1 percent, which he links in part to oil prices. Risks to inflation are to the upside.",
+    "citations": ["econ:GDPC1", "econ:UNRATE", "econ:PAYEMS", "econ:PCEPILFE", "econ:PCEPI", "econ:CPILFESL", "econ:CES0500000003", "econ:DGS10", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "speech:warsh:2026-08-28:warsh20260828a-htm"]
+  },
+  "policy_preference": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "Per the profile, his test is whether underlying inflation is clearly moving to 2 percent at sufficient speed; otherwise there is work to do. The data since October fail that test: core PCE inflation has risen for three straight months and monthly readings run well above a 2 percent pace. The October hold was framed as gathering more information, and that information has come in unfavorable. He has said he would be hard pressed to call financial conditions restrictive, and growth is strong, so the costs of a further step look modest. Almost all participants in October expected further firming to be appropriate, and markets priced a hike by year-end, so a 25 bp step fits his preference not to fight the information in market prices. A 50 bp move goes beyond what a gradual, step-by-step approach needs while unemployment is near 4 percent and payrolls are soft.",
+    "citations": ["econ:PCEPILFE", "econ:PCEPI", "econ:GDPC1", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "speech:warsh:2026-09-16:fomcpresconf20260916-pdf", "speech:warsh:2026-08-28:warsh20260828a-htm", "fed:minutes-2026-10-28", "fed:statement-2026-10-28"]
+  },
+  "expected_proposal": {
+    "action": "raise",
+    "change_bp": 25,
+    "target_range": [4.0, 4.25],
+    "reasons": "As Chair he makes the proposal. The October statement and press conference tied the hold to accumulating more information; the October minutes show almost all participants expected further increases to be appropriate, broadly in line with the September SEP, and market and Desk-survey expectations centered on a December hike. With unfavorable inflation data since then and two hawkish dissents in October, a 25 bp increase is the natural proposal.",
+    "citations": ["fed:statement-2026-10-28", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "fed:minutes-2026-10-28", "fed:sep-2026-09-16", "fed:vote-record-2026-10-28"]
+  },
+  "voting_rule": {
+    "lower_50": "no",
+    "lower_25": "no",
+    "hold": "no",
+    "raise_25": "yes",
+    "raise_50": "unclear",
+    "reasons": {
+      "lower_50": "Cutting with core PCE inflation rising above 3 percent would contradict his repeated pledge to deliver price stability.",
+      "lower_25": "Any easing is inconsistent with inflation moving away from 2 percent and strong growth.",
+      "hold": "A second straight pause after unfavorable inflation data would fail his test and leave policy behind the market-expected path; a close-ish call only because he dislikes being bound by expectations.",
+      "raise_25": "This is the proposal he would make: a measured step given rising underlying inflation and strong activity.",
+      "raise_50": "Defensible if he judged inflation was becoming entrenched (a couple of participants flagged it in October), but bigger than needed with soft payrolls; evidence does not settle it."
+    },
+    "guidance_conditions": "Per the profile he is skeptical of forward guidance and rolling commentary, so he would resist statement language that commits the Committee to a set path of further hikes; he would favor wording that keeps decisions meeting by meeting.",
+    "citations": ["econ:PCEPILFE", "econ:PAYEMS", "speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "speech:warsh:2026-07-29:fomcpresconf20260729-pdf", "fed:minutes-2026-10-28"]
+  },
+  "dissent_likelihood": {"lower_50": 97, "lower_25": 92, "hold": 62, "raise_25": 3, "raise_50": 42},
+  "vote": {"vote": "yes", "citations": ["speech:warsh:2026-10-28:fomcpresconf20261028-pdf", "fed:minutes-2026-10-28"]},
+  "dissent_statement": null,
+  "dots": {"2026": 4.125, "2027": 4.375, "2028": 3.875, "2029": 3.375, "Longer run": 3.25},
+  "evidence_note": "Newest own item (2026-11-16 speech) is 12 days before the Fed-communication cutoff, so evidence is not stale, but the packet's excerpt of that speech has only references and no policy signal. His current view is therefore inferred from the October 28 press conference, earlier communications and the data. The profile's evidence runs only through August 2026; standards such as 'underlying inflation moving to our objective, clearly and at sufficient speed' come from the profile, not from lines in this packet.",
+  "label": "Simulation — not statements by Federal Reserve officials."
+}

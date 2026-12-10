@@ -1,0 +1,15 @@
+{
+ "snapshot": "2026-12-09-final",
+ "snapshot_hash": "acc5ec15049f02f9f555410b20c6f45965aac08f6d1f05493fa53398a73e6e87",
+ "kind": "retest, after the fact (#32): Warsh only, member rule 7",
+ "code_version": "4673cd4",
+ "model": "claude-opus-5-5",
+ "tokens": 67837,
+ "calls": 1,
+ "recorded_at": "2026-12-10",
+ "same_inputs_as": "results/2026-12-09-final/run-1/members/warsh/packet.md plus rule 7 (4 lines)",
+ "profile_wording_check": "0 unlabeled, 2 labeled",
+ "member_output_check": "ok",
+ "counts_for_december": false,
+ "label": "Simulation — not statements by Federal Reserve officials."
+}

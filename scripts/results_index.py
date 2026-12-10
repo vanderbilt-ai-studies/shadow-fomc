@@ -24,6 +24,7 @@ OTHER = [
     ("memorization-probe/", "does the model already know a past outcome?", "results/memorization-probe/README.md"),
     ("*/reasoning-grades/", "E8 model-grader attempts (all kept)", "tests/reasoning-grader-calibration.md"),
     ("*/assembly-test/", "first end-to-end assembly of the pipeline; not a scored run", "tests/chair-and-statement-results.md"),
+    ("*/retest-*/", "labeled after-the-fact retest (#32: Warsh only, member rule 7); each call has packet.md, out/, retest.json", "tests/e8-retest-32.md"),
     ("*/plain-baseline/attempt-*/", "plain-model baseline attempt 1, truncated and kept, not counted (#26)", "docs/WRITEUP.md"),
 ]
 
@@ -107,7 +108,7 @@ def build():
                 out.append(f"- **{'Combined prediction (D35)' if pooled.startswith('pooled') else 'December report'}:** "
                            f"{link(meeting / pooled)}, added by `{added_by(meeting / pooled)}`")
         out.append("")
-        runs = sorted(meeting.glob("run-*")) + ([meeting / "plain-baseline"] if (meeting / "plain-baseline").is_dir() else [])
+        runs = sorted(meeting.glob("run-*")) + sorted(p for p in meeting.glob("plain-baseline*") if (p / "run.json").exists())
         for d in runs:
             out += committee_entry(d) + [""]
     out += ["## Other result folders", "", "| Folder | What it is | Explained in |", "| --- | --- | --- |"]

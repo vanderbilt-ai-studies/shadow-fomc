@@ -885,11 +885,13 @@ TESTING_CAUGHT = [
      "because the planted case kept shared evidence (the minutes, inflation data) that half-supported the claim. Now a planted "
      "case keeps only the other member's own speeches; all three runs were re-graded and caught 4 of 4. This change came after "
      "the failure and makes passing easier; both earlier attempts are kept."),
-    ("A simulated member borrowed views from outside its sources", "The owner's reads of the final runs found the simulated "
+    ("A simulated member leaned on its profile, not its cited sources", "The owner's reads of the final runs found the simulated "
      "Warsh, in two separate runs, building his case on a test of inflation 'clearly and at sufficient speed' that none of his "
-     "cited speeches contain, once in quotation marks. The model grader noticed it too but counted it as a partial stretch. It "
-     "suggests the AI fills in a member's views from its own background knowledge, the leak the reasoning check exists to catch, "
-     "so the reasoning standard is not met for two of the three final runs."),
+     "cited speeches contain, once in quotation marks. The model grader noticed it too but counted it as a partial stretch, so "
+     "the reasoning standard is not met for two of the three final runs. The cause, found later: the test is real Warsh wording "
+     "quoted in his profile, but missing from the evidence he could cite. A new rule (cite a line that says it, or say it comes "
+     "from the profile) and a check script were retested after the fact on the same inputs: profile wording presented as cited "
+     "went from 2 or 3 per run to none in three calls. December's result stands."),
     ("A score display error found by hand", "Recomputing the copy-the-last-statement score by hand found a display error "
      "in a worksheet; a test now guards it."),
 ]

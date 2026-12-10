@@ -19,7 +19,7 @@ Federal Reserve officials.**
 *AI 1010 final project (solo). **Status, Dec 10, 2026:** December is scored and the peer trial passed ([record](tests/peer-trial.md)). The official prediction, committed
 Dec 8 (a 1/4-point raise to 4–4.25%, 12–0, no dissents; [details](results/2026-12-09-final/pooled-d35.md)), matched
 the Fed's decision exactly. [The verdict](docs/WRITEUP.md#december-9-2026): it passes the standards set before
-December, but a plain single AI call did about as well. [The five decisions that mattered most](#the-decisions-that-mattered-most) come first below. **Latest tested version:** tag `final-2026-12-10` (240 tests pass:
+December, but a plain single AI call did about as well. [The five decisions that mattered most](#the-decisions-that-mattered-most) come first below. **Latest tested version:** tag `final-v2` (245 tests pass:
 `python3 -m unittest discover -s tests`); the December final runs ran on code `941448a`, recorded in each run's `run.json`.*
 
 *Project consults: Nov 12, 2026 (approach approved; [the proposal as written then](docs/PROPOSAL.md)) and Dec 10, 2026 (held: counted as the project consult; the instructor asked for the testing map in [SPEC §7a](SPEC.md#7a-how-everything-is-tested-and-evaluated-what-how-why-31) and for this README to cover how it ran, the decisions and how it was correct, [#31](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues/31)).*
@@ -55,7 +55,7 @@ Codes like *D33* or *E8* point to a numbered decision or test in [SPEC.md](SPEC.
    win. Both made the December verdict less flattering and more honest. On Dec 10, a stricter rule was adopted for January on: a tie on member votes no longer passes (D53). Records: [SPEC §6a](SPEC.md#6a-evaluation-d43-15),
    [34f28df](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/34f28df), [72dbdcd](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/72dbdcd), [plain-baseline score](results/2026-12-09-final/plain-baseline/score.md).
 
-Every other decision (D1–D53; D52 is reserved for a proposal in #25), with its reason and evidence, is in [SPEC §9](SPEC.md#9-decisions); for example, skipping the
+Every other decision (D1–D54; D52 is reserved for a proposal in #25), with its reason and evidence, is in [SPEC §9](SPEC.md#9-decisions); for example, skipping the
 rehearsal's committee stage to spend tokens on real runs (D37).
 
 ## How it works
@@ -122,12 +122,16 @@ The scored detail and the earlier practice meetings:
     by the rate call, and it missed the Fed's one real wording change.
   - **Dots:** closer than repeating the last projections (average miss 0.156 vs 0.225 points; partial).
   - **Plain-model baseline:** one call to the same model passed the same rate, votes and statement tests,
-    at about 1/8 the cost of one committee run.
+    at about 1/8 the cost of one committee run. A second call, made after the fact for spread, landed the same way
+    ([#34](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues/34)).
   - **Not tested:** nobody dissented, so dissent-calling, the part the project exists for, wasn't tested
     ([verdict](docs/WRITEUP.md#december-9-2026), written by the agent at my request).
 - **Reasoning grounded (E8): not met** in 2 of 3 final runs. My reads found the simulated Warsh, in two
-  separate runs, building his case on a test that isn't in his sources, which suggests the model fills in
-  views from its own background knowledge ([calibration sheet](tests/reasoning-grader-calibration.md)).
+  separate runs, building his case on a test his cited quotes don't contain ([calibration sheet](tests/reasoning-grader-calibration.md)).
+  The cause, found Dec 10: the test is real Warsh wording quoted in his profile, but missing from the evidence he
+  could cite. A fix (a member rule plus a check script) was retested after the fact on the same inputs: profile
+  wording presented as cited went from 2–3 per run to 0 in three calls ([#32](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues/32),
+  [record](tests/e8-retest-32.md)). December's E8 result stands.
 
 **Limits:** two backtest meetings and one live meeting are a small sample; profiles were written in November with
 hindsight; non-dissenters' preferences can't be observed; market numbers come from news reports of
@@ -229,8 +233,8 @@ repo, and prints the exact next command and the earliest date it can run. The fu
 [docs/RUN-NEXT-MEETING.md](docs/RUN-NEXT-MEETING.md).
 
 **More detail:** [SPEC.md](SPEC.md) is the full specification (§6a how it is judged; §9 every decision,
-D1–D53); [docs/HANDOFF.md](docs/HANDOFF.md) is the current state;
-[issues](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues) #1–#33 record the work; [results/INDEX.md](results/INDEX.md) names every run's inputs, code commit and raw output; the
+D1–D54); [docs/HANDOFF.md](docs/HANDOFF.md) is the current state;
+[issues](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues) #1–#34 record the work; [results/INDEX.md](results/INDEX.md) names every run's inputs, code commit and raw output; the
 original proposal is in [docs/PROPOSAL.md](docs/PROPOSAL.md).
 
 ## See it working
