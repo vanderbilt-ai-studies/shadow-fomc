@@ -336,17 +336,17 @@ The design follows four principles; every check below serves at least one:
 4. **People judge only what code can't.** Code checks what is exact, a model checks judgment at scale, a person checks the rest, and
    each grader is itself checked ("check the check").
 
-### Layer 1: the software (240 automated tests)
+### Layer 1: the software (245 automated tests)
 
 **How:** `python3 -m unittest discover -s tests`. Offline: collectors are tested on saved Fed pages and synthetic rows, never the network
 or a model. **Why:** every number in the project passes through these scripts, so a parsing or scoring bug would silently corrupt every
-result. **Evidence:** the suite passes at tag `tested-2026-12-10`; the bugs it caught are in the issues (for example #14's "12-0" vote parse,
+result. **Evidence:** the suite passes at tag `final-v3`; the bugs it caught are in the issues (for example #14's "12-0" vote parse,
 #17's dropped quote lines).
 
 | Area | Test files (tests) | What they check | Why |
 | --- | --- | --- | --- |
 | Inputs | `test_snapshot` (25), `test_fed_records` (11), `test_speeches` (22), `test_econ_data` (12), `test_market_pricing` (13), `test_verify` (14), `test_build_digests` (1), `test_secrets_env` (5) | Cutoffs, including a **deliberately late item that must be rejected** (AC1); freeze and verify hashes; parsing statements, minutes, SEPs, speeches and data with as-of dates; market rows need a source and date (AC10); the digest keeps stance sentences (D27); the FRED key is read from the environment or `.env` and never shown | Principle 1, and the inputs must be correct before anything built on them can be |
-| Members and runs | `test_member_skills` (19), `test_runner` (9), `test_pool_runs` (8), `test_plain_baseline` (4) | The member-output checker rejects bad output; the Chair rule (D33), statement writer and runner on stored outputs; pooling repeat runs (D35, D36); the plain baseline gets the same inputs and is scored the same way | The pipeline must do exactly what §5 says, identically for every meeting (D14, AC11) |
+| Members and runs | `test_member_skills` (19), `test_runner` (9), `test_pool_runs` (8), `test_plain_baseline` (4), `test_check_profile_wording` (5) | The member-output checker rejects bad output; the Chair rule (D33), statement writer and runner on stored outputs; pooling repeat runs (D35, D36); the plain baseline gets the same inputs and is scored the same way; profile wording presented as cited is flagged, and the check must catch the December Warsh outputs (D54) | The pipeline must do exactly what §5 says, identically for every meeting (D14, AC11) |
 | Scoring | `test_score_committee` (14), `test_grade_reasoning` (10) | Dissents scored by type and lean (D16); **the actual outcome scored as a prediction must be perfect, and the self-check must be able to fail** (AC7); the model grader's packets carry planted mismatches and keep the key out | A scorer that is wrong makes every verdict wrong (principle 2) |
 | Integrity | `test_scorer_lock` (3), `test_past_results` (2) | The 9 scoring files match their fingerprint from the D43 commit (#18); every committed run output matches `tests/results-lock.json` | Principle 2, enforced by code rather than by promise: the agent improving predictions can't edit what scores them |
 | Page and docs | `test_artifact_data` (47), `test_readme` (1), `test_results_index` (2), `test_next_meeting` (18) | The page is built only from `results/`; every citation resolves to a source URL (AC3); simulated vs. actual is labeled everywhere; README links exist; `results/INDEX.md` matches the runs; the run-the-next-meeting checklist | What a reader sees must match the files, and someone else must be able to run the next meeting |

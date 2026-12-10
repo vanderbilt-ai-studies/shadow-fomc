@@ -19,7 +19,7 @@ Federal Reserve officials.**
 *AI 1010 final project (solo). **Status, Dec 10, 2026:** December is scored and the peer trial passed ([record](tests/peer-trial.md)). The official prediction, committed
 Dec 8 (a 1/4-point raise to 4–4.25%, 12–0, no dissents; [details](results/2026-12-09-final/pooled-d35.md)), matched
 the Fed's decision exactly. [The verdict](docs/WRITEUP.md#december-9-2026): it passes the standards set before
-December, but a plain single AI call did about as well. [The five decisions that mattered most](#the-decisions-that-mattered-most) come first below. **Latest tested version:** tag `final-v2` (245 tests pass:
+December, but a plain single AI call did about as well. [The five decisions that mattered most](#the-decisions-that-mattered-most) come first below. **Latest tested version:** tag `final-v3` (245 tests pass:
 `python3 -m unittest discover -s tests`); the December final runs ran on code `941448a`, recorded in each run's `run.json`.*
 
 *Project consults: Nov 12, 2026 (approach approved; [the proposal as written then](docs/PROPOSAL.md)) and Dec 10, 2026 (held: counted as the project consult; the instructor asked for the testing map in [SPEC §7a](SPEC.md#7a-how-everything-is-tested-and-evaluated-what-how-why-31) and for this README to cover how it ran, the decisions and how it was correct, [#31](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues/31)).*
@@ -142,7 +142,7 @@ FedWatch, some stale; the January 2027 voter rotation isn't automated yet (defer
 Being right once could be luck or leakage, so correctness is checked several ways (the full map, with what, how and why for each,
 is [SPEC §7a](SPEC.md#7a-how-everything-is-tested-and-evaluated-what-how-why-31)):
 
-- **240 automated tests** (`python3 -m unittest discover -s tests`) check every collector, the runner and the scorer offline,
+- **245 automated tests** (`python3 -m unittest discover -s tests`) check every collector, the runner and the scorer offline,
   including checks that must fail on bad input: a deliberately late item is rejected, and the scorer's self-check must give the
   real outcome a perfect score.
 - **Compared, not just checked:** every output is scored against simple guesses (the market, no change, everyone
@@ -279,6 +279,8 @@ page has no forms and keeps nothing in the browser.
 - **GitHub** hosts this repository; **claude.ai** hosts the private copy of the page.
 - **Google Fonts:** viewing the page makes your browser request fonts from Google, which receives
   your IP address and browser details.
+- **What I don't know:** for FRED, the Fed and news sites, GitHub, claude.ai and Google Fonts, I don't know
+  how long they keep request logs (IP address, time, what was requested) beyond their published policies.
 
 ## Credits
 
