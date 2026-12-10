@@ -4,7 +4,7 @@
 
 ## What the project is
 
-Shadow FOMC is a multi-agent simulation of the Federal Open Market Committee built as Claude skills. Twelve agents, one per 2026 voting member, read only what was public before a meeting's cutoff, then hold the meeting: each gives an economy view, a preferred policy and a voting rule; a Chair rule picks the proposal; members vote; a statement writer edits the previous statement. The prediction for December 9, 2026 is committed before the 2 p.m. ET announcement and scored afterwards. September and October 2026 are backtests that supported the build. [SPEC.md](../SPEC.md) is the source of truth; every decision I made is recorded in [SPEC §9](../SPEC.md#9-decisions) (D1–D51).
+Shadow FOMC is a multi-agent simulation of the Federal Open Market Committee built as Claude skills. Twelve agents, one per 2026 voting member, read only what was public before a meeting's cutoff, then hold the meeting: each gives an economy view, a preferred policy and a voting rule; a Chair rule picks the proposal; members vote; a statement writer edits the previous statement. The prediction for December 9, 2026 is committed before the 2 p.m. ET announcement and scored afterwards. September and October 2026 are backtests that supported the build. [SPEC.md](../SPEC.md) is the source of truth; every decision I made is recorded in [SPEC §9](../SPEC.md#9-decisions) (D1–D53; D52 is reserved for a proposal in #25).
 
 ## How it works
 

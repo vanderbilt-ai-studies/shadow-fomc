@@ -1,6 +1,6 @@
 # Shadow FOMC — Specification
 
-*Status (2026-12-10): **decisions D1–D51 recorded** (§9); evaluation standards set in §6a (D43,
+*Status (2026-12-10): **decisions D1–D53 recorded** (§9; D52 reserved for #25's proposal); evaluation standards set in §6a (D43,
 approved 2026-11-29). September and October backtests scored; December early prediction committed
 (raise_25, Nov 29); final December snapshot frozen Dec 7 and the official D35 prediction from 3 final runs
 committed Dec 8 (raise_25, 12–0, e9d32a9); scored Dec 9 (the Fed did the same; verdict in docs/WRITEUP.md, standards unchanged); peer trial (E9) met Dec 9 on trial 3, trials 1–2 kept (`tests/peer-trial.md`). §7a maps every test and evaluation to what, how and why (Dec 10 consult). Every revision cites its issue, result, or decision. Former **CHECK**
@@ -288,6 +288,10 @@ best baseline"; E6: error "≤ the baseline's"), a pass that rests only on a tie
 in the verdict and on the page. This matches E3's existing parity reading. The pass marks above stay word for word.
 Applies to every meeting from December 2026 on; recorded 2026-12-08, before the December decision.
 
+**Stricter votes standard from January 2027 (D53, #33; approved by the owner 2026-12-10).** From January 2027, E4's member-votes
+part passes only if the committee *beats* the best baseline (strictly more votes right); a tie fails. December 2026 and the backtests
+keep the D43 wording above and their results stand.
+
 ### Backtests against these standards (after the fact)
 
 | | September (fresh run) | October (fresh run) |
@@ -449,6 +453,7 @@ check is never loosened to make a result pass; a change to a scoring file needs 
 | D49 | **Planted grader cases carry only the other member's own speeches (#24), approved by the owner 2026-12-08 ("Approve D49"):** in `grade_reasoning.py` a planted mismatch now keeps only the evidence member's `speech:` items; shared `econ:`/`fed:` items are dropped, because they can genuinely support part of any member's claim (final run 1 missed the same planted case twice: Powell's claim with Waller's evidence, graded "partly"). Pass standard unchanged. All three final runs are re-graded with the fixed grader; every earlier attempt is kept and the before/after is recorded in #24. Made after seeing the failure; trade-off: planted cases without data lines may be easier to spot, so passing is easier | 2026-12-08 |
 | D50 | **Plain-model baseline every meeting (#26), approved by the owner 2026-12-08 ("approve both but i dont want this to just be for january but all in the future"):** the same model, the same inputs (briefing plus every voter's digest), one call, no member skills, Chair rule or second calls; committed before each decision and scored on E3–E5 beside the committee (§6a). Standards unchanged; dots not covered | 2026-12-08 |
 | D51 | **Ties with a baseline read as parity, not added value (#27), same approval:** for E4 member votes and E6 dots, a pass resting only on equality is reported as parity in the verdict and on the page; pass marks unchanged; every meeting from December 2026 on (§6a) | 2026-12-08 |
+| D53 | **Stricter member-votes standard from January 2027 (#33), approved by the owner 2026-12-10 ("I would support adopting the stricter voting rule starting in January. Requiring a proposal to receive more votes than the baseline ensures that approval reflects actual support rather than simply a tie. I also think it makes sense to apply this prospectively so that December decisions remain unaffected."):** for every meeting from January 2027 on, the member-votes part of E4 passes only if the committee's member votes on the actual proposal are **more than** the best baseline's; a tie fails (it was "≥ the best baseline" under D43). Prospective only: December 2026 and the backtests keep the D43 standard as written and their reported results are unchanged. The scorer is unchanged (it reports the counts; the pass rule is applied in the verdict and on the page). Proposed after a rubric preview flagged the tie-passing standard. (D52 is reserved for the proposal in #25.) | 2026-12-10 |
 | Scope | Backtest September and October 2026 first; other meetings are stretch goals (§2) | 2026-11-12 |
 
 ## 10. Known limitations

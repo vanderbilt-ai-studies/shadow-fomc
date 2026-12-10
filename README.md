@@ -2,6 +2,12 @@
 
 Project Lead: Max Haskell, max.o.haskell@vanderbilt.edu
 
+**The background I bring** (my own words, added Dec 10, 2026): I'm a sophomore at Vanderbilt University studying Economics with
+minors in Business, AI, and Italian. My background in economics and finance comes from coursework in microeconomics and
+macroeconomics, as well as internships in financial services at Fidelity and State Street. I'm interested in this project because I
+want to better understand the Federal Reserve's role in the economy and how economic policy influences financial markets and everyday
+life.
+
 A simulation of the Federal Reserve's rate committee (the FOMC). Each of the 12 voting members is an
 AI agent built from that person's public record. Before a meeting, using only information published
 before set cutoffs, the simulated committee predicts the rate decision, each vote and any dissent, the
@@ -13,7 +19,7 @@ Federal Reserve officials.**
 *AI 1010 final project (solo). **Status, Dec 10, 2026:** December is scored and the peer trial passed ([record](tests/peer-trial.md)). The official prediction, committed
 Dec 8 (a 1/4-point raise to 4–4.25%, 12–0, no dissents; [details](results/2026-12-09-final/pooled-d35.md)), matched
 the Fed's decision exactly. [The verdict](docs/WRITEUP.md#december-9-2026): it passes the standards set before
-December, but a plain single AI call did about as well. **Latest tested version:** tag `tested-2026-12-10` (240 tests pass:
+December, but a plain single AI call did about as well. [The five decisions that mattered most](#the-decisions-that-mattered-most) come first below. **Latest tested version:** tag `final-2026-12-10` (240 tests pass:
 `python3 -m unittest discover -s tests`); the December final runs ran on code `941448a`, recorded in each run's `run.json`.*
 
 *Project consults: Nov 12, 2026 (approach approved; [the proposal as written then](docs/PROPOSAL.md)) and Dec 10, 2026 (held: counted as the project consult; the instructor asked for the testing map in [SPEC §7a](SPEC.md#7a-how-everything-is-tested-and-evaluated-what-how-why-31) and for this README to cover how it ran, the decisions and how it was correct, [#31](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues/31)).*
@@ -25,6 +31,32 @@ for one meeting, all published before set cutoffs; *freezing* it locks it with a
 *Blackout*, the quiet period before a meeting when officials stop speaking publicly. *Baselines*, the
 simple guesses the simulation must beat. *raise_25*, a 1/4-point (0.25 percentage point) increase.
 Codes like *D33* or *E8* point to a numbered decision or test in [SPEC.md](SPEC.md) (§9 and §6a).
+
+## The decisions that mattered most
+
+1. **Replaced the Chair rule after it failed October (D32 → D33), and kept December as the clean
+   test.** The first rule proposed whatever the fewest members would vote against; it proposed a
+   hike in October when the committee held. D33 takes the majority of preferred policies. Because it
+   was chosen after seeing October, October is in-sample for it. Records: [SPEC §9 D33](SPEC.md#9-decisions),
+   [0513475](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/0513475), [October score](results/2026-10-28/run-1/score.md).
+2. **Rebuilt the evidence digests when cheap packets dropped the decisive sentences (D25 → D27).**
+   Both September runs expected a hold under D25; D27 ranks stance and conclusion sentences first.
+   Records: [pilot results](tests/member-pilot.md#digest-version-after-the-d27-fix-digest-run-2), [3ea343c](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/3ea343c).
+3. **Refused to refit profiles to October's surprises.** Logan signaled tightening and didn't
+   dissent; Cook did. Editing their profiles after seeing October would void the test, so both
+   stay as written and the miss is a stated limit. Records: [SPEC §10](SPEC.md#10-known-limitations),
+   [write-up](docs/WRITEUP.md#what-testing-changed).
+4. **Pre-registered how repeat runs become one prediction (D35, D36) before any December data.**
+   Records: [SPEC §9 D35–D36](SPEC.md#9-decisions), [1ff6b9b](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/1ff6b9b),
+   [early pooled prediction](results/2026-12-09-early/pooled-d35.md).
+5. **Fixed the standards and the honest comparisons before December (D43, D50, D51).** Pass/fail rules for every output were
+   approved on Nov 29, before the final runs, and code locks the scorer to that commit. On Dec 8, before the decision, two more
+   were added: a plain AI call on the same inputs as a baseline, and a rule that a tie with a baseline counts as parity, not a
+   win. Both made the December verdict less flattering and more honest. On Dec 10, a stricter rule was adopted for January on: a tie on member votes no longer passes (D53). Records: [SPEC §6a](SPEC.md#6a-evaluation-d43-15),
+   [34f28df](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/34f28df), [72dbdcd](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/72dbdcd), [plain-baseline score](results/2026-12-09-final/plain-baseline/score.md).
+
+Every other decision (D1–D53; D52 is reserved for a proposal in #25), with its reason and evidence, is in [SPEC §9](SPEC.md#9-decisions); for example, skipping the
+rehearsal's committee stage to spend tokens on real runs (D37).
 
 ## How it works
 
@@ -59,103 +91,6 @@ One meeting, start to finish (details in [SPEC §5](SPEC.md#5-meeting-run)):
 | Dec 9, evening | Peer trial: passed on the third trial (4 min 30 s); the two earlier trials are kept | [tests/peer-trial.md](tests/peer-trial.md) |
 
 Every run's inputs, code commit and raw output are listed in [results/INDEX.md](results/INDEX.md).
-
-## Three ways to use it
-
-### 1. Look at it (1 minute)
-Open the **[live page](https://claude.ai/artifact/6pGgoyBAJPrrF8LEWszHPa?sk=TfpZo6mZU2HiwoUFan_WeA)**
-(needs a sign-in to the Vanderbilt Claude organization). It answers three questions on its first
-screen (what it predicts for December, what the Fed decided, whether it beat the simple guesses),
-then walks through one meeting step by step. No sign-in? Read the
-**[recorded walkthrough](docs/DEMO.md)**, which shows every screen.
-
-### 2. Check the results (10 minutes)
-Everything is plain files in this repo. For any meeting, `results/<meeting>/` holds:
-
-| File | What it is |
-| --- | --- |
-| `pooled-d35.md` | The official prediction when there are several runs (for December: `raise_25`, a raise to 4–4.25%), and each member's chance of dissenting, in percent |
-| `run-<n>/transcript.md` | One run, member by member: preferred move, reasons, cited sources |
-| `run-<n>/statement.md` | The simulated statement (and `statement.diff`, its edits to the last one) |
-| `run-<n>/score.md` | The score against what happened and the simple guesses (after the meeting) |
-| `run-<n>/run.json`, `tokens.json` | The exact inputs (frozen data fingerprint, code version) and cost |
-
-The two practice meetings re-run after the fact are `results/2026-09-16/` and `results/2026-10-28/`;
-the live test is `results/2026-12-09-final/`. What was learned is in [docs/WRITEUP.md](docs/WRITEUP.md).
-
-### 3. Run it for the next meeting (a few hours, spread over the week before a meeting)
-**You need:** a copy of this public repository (`git clone https://github.com/vanderbilt-ai-studies/shadow-fomc`); a Mac (one step reads PDF transcripts with a Mac tool);
-Python 3.9 or newer; a free [FRED API key](https://fred.stlouisfed.org/docs/api/api_key.html) for
-economic data; and [Claude Code](https://claude.com/claude-code), which runs the 12 simulated members
-(about 900k tokens per committee run; 1–3 runs per meeting).
-
-**Which meeting is next:** December 2026 is run and scored. The next one is
-**January 26–27, 2027**, decision day January 27, no dot plot (tentative on the
-[Fed calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) as of Dec 8, 2026;
-check it before you start). Its snapshot is named after the decision day: `2027-01-27`. It was registered on
-Dec 9 to hold December's outcome for scoring, so step 1 is already done; its Fed records will be recollected later.
-`python3 scripts/next_meeting.py next` always prints the next meeting and its key dates, from
-[data/fomc-calendar.json](data/fomc-calendar.json) (add each new year's dates there when the Fed publishes them).
-January is when four voting seats rotate: new voters need profiles first ([docs/NEW-MEMBER.md](docs/NEW-MEMBER.md)).
-
-**What costs what:** steps 1–9 (collecting and freezing the inputs) cost nothing but time. Step 10, the
-committee runs, uses about 900k Claude tokens per run. Some steps can only happen on certain days (for
-example, speeches after the blackout starts); `status` tells you when.
-
-**Easiest:** open this folder in Claude Code and say **"run the next meeting"**. It follows
-[.claude/skills/next-meeting/SKILL.md](.claude/skills/next-meeting/SKILL.md): checks your setup,
-tells you which step you're on, runs each step, and stops to ask you before anything that costs a lot
-or can't be undone (market odds, freezing the inputs, each committee run, publishing).
-
-**By hand:** three commands tell you everything:
-
-```bash
-python3 scripts/next_meeting.py setup
-```
-
-```bash
-python3 scripts/next_meeting.py next
-```
-
-```bash
-python3 scripts/next_meeting.py status 2027-01-27
-```
-
-`setup` checks your computer. `next` names the next meeting. `status` prints the checklist for a meeting (for January, it first shows
-how to register it; try `status 2026-12-09-final` to see a finished one), ticks off what's done from the files in the
-repo, and prints the exact next command and the earliest date it can run. The full manual steps are in
-[docs/RUN-NEXT-MEETING.md](docs/RUN-NEXT-MEETING.md).
-
-**More detail:** [SPEC.md](SPEC.md) is the full specification (§6a how it is judged; §9 every decision,
-D1–D51); [docs/HANDOFF.md](docs/HANDOFF.md) is the current state;
-[issues](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues) #1–#30 record the work; [results/INDEX.md](results/INDEX.md) names every run's inputs, code commit and raw output; the
-original proposal is in [docs/PROPOSAL.md](docs/PROPOSAL.md).
-
-## The decisions that mattered most
-
-1. **Replaced the Chair rule after it failed October (D32 → D33), and kept December as the clean
-   test.** The first rule proposed whatever the fewest members would vote against; it proposed a
-   hike in October when the committee held. D33 takes the majority of preferred policies. Because it
-   was chosen after seeing October, October is in-sample for it. Records: [SPEC §9 D33](SPEC.md#9-decisions),
-   [0513475](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/0513475), [October score](results/2026-10-28/run-1/score.md).
-2. **Rebuilt the evidence digests when cheap packets dropped the decisive sentences (D25 → D27).**
-   Both September runs expected a hold under D25; D27 ranks stance and conclusion sentences first.
-   Records: [pilot results](tests/member-pilot.md#digest-version-after-the-d27-fix-digest-run-2), [3ea343c](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/3ea343c).
-3. **Refused to refit profiles to October's surprises.** Logan signaled tightening and didn't
-   dissent; Cook did. Editing their profiles after seeing October would void the test, so both
-   stay as written and the miss is a stated limit. Records: [SPEC §10](SPEC.md#10-known-limitations),
-   [write-up](docs/WRITEUP.md#what-testing-changed).
-4. **Pre-registered how repeat runs become one prediction (D35, D36) before any December data.**
-   Records: [SPEC §9 D35–D36](SPEC.md#9-decisions), [1ff6b9b](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/1ff6b9b),
-   [early pooled prediction](results/2026-12-09-early/pooled-d35.md).
-5. **Fixed the standards and the honest comparisons before December (D43, D50, D51).** Pass/fail rules for every output were
-   approved on Nov 29, before the final runs, and code locks the scorer to that commit. On Dec 8, before the decision, two more
-   were added: a plain AI call on the same inputs as a baseline, and a rule that a tie with a baseline counts as parity, not a
-   win. Both made the December verdict less flattering and more honest. Records: [SPEC §6a](SPEC.md#6a-evaluation-d43-15),
-   [34f28df](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/34f28df), [72dbdcd](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/72dbdcd), [plain-baseline score](results/2026-12-09-final/plain-baseline/score.md).
-
-Every other decision (D1–D51), with its reason and evidence, is in [SPEC §9](SPEC.md#9-decisions); for example, skipping the
-rehearsal's committee stage to spend tokens on real runs (D37).
 
 ## How it did: was it correct?
 
@@ -227,6 +162,77 @@ is [SPEC §7a](SPEC.md#7a-how-everything-is-tested-and-evaluated-what-how-why-31
   mismatches it must catch; its agreement with my own reads is recorded in
   [tests/reasoning-grader-calibration.md](tests/reasoning-grader-calibration.md).
 
+## Three ways to use it
+
+### 1. Look at it (1 minute)
+Open the **[live page](https://claude.ai/artifact/6pGgoyBAJPrrF8LEWszHPa?sk=TfpZo6mZU2HiwoUFan_WeA)**
+(needs a sign-in to the Vanderbilt Claude organization). It answers three questions on its first
+screen (what it predicts for December, what the Fed decided, whether it beat the simple guesses),
+then walks through one meeting step by step. No sign-in? Read the
+**[recorded walkthrough](docs/DEMO.md)**, which shows every screen.
+
+### 2. Check the results (10 minutes)
+Everything is plain files in this repo. For any meeting, `results/<meeting>/` holds:
+
+| File | What it is |
+| --- | --- |
+| `pooled-d35.md` | The official prediction when there are several runs (for December: `raise_25`, a raise to 4–4.25%), and each member's chance of dissenting, in percent |
+| `run-<n>/transcript.md` | One run, member by member: preferred move, reasons, cited sources |
+| `run-<n>/statement.md` | The simulated statement (and `statement.diff`, its edits to the last one) |
+| `run-<n>/score.md` | The score against what happened and the simple guesses (after the meeting) |
+| `run-<n>/run.json`, `tokens.json` | The exact inputs (frozen data fingerprint, code version) and cost |
+
+The two practice meetings re-run after the fact are `results/2026-09-16/` and `results/2026-10-28/`;
+the live test is `results/2026-12-09-final/`. What was learned is in [docs/WRITEUP.md](docs/WRITEUP.md).
+
+### 3. Run it for the next meeting (a few hours, spread over the week before a meeting)
+**You need:** a copy of this public repository (`git clone https://github.com/vanderbilt-ai-studies/shadow-fomc`); a Mac (one step reads PDF transcripts with a Mac tool);
+Python 3.9 or newer; a free [FRED API key](https://fred.stlouisfed.org/docs/api/api_key.html) for
+economic data; and [Claude Code](https://claude.com/claude-code), which runs the 12 simulated members
+(about 900k tokens per committee run; 1–3 runs per meeting).
+
+**Which meeting is next:** December 2026 is run and scored. The next one is
+**January 26–27, 2027**, decision day January 27, no dot plot (tentative on the
+[Fed calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) as of Dec 8, 2026;
+check it before you start). Its snapshot is named after the decision day: `2027-01-27`. It was registered on
+Dec 9 to hold December's outcome for scoring, so step 1 is already done; its Fed records will be recollected later.
+`python3 scripts/next_meeting.py next` always prints the next meeting and its key dates, from
+[data/fomc-calendar.json](data/fomc-calendar.json) (add each new year's dates there when the Fed publishes them).
+January is when four voting seats rotate: new voters need profiles first ([docs/NEW-MEMBER.md](docs/NEW-MEMBER.md)).
+
+**What costs what:** steps 1–9 (collecting and freezing the inputs) cost nothing but time. Step 10, the
+committee runs, uses about 900k Claude tokens per run. Some steps can only happen on certain days (for
+example, speeches after the blackout starts); `status` tells you when.
+
+**Easiest:** open this folder in Claude Code and say **"run the next meeting"**. It follows
+[.claude/skills/next-meeting/SKILL.md](.claude/skills/next-meeting/SKILL.md): checks your setup,
+tells you which step you're on, runs each step, and stops to ask you before anything that costs a lot
+or can't be undone (market odds, freezing the inputs, each committee run, publishing).
+
+**By hand:** three commands tell you everything:
+
+```bash
+python3 scripts/next_meeting.py setup
+```
+
+```bash
+python3 scripts/next_meeting.py next
+```
+
+```bash
+python3 scripts/next_meeting.py status 2027-01-27
+```
+
+`setup` checks your computer. `next` names the next meeting. `status` prints the checklist for a meeting (for January, it first shows
+how to register it; try `status 2026-12-09-final` to see a finished one), ticks off what's done from the files in the
+repo, and prints the exact next command and the earliest date it can run. The full manual steps are in
+[docs/RUN-NEXT-MEETING.md](docs/RUN-NEXT-MEETING.md).
+
+**More detail:** [SPEC.md](SPEC.md) is the full specification (§6a how it is judged; §9 every decision,
+D1–D53); [docs/HANDOFF.md](docs/HANDOFF.md) is the current state;
+[issues](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues) #1–#33 record the work; [results/INDEX.md](results/INDEX.md) names every run's inputs, code commit and raw output; the
+original proposal is in [docs/PROPOSAL.md](docs/PROPOSAL.md).
+
 ## See it working
 
 **[Open the live page](https://claude.ai/artifact/6pGgoyBAJPrrF8LEWszHPa?sk=TfpZo6mZU2HiwoUFan_WeA)** (anyone signed in to the Vanderbilt Claude organization), or read the
@@ -257,7 +263,7 @@ Desktop views: [scored October meeting](tests/artifact-screenshots/walkthrough/d
 Shadow FOMC collects only public information and stores nothing about the people who use it. The
 page has no forms and keeps nothing in the browser.
 
-- **Anthropic (Claude Code, Claude Opus 5.5):** every prompt, evidence packet, and repository file
+- **Anthropic (Claude Code; Claude Opus 5.5 and Claude Sonnet):** every prompt, evidence packet, and repository file
   an agent reads is sent to Anthropic for processing under my course Teams seat. I don't know the
   exact retention terms that apply to that seat beyond Anthropic's published policies.
 - **St. Louis Fed FRED/ALFRED API** (`api.stlouisfed.org`): the collector sends series IDs, dates,
@@ -282,15 +288,22 @@ License). PDF text extraction uses Apple's PDFKit.
 
 ## AI use
 
-- **Tools and model:** Claude Code (desktop app) with Claude Opus 5.5 for all development (every
-  commit is co-authored), for the simulated members and statement writer (one subagent per call,
-  each reading only its own packet), and for web research (Fed pages, market reports).
+- **Tools and models:** Claude Code (desktop app).
+  - **Claude Opus 5.5:** all development (every commit is co-authored); the simulated members and
+    statement writer (one subagent per call, each reading only its own packet); the plain-model baseline
+    (`claude-opus-5-5`, recorded in its `run.json`); and web research (Fed pages, market reports).
+  - **Claude Sonnet:** the E8 model grader (D44; a different model from the members on purpose) and the
+    simulated practice reader in `tests/peer-trial.md` (which doesn't count for E9). The exact Sonnet
+    version isn't recorded in those files.
+  - **Fresh-context subagents** (model not recorded) did the fresh-reader checks in `tests/readability-check*.md`.
+  - Committee `run.json` files from before the model field was added don't name the model; those members
+    ran on Opus 5.5 ([results/INDEX.md](results/INDEX.md)).
 - **What I asked it to do:** draft and implement the issues, write the collection scripts,
   checks, scorer and page, run the committee, and draft documentation including this README.
 - **Verdict:** at my request (D48), the agent writes the December verdict against the standards from the
   scores alone, labeled as agent-written; I do the checks only a person can (the E8 reads, the peer trial).
 - **What I kept, changed, or rejected:** I approved every issue, decision, freeze, and committee
-  run; I corrected the agent's choices where the evidence said so (the five decisions above, the
+  run; I corrected the agent's choices where the evidence said so (the five decisions in "The decisions that mattered most", the
   topic calls in `data/topic-calls.json`, the hand checks in `tests/spot-checks.md`, and the AC4
   judgment in `tests/member-pilot.md`), and rejected refitting profiles after October.
 - **Validation:** the agent's work counts only where a test or result shows it: `tests/` (unit tests,

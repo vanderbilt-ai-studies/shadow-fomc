@@ -85,3 +85,9 @@ So the project keeps working for future meetings without changing past ones:
 - Profiles and speech collectors for the four rotating voters (likely Chicago, Richmond, San Francisco, Atlanta).
 - Their entries in member-sources.
 - An owner-approved way to correct the January roster. Today it is copied from December's minutes.
+
+## Before scoring January 2027 (D53, #33)
+E4's member-votes part now passes only on **more than** the best baseline (a tie fails). The scorer is unchanged; apply the rule in
+the verdict, and update the page's E4 status logic in `scripts/build_artifact_data.py` (`scored_e4_e6`) so a meeting after December
+2026 reads a tie as not met. December 2026 stays under D43.
+
