@@ -465,3 +465,4 @@ check is never loosened to make a result pass; a change to a scoring file needs 
 - **Hindsight in profiles (D1):** profiles are written with November 2026 knowledge, though built only from evidence dated before the earliest backtest cutoff and checked for that.
 - **Non-dissenters' preferences are unobservable**; they are scored against the decision.
 - **Partial dot plot:** the simulation has 12 voters' dots versus about 18 actual participants, so its dots median is partial (September 2026: 3.875 from the 12 voters' stored outputs vs. 4.1 actual).
+- **January 2027 voter rotation not built (deferred, #25):** four rotating seats change in January, after the course ends. The voter check and new-member deep dive in #25 are proposed (D52 reserved) but not approved or built; until then new voters are added by hand (`docs/NEW-MEMBER.md`). Deferred by the owner 2026-12-10 ("Yes, mark it deferred"); the issue stays open.

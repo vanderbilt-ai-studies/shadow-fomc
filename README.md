@@ -135,7 +135,7 @@ The scored detail and the earlier practice meetings:
 
 **Limits:** two backtest meetings and one live meeting are a small sample; profiles were written in November with
 hindsight; non-dissenters' preferences can't be observed; market numbers come from news reports of
-FedWatch, some stale ([SPEC §10](SPEC.md#10-known-limitations)).
+FedWatch, some stale; the January 2027 voter rotation isn't automated yet (deferred future work, [#25](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues/25), kept open) ([SPEC §10](SPEC.md#10-known-limitations)).
 
 ## How we know it's correct
 
