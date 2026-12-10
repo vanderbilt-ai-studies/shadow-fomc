@@ -1,5 +1,7 @@
 # Shadow FOMC
 
+Project Lead: Max Haskell, max.o.haskell@vanderbilt.edu
+
 A simulation of the Federal Reserve's rate committee (the FOMC). Each of the 12 voting members is an
 AI agent built from that person's public record. Before a meeting, using only information published
 before set cutoffs, the simulated committee predicts the rate decision, each vote and any dissent, the
