@@ -1,6 +1,6 @@
 # Handoff — Shadow FOMC (as of 2026-12-09: December scored; verdict in docs/WRITEUP.md; Dec 10–11 peer trial and demo left)
 
-Read first: [CLAUDE.md](../CLAUDE.md) (agent rules, commands), [SPEC.md](../SPEC.md) (§9 decisions, §10 limitations), [README](../README.md) "Run the next meeting". The owner approves issues, decisions, freezes, and writes judgments (record them word for word).
+Read first: [CLAUDE.md](../CLAUDE.md) (agent rules, commands), [SPEC.md](../SPEC.md) (§9 decisions, §10 limitations), [RUN-NEXT-MEETING.md](RUN-NEXT-MEETING.md). The owner approves issues, decisions, freezes, and writes judgments (record them word for word).
 
 ## Issues
 | # | State | Where it stands |

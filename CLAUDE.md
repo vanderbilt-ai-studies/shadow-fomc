@@ -27,7 +27,7 @@ section an issue links to; don't load every snapshot or source into context.
 - **Look up the roster per meeting** from the snapshot; never hardcode who votes.
 - **Version member profiles:** `profile_version` and `evidence_through` dates in each profile;
   bump `profile_version` on any change. Runs record the versions they used.
-- **Update the README's "Run the next meeting" section** with the exact command for any step
+- **Update `docs/RUN-NEXT-MEETING.md`** (the run steps, moved from the README) with the exact command for any step
   your issue adds or changes.
 
 ## Verification — every collector (SPEC D17)

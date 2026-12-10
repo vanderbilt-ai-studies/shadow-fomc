@@ -1,9 +1,9 @@
 # Shadow FOMC — Specification
 
-*Status (2026-12-09): **decisions D1–D51 recorded** (§9); evaluation standards set in §6a (D43,
+*Status (2026-12-10): **decisions D1–D51 recorded** (§9); evaluation standards set in §6a (D43,
 approved 2026-11-29). September and October backtests scored; December early prediction committed
 (raise_25, Nov 29); final December snapshot frozen Dec 7 and the official D35 prediction from 3 final runs
-committed Dec 8 (raise_25, 12–0, e9d32a9); scored Dec 9 (the Fed did the same; verdict in docs/WRITEUP.md, standards unchanged). Every revision cites its issue, result, or decision. Former **CHECK**
+committed Dec 8 (raise_25, 12–0, e9d32a9); scored Dec 9 (the Fed did the same; verdict in docs/WRITEUP.md, standards unchanged); peer trial (E9) met Dec 9 on trial 3, trials 1–2 kept (`tests/peer-trial.md`). Every revision cites its issue, result, or decision. Former **CHECK**
 items are now marked **Checked** with their evidence.*
 
 ## 1. User need
@@ -49,8 +49,8 @@ meeting**:
   it was written or revised) and `evidence_through` (the latest source it draws on). Every run
   records the profile versions it used in `run.json`. Profiles are refreshed when a member's
   views shift or a new member joins; earlier versions stay in git history.
-- The steps to run a new meeting are kept current in the README's **Run the next meeting**
-  section; each issue updates the step it adds.
+- The steps to run a new meeting are kept current in `docs/RUN-NEXT-MEETING.md` (moved from the README
+  on 2026-12-10, #30); each issue updates the step it adds.
 
 ## 4. Inputs and cutoffs
 
@@ -313,7 +313,7 @@ standard is met by ties on member votes. They are recorded so December can be re
 | AC6 | The statement is an edit of the previous one, not a rewrite | Diff is produced; unchanged sentences stay word-for-word | Met: each run's `statement.diff` and "statement check: pass"; `tests/chair-and-statement-results.md` |
 | AC7 | The scorer is correct | Scoring the actual outcome as a prediction gives a perfect score; scoring the copy-last baseline matches a hand calculation for one meeting | Met: `tests/test_score_committee.py` (actual-as-prediction scores perfectly); `tests/copy-last-hand-check.md` |
 | AC8 | Both December runs are published before the decision | Commits pushed to GitHub before 2 p.m. ET on December 9, each from a snapshot whose hash matches its frozen one | Early runs pushed Nov 29 (4581cbe, 6d79e26); final runs and pooled prediction pushed Dec 8 (e9d32a9, code 941448a, snapshot hash in each `run.json`) |
-| AC9 | The final artifact shows the December result, the backtests vs. baselines, and the limits | I review it against this list and have one other person try it | Pending: fresh-reader check `tests/readability-check.md` done; peer trial (E9) pending |
+| AC9 | The final artifact shows the December result, the backtests vs. baselines, and the limits | I review it against this list and have one other person try it | Met: fresh-reader check `tests/readability-check.md`; peer trial (E9) met Dec 9 on trial 3 (4 min 30 s, owner's call), trials 1–2 not passed and kept (`tests/peer-trial.md`); page shows the December result, backtests vs. baselines and limits (`docs/DEMO.md`, Dec 9 screens) |
 | AC10 | Every market-pricing number has a recorded source | Validation script rejects a row with a missing source or date | Met: `tests/test_market_pricing.py`; `scripts/market_pricing.py validate` |
 | AC11 | The pipeline works for a meeting other than the one it was built on (D14) | The October backtest runs with the code and skills built and checked on September, changing only the snapshot name; `run.json` for both shows the same code version (or any change between them is explained) | Met: October ran with Sept-built skills, snapshot name only changed; code bcafe40 (Sep) → 1ff6b9b (Oct) added only `market_pricing.py` and `pool_runs.py`, not the run path |
 | AC12 | A December rehearsal finds problems before the real runs | A rehearsal snapshot frozen as of the rehearsal day runs through the pipeline; outputs are labeled *rehearsal* and are never scored or reported as a prediction | **Partly done, stage 2 skipped (D37):** stage 1 in `tests/rehearsal-20261115.md`; the Sep/Oct fresh runs exercised the full pipeline instead |
