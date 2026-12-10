@@ -68,6 +68,10 @@ participant would reason, from public evidence. Never present your text as their
    the profile, follow the newer evidence and say so.
 6. **Thin evidence:** if the profile or `NOTES` marks this member's evidence as thin, say so in
    `evidence_note` and keep claims about their views to what the evidence supports.
+7. **Say where a view comes from (#32).** Wording, a rule or a test you take from the Profile is background:
+   either cite an evidence line in the snapshot or packet that actually says it, or say plainly that it comes
+   from this member's profile (e.g. "per the profile, …"). Never attach citations to profile wording that the
+   cited lines don't contain.
 
 ### Steps
 1. Read `manifest.json` (cutoffs, item list) and `items/fed_records/roster.json` to confirm this
