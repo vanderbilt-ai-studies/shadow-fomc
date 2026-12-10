@@ -36,7 +36,7 @@ as there were three final runs. Records: `results/2026-12-09-final/retest-32-war
 | Profile wording presented as cited (check, unlabeled) | 2 | 2 | 3 | **0** | **0** | **0** |
 | Profile wording labeled "per the profile" | 0 | 0 | 0 | 2 | 3 | 3 |
 | Member-output check (citations resolve, format) | ok | ok | ok | ok | ok | ok |
-| Owner's E8 mark | **no** (borderline) | not drawn | **no** | *pending* | *pending* | *pending* |
+| Owner's E8 mark | **no** (borderline) | not drawn | **no** | **yes** | **yes** | **yes** (small stretch on long yields) |
 | Tokens | 68,263 (Warsh) | | | 67,837 | 67,812 | 68,232 |
 
 The fix changes how the view is attributed, not the decision: all six calls prefer +25 and vote yes.
@@ -45,7 +45,12 @@ The fix changes how the view is attributed, not the decision: all six calls pref
 
 Material, with every cited line and nothing left out: [e8-retest-material.md](e8-retest-material.md).
 
-*Pending: the owner's marks, recorded here word for word.*
+Marked by the owner 2026-12-10, in chat, from that material. Owner's reply, word for word:
+> 1 yes, 2 yes, 3 yes: small stretch on long yields.
+
+**Result:** against the same E8 criterion and grader, the simulated Warsh went from **no** in both December runs the
+owner read to **yes** in all three retest calls. The failure mode is fixed for Warsh on these inputs; December's E8
+result (not met) stands, because the fix came after the fact.
 
 ## Limits
 

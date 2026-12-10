@@ -130,7 +130,7 @@ The scored detail and the earlier practice meetings:
   separate runs, building his case on a test his cited quotes don't contain ([calibration sheet](tests/reasoning-grader-calibration.md)).
   The cause, found Dec 10: the test is real Warsh wording quoted in his profile, but missing from the evidence he
   could cite. A fix (a member rule plus a check script) was retested after the fact on the same inputs: profile
-  wording presented as cited went from 2–3 per run to 0 in three calls ([#32](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues/32),
+  wording presented as cited went from 2–3 per run to 0 in three calls, and my reads marked all three retests yes ([#32](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues/32),
   [record](tests/e8-retest-32.md)). December's E8 result stands.
 
 **Limits:** two backtest meetings and one live meeting are a small sample; profiles were written in November with

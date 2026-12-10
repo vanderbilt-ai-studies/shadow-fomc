@@ -891,7 +891,7 @@ TESTING_CAUGHT = [
      "the reasoning standard is not met for two of the three final runs. The cause, found later: the test is real Warsh wording "
      "quoted in his profile, but missing from the evidence he could cite. A new rule (cite a line that says it, or say it comes "
      "from the profile) and a check script were retested after the fact on the same inputs: profile wording presented as cited "
-     "went from 2 or 3 per run to none in three calls. December's result stands."),
+     "went from 2 or 3 per run to none in three calls, and the owner's reads marked all three retests as grounded. December's result stands."),
     ("A score display error found by hand", "Recomputing the copy-the-last-statement score by hand found a display error "
      "in a worksheet; a test now guards it."),
 ]
