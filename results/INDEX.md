@@ -110,7 +110,7 @@
 ### results/2026-12-09-final/plain-baseline-call-2-after-the-fact
 
 - **Kind:** plain-baseline (D50); **snapshot:** `2026-12-09-final`, hash `acc5ec15049f…` (matches the frozen hash)
-- **Code commit it ran on:** `e814802`; **added to the repo by:** `not committed yet`
+- **Code commit it ran on:** `e814802`; **added to the repo by:** `65ad3fc 2026-12-10 17:09 -0600`
 - **Model:** claude-opus-5-5
 - **Inputs:** snapshot manifest `data/snapshots/2026-12-09-final/manifest.json`; one packet `packet.md`
 - **Raw output:** `prediction.json`, `statement.md`
