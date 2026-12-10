@@ -3,7 +3,7 @@
 *Status (2026-12-10): **decisions D1–D51 recorded** (§9); evaluation standards set in §6a (D43,
 approved 2026-11-29). September and October backtests scored; December early prediction committed
 (raise_25, Nov 29); final December snapshot frozen Dec 7 and the official D35 prediction from 3 final runs
-committed Dec 8 (raise_25, 12–0, e9d32a9); scored Dec 9 (the Fed did the same; verdict in docs/WRITEUP.md, standards unchanged); peer trial (E9) met Dec 9 on trial 3, trials 1–2 kept (`tests/peer-trial.md`). Every revision cites its issue, result, or decision. Former **CHECK**
+committed Dec 8 (raise_25, 12–0, e9d32a9); scored Dec 9 (the Fed did the same; verdict in docs/WRITEUP.md, standards unchanged); peer trial (E9) met Dec 9 on trial 3, trials 1–2 kept (`tests/peer-trial.md`). §7a maps every test and evaluation to what, how and why (Dec 10 consult). Every revision cites its issue, result, or decision. Former **CHECK**
 items are now marked **Checked** with their evidence.*
 
 ## 1. User need
@@ -317,6 +317,65 @@ standard is met by ties on member votes. They are recorded so December can be re
 | AC10 | Every market-pricing number has a recorded source | Validation script rejects a row with a missing source or date | Met: `tests/test_market_pricing.py`; `scripts/market_pricing.py validate` |
 | AC11 | The pipeline works for a meeting other than the one it was built on (D14) | The October backtest runs with the code and skills built and checked on September, changing only the snapshot name; `run.json` for both shows the same code version (or any change between them is explained) | Met: October ran with Sept-built skills, snapshot name only changed; code bcafe40 (Sep) → 1ff6b9b (Oct) added only `market_pricing.py` and `pool_runs.py`, not the run path |
 | AC12 | A December rehearsal finds problems before the real runs | A rehearsal snapshot frozen as of the rehearsal day runs through the pipeline; outputs are labeled *rehearsal* and are never scored or reported as a prediction | **Partly done, stage 2 skipped (D37):** stage 1 in `tests/rehearsal-20261115.md`; the Sep/Oct fresh runs exercised the full pipeline instead |
+
+## 7a. How everything is tested and evaluated: what, how, why (#31)
+
+*Added 2026-12-10 after the project consult, where the instructor asked that the spec cover all testing and evaluation, how and why (the note is quoted in #31).
+A map, not new rules: each row points to where the detail lives (§4–§7, §9). Nothing here changes a standard or a result.*
+
+The design follows four principles; every check below serves at least one:
+
+1. **No hindsight.** A forecast that saw the future proves nothing, so inputs are dated, cut off and frozen before any run.
+2. **No moving the goalposts.** Standards, scorer and past outputs are fixed before the results they judge, and code enforces it.
+3. **Compare with the simplest alternative.** A right answer means little if a trivial guess gets it too, so every output is scored
+   against baselines, including the same model with no committee (D50).
+4. **People judge only what code can't.** Code checks what is exact, a model checks judgment at scale, a person checks the rest, and
+   each grader is itself checked ("check the check").
+
+### Layer 1: the software (240 automated tests)
+
+**How:** `python3 -m unittest discover -s tests`. Offline: collectors are tested on saved Fed pages and synthetic rows, never the network
+or a model. **Why:** every number in the project passes through these scripts, so a parsing or scoring bug would silently corrupt every
+result. **Evidence:** the suite passes at tag `tested-2026-12-10`; the bugs it caught are in the issues (for example #14's "12-0" vote parse,
+#17's dropped quote lines).
+
+| Area | Test files (tests) | What they check | Why |
+| --- | --- | --- | --- |
+| Inputs | `test_snapshot` (25), `test_fed_records` (11), `test_speeches` (22), `test_econ_data` (12), `test_market_pricing` (13), `test_verify` (14), `test_build_digests` (1), `test_secrets_env` (5) | Cutoffs, including a **deliberately late item that must be rejected** (AC1); freeze and verify hashes; parsing statements, minutes, SEPs, speeches and data with as-of dates; market rows need a source and date (AC10); the digest keeps stance sentences (D27); the FRED key is read from the environment or `.env` and never shown | Principle 1, and the inputs must be correct before anything built on them can be |
+| Members and runs | `test_member_skills` (19), `test_runner` (9), `test_pool_runs` (8), `test_plain_baseline` (4) | The member-output checker rejects bad output; the Chair rule (D33), statement writer and runner on stored outputs; pooling repeat runs (D35, D36); the plain baseline gets the same inputs and is scored the same way | The pipeline must do exactly what §5 says, identically for every meeting (D14, AC11) |
+| Scoring | `test_score_committee` (14), `test_grade_reasoning` (10) | Dissents scored by type and lean (D16); **the actual outcome scored as a prediction must be perfect, and the self-check must be able to fail** (AC7); the model grader's packets carry planted mismatches and keep the key out | A scorer that is wrong makes every verdict wrong (principle 2) |
+| Integrity | `test_scorer_lock` (3), `test_past_results` (2) | The 9 scoring files match their fingerprint from the D43 commit (#18); every committed run output matches `tests/results-lock.json` | Principle 2, enforced by code rather than by promise: the agent improving predictions can't edit what scores them |
+| Page and docs | `test_artifact_data` (47), `test_readme` (1), `test_results_index` (2), `test_next_meeting` (18) | The page is built only from `results/`; every citation resolves to a source URL (AC3); simulated vs. actual is labeled everywhere; README links exist; `results/INDEX.md` matches the runs; the run-the-next-meeting checklist | What a reader sees must match the files, and someone else must be able to run the next meeting |
+
+### Layer 2: checks on every meeting's data
+
+| Check | How | Why | Evidence |
+| --- | --- | --- | --- |
+| Automated verification (D17) | `scripts/verify_snapshot.py` runs after every collector: nothing past its cutoff, frozen hash still matches, per-source checks | Catches a bad or late input the day it arrives (E1) | `tests/verification-report.md` (December: 22 passed, 0 failed) |
+| Owner spot checks | Boxes in `tests/spot-checks.md` for what code can't confirm (roster, Board changes) | A person confirms the facts automation can't (AC2) | Every December box ticked |
+| Source health | `python3 scripts/next_meeting.py check-sources` a week before each blackout | A changed Fed page should fail loudly before it is needed | Command output; a failure gets an issue before any fix |
+| Freeze | `python3 scripts/snapshot.py freeze <snapshot>`; each run records the hash it read | Proves which inputs a prediction used (E1) | `FROZEN.json`, each `run.json`, [results/INDEX.md](results/INDEX.md) |
+| Published before the decision | Commits pushed before 2 p.m. ET on decision day; checked against GitHub's push events | A prediction made after the fact is worthless (E2, AC8) | e9d32a9 pushed Dec 8 3:39 p.m. ET; plain baseline 765c691 8:59 p.m. ET |
+| Memorization probe (D5) | `scripts/memorization_probe.py`: a fresh, input-free call asked to recall each backtest outcome | Backtests mean little if the model already knows the answer | `results/memorization-probe/README.md`: no recall of Sep/Oct, exact recall of a Jan 2026 control |
+
+### Layer 3: evaluating the predictions (§6, §6a)
+
+| What | How | Why | Evidence |
+| --- | --- | --- | --- |
+| Scores against what happened | `scripts/score_committee.py` per run; `pool_runs.py` for the official prediction; `december_report.py` | The outcome comes only from a *later* snapshot, so scoring can't leak into a prediction | Each `run-*/score.md`, `december-report.md` |
+| Baselines | Market's most likely outcome and no change (rate); everyone with the majority and last meeting's dissenters (votes); copy the last statement; repeat the last SEP; the plain model (D50) | Principle 3: a result only counts where it beats the simplest alternative | Scored beside every run; ties read as parity (D51) |
+| Standards set in advance | E1–E9 with pass rules a stranger can apply, written before the final runs (D43) | Principle 2: the goalposts are fixed before the kick | §6a; commit 34f28df |
+| Repeat runs (D4, D34, D35) | 3 final December runs, pooled; every run kept | Model output varies; one run could be luck | `pooled-d35.md` gives the split (36 of 36 for +25) |
+| Model grader for reasoning (E8, D44) | Fresh grader subagents on a different model see only what each member saw; planted mismatches must be caught or the batch isn't trusted; every attempt kept | Checks judgment (does the view follow from the cited evidence?) at a scale a person can't | `results/*/reasoning-grades/`; #17, #24 (D49 design change, disclosed) |
+| Person checks | Owner reads 3 members per final run (E8, decides it); agreement with the model grader measured; AC4 judgment; hand check of the copy-last baseline (AC7) | Only a person can judge some things, and the model grader has to be calibrated against one | `tests/reasoning-grader-calibration.md` (agree on 7 of 9), `tests/member-pilot.md`, `tests/copy-last-hand-check.md` |
+| Can a reader understand it? (E9, AC9) | Fresh-reader checks, then a timed peer trial: a reader who doesn't follow the Fed, unaided, 5 minutes | The page is useless if its answer can't be read | `tests/readability-check.md`, `readability-check-2.md`, `tests/peer-trial.md` (met on trial 3; trials 1–2 kept) |
+| The verdict | Written against E1–E9 and the weighing rule, from the scores only (D48), with its limits | Turns many scores into one honest judgment, including what wasn't tested | `docs/WRITEUP.md#december-9-2026` |
+
+### When a check fails
+
+A failure gets an issue (or an issue comment) **before** the fix, the failed attempt is kept, and the fix is re-checked the same way
+(for example #24 the model grader, #26 the truncated plain-baseline call, #14 the "12-0" vote parse, #29 the page's bottom bar). A
+check is never loosened to make a result pass; a change to a scoring file needs a recorded decision and a new lock (#18).
 
 ## 8. Boundaries
 

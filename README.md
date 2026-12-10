@@ -16,7 +16,7 @@ the Fed's decision exactly. [The verdict](docs/WRITEUP.md#december-9-2026): it p
 December, but a plain single AI call did about as well. **Latest tested version:** tag `tested-2026-12-10` (240 tests pass:
 `python3 -m unittest discover -s tests`); the December final runs ran on code `941448a`, recorded in each run's `run.json`.*
 
-*Project consults: Nov 12, 2026 (approach approved; [the proposal as written then](docs/PROPOSAL.md)) and Dec 10, 2026 (scheduled).*
+*Project consults: Nov 12, 2026 (approach approved; [the proposal as written then](docs/PROPOSAL.md)) and Dec 10, 2026 (held: counted as the project consult; the instructor asked for the testing map in [SPEC §7a](SPEC.md#7a-how-everything-is-tested-and-evaluated-what-how-why-31) and for this README to cover how it ran, the decisions and how it was correct, [#31](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues/31)).*
 
 **Words you'll see:** *FOMC*, the Fed committee that sets the interest rate; it meets eight times a
 year and announces at 2 p.m. ET on the decision day. *Dot plot*, each official's forecast of future
@@ -25,6 +25,40 @@ for one meeting, all published before set cutoffs; *freezing* it locks it with a
 *Blackout*, the quiet period before a meeting when officials stop speaking publicly. *Baselines*, the
 simple guesses the simulation must beat. *raise_25*, a 1/4-point (0.25 percentage point) increase.
 Codes like *D33* or *E8* point to a numbered decision or test in [SPEC.md](SPEC.md) (§9 and §6a).
+
+## How it works
+
+One meeting, start to finish (details in [SPEC §5](SPEC.md#5-meeting-run)):
+
+1. **Collect and freeze the inputs.** Scripts gather the Fed's last statement, minutes and dot plot, 12 months of votes, each
+   voter's speeches, economic data from FRED, and the market's odds (recorded by hand), all dated before set cutoffs. The folder is then
+   frozen with a fingerprint, so nobody (including the agent) can add anything later.
+2. **Twelve member agents.** Each voter is a separate AI agent with a profile built from that person's public record. Each
+   reads only its own evidence packet and gives its view of the economy and its preferred move, citing its sources.
+3. **The Chair's proposal and the vote.** A fixed rule (D33) turns the 12 preferences into one proposal; each member votes,
+   and anyone who prefers something else dissents.
+4. **The statement and the dots.** A writer agent edits the Fed's previous statement (not a rewrite); at dot-plot meetings each
+   member gives its rate forecasts.
+5. **Repeat and combine.** The committee runs 2–3 times because AI output varies; a rule fixed in advance (D35) pools the runs
+   into one official prediction. The same inputs also go to one plain AI call with no committee, as a baseline (D50).
+6. **Publish, then score.** Everything is committed to GitHub before 2 p.m. ET on decision day. After the Fed announces, the
+   actual outcome is collected into a *later* snapshot and the prediction is scored against it and against simple guesses.
+
+## How December ran
+
+| When | What happened | Record |
+| --- | --- | --- |
+| Nov 11–12 | Proposal written; consult approved the approach; issues #1–#13 opened before the work | [proposal](docs/PROPOSAL.md), [issues](https://github.com/vanderbilt-ai-studies/shadow-fomc/issues?q=is%3Aissue) |
+| Nov 14–15 | Practice runs on two past meetings (September, October); October's failure replaced the Chair rule (D32 → D33) | [Sep score](results/2026-09-16/run-1/score.md), [Oct score](results/2026-10-28/run-1/score.md) |
+| Nov 29 | Pass/fail standards (E1–E9) approved before the final runs; two early December runs pushed | [SPEC §6a](SPEC.md#6a-evaluation-d43-15), [34f28df](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/34f28df), [early prediction](results/2026-12-09-early/pooled-d35.md) |
+| Dec 7 | Final inputs frozen (data through Dec 7) | `data/snapshots/2026-12-09-final/FROZEN.json` |
+| Dec 8, 3:39 p.m. ET | Three final runs and the official prediction pushed: a 1/4-point raise, 12–0, no dissents | [e9d32a9](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/e9d32a9), [official prediction](results/2026-12-09-final/pooled-d35.md) |
+| Dec 8, 8:59 p.m. ET | Plain-AI baseline pushed (same inputs, no committee) | [765c691](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/765c691), [its prediction](results/2026-12-09-final/plain-baseline/prediction.json) |
+| Dec 9, 2 p.m. ET | The Fed raised by 1/4 point to 4–4.25%, 12–0, no dissents | Fed statement, collected into `data/snapshots/2027-01-27/` |
+| Dec 9, afternoon | Every run and the baseline scored; verdict written; scorer lock confirmed unchanged | [December report](results/2026-12-09-final/december-report.md), [verdict](docs/WRITEUP.md#december-9-2026), [2e328a2](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/2e328a2) |
+| Dec 9, evening | Peer trial: passed on the third trial (4 min 30 s); the two earlier trials are kept | [tests/peer-trial.md](tests/peer-trial.md) |
+
+Every run's inputs, code commit and raw output are listed in [results/INDEX.md](results/INDEX.md).
 
 ## Three ways to use it
 
@@ -114,10 +148,84 @@ original proposal is in [docs/PROPOSAL.md](docs/PROPOSAL.md).
 4. **Pre-registered how repeat runs become one prediction (D35, D36) before any December data.**
    Records: [SPEC §9 D35–D36](SPEC.md#9-decisions), [1ff6b9b](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/1ff6b9b),
    [early pooled prediction](results/2026-12-09-early/pooled-d35.md).
-5. **Spent the token budget on real runs, not a rehearsal (D37).** The September and October fresh
-   runs already exercised the full pipeline, so the rehearsal's committee stage was skipped and
-   recorded as skipped. Records: [SPEC §9 D37](SPEC.md#9-decisions), [rehearsal stage 1](tests/rehearsal-20261115.md),
-   [b514d85](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/b514d85).
+5. **Fixed the standards and the honest comparisons before December (D43, D50, D51).** Pass/fail rules for every output were
+   approved on Nov 29, before the final runs, and code locks the scorer to that commit. On Dec 8, before the decision, two more
+   were added: a plain AI call on the same inputs as a baseline, and a rule that a tie with a baseline counts as parity, not a
+   win. Both made the December verdict less flattering and more honest. Records: [SPEC §6a](SPEC.md#6a-evaluation-d43-15),
+   [34f28df](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/34f28df), [72dbdcd](https://github.com/vanderbilt-ai-studies/shadow-fomc/commit/72dbdcd), [plain-baseline score](results/2026-12-09-final/plain-baseline/score.md).
+
+Every other decision (D1–D51), with its reason and evidence, is in [SPEC §9](SPEC.md#9-decisions); for example, skipping the
+rehearsal's committee stage to spend tokens on real runs (D37).
+
+## How it did: was it correct?
+
+**December, the live test** (prediction committed Dec 8; the Fed decided Dec 9):
+
+| | Predicted | What happened | Correct? |
+| --- | --- | --- | --- |
+| Rate | +1/4 point, to 4–4.25% | +1/4 point, to 4–4.25% | Yes (but the market had 94.9% on it, so no edge over the market) |
+| Vote | 12–0 | 12–0 | Yes (ties "everyone votes with the majority") |
+| Dissents | none | none | Yes (but with no dissents, dissent-calling wasn't really tested) |
+| Statement | changed the vote line, the rate sentence, the dissent sentence | those three plus one real wording change | 3 of 4 changes, none wrong (beat copying the last statement) |
+| Dots (median, 12 voters of 18) | this year 4.125%; next year 4.375% | 4.1%; 4.6% | Close: average miss 0.156 points vs 0.225 for repeating the last projections (which was exact on this year) |
+
+The scored detail and the earlier practice meetings:
+
+- **Rate decision:** right at both backtest meetings, but so was market pricing (90.7% and 83% on
+  the actual outcome), so no added value over the market is shown ([write-up](docs/WRITEUP.md#backtest-results)).
+- **Dissents and votes:** the model ties the best simple baseline on member votes and edges it on
+  Brier score at both meetings, by a small margin; in October it named Hammack but also a false
+  dissent (Logan) and missed Cook.
+- **Statement:** closer to the Fed's real edits than copying the last statement at both meetings.
+- **Dots:** September's 12-voter median was slightly *worse* on average than repeating the last
+  projections (0.356 vs 0.350 points), a partial comparison (12 voters vs 18 participants).
+- **December (the clean test):** the official prediction, committed Dec 8 from 3 final runs, was a 1/4-point
+  hike, 12–0, no dissents. The Fed did exactly that. Against the standards in [SPEC §6a](SPEC.md#6a-evaluation-d43-15):
+  - **Rate:** right, but the market had 94.9% on it, so this is parity, not an edge.
+  - **Votes:** 12 of 12, which only ties "everyone votes with the majority".
+  - **Statement:** closer than copying the last one (0.92 vs 0.787). But its edits were the ones implied
+    by the rate call, and it missed the Fed's one real wording change.
+  - **Dots:** closer than repeating the last projections (average miss 0.156 vs 0.225 points; partial).
+  - **Plain-model baseline:** one call to the same model passed the same rate, votes and statement tests,
+    at about 1/8 the cost of one committee run.
+  - **Not tested:** nobody dissented, so dissent-calling, the part the project exists for, wasn't tested
+    ([verdict](docs/WRITEUP.md#december-9-2026), written by the agent at my request).
+- **Reasoning grounded (E8): not met** in 2 of 3 final runs. My reads found the simulated Warsh, in two
+  separate runs, building his case on a test that isn't in his sources, which suggests the model fills in
+  views from its own background knowledge ([calibration sheet](tests/reasoning-grader-calibration.md)).
+
+**Limits:** two backtest meetings and one live meeting are a small sample; profiles were written in November with
+hindsight; non-dissenters' preferences can't be observed; market numbers come from news reports of
+FedWatch, some stale ([SPEC §10](SPEC.md#10-known-limitations)).
+
+## How we know it's correct
+
+Being right once could be luck or leakage, so correctness is checked several ways (the full map, with what, how and why for each,
+is [SPEC §7a](SPEC.md#7a-how-everything-is-tested-and-evaluated-what-how-why-31)):
+
+- **240 automated tests** (`python3 -m unittest discover -s tests`) check every collector, the runner and the scorer offline,
+  including checks that must fail on bad input: a deliberately late item is rejected, and the scorer's self-check must give the
+  real outcome a perfect score.
+- **Compared, not just checked:** every output is scored against simple guesses (the market, no change, everyone
+  votes with the majority, copy the last statement, repeat the last projections) and against one plain AI call on the same inputs;
+  a tie counts as parity, not a win (D50, D51).
+- **No hindsight in the inputs:** every snapshot is frozen with a hash before its runs; each run
+  records the hash it read (E1).
+- **The scorer can't drift:** the scoring files are fingerprinted at the commit where the
+  evaluation standards were approved; `tests/test_scorer_lock.py` fails if any changes, and the
+  December report prints the lock status (`python3 scripts/scorer_lock.py check`, #18).
+- **Past runs can't change:** every committed run output (member answers, predictions, statements,
+  run records) is listed with its fingerprint in `tests/results-lock.json`; `tests/test_past_results.py`
+  fails if one is edited or deleted. New meetings only add entries (`next_meeting.py lock-results`).
+- **Sources are checked before they're needed:** `python3 scripts/next_meeting.py check-sources` confirms
+  the Fed calendar, Board feeds, each bank's speech page and FRED still respond as the collectors expect.
+  Run it a week before each blackout; a failure gets an issue before any fix.
+- **Three kinds of grader:** code for exact checks (citations resolve, votes, statement diff),
+  a model grader for judgment (does each member's view follow from the evidence it cites?, #17)
+  and a person where only a person can judge (my E8 reads, the peer trial). The model grader is a
+  different model from the members, sees only what each member saw, and is tested with planted
+  mismatches it must catch; its agreement with my own reads is recorded in
+  [tests/reasoning-grader-calibration.md](tests/reasoning-grader-calibration.md).
 
 ## See it working
 
@@ -143,55 +251,6 @@ Desktop views: [scored October meeting](tests/artifact-screenshots/walkthrough/d
 [September dot plot](tests/artifact-screenshots/walkthrough/d42-1-september-desktop.jpg),
 [overview](tests/artifact-screenshots/walkthrough/p8-overview.jpg), [December live test](tests/artifact-screenshots/walkthrough/d46-1-december-desktop.jpg), [how it is judged](tests/artifact-screenshots/walkthrough/d46-2-judged-phone.jpg), [how results are kept honest](tests/artifact-screenshots/walkthrough/d46-3-honest-phone.jpg), [opening answer](tests/artifact-screenshots/walkthrough/d47-1-opening-answer.jpg), [December committee](tests/artifact-screenshots/walkthrough/d47-2-december-committee.jpg), [what testing caught](tests/artifact-screenshots/walkthrough/d47-4-testing-caught-phone.jpg). December, after the decision: [scored opening](docs/demo/12-december-scored-opening.jpg),
 [decision](docs/demo/13-december-scored-decision.jpg), [votes and statement](docs/demo/14-december-scored-votes-statement.jpg), [verdict](docs/demo/15-december-verdict.jpg).
-
-## How the results are kept honest
-
-- **No hindsight in the inputs:** every snapshot is frozen with a hash before its runs; each run
-  records the hash it read (E1).
-- **The scorer can't drift:** the scoring files are fingerprinted at the commit where the
-  evaluation standards were approved; `tests/test_scorer_lock.py` fails if any changes, and the
-  December report prints the lock status (`python3 scripts/scorer_lock.py check`, #18).
-- **Past runs can't change:** every committed run output (member answers, predictions, statements,
-  run records) is listed with its fingerprint in `tests/results-lock.json`; `tests/test_past_results.py`
-  fails if one is edited or deleted. New meetings only add entries (`next_meeting.py lock-results`).
-- **Sources are checked before they're needed:** `python3 scripts/next_meeting.py check-sources` confirms
-  the Fed calendar, Board feeds, each bank's speech page and FRED still respond as the collectors expect.
-  Run it a week before each blackout; a failure gets an issue before any fix.
-- **Three kinds of grader:** code for exact checks (citations resolve, votes, statement diff),
-  a model grader for judgment (does each member's view follow from the evidence it cites?, #17)
-  and a person where only a person can judge (my E8 reads, the peer trial). The model grader is a
-  different model from the members, sees only what each member saw, and is tested with planted
-  mismatches it must catch; its agreement with my own reads is recorded in
-  [tests/reasoning-grader-calibration.md](tests/reasoning-grader-calibration.md).
-
-## Findings so far
-
-- **Rate decision:** right at both backtest meetings, but so was market pricing (90.7% and 83% on
-  the actual outcome), so no added value over the market is shown ([write-up](docs/WRITEUP.md#backtest-results)).
-- **Dissents and votes:** the model ties the best simple baseline on member votes and edges it on
-  Brier score at both meetings, by a small margin; in October it named Hammack but also a false
-  dissent (Logan) and missed Cook.
-- **Statement:** closer to the Fed's real edits than copying the last statement at both meetings.
-- **Dots:** September's 12-voter median was slightly *worse* on average than repeating the last
-  projections (0.356 vs 0.350 points), a partial comparison (12 voters vs 18 participants).
-- **December (the clean test):** the official prediction, committed Dec 8 from 3 final runs, was a 1/4-point
-  hike, 12–0, no dissents. The Fed did exactly that. Against the standards in [SPEC §6a](SPEC.md#6a-evaluation-d43-15):
-  - **Rate:** right, but the market had 94.9% on it, so this is parity, not an edge.
-  - **Votes:** 12 of 12, which only ties "everyone votes with the majority".
-  - **Statement:** closer than copying the last one (0.92 vs 0.787). But its edits were the ones implied
-    by the rate call, and it missed the Fed's one real wording change.
-  - **Dots:** closer than repeating the last projections (average miss 0.156 vs 0.225 points; partial).
-  - **Plain-model baseline:** one call to the same model passed the same rate, votes and statement tests,
-    at about 1/8 the cost of one committee run.
-  - **Not tested:** nobody dissented, so dissent-calling, the part the project exists for, wasn't tested
-    ([verdict](docs/WRITEUP.md#december-9-2026), written by the agent at my request).
-- **Reasoning grounded (E8): not met** in 2 of 3 final runs. My reads found the simulated Warsh, in two
-  separate runs, building his case on a test that isn't in his sources, which suggests the model fills in
-  views from its own background knowledge ([calibration sheet](tests/reasoning-grader-calibration.md)).
-
-**Limits:** two backtest meetings is a small sample; profiles were written in November with
-hindsight; non-dissenters' preferences can't be observed; market numbers come from news reports of
-FedWatch, some stale ([SPEC §10](SPEC.md#10-known-limitations)).
 
 ## Data notice
 
